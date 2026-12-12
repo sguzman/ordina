@@ -398,7 +398,7 @@
         "name": "Regional economy and shock transmission",
         "scope": "Aggregate external counterparties, input cost, external demand and delivery capacity trajectories; supplier diversification where justified; public economic reporting.",
         "gate": "Matched supply, demand and credit shocks produce distinct chains, recovery or persistent damage; evidence-backed public aggregates, no omniscient household data.",
-        "status": "Next"
+        "status": "Implemented; CI pending"
       },
       {
         "id": "E06",

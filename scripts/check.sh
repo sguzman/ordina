@@ -121,3 +121,15 @@ cmp "$tmp/credit-credit" "$tmp/credit-repeat"
 grep -q '^day=60 .*originated=240 ' "$tmp/credit-credit"
 grep -q '^day=60 .*originated=0 ' "$tmp/credit-constrained"
 echo 'E04 bounded credit, adaptive retail and replay checks passed'
+for mode in normal supply demand credit-open credit-closed; do
+  "$bin" regional-scenario "$mode" 90 | tee "$tmp/regional-$mode"
+  grep -q '^regional day=90 .*balanced=true$' "$tmp/regional-$mode"
+  grep -q '^regional_final days=90 .*replay_equal=true$' "$tmp/regional-$mode"
+done
+"$bin" regional-scenario supply 90 > "$tmp/regional-repeat"
+cmp "$tmp/regional-supply" "$tmp/regional-repeat"
+grep -q '^regional day=60 imports=360 ' "$tmp/regional-supply"
+grep -q '^regional day=60 .*requested=\[90, 90, 180\] ' "$tmp/regional-demand"
+grep -q '^regional day=60 .*credit=240 ' "$tmp/regional-credit-open"
+grep -q '^regional day=60 .*credit=0 ' "$tmp/regional-credit-closed"
+echo 'E05 regional boundaries and public evidence checks passed'

@@ -8,6 +8,7 @@ use ordina_core::{
     household::{Config as HouseholdConfig, HouseholdEconomy, Input as HouseholdInput},
     labor::{Config as LaborConfig, Input as LaborInput, Labor, SERVICES},
     media::{inspect, observations, reports, Outlet},
+    regional::{Config as RegionalConfig, Input as RegionalInput, RegionalEconomy, bulletins},
     supply::{Failure, Genesis, Input, Kind, Supply},
     world::World,
     Kernel,
@@ -84,8 +85,11 @@ fn run() -> Result<(), Box<dyn Error>> {
     if args.first().is_some_and(|s| s == "credit-scenario") {
         return credit_scenario(&args);
     }
+    if args.first().is_some_and(|s| s == "regional-scenario") {
+        return regional_scenario(&args);
+    }
     if args.as_slice() == ["--help"] {
-        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock\nusage: ordina hamlet-scenario normal|shock DAYS\nusage: ordina news-scenario normal|shock HOURS [--inspect EVENT_ID]\nusage: ordina integrated-review SEED normal|shock [--save-checkpoint PATH]\nusage: ordina circulation-scenario normal|shock DAYS\nusage: ordina labor-scenario normal|shock DAYS\nusage: ordina household-scenario normal|shock|player DAYS\nusage: ordina credit-scenario normal|credit|constrained DAYS");
+        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock\nusage: ordina hamlet-scenario normal|shock DAYS\nusage: ordina news-scenario normal|shock HOURS [--inspect EVENT_ID]\nusage: ordina integrated-review SEED normal|shock [--save-checkpoint PATH]\nusage: ordina circulation-scenario normal|shock DAYS\nusage: ordina labor-scenario normal|shock DAYS\nusage: ordina household-scenario normal|shock|player DAYS\nusage: ordina credit-scenario normal|credit|constrained DAYS\nusage: ordina regional-scenario normal|supply|demand|credit-open|credit-closed DAYS");
         return Ok(());
     }
     let (mut kernel, ticks) = match args.as_slice() {
@@ -587,6 +591,44 @@ fn credit_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
         w.credit_stats(),
         w.economy().total_cash()
     );
+    Ok(())
+}
+
+fn regional_scenario(args:&[String])->Result<(),Box<dyn Error>>{
+    let [_,mode,days]=args else{return Err("expected regional-scenario MODE DAYS".into());};
+    let days=days.parse::<u64>()?;
+    if !(1..=365).contains(&days)||!matches!(mode.as_str(),"normal"|"supply"|"demand"|"credit-open"|"credit-closed"){return Err("invalid regional mode or horizon".into());}
+    let mut w=RegionalEconomy::new(RegionalConfig::default())?;
+    for day in 1..=days {
+        if day==31 {
+            match mode.as_str(){
+                "supply"=>w.apply(RegionalInput::SupplyCapacity(0))?,
+                "demand"=>w.apply(RegionalInput::ExportDemand{goods:0,services:0})?,
+                "credit-open"|"credit-closed"=>{
+                    if mode=="credit-closed"{w.apply(RegionalInput::CreditAccess(false))?;}
+                    w.apply(RegionalInput::InputPrice(8))?;
+                }
+                _=>{}
+            }
+        }
+        if day==61{
+            match mode.as_str(){
+                "supply"=>w.apply(RegionalInput::SupplyCapacity(12))?,
+                "demand"=>w.apply(RegionalInput::ExportDemand{goods:3,services:6})?,
+                "credit-open"|"credit-closed"=>{w.apply(RegionalInput::InputPrice(1))?;w.apply(RegionalInput::CreditAccess(true))?;}
+                _=>{}
+            }
+        }
+        w.apply(RegionalInput::Advance(1))?;
+        if day%30==0||day==days{
+            let s=w.stats();let r=w.regional_stats();let c=w.credit_stats();
+            println!("regional day={day} imports={} requested={:?} exports={:?} unfulfilled={:?} region_cash={} region_received={} region_spent={} raw_stock={} producer_shifts={} service_shifts={} jobless={} food={} unmet_food={} wages={} producer_cash={} net_financial={} credit={} defaults={} loan={} prices={:?} balanced={}",s.imported,r.requested,s.exported,r.unfulfilled,w.economy().cash(REGION).unwrap(),r.cash_received,r.cash_spent,w.economy().stock(REGION,ordina_core::circulation::INPUT).unwrap(),s.shifts[0],s.shifts[1],s.jobless_days,s.consumed[0]+s.consumed[1],s.unmet[0]+s.unmet[1],s.wage_paid,w.economy().cash(PRODUCER).unwrap(),w.producer_net_financial_position(),c.originated,c.defaults,w.loan().principal,w.prices(),w.balanced());
+            let reports=bulletins(w.events(),day);
+            println!("public_market {:?}",reports.last().expect("daily publication"));
+        }
+    }
+    assert_eq!(RegionalEconomy::restore(&w.snapshot())?,w);
+    println!("regional_final days={} stats={:?} boundary={:?} credit={:?} cash_total={} events={} replay_equal=true",w.day(),w.stats(),w.regional_stats(),w.credit_stats(),w.economy().total_cash(),w.events().len());
     Ok(())
 }
 
