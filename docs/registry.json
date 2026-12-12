@@ -242,14 +242,14 @@
     {
       "id": "C02",
       "name": "Economic transaction spine",
-      "status": "Implemented; CI pending",
+      "status": "Complete — strict CI 49011777953",
       "scope": "Typed IDs; currency minor units; atomic transfers, inventory and ledger; player and shop; budgets",
       "gate": "Conservation, rejection atomicity, idempotence/replay, negative balances forbidden unless explicitly modeled"
     },
     {
       "id": "C03",
       "name": "The milk supply chain",
-      "status": "Planned first slice",
+      "status": "Next",
       "scope": "One provisional commodity, shop stock, opening hours, supplier, delayed deliveries, exogenous national shortage, inventory and price rules",
       "gate": "Normal, unaffordable, out-of-stock and delayed delivery cases emerge from state; causal trace identifies inputs"
     },

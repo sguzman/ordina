@@ -15,3 +15,5 @@ nix develop --command bash scripts/check.sh
 Price is supplied by this experimental CLI, not a game-facing authority. C03 must obtain validated quotes from shop state. All CLI purchases occur at tick zero; core world time can advance independently. Initial CI pending.
 
 Corrected CI [49011153917](https://github.com/sguzman/ordina/actions/runs/49011153917) passed both toolchains after candidate formatting, including C01 regressions and C02 CLI transaction replay/rejection checks. Strict formatting follow-up pending.
+
+Final strict CI [49011777953](https://github.com/sguzman/ordina/actions/runs/49011777953) passed host and pinned Nix full checks. C02 complete; previous limitations remain. C03 will introduce authoritative price and supply conditions.

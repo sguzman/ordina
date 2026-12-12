@@ -1,5 +1,14 @@
 # Project state — 2026-12-12
 
+C00–C02 complete. Strict host and pinned Nix checks passed CI 49011777953 at 036e446eb3ac1ee8b8d921ccd49cd0890743c9df; ten unit tests and C01/C02 CLI checks passed, including atomic rejection, conservation, duplicate command protection and economic replay persistence. C02 fixture is a closed two-account cash-and-goods model, not full accrual accounting. No renderer.
+
+Next: C03 milk supply chain. Add a bounded configurable genesis including supplier, finite stock and cash, provisional clock/calendar, shop hours, authoritative retail quote, delayed delivery orders and explicit aggregate supply/wholesale disruption inputs. Preserve C02 regression and transaction authority; avoid direct inventory/cash mutation outside validated domain transitions. Establish deterministic time ordering, explicit boundary accounting, causal records for shortage/order/delivery/price/rejection, and versioned save/resume for all new state. Compare normal, unaffordable, out-of-stock, closed-shop, delayed delivery and recovery scenarios. No household autonomy (C04), full media (C05), graphics or final economic assumptions. Use synthetic fixtures, document limitations. C06 is the stop gate; later phases require owner authorization.
+
+Owner direction: tiny modern settlement, low-poly 3D, ordinary citizen gameplay, systems-first, media, milk premise, roster open. Setting, currency, culture, camera, license and release reserved. No owner action or scheduled tasks.
+
+## Historical record
+# Project state — 2026-12-12
+
 C00 and C01 complete. Strict host and pinned Nix full check suites passed CI 49008016320 on 93842f0717013c4abd1973a8ff68a9c813bc098c. Four kernel tests, CLI snapshot equivalence and rejection checks, locked build, formatting and lint passed. Initial CI 49006493438 also passed. No economy or playable world yet.
 
 Active: C02 economic transaction spine — initial implementation committed; verification pending. Implement typed account, commodity and command IDs, integer minor-unit balances, finite inventory, atomic purchase/transfer and balanced journal, explicit rejection reasons, idempotent successful command replay and deterministic reconstruction from fixture plus commands. Preserve C01 regression; extend persistence to economic state before declaring C02 complete. No prices responding to markets, delivery scheduling, autonomy or renderer yet.
