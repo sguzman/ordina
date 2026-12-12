@@ -408,5 +408,62 @@
         "status": "Complete — strict CI 49030047122"
       }
     ]
+  },
+  "resilience_tranche": {
+    "status": "Active — owner authorized",
+    "order": [
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E11",
+      "E12"
+    ],
+    "stop_gate": "E12",
+    "scope": "Headless economic resilience; no graphics",
+    "campaigns": [
+      {
+        "id": "E07",
+        "name": "Cash-flow diagnostics",
+        "scope": "Read-only window ledger and event reconciliation, cash concentration, failed trade causes, unmet food and employment.",
+        "gate": "All 11 accounts reconcile to committed receipts; successful event/receipt correspondence; rejected attempts excluded; low reserve and normal counterfactual, replay and strict CI.",
+        "status": "Candidate implementation — strict CI pending"
+      },
+      {
+        "id": "E08",
+        "name": "Financial recirculation",
+        "scope": "Explicit bounded provider expenditure and regional economic counterparty circulation; preserve baseline replay.",
+        "gate": "No money creation or unconditional bailouts; compare retained vs circulated receipts and low-reserve conditions, record real flows and hardship.",
+        "status": "Pending"
+      },
+      {
+        "id": "E09",
+        "name": "Market allocation and competition",
+        "scope": "Bounded deterministic household allocation alternatives, competing demand, shared player quotes, inventory and purchasing access.",
+        "gate": "Matched scarcity runs distinguish aggregate and distributional effects, avoid fixed-ID privilege, preserve physical and cash accounting.",
+        "status": "Pending"
+      },
+      {
+        "id": "E10",
+        "name": "Business distress and recovery",
+        "scope": "Finite operating finance, contractual restructuring, restart decisions and competing claims.",
+        "gate": "Distinguish liquidity and solvency; no automatic rescue; observe recoverable and unrecoverable distress with reconciled liabilities.",
+        "status": "Pending"
+      },
+      {
+        "id": "E11",
+        "name": "Causal economic observability",
+        "scope": "Evidence-linked economic explanations, explicit uncertainty and public/private projections.",
+        "gate": "Trace actual dependencies and distinguish counterfactual results from causal claims; no private financial leaks in public reports.",
+        "status": "Pending"
+      },
+      {
+        "id": "E12",
+        "name": "Integrated resilience review",
+        "scope": "Matched legacy/successor normal, scarcity, demand, credit and player experiments, 90/365/730-day horizons where bounded.",
+        "gate": "Strict host/Nix and legacy replay; archive full measurements and failures; no empirical calibration claim; stop for owner review.",
+        "status": "Pending"
+      }
+    ]
   }
 }

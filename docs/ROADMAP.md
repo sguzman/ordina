@@ -32,3 +32,7 @@ C00–C06 are the proposed initial bounded development tranche; continue sequent
 
 ## Initial phase success
 The first slice is successful if a seeded tiny hamlet keeps functioning without the player, a simple milk purchase may succeed or fail for distinct modeled reasons, and the player/observer can trace those reasons through multiple interacting systems. A pretty world without this behavior does not pass.
+
+## E07–E12 — economic resilience
+
+Owner authorized further headless economic development after E06. See [bounded resilience roadmap](RESILIENCE_TRANCHE.md). E07 candidate implementation; E12 next owner review stop gate. C07/C08 remain deferred.
