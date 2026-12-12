@@ -27,4 +27,4 @@ A tiny hamlet should sustain ordinary economic activity under a declared normal 
 
 ## Execution
 
-E01 next. Read existing modules and preserve verified regressions. Each campaign must have a design note, runnable checks, captured evidence, strict CI and durable project state. Reuse existing economic authority wherever practical. Do not add speculative frameworks for future campaigns. Scope changes within the tranche must be justified and recorded; stop for material expansion.
+E01 implemented, initial CI pending. Read existing modules and preserve verified regressions. Each campaign must have a design note, runnable checks, captured evidence, strict CI and durable project state. Reuse existing economic authority wherever practical. Do not add speculative frameworks for future campaigns. Scope changes within the tranche must be justified and recorded; stop for material expansion.

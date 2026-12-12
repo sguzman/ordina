@@ -86,3 +86,11 @@ time "$bin" hamlet-scenario normal 365 > "$tmp/long-review"
 tail -n 2 "$tmp/long-review"
 grep -q '^day=365 .*balanced=true$' "$tmp/long-review"
 echo 'C06 long-horizon smoke passed'
+"$bin" circulation-scenario normal 90 | tee "$tmp/circulation-normal"
+"$bin" circulation-scenario shock 90 | tee "$tmp/circulation-shock"
+"$bin" circulation-scenario shock 90 > "$tmp/circulation-repeat"
+cmp "$tmp/circulation-shock" "$tmp/circulation-repeat"
+grep -q '^day=90 milk=90 bread=90 unmet_milk=0 unmet_bread=0 paid_shifts=90 missed_wages=0 idle_days=0 ' "$tmp/circulation-normal"
+grep -q '^day=60 milk=0 bread=0 unmet_milk=90 unmet_bread=90 paid_shifts=0 missed_wages=0 idle_days=30 ' "$tmp/circulation-shock"
+grep -q '^day=90 milk=90 bread=90 unmet_milk=0 unmet_bread=0 paid_shifts=90 missed_wages=0 idle_days=0 ' "$tmp/circulation-shock"
+echo 'E01 renewable circulation and matched interruption checks passed'

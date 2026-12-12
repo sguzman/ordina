@@ -1,4 +1,5 @@
 use ordina_core::{
+    circulation::{Circulation, Config as CirculationConfig, Input as CirculationInput, PRODUCER, REGION},
     economy::{Action, Command, CommandId, Reject, MILK, RESIDENT, SHOP},
     hamlet::{Config as HamletConfig, Hamlet, Input as HamletInput},
     media::{inspect, observations, reports, Outlet},
@@ -66,8 +67,11 @@ fn run() -> Result<(), Box<dyn Error>> {
     if args.first().is_some_and(|s| s == "integrated-review") {
         return integrated_review(&args);
     }
+    if args.first().is_some_and(|s| s == "circulation-scenario") {
+        return circulation_scenario(&args);
+    }
     if args.as_slice() == ["--help"] {
-        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock\nusage: ordina hamlet-scenario normal|shock DAYS\nusage: ordina news-scenario normal|shock HOURS [--inspect EVENT_ID]\nusage: ordina integrated-review SEED normal|shock [--save-checkpoint PATH]");
+        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock\nusage: ordina hamlet-scenario normal|shock DAYS\nusage: ordina news-scenario normal|shock HOURS [--inspect EVENT_ID]\nusage: ordina integrated-review SEED normal|shock [--save-checkpoint PATH]\nusage: ordina circulation-scenario normal|shock DAYS");
         return Ok(());
     }
     let (mut kernel, ticks) = match args.as_slice() {
@@ -410,6 +414,28 @@ fn integrated_review(args: &[String]) -> Result<(), Box<dyn Error>> {
         );
     }
     println!("final tick={} consumed={} player_cash={} player_milk={} stock={} quote={} events={} transactions={} cash_total={} remaining_milk={} snapshot_bytes={} balanced={} replay_equal=true", h.tick(), h.consumed(), h.economy().cash(RESIDENT).unwrap(), h.economy().stock(RESIDENT,MILK).unwrap(), h.economy().stock(SHOP,MILK).unwrap(), h.quote(), h.events().len(), h.economy().journal().len(), h.economy().total_cash(), h.economy().total_stock(MILK), h.snapshot().len(), h.balanced());
+    Ok(())
+}
+
+fn circulation_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
+    let [_, mode, days] = args else { return Err("expected circulation-scenario normal|shock DAYS".into()); };
+    let days = days.parse::<u64>()?;
+    if !(1..=365).contains(&days) || !matches!(mode.as_str(), "normal" | "shock") { return Err("expected normal|shock and 1..365 days".into()); }
+    let mut w = Circulation::new(CirculationConfig::default())?;
+    let mut previous = w.stats();
+    for day in 1..=days {
+        if mode == "shock" && day == 31 { w.apply(CirculationInput::SupplyCapacity(0))?; }
+        if mode == "shock" && day == 61 { w.apply(CirculationInput::SupplyCapacity(12))?; }
+        w.apply(CirculationInput::Advance(1))?;
+        assert!(w.balanced());
+        if day % 30 == 0 || day == days {
+            let s = w.stats();
+            println!("day={day} milk={} bread={} unmet_milk={} unmet_bread={} paid_shifts={} missed_wages={} idle_days={} export_revenue={} wholesale_revenue={} producer_cash={} region_cash={} balanced={}", s.consumed[0]-previous.consumed[0],s.consumed[1]-previous.consumed[1],s.unmet[0]-previous.unmet[0],s.unmet[1]-previous.unmet[1],s.paid_shifts-previous.paid_shifts,s.missed_wages-previous.missed_wages,s.idle_days-previous.idle_days,s.export_revenue-previous.export_revenue,s.wholesale_revenue-previous.wholesale_revenue,w.economy().cash(PRODUCER).unwrap(),w.economy().cash(REGION).unwrap(),w.balanced());
+            previous = s;
+        }
+    }
+    assert_eq!(Circulation::restore(&w.snapshot())?,w);
+    println!("final days={} stats={:?} events={} transactions={} cash_total={} replay_equal=true",w.day(),w.stats(),w.events().len(),w.economy().journal().len(),w.economy().total_cash());
     Ok(())
 }
 

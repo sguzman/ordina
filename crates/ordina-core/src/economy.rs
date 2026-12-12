@@ -101,6 +101,35 @@ impl Economy {
         }
     }
 
+    /// Construct a bounded multi-commodity ledger with zero initial inventory.
+    pub(crate) fn multi_genesis(accounts: &[(AccountId, u64)], commodities: &[CommodityId]) -> Result<Self, Reject> {
+        let mut cash = BTreeMap::new();
+        let mut stock = BTreeMap::new();
+        for &(id, balance) in accounts {
+            if cash.insert(id, balance).is_some() { return Err(Reject::InvalidSnapshot); }
+            for &commodity in commodities {
+                if stock.insert((id, commodity), 0).is_some() { return Err(Reject::InvalidSnapshot); }
+            }
+        }
+        Ok(Self { cash, stock, journal: Vec::new(), committed: BTreeMap::new() })
+    }
+
+    /// Atomic checked inventory recipe or boundary flow. Caller journals the named operation.
+    /// Each entry is (commodity, removed, added); duplicates are rejected before mutation.
+    pub(crate) fn inventory_flow(&mut self, account: AccountId, changes: &[(CommodityId, u64, u64)]) -> Result<(), Reject> {
+        if self.cash(account).is_none() { return Err(Reject::UnknownAccount); }
+        let mut next = BTreeMap::new();
+        if changes.is_empty() { return Err(Reject::ZeroAmount); }
+        for &(commodity, removed, added) in changes {
+            if removed == 0 && added == 0 { return Err(Reject::ZeroAmount); }
+            let current = self.stock(account, commodity).ok_or(Reject::UnknownCommodity)?;
+            let balance = current.checked_sub(removed).ok_or(Reject::InsufficientStock)?.checked_add(added).ok_or(Reject::Overflow)?;
+            if next.insert(commodity, balance).is_some() { return Err(Reject::InvalidSnapshot); }
+        }
+        for (commodity, balance) in next { self.stock.insert((account, commodity), balance); }
+        Ok(())
+    }
+
     /// Explicit consumption sink; caller records the domain event and quantity.
     pub(crate) fn consume(&mut self, account: AccountId, quantity: u64) -> Result<(), Reject> {
         if quantity == 0 {

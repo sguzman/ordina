@@ -370,7 +370,7 @@
         "name": "Renewable economic circulation",
         "scope": "Explicit production/import/export, operating revenue, multiple commodities and checked physical flows; small synthetic fixture.",
         "gate": "Balanced cash and per-commodity ledgers, reproducible 90-day baseline with ongoing consumption and employment funding, adverse boundary case, no automatic bailout.",
-        "status": "Next"
+        "status": "Implemented; CI pending"
       },
       {
         "id": "E02",

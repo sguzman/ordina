@@ -1,0 +1,17 @@
+# E01 — renewable economic circulation
+
+Separate daily experimental fixture `Circulation` uses the same C02 Economy for all balances, transaction receipts and inventories. C01–C06 modules and saves remain unchanged. No geographic or currency commitment. Three assigned worker households IDs 10–12, producer 3, grocer 2, regional counterparty 4, idle player 1. All inventory starts zero. Default cash: region 10000, producer/shop 100 each, household 12 each, player 100. Regional money finite; never replenished invisibly.
+
+Daily phases: (1) upstream source adds up to 12 raw units to regional warehouse cap 12; (2) producer buys up to 12 raw units at price 1 subject to stocks/cash; (3) at most six batches, each consumes 2 raw units and produces 1 milk plus 1 bread (abstract recipe units, not mass or agricultural realism), output inventory cap 12 each; (4) wholesale up to shop target 3 per good at 5, exports up to 3 per good at 4, cash changes through purchases and exported goods leave modeled inventory via named sink; (5) when any production occurs, fixed assigned work wage 12 attempted for each household in ID order, recorded failures; (6) each household attempts one milk and bread at 6 each, consumes if present, unmet counts separate. All transactions use existing checked authority. Inventory operations validate full recipe before mutation. No credit, hiring, physical transport or wage liabilities yet. Partial batch still triggers fixed wage schedule; an explicit provisional rule. No speculative cash or goods injected on distress.
+
+Conservation: cash total = genesis; raw stock + used = imported; finished stock + consumed + exported = produced, for each good; raw used = sum of finished output in recipe units. Event journal records operation and outcome, no complete cause DAG or public news for new fixture yet. Input shortage can stop output and work; external region can run out of cash. Fixed prices and planned export purchases are synthetic boundary assumptions, not a market equilibrium. Normal daily expected net regional cash outflow 12; producer +6, shop +6, households unchanged. Finite boundary permits 90/365-day baseline with chosen reserves but is not indefinite sustainability. No seed-dependent behavior in E01; deterministic schedule, heterogeneous budgets configurable for later tests.
+
+Version ORDE0001: header magic, six initial cash values (region, producer, shop, three households), input record count, 16-byte records (tag/value). Canonical day replay, capacity control 0..12, max 365 days; no checksum or migration. Events are reconstructed, not independently serialized. CLI outputs interval metrics plus cumulative summary and exact replay check.
+
+```sh
+nix develop --command cargo run --locked -p ordina-cli -- circulation-scenario normal 90
+nix develop --command cargo run --locked -p ordina-cli -- circulation-scenario shock 90
+nix develop --command bash scripts/check.sh
+```
+
+Matched interruption days 31–60 sets upstream capacity 0, restores 12 on day 61. Hypotheses: 90-day normal consumption 270 of each, paid shifts 270; shock 180 each and 180 paid shifts, 30 idle days; both late-window consumption 90 each. No automatic rescue. Finite regional and firm cash fixture tests missed wages, unmet demand, no money creation. Atomic recipe rejects overflow/insufficient inputs/duplicates without mutation; replay checked. Initial CI pending, outcomes not yet measured.
