@@ -249,14 +249,14 @@
     {
       "id": "C03",
       "name": "The milk supply chain",
-      "status": "Implemented; CI pending",
+      "status": "Complete — strict CI 49015274929",
       "scope": "One provisional commodity, shop stock, opening hours, supplier, delayed deliveries, exogenous national shortage, inventory and price rules",
       "gate": "Normal, unaffordable, out-of-stock and delayed delivery cases emerge from state; causal trace identifies inputs"
     },
     {
       "id": "C04",
       "name": "An autonomous hamlet",
-      "status": "Planned first slice",
+      "status": "Next",
       "scope": "Small fixture of households, schedules, wages/expenses and consumption; run without player",
       "gate": "NPC decisions affect shop and household state; no idle-player stall; multiday invariant checks and sensitivity"
     },

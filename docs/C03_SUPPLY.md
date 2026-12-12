@@ -12,3 +12,5 @@ nix develop --command cargo run --locked -p ordina-cli -- milk-scenario shock
 Expected (not yet verified): normal at hour 12 stock 5, quote 5; shock at hour 12 stock 0, quote 10; recovery at hour 20 stock 5, quote 5. Initial CI pending. C04 will add autonomous decisions, C05 public observation.
 
 Initial [CI 49015053004](https://github.com/sguzman/ordina/actions/runs/49015053004) passed both toolchains after candidate formatting. Measured CLI outcomes match expected: hour 12 normal stock 5 quote 5, shock stock 0 quote 10; hour 20 recovery stock 5 quote 5. Strict formatting follow-up pending.
+
+Final strict CI [49015274929](https://github.com/sguzman/ordina/actions/runs/49015274929) passed both host and pinned Nix full checks. C03 complete; previous limitations remain. C04 will add autonomous scheduled decisions and explicit consumption accounting.
