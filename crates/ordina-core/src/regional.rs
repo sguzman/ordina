@@ -352,6 +352,9 @@ impl RegionalEconomy {
             inputs: Vec::new(),
         })
     }
+    pub fn config(&self) -> Config {
+        self.config
+    }
     pub fn day(&self) -> u64 {
         self.day
     }
