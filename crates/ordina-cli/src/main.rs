@@ -1,6 +1,7 @@
 use ordina_core::{
     economy::{Action, Command, CommandId, MILK, RESIDENT, SHOP},
     supply::{Genesis, Input, Supply},
+    hamlet::{Hamlet, Config as HamletConfig, Input as HamletInput},
     world::World,
     Kernel,
 };
@@ -55,8 +56,11 @@ fn run() -> Result<(), Box<dyn Error>> {
     if args.first().is_some_and(|s| s == "milk-scenario") {
         return milk_scenario(&args);
     }
+    if args.first().is_some_and(|s| s == "hamlet-scenario") {
+        return hamlet_scenario(&args);
+    }
     if args.as_slice() == ["--help"] {
-        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock");
+        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock\nusage: ordina hamlet-scenario normal|shock DAYS");
         return Ok(());
     }
     let (mut kernel, ticks) = match args.as_slice() {
@@ -173,6 +177,26 @@ fn milk_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
         println!("event={e:?}");
     }
     assert_eq!(Supply::restore(&s.snapshot())?, s);
+    Ok(())
+}
+
+fn hamlet_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
+    let [_, mode, days] = args else { return Err("expected hamlet-scenario normal|shock DAYS".into()); };
+    let days = days.parse::<u64>()?;
+    if !(1..=365).contains(&days) { return Err("days must be 1..365".into()); }
+    let mut h = Hamlet::new(HamletConfig::default())?;
+    match mode.as_str() {
+        "normal" => {},
+        "shock" => h.apply(HamletInput::Market { wholesale: 6, delay: 20 })?,
+        _ => return Err("expected normal|shock".into()),
+    }
+    for day in 1..=days {
+        h.apply(HamletInput::Advance(24))?;
+        println!("day={day} consumed={} shop_stock={} quote={} balanced={}", h.consumed(), h.economy().stock(SHOP, MILK).unwrap(), h.quote(), h.balanced());
+        assert!(h.balanced());
+    }
+    println!("player_cash={} player_stock={} events={} transactions={}", h.economy().cash(RESIDENT).unwrap(), h.economy().stock(RESIDENT, MILK).unwrap(), h.events().len(), h.economy().journal().len());
+    assert_eq!(Hamlet::restore(&h.snapshot())?, h);
     Ok(())
 }
 

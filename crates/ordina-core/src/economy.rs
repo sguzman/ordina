@@ -101,6 +101,16 @@ impl Economy {
         }
     }
 
+    /// Explicit consumption sink; caller records the domain event and quantity.
+    pub(crate) fn consume(&mut self, account: AccountId, quantity: u64) -> Result<(), Reject> {
+        if quantity == 0 { return Err(Reject::ZeroAmount); }
+        if self.cash(account).is_none() { return Err(Reject::UnknownAccount); }
+        let stock = self.stock(account, MILK).ok_or(Reject::UnknownCommodity)?;
+        let remaining = stock.checked_sub(quantity).ok_or(Reject::InsufficientStock)?;
+        self.stock.insert((account, MILK), remaining);
+        Ok(())
+    }
+
     pub fn cash(&self, account: AccountId) -> Option<u64> {
         self.cash.get(&account).copied()
     }

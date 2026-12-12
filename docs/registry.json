@@ -256,7 +256,7 @@
     {
       "id": "C04",
       "name": "An autonomous hamlet",
-      "status": "Next",
+      "status": "Implemented; CI pending",
       "scope": "Small fixture of households, schedules, wages/expenses and consumption; run without player",
       "gate": "NPC decisions affect shop and household state; no idle-player stall; multiday invariant checks and sensitivity"
     },

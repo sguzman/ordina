@@ -46,3 +46,10 @@ grep -qx 'scenario=normal tick=12 stock=5 quote=5' "$tmp/normal.txt"
 grep -qx 'scenario=shock tick=12 stock=0 quote=10' "$tmp/shock.txt"
 grep -qx 'recovery tick=20 stock=5 quote=5' "$tmp/shock.txt"
 echo 'C03 CLI matched supply and recovery scenarios passed'
+"$bin" hamlet-scenario normal 5 | tee "$tmp/hamlet-normal.txt"
+"$bin" hamlet-scenario shock 5 | tee "$tmp/hamlet-shock.txt"
+grep -q '^day=1 consumed=3 .*balanced=true$' "$tmp/hamlet-normal.txt"
+grep -q '^day=1 consumed=1 .*balanced=true$' "$tmp/hamlet-shock.txt"
+grep -q '^player_cash=100 player_stock=0 ' "$tmp/hamlet-normal.txt"
+grep -q '^player_cash=100 player_stock=0 ' "$tmp/hamlet-shock.txt"
+echo 'C04 autonomous hamlet CLI checks passed'
