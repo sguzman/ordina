@@ -40,7 +40,10 @@ impl Default for Config {
 pub enum Input {
     Advance(u64),
     InputPrice(u64),
-    PlayerOrder { commodity: CommodityId, quantity: u64 },
+    PlayerOrder {
+        commodity: CommodityId,
+        quantity: u64,
+    },
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Purpose {
@@ -87,11 +90,31 @@ pub enum Kind {
         quantity: u64,
     },
     ExpiredService(u64),
-    BillDue { household: AccountId, biller: AccountId, amount: u64 },
-    BillSettlement { household: AccountId, biller: AccountId, amount: u64, paid: bool },
-    Substitution { household: AccountId, preferred: CommodityId, actual: CommodityId },
-    PlayerOrder { commodity: CommodityId, quantity: u64 },
-    PlayerPurchase { commodity: CommodityId, quantity: u64, paid: bool },
+    BillDue {
+        household: AccountId,
+        biller: AccountId,
+        amount: u64,
+    },
+    BillSettlement {
+        household: AccountId,
+        biller: AccountId,
+        amount: u64,
+        paid: bool,
+    },
+    Substitution {
+        household: AccountId,
+        preferred: CommodityId,
+        actual: CommodityId,
+    },
+    PlayerOrder {
+        commodity: CommodityId,
+        quantity: u64,
+    },
+    PlayerPurchase {
+        commodity: CommodityId,
+        quantity: u64,
+        paid: bool,
+    },
     Consumption {
         household: AccountId,
         commodity: CommodityId,
@@ -212,8 +235,12 @@ impl HouseholdEconomy {
     pub fn outstanding_wages(&self) -> u128 {
         self.arrears.iter().flatten().map(|&v| u128::from(v)).sum()
     }
-    pub fn household_stats(&self) -> [HouseholdStats; 3] { self.household_stats }
-    pub fn bills(&self) -> [[u64; 2]; 3] { self.bills }
+    pub fn household_stats(&self) -> [HouseholdStats; 3] {
+        self.household_stats
+    }
+    pub fn bills(&self) -> [[u64; 2]; 3] {
+        self.bills
+    }
     pub fn balanced(&self) -> bool {
         self.economy.total_cash() == self.initial_cash
             && self.economy.total_stock(INPUT) + self.stats.input_used == self.stats.imported
@@ -229,13 +256,24 @@ impl HouseholdEconomy {
                         == self.stats.produced[i]
                 })
             && self.stats.wage_paid + self.outstanding_wages() == self.stats.wage_due
-            && self.household_stats.iter().map(|s|s.income).sum::<u128>() == self.stats.wage_paid
-            && self.household_stats.iter().enumerate().all(|(i,s)| {
+            && self.household_stats.iter().map(|s| s.income).sum::<u128>() == self.stats.wage_paid
+            && self.household_stats.iter().enumerate().all(|(i, s)| {
                 (0..2).all(|b| s.bills_due[b] == s.bills_paid[b] + u128::from(self.bills[i][b]))
-                    && u128::from(self.config.household_cash[i]) + s.income == u128::from(self.cash(HOUSEHOLDS[i])) + s.food_spending + s.service_spending + s.bills_paid.iter().sum::<u128>()
+                    && u128::from(self.config.household_cash[i]) + s.income
+                        == u128::from(self.cash(HOUSEHOLDS[i]))
+                            + s.food_spending
+                            + s.service_spending
+                            + s.bills_paid.iter().sum::<u128>()
                     && s.food_servings + s.unmet_food == self.day * 2
             })
-            && BILLERS.iter().enumerate().all(|(b,&id)| u128::from(self.cash(id)) == self.household_stats.iter().map(|s|s.bills_paid[b]).sum::<u128>())
+            && BILLERS.iter().enumerate().all(|(b, &id)| {
+                u128::from(self.cash(id))
+                    == self
+                        .household_stats
+                        .iter()
+                        .map(|s| s.bills_paid[b])
+                        .sum::<u128>()
+            })
     }
     fn cash(&self, id: AccountId) -> u64 {
         self.economy.cash(id).unwrap()
@@ -506,70 +544,105 @@ impl HouseholdEconomy {
             }
         }
         // Player request is attempted once before autonomous shoppers, at the same posted prices.
-        if let Some((good,quantity))=self.player_order.take() {
-            let price=FOOD_PRICES[usize::from(good==BREAD)];
-            let paid=self.purchase(Purpose::Retail,RESIDENT,SHOP,good,quantity,price);
-            self.emit(Kind::PlayerPurchase{commodity:good,quantity,paid});
+        if let Some((good, quantity)) = self.player_order.take() {
+            let price = FOOD_PRICES[usize::from(good == BREAD)];
+            let paid = self.purchase(Purpose::Retail, RESIDENT, SHOP, good, quantity, price);
+            self.emit(Kind::PlayerPurchase {
+                commodity: good,
+                quantity,
+                paid,
+            });
         }
-        for (worker,&household) in HOUSEHOLDS.iter().enumerate() {
+        for (worker, &household) in HOUSEHOLDS.iter().enumerate() {
             // Food is prioritized, with a same-food-basket fallback for each desired serving.
             for preferred in FOOD_ORDER[worker] {
-                let mut chosen=None;
-                for index in [preferred,1-preferred] {
-                    let good=GOODS[index];
-                    let price=FOOD_PRICES[index];
-                    if self.purchase(Purpose::Retail,household,SHOP,good,1,price) {
-                        self.household_stats[worker].food_spending+=u128::from(price);
-                        let result=self.economy.inventory_flow(household,&[(good,1,0)]);
-                        self.emit(Kind::Consumption{household,commodity:good,result});
+                let mut chosen = None;
+                for index in [preferred, 1 - preferred] {
+                    let good = GOODS[index];
+                    let price = FOOD_PRICES[index];
+                    if self.purchase(Purpose::Retail, household, SHOP, good, 1, price) {
+                        self.household_stats[worker].food_spending += u128::from(price);
+                        let result = self.economy.inventory_flow(household, &[(good, 1, 0)]);
+                        self.emit(Kind::Consumption {
+                            household,
+                            commodity: good,
+                            result,
+                        });
                         result.expect("just purchased food");
-                        self.stats.consumed[index]+=1;
-                        self.household_stats[worker].food_servings+=1;
-                        chosen=Some(index);
+                        self.stats.consumed[index] += 1;
+                        self.household_stats[worker].food_servings += 1;
+                        chosen = Some(index);
                         break;
                     }
                 }
-                if let Some(actual)=chosen {
-                    if actual!=preferred {
-                        self.household_stats[worker].substitutions+=1;
-                        self.emit(Kind::Substitution{household,preferred:GOODS[preferred],actual:GOODS[actual]});
+                if let Some(actual) = chosen {
+                    if actual != preferred {
+                        self.household_stats[worker].substitutions += 1;
+                        self.emit(Kind::Substitution {
+                            household,
+                            preferred: GOODS[preferred],
+                            actual: GOODS[actual],
+                        });
                     }
                 } else {
-                    self.stats.unmet[preferred]+=1;
-                    self.household_stats[worker].unmet_food+=1;
+                    self.stats.unmet[preferred] += 1;
+                    self.household_stats[worker].unmet_food += 1;
                 }
             }
             // Weekly rent/utilities accrue once; partial payments use available cash,
             // rent first. No interest, eviction or automatic writeoff in E03.
-            for (b,&biller) in BILLERS.iter().enumerate() {
+            for (b, &biller) in BILLERS.iter().enumerate() {
                 if self.day.is_multiple_of(7) {
-                    let amount=CHARGES[worker][b];
-                    self.bills[worker][b]+=amount;
-                    self.household_stats[worker].bills_due[b]+=u128::from(amount);
-                    self.emit(Kind::BillDue{household,biller,amount});
+                    let amount = CHARGES[worker][b];
+                    self.bills[worker][b] += amount;
+                    self.household_stats[worker].bills_due[b] += u128::from(amount);
+                    self.emit(Kind::BillDue {
+                        household,
+                        biller,
+                        amount,
+                    });
                 }
-                let amount=self.bills[worker][b].min(self.cash(household));
-                if amount>0 {
-                    let paid=self.trade(Purpose::Bill,Action::Transfer{from:household,to:biller,amount});
+                let amount = self.bills[worker][b].min(self.cash(household));
+                if amount > 0 {
+                    let paid = self.trade(
+                        Purpose::Bill,
+                        Action::Transfer {
+                            from: household,
+                            to: biller,
+                            amount,
+                        },
+                    );
                     if paid {
-                        self.bills[worker][b]-=amount;
-                        self.household_stats[worker].bills_paid[b]+=u128::from(amount);
+                        self.bills[worker][b] -= amount;
+                        self.household_stats[worker].bills_paid[b] += u128::from(amount);
                     }
-                    self.emit(Kind::BillSettlement{household,biller,amount,paid});
+                    self.emit(Kind::BillSettlement {
+                        household,
+                        biller,
+                        amount,
+                        paid,
+                    });
                 }
             }
             // Savings target applies to discretionary services only.
-            if self.cash(household).saturating_sub(RESERVES[worker])>=2
-                && self.bills[worker]==[0,0]
-                && self.purchase(Purpose::Retail,household,SERVICES,SERVICE,1,2) {
-                self.household_stats[worker].service_spending+=2;
-                self.stats.firm_revenue[1]+=2;
-                let result=self.economy.inventory_flow(household,&[(SERVICE,1,0)]);
-                self.emit(Kind::Consumption{household,commodity:SERVICE,result});
+            if self.cash(household).saturating_sub(RESERVES[worker]) >= 2
+                && self.bills[worker] == [0, 0]
+                && self.purchase(Purpose::Retail, household, SERVICES, SERVICE, 1, 2)
+            {
+                self.household_stats[worker].service_spending += 2;
+                self.stats.firm_revenue[1] += 2;
+                let result = self.economy.inventory_flow(household, &[(SERVICE, 1, 0)]);
+                self.emit(Kind::Consumption {
+                    household,
+                    commodity: SERVICE,
+                    result,
+                });
                 result.expect("just purchased service");
-                self.stats.consumed[2]+=1;
-                self.household_stats[worker].service_units+=1;
-            } else { self.stats.unmet[2]+=1; }
+                self.stats.consumed[2] += 1;
+                self.household_stats[worker].service_units += 1;
+            } else {
+                self.stats.unmet[2] += 1;
+            }
         }
         self.export(1, SERVICE, 2, 6, 5);
         let expired = self.stock(SERVICES, SERVICE);
@@ -601,12 +674,21 @@ impl HouseholdEconomy {
                 self.input_price = price;
                 self.emit(Kind::InputPrice(price));
             }
-            Input::PlayerOrder { commodity, quantity } => {
-                if !GOODS.contains(&commodity) || !(1..=3).contains(&quantity) || self.player_order.is_some() {
+            Input::PlayerOrder {
+                commodity,
+                quantity,
+            } => {
+                if !GOODS.contains(&commodity)
+                    || !(1..=3).contains(&quantity)
+                    || self.player_order.is_some()
+                {
                     return Err(Reject::InvalidSnapshot);
                 }
-                self.player_order=Some((commodity,quantity));
-                self.emit(Kind::PlayerOrder{commodity,quantity});
+                self.player_order = Some((commodity, quantity));
+                self.emit(Kind::PlayerOrder {
+                    commodity,
+                    quantity,
+                });
             }
         }
         self.inputs.push(input);
@@ -630,7 +712,10 @@ impl HouseholdEconomy {
             let (tag, value, extra) = match input {
                 Input::Advance(v) => (0u64, v, 0),
                 Input::InputPrice(v) => (1, v, 0),
-                Input::PlayerOrder {commodity,quantity} => (2,commodity.0,quantity),
+                Input::PlayerOrder {
+                    commodity,
+                    quantity,
+                } => (2, commodity.0, quantity),
             };
             bytes.extend(tag.to_le_bytes());
             bytes.extend(value.to_le_bytes());
@@ -662,10 +747,17 @@ impl HouseholdEconomy {
             let [tag, value, extra] = record.as_chunks::<8>().0 else {
                 return Err(Reject::InvalidSnapshot);
             };
-            let input = match (u64::from_le_bytes(*tag), u64::from_le_bytes(*value), u64::from_le_bytes(*extra)) {
+            let input = match (
+                u64::from_le_bytes(*tag),
+                u64::from_le_bytes(*value),
+                u64::from_le_bytes(*extra),
+            ) {
                 (0, 1, 0) => Input::Advance(1),
                 (1, v, 0) => Input::InputPrice(v),
-                (2, c, q) => Input::PlayerOrder {commodity:CommodityId(c),quantity:q},
+                (2, c, q) => Input::PlayerOrder {
+                    commodity: CommodityId(c),
+                    quantity: q,
+                },
                 _ => return Err(Reject::InvalidSnapshot),
             };
             w.apply(input).map_err(|_| Reject::InvalidSnapshot)?;
@@ -674,79 +766,117 @@ impl HouseholdEconomy {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
     #[test]
     fn heterogeneous_budgets_and_reconciliation() {
-        let mut w=HouseholdEconomy::new(Config::default()).unwrap();
+        let mut w = HouseholdEconomy::new(Config::default()).unwrap();
         w.apply(Input::Advance(90)).unwrap();
         assert!(w.balanced());
-        let s=w.household_stats();
-        assert_eq!(s[0].bills_due,[84,36]);
-        assert_eq!(s[1].bills_due,[168,48]);
-        assert_eq!(s[2].bills_due,[252,60]);
-        assert!(s[0].income>s[2].income);
-        assert_ne!(s[0].service_units,s[2].service_units);
-        assert!(s.iter().map(|v|v.food_servings).sum::<u64>()>400);
-        assert_eq!(HouseholdEconomy::restore(&w.snapshot()).unwrap(),w);
+        let s = w.household_stats();
+        assert_eq!(s[0].bills_due, [84, 36]);
+        assert_eq!(s[1].bills_due, [168, 48]);
+        assert_eq!(s[2].bills_due, [252, 60]);
+        assert!(s[0].income > s[2].income);
+        assert_ne!(s[0].service_units, s[2].service_units);
+        assert!(s.iter().map(|v| v.food_servings).sum::<u64>() > 400);
+        assert_eq!(HouseholdEconomy::restore(&w.snapshot()).unwrap(), w);
     }
     #[test]
     fn cost_shock_heterogeneous_and_persistent_arrears() {
-        let mut normal=HouseholdEconomy::new(Config::default()).unwrap();
+        let mut normal = HouseholdEconomy::new(Config::default()).unwrap();
         normal.apply(Input::Advance(90)).unwrap();
-        let mut shock=HouseholdEconomy::new(Config::default()).unwrap();
+        let mut shock = HouseholdEconomy::new(Config::default()).unwrap();
         shock.apply(Input::Advance(30)).unwrap();
         shock.apply(Input::InputPrice(8)).unwrap();
         shock.apply(Input::Advance(30)).unwrap();
-        assert!(shock.stats().jobless_days>0);
-        let s=shock.household_stats();
-        assert!(s.iter().any(|v|v.unmet_food>0));
-        assert!(s.iter().any(|v|v.income!=s[0].income));
-        assert!(shock.bills().iter().flatten().any(|&v|v>0));
-        let mut restored=HouseholdEconomy::restore(&shock.snapshot()).unwrap();
-        for w in [&mut shock,&mut restored] {
+        assert!(shock.stats().jobless_days > 0);
+        let s = shock.household_stats();
+        assert!(s.iter().any(|v| v.unmet_food > 0));
+        assert!(s.iter().any(|v| v.income != s[0].income));
+        assert!(shock.bills().iter().flatten().any(|&v| v > 0));
+        let mut restored = HouseholdEconomy::restore(&shock.snapshot()).unwrap();
+        for w in [&mut shock, &mut restored] {
             w.apply(Input::InputPrice(1)).unwrap();
             w.apply(Input::Advance(30)).unwrap();
             assert!(w.balanced());
         }
-        assert_eq!(shock,restored);
-        assert!(shock.stats().wage_paid<normal.stats().wage_paid);
+        assert_eq!(shock, restored);
+        assert!(shock.stats().wage_paid < normal.stats().wage_paid);
     }
     #[test]
     fn player_purchase_competes_and_replay_preserves_pending_request() {
-        let mut active=HouseholdEconomy::new(Config::default()).unwrap();
-        let mut idle=active.clone();
-        active.apply(Input::PlayerOrder{commodity:MILK,quantity:3}).unwrap();
-        let pending=active.clone();
-        assert!(active.apply(Input::PlayerOrder{commodity:BREAD,quantity:1}).is_err());
-        assert_eq!(active,pending);
-        active=HouseholdEconomy::restore(&active.snapshot()).unwrap();
+        let mut active = HouseholdEconomy::new(Config::default()).unwrap();
+        let mut idle = active.clone();
+        active
+            .apply(Input::PlayerOrder {
+                commodity: MILK,
+                quantity: 3,
+            })
+            .unwrap();
+        let pending = active.clone();
+        assert!(active
+            .apply(Input::PlayerOrder {
+                commodity: BREAD,
+                quantity: 1
+            })
+            .is_err());
+        assert_eq!(active, pending);
+        active = HouseholdEconomy::restore(&active.snapshot()).unwrap();
         active.apply(Input::Advance(1)).unwrap();
         idle.apply(Input::Advance(1)).unwrap();
-        assert_eq!(active.economy().cash(RESIDENT),Some(82));
-        assert_eq!(active.economy().stock(RESIDENT,MILK),Some(3));
-        assert!(active.household_stats().iter().any(|s|s.substitutions>0));
-        assert!(active.household_stats().iter().map(|s|s.food_servings).sum::<u64>()<idle.household_stats().iter().map(|s|s.food_servings).sum::<u64>());
+        assert_eq!(active.economy().cash(RESIDENT), Some(82));
+        assert_eq!(active.economy().stock(RESIDENT, MILK), Some(3));
+        assert!(active.household_stats().iter().any(|s| s.substitutions > 0));
+        assert!(
+            active
+                .household_stats()
+                .iter()
+                .map(|s| s.food_servings)
+                .sum::<u64>()
+                < idle
+                    .household_stats()
+                    .iter()
+                    .map(|s| s.food_servings)
+                    .sum::<u64>()
+        );
         assert!(active.balanced());
-        assert_eq!(HouseholdEconomy::restore(&active.snapshot()).unwrap(),active);
+        assert_eq!(
+            HouseholdEconomy::restore(&active.snapshot()).unwrap(),
+            active
+        );
     }
     #[test]
     fn unpaid_bills_accumulate_without_cash_creation() {
-        let mut w=HouseholdEconomy::new(Config{producer_cash:0,service_cash:0,household_cash:[0;3],..Config::default()}).unwrap();
-        let before=w.clone();
-        assert!(w.apply(Input::PlayerOrder{commodity:SERVICE,quantity:1}).is_err());
+        let mut w = HouseholdEconomy::new(Config {
+            producer_cash: 0,
+            service_cash: 0,
+            household_cash: [0; 3],
+            ..Config::default()
+        })
+        .unwrap();
+        let before = w.clone();
+        assert!(w
+            .apply(Input::PlayerOrder {
+                commodity: SERVICE,
+                quantity: 1
+            })
+            .is_err());
         assert!(w.apply(Input::InputPrice(0)).is_err());
-        assert_eq!(w,before);
-        w.apply(Input::PlayerOrder{commodity:MILK,quantity:1}).unwrap();
+        assert_eq!(w, before);
+        w.apply(Input::PlayerOrder {
+            commodity: MILK,
+            quantity: 1,
+        })
+        .unwrap();
         w.apply(Input::Advance(14)).unwrap();
-        assert_eq!(w.bills(),[[14,6],[28,8],[42,10]]);
-        assert_eq!(w.economy().cash(LANDLORD),Some(0));
-        assert_eq!(w.economy().cash(RESIDENT),Some(100));
+        assert_eq!(w.bills(), [[14, 6], [28, 8], [42, 10]]);
+        assert_eq!(w.economy().cash(LANDLORD), Some(0));
+        assert_eq!(w.economy().cash(RESIDENT), Some(100));
         assert!(w.balanced());
-        assert_eq!(HouseholdEconomy::restore(&w.snapshot()).unwrap(),w);
-        let bytes=w.snapshot();
-        assert!(HouseholdEconomy::restore(&bytes[..bytes.len()-1]).is_err());
+        assert_eq!(HouseholdEconomy::restore(&w.snapshot()).unwrap(), w);
+        let bytes = w.snapshot();
+        assert!(HouseholdEconomy::restore(&bytes[..bytes.len() - 1]).is_err());
     }
 }
