@@ -17,6 +17,8 @@ The playable geography is deliberately small; regional and national systems may 
 - [Current project state](PROJECT_STATE.md)
 - [Contributor/agent instructions](AGENTS.md)
 
-Status: C01–C05 verified; C06 next; no playable game yet. No final system roster, country, camera, release date or license selected. No external assets included.
+Status: C00–C05 verified; C06 integrated experiment pending CI; no playable game yet. No final system roster, country, camera, release date or license selected. No external assets included.
 
-Kernel check: `nix develop --command bash scripts/check.sh`. See [C01 kernel experiment](docs/C01_KERNEL.md).
+Full simulation check: `nix develop --command bash scripts/check.sh`. See [C01 kernel experiment](docs/C01_KERNEL.md).
+
+Integrated experiment: `nix develop --command cargo run --locked -p ordina-cli -- integrated-review 42 shock` (or normal). See [C06 review](docs/C06_REVIEW.md).

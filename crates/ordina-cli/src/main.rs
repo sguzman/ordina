@@ -1,8 +1,8 @@
 use ordina_core::{
-    economy::{Action, Command, CommandId, MILK, RESIDENT, SHOP},
+    economy::{Action, Command, CommandId, Reject, MILK, RESIDENT, SHOP},
     hamlet::{Config as HamletConfig, Hamlet, Input as HamletInput},
     media::{inspect, observations, reports, Outlet},
-    supply::{Genesis, Input, Supply},
+    supply::{Failure, Genesis, Input, Kind, Supply},
     world::World,
     Kernel,
 };
@@ -63,8 +63,11 @@ fn run() -> Result<(), Box<dyn Error>> {
     if args.first().is_some_and(|s| s == "news-scenario") {
         return news_scenario(&args);
     }
+    if args.first().is_some_and(|s| s == "integrated-review") {
+        return integrated_review(&args);
+    }
     if args.as_slice() == ["--help"] {
-        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock\nusage: ordina hamlet-scenario normal|shock DAYS\nusage: ordina news-scenario normal|shock HOURS [--inspect EVENT_ID]");
+        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock\nusage: ordina hamlet-scenario normal|shock DAYS\nusage: ordina news-scenario normal|shock HOURS [--inspect EVENT_ID]\nusage: ordina integrated-review SEED normal|shock [--save-checkpoint PATH]");
         return Ok(());
     }
     let (mut kernel, ticks) = match args.as_slice() {
@@ -253,6 +256,93 @@ fn news_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
             println!("{event:?}");
         }
     }
+    Ok(())
+}
+
+fn review_buy(h: &mut Hamlet, quantity: u64, label: &str, expected: Option<Failure>) -> Result<(), Box<dyn Error>> {
+    let cash = h.economy().cash(RESIDENT).unwrap();
+    let stock = h.economy().stock(RESIDENT, MILK).unwrap();
+    let quote = h.quote();
+    let first = h.events().len();
+    h.apply(HamletInput::PlayerBuy(quantity))?;
+    let event = h.events()[first];
+    match expected {
+        Some(reason) => {
+            assert!(matches!(event.kind, Kind::Rejected { reason: actual, .. } if actual == reason));
+            assert_eq!(h.economy().cash(RESIDENT), Some(cash));
+            assert_eq!(h.economy().stock(RESIDENT, MILK), Some(stock));
+        }
+        None => {
+            assert!(matches!(event.kind, Kind::Purchase { quantity: actual, .. } if actual == quantity));
+            assert_eq!(h.economy().cash(RESIDENT), Some(cash - quote * quantity));
+            assert_eq!(h.economy().stock(RESIDENT, MILK), Some(stock + quantity));
+        }
+    }
+    println!("attempt={label} tick={} outcome={} evidence={}", h.tick(), expected.map_or_else(|| "Purchased".to_owned(), |r| format!("{r:?}")), event.id);
+    assert!(h.balanced());
+    Ok(())
+}
+
+fn integrated_review(args: &[String]) -> Result<(), Box<dyn Error>> {
+    let (seed, mode, save) = match args {
+        [_, seed, mode] => (seed.parse::<u64>()?, mode, None),
+        [_, seed, mode, flag, path] if flag == "--save-checkpoint" => (seed.parse::<u64>()?, mode, Some(Path::new(path))),
+        _ => return Err("expected integrated-review SEED normal|shock [--save-checkpoint PATH]".into()),
+    };
+    let shock = match mode.as_str() {
+        "normal" => false,
+        "shock" => true,
+        _ => return Err("expected normal|shock".into()),
+    };
+    let mut h = Hamlet::new(HamletConfig { seed, ..HamletConfig::default() })?;
+    h.apply(HamletInput::Market { wholesale: if shock { 6 } else { 3 }, delay: if shock { 20 } else { 4 } })?;
+    println!("review seed={seed} mode={mode}");
+    review_buy(&mut h, 1, "closed", Some(Failure::Closed))?;
+    h.apply(HamletInput::Advance(12))?;
+    println!("checkpoint tick={} stock={} quote={} pending={:?}", h.tick(), h.economy().stock(SHOP,MILK).unwrap(), h.quote(), h.pending_due());
+    review_buy(&mut h, 1000, "cash", Some(Failure::Transaction(Reject::InsufficientFunds)))?;
+    review_buy(&mut h, 1, "noon", if shock { Some(Failure::Transaction(Reject::InsufficientStock)) } else { None })?;
+    if shock { assert_eq!(h.pending_due(), Some(21)); }
+    let checkpoint = h.snapshot();
+    let mut resumed = if let Some(path) = save {
+        atomic_save(path, &checkpoint)?;
+        Hamlet::restore(&fs::read(path)?)?
+    } else { Hamlet::restore(&checkpoint)? };
+    assert_eq!(h, resumed);
+    let public = observations(h.events(), h.tick());
+    for outlet in [Outlet::LocalRadio, Outlet::MarketBulletin] {
+        for report in reports(&public, outlet, h.tick()) { println!("{report}"); }
+    }
+    for world in [&mut h, &mut resumed] {
+        world.apply(HamletInput::Market { wholesale: 3, delay: 4 })?;
+        for _ in 0..20 {
+            world.apply(HamletInput::Advance(1))?;
+            assert!(world.balanced());
+        }
+    }
+    assert_eq!(h, resumed);
+    review_buy(&mut h, 1, "recovered", None)?;
+    resumed.apply(HamletInput::PlayerBuy(1))?;
+    for world in [&mut h, &mut resumed] {
+        for _ in 0..88 {
+            world.apply(HamletInput::Advance(1))?;
+            assert!(world.balanced());
+        }
+    }
+    assert_eq!(h, resumed);
+    assert_eq!(h.snapshot(), resumed.snapshot());
+    let delivery = h.events().iter().find(|e| matches!(e.kind, Kind::Delivery { .. })).ok_or("missing delivery")?;
+    let chain = inspect(h.events(), delivery.id)?;
+    assert!(chain.iter().any(|e| matches!(e.kind, Kind::Order { .. })));
+    assert!(chain.iter().any(|e| matches!(e.kind, Kind::Market { .. })));
+    println!("debug_delivery={} tick={} dependency_ids={:?}", delivery.id, delivery.tick, chain.iter().map(|e| e.id).collect::<Vec<_>>());
+    let public = observations(h.events(), h.tick());
+    let resumed_public = observations(resumed.events(), resumed.tick());
+    assert_eq!(public, resumed_public);
+    for outlet in [Outlet::LocalRadio, Outlet::MarketBulletin] {
+        assert_eq!(reports(&public, outlet, h.tick()), reports(&resumed_public, outlet, resumed.tick()));
+    }
+    println!("final tick={} consumed={} player_cash={} player_milk={} stock={} quote={} events={} transactions={} cash_total={} remaining_milk={} snapshot_bytes={} balanced={} replay_equal=true", h.tick(), h.consumed(), h.economy().cash(RESIDENT).unwrap(), h.economy().stock(RESIDENT,MILK).unwrap(), h.economy().stock(SHOP,MILK).unwrap(), h.quote(), h.events().len(), h.economy().journal().len(), h.economy().total_cash(), h.economy().total_stock(MILK), h.snapshot().len(), h.balanced());
     Ok(())
 }
 

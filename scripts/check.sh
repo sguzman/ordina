@@ -64,3 +64,25 @@ grep -q 'announced arrival of 5 units' "$tmp/news-recovery"
 "$bin" news-scenario shock 24 > "$tmp/news-repeat"
 cmp "$tmp/news-recovery" "$tmp/news-repeat"
 echo 'C05 public news evidence and deterministic output checks passed'
+for seed in 0 7 42; do
+  for mode in normal shock; do
+    "$bin" integrated-review "$seed" "$mode" --save-checkpoint "$tmp/review-checkpoint" | tee "$tmp/review-$seed-$mode"
+    "$bin" integrated-review "$seed" "$mode" --save-checkpoint "$tmp/review-repeat-checkpoint" > "$tmp/review-repeat"
+    cmp "$tmp/review-checkpoint" "$tmp/review-repeat-checkpoint"
+    cmp "$tmp/review-$seed-$mode" "$tmp/review-repeat"
+    grep -q '^attempt=closed tick=0 outcome=Closed ' "$tmp/review-$seed-$mode"
+    grep -q '^attempt=cash tick=12 outcome=Transaction(InsufficientFunds) ' "$tmp/review-$seed-$mode"
+    grep -q '^attempt=recovered tick=32 outcome=Purchased ' "$tmp/review-$seed-$mode"
+    grep -q '^final tick=120 .*balanced=true replay_equal=true$' "$tmp/review-$seed-$mode"
+  done
+  grep -q '^attempt=noon tick=12 outcome=Purchased ' "$tmp/review-$seed-normal"
+  grep -q '^attempt=noon tick=12 outcome=Transaction(InsufficientStock) ' "$tmp/review-$seed-shock"
+  grep -q '^debug_delivery=.* tick=5 ' "$tmp/review-$seed-normal"
+  grep -q '^debug_delivery=.* tick=21 ' "$tmp/review-$seed-shock"
+done
+echo 'C06 integrated multi-seed replay and recovery checks passed'
+echo 'C06 bounded 365-day debug executable timing (includes replay, output redirected):'
+time "$bin" hamlet-scenario normal 365 > "$tmp/long-review"
+tail -n 2 "$tmp/long-review"
+grep -q '^day=365 .*balanced=true$' "$tmp/long-review"
+echo 'C06 long-horizon smoke passed'

@@ -270,7 +270,7 @@
     {
       "id": "C06",
       "name": "First integrated headless review",
-      "status": "Next",
+      "status": "Implemented; CI pending",
       "scope": "Run baselines/shocks, multiple seeds, replay/save, performance, model limitation audit; compact owner review",
       "gate": "Milk outcomes causally distinct, evidence archived; stop for owner choice on next phase"
     },
