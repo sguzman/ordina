@@ -63,10 +63,26 @@ pub enum Kind {
     DeliveryFailed {
         reason: Reject,
     },
-    HouseholdPurchase { buyer: AccountId, quantity: u64, receipt: CommandId },
-    HouseholdRejected { buyer: AccountId, reason: Failure },
-    CashFlow { from: AccountId, to: AccountId, amount: u64, result: Result<CommandId, Reject> },
-    Consumption { account: AccountId, quantity: u64, result: Result<(), Reject> },
+    HouseholdPurchase {
+        buyer: AccountId,
+        quantity: u64,
+        receipt: CommandId,
+    },
+    HouseholdRejected {
+        buyer: AccountId,
+        reason: Failure,
+    },
+    CashFlow {
+        from: AccountId,
+        to: AccountId,
+        amount: u64,
+        result: Result<CommandId, Reject>,
+    },
+    Consumption {
+        account: AccountId,
+        quantity: u64,
+        result: Result<(), Reject>,
+    },
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Event {
@@ -101,7 +117,11 @@ impl Supply {
     pub fn new(seed: u64, genesis: Genesis) -> Self {
         Self::with_accounts(seed, genesis, &[])
     }
-    pub(crate) fn with_accounts(seed: u64, genesis: Genesis, extra: &[(AccountId, u64, u64)]) -> Self {
+    pub(crate) fn with_accounts(
+        seed: u64,
+        genesis: Genesis,
+        extra: &[(AccountId, u64, u64)],
+    ) -> Self {
         let mut accounts = vec![
             (RESIDENT, genesis.resident_cash, 0),
             (SHOP, genesis.shop_cash, genesis.shop_stock),
@@ -215,24 +235,60 @@ impl Supply {
         let causes = [Some(self.quote_event), self.stock_event];
         let before = self.quote();
         let result = if self.is_open() {
-            self.trade(buyer, SHOP, 1, before).map_err(Failure::Transaction)
-        } else { Err(Failure::Closed) };
+            self.trade(buyer, SHOP, 1, before)
+                .map_err(Failure::Transaction)
+        } else {
+            Err(Failure::Closed)
+        };
         match result {
             Ok(receipt) => {
-                self.stock_event = Some(self.emit(Kind::HouseholdPurchase { buyer, quantity: 1, receipt }, causes));
+                self.stock_event = Some(self.emit(
+                    Kind::HouseholdPurchase {
+                        buyer,
+                        quantity: 1,
+                        receipt,
+                    },
+                    causes,
+                ));
                 self.update_quote(before);
             }
-            Err(reason) => { self.emit(Kind::HouseholdRejected { buyer, reason }, causes); }
+            Err(reason) => {
+                self.emit(Kind::HouseholdRejected { buyer, reason }, causes);
+            }
         }
     }
     pub(crate) fn cash_flow(&mut self, from: AccountId, to: AccountId, amount: u64) {
         let id = CommandId(self.economy.journal().len() as u64 + 1);
-        let result = self.economy.apply(self.tick(), Command { id, action: Action::Transfer { from, to, amount } }).map(|_| id);
-        self.emit(Kind::CashFlow { from, to, amount, result }, [None, None]);
+        let result = self
+            .economy
+            .apply(
+                self.tick(),
+                Command {
+                    id,
+                    action: Action::Transfer { from, to, amount },
+                },
+            )
+            .map(|_| id);
+        self.emit(
+            Kind::CashFlow {
+                from,
+                to,
+                amount,
+                result,
+            },
+            [None, None],
+        );
     }
     pub(crate) fn consume(&mut self, account: AccountId) -> bool {
         let result = self.economy.consume(account, 1);
-        self.emit(Kind::Consumption { account, quantity: 1, result }, [None, None]);
+        self.emit(
+            Kind::Consumption {
+                account,
+                quantity: 1,
+                result,
+            },
+            [None, None],
+        );
         result.is_ok()
     }
     pub(crate) fn affordable_order(&self, target: u64) -> u64 {

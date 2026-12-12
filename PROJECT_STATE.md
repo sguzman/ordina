@@ -58,3 +58,6 @@ CI 49015053004 passed host and pinned Nix after temporary candidate formatting, 
 
 ## C04 initial implementation
 Hamlet composes C03 Supply with extra stable account IDs, configurable 1–8 NPC households, separate idle player, finite employer funding, scheduled wage 8 and expense 2, seed-offset shopping hours, daily consumption sink and affordable automatic shop order to target 6. Hourly ordering arrivals/wages and expenses/purchases/consumption/restock. Explicit failed wages/purchases/consumption events; all cash remains closed, milk reconciles with consumption, no hidden restocking. ORDH0004 replay of config and canonical hourly inputs preserves pending orders and deterministic state. Max 8760 simulated hours, no production, wage market or full media. Five unit tests and five-day CLI matched normal/shock scenarios authored; CI pending. Restore strict formatting after candidate check. No owner action.
+
+## C04 initial verification passed
+CI 49016082797 passed host and pinned Nix after temporary candidate formatting, including all previous regressions and five-day autonomous normal/shock scenarios. Restored exact runner-formatted sources and removed temporary formatting from both jobs. Strict verification pending; no changes to model semantics. Next verify strict CI, close C04, then C05. No owner action.

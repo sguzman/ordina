@@ -1,7 +1,7 @@
 use ordina_core::{
     economy::{Action, Command, CommandId, MILK, RESIDENT, SHOP},
+    hamlet::{Config as HamletConfig, Hamlet, Input as HamletInput},
     supply::{Genesis, Input, Supply},
-    hamlet::{Hamlet, Config as HamletConfig, Input as HamletInput},
     world::World,
     Kernel,
 };
@@ -181,21 +181,40 @@ fn milk_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
 }
 
 fn hamlet_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
-    let [_, mode, days] = args else { return Err("expected hamlet-scenario normal|shock DAYS".into()); };
+    let [_, mode, days] = args else {
+        return Err("expected hamlet-scenario normal|shock DAYS".into());
+    };
     let days = days.parse::<u64>()?;
-    if !(1..=365).contains(&days) { return Err("days must be 1..365".into()); }
+    if !(1..=365).contains(&days) {
+        return Err("days must be 1..365".into());
+    }
     let mut h = Hamlet::new(HamletConfig::default())?;
     match mode.as_str() {
-        "normal" => {},
-        "shock" => h.apply(HamletInput::Market { wholesale: 6, delay: 20 })?,
+        "normal" => {}
+        "shock" => h.apply(HamletInput::Market {
+            wholesale: 6,
+            delay: 20,
+        })?,
         _ => return Err("expected normal|shock".into()),
     }
     for day in 1..=days {
         h.apply(HamletInput::Advance(24))?;
-        println!("day={day} consumed={} shop_stock={} quote={} balanced={}", h.consumed(), h.economy().stock(SHOP, MILK).unwrap(), h.quote(), h.balanced());
+        println!(
+            "day={day} consumed={} shop_stock={} quote={} balanced={}",
+            h.consumed(),
+            h.economy().stock(SHOP, MILK).unwrap(),
+            h.quote(),
+            h.balanced()
+        );
         assert!(h.balanced());
     }
-    println!("player_cash={} player_stock={} events={} transactions={}", h.economy().cash(RESIDENT).unwrap(), h.economy().stock(RESIDENT, MILK).unwrap(), h.events().len(), h.economy().journal().len());
+    println!(
+        "player_cash={} player_stock={} events={} transactions={}",
+        h.economy().cash(RESIDENT).unwrap(),
+        h.economy().stock(RESIDENT, MILK).unwrap(),
+        h.events().len(),
+        h.economy().journal().len()
+    );
     assert_eq!(Hamlet::restore(&h.snapshot())?, h);
     Ok(())
 }
