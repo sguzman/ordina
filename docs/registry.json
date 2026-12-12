@@ -377,7 +377,7 @@
         "name": "Firms and labor markets",
         "scope": "Work capacity, payroll, vacancies, hiring/layoff, competing employers, local service demand and operating costs.",
         "gate": "Demand or cost shock changes employment through firm budgets; job transitions and unpaid obligations observable; accounting and replay intact.",
-        "status": "Next"
+        "status": "Implemented; CI pending"
       },
       {
         "id": "E03",

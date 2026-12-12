@@ -2,6 +2,7 @@
 pub mod circulation;
 pub mod economy;
 pub mod hamlet;
+pub mod labor;
 pub mod media;
 pub mod supply;
 pub mod world;

@@ -94,3 +94,11 @@ grep -q '^day=90 milk=90 bread=90 unmet_milk=0 unmet_bread=0 paid_shifts=90 miss
 grep -q '^day=60 milk=0 bread=0 unmet_milk=90 unmet_bread=90 paid_shifts=0 missed_wages=0 idle_days=30 ' "$tmp/circulation-shock"
 grep -q '^day=90 milk=90 bread=90 unmet_milk=0 unmet_bread=0 paid_shifts=90 missed_wages=0 idle_days=0 ' "$tmp/circulation-shock"
 echo 'E01 renewable circulation and matched interruption checks passed'
+"$bin" labor-scenario normal 90 | tee "$tmp/labor-normal"
+"$bin" labor-scenario shock 90 | tee "$tmp/labor-shock"
+"$bin" labor-scenario shock 90 > "$tmp/labor-repeat"
+cmp "$tmp/labor-shock" "$tmp/labor-repeat"
+grep -q '^day=90 producer_shifts=60 service_shifts=30 jobless=0 ' "$tmp/labor-normal"
+grep -Eq '^day=60 producer_shifts=[0-9]+ service_shifts=[0-9]+ jobless=[1-9][0-9]* ' "$tmp/labor-shock"
+grep -q '^final days=90 .*replay_equal=true$' "$tmp/labor-shock"
+echo 'E02 competing employment and cost shock checks passed'
