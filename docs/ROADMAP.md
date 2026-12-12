@@ -36,3 +36,5 @@ The first slice is successful if a seeded tiny hamlet keeps functioning without 
 ## E07–E12 — economic resilience
 
 Owner authorized further headless economic development after E06. See [bounded resilience roadmap](RESILIENCE_TRANCHE.md). E07 candidate implementation; E12 next owner review stop gate. C07/C08 remain deferred.
+
+E07 complete — strict CI 49033001337; E08 active, design recorded in [E08](E08_RECIRCULATION.md).

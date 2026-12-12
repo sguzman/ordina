@@ -1,5 +1,12 @@
 # Project state — 2026-12-12
 
+E07 complete: strict CI 49033001337 at 412edc6dc2e060c20e1a2511266fcf55afc87ee4 passed host and pinned Nix, 48 tests, prior regressions, repeated exact diagnostic rows and cross-toolchain agreement. Full evidence docs/E07_EVIDENCE.json. Annual normal/low reserve food2190/548, unmet0/1642, jobless0/840, region closing9230/2, provider retained2579/632. Low-reserve producer940, households0, failed trade attempts3320. Read-only diagnosis not causal proof.
+
+Active E08: bounded explicit provider expenditures and recirculation, design pending implementation; read docs/E08_RECIRCULATION.md and RESILIENCE_TRANCHE.md. Keep ORDE0005 legacy replay exact, version successor policy, actual named expenditure and delivered services or boundary inputs, no free cash or forced recovery. Next implement candidate and verify strict CI/evidence. E09–E12 pending; E12 stop gate, no graphics or intermediate manual QA.
+
+## Historical record
+# Project state — 2026-12-12
+
 Active authorized E07–E12 economic resilience tranche; see docs/RESILIENCE_TRANCHE.md. E07 initial diagnostic candidate, unverified; strict host/Nix CI required before E08. Read docs/E07_DIAGNOSTICS.md; reconcile all committed receipts and reject divergent checkpoints; verify test inputs and formatting, record measured normal/low-reserve window results. No model behavior changed. E08–E12 pending, E12 owner review stop gate. No graphics or manual QA before gate; preserve all legacy fixtures. No final setting/currency/renderer/license/release commitments.
 
 ## Historical record

@@ -427,14 +427,14 @@
         "name": "Cash-flow diagnostics",
         "scope": "Read-only window ledger and event reconciliation, cash concentration, failed trade causes, unmet food and employment.",
         "gate": "All 11 accounts reconcile to committed receipts; successful event/receipt correspondence; rejected attempts excluded; low reserve and normal counterfactual, replay and strict CI.",
-        "status": "Candidate implementation — strict CI pending"
+        "status": "Complete — strict CI 49033001337"
       },
       {
         "id": "E08",
         "name": "Financial recirculation",
         "scope": "Explicit bounded provider expenditure and regional economic counterparty circulation; preserve baseline replay.",
         "gate": "No money creation or unconditional bailouts; compare retained vs circulated receipts and low-reserve conditions, record real flows and hardship.",
-        "status": "Pending"
+        "status": "Active — design and implementation pending"
       },
       {
         "id": "E09",
