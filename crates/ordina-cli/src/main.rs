@@ -1,5 +1,7 @@
 use ordina_core::{
-    circulation::{Circulation, Config as CirculationConfig, Input as CirculationInput, PRODUCER, REGION},
+    circulation::{
+        Circulation, Config as CirculationConfig, Input as CirculationInput, PRODUCER, REGION,
+    },
     economy::{Action, Command, CommandId, Reject, MILK, RESIDENT, SHOP},
     hamlet::{Config as HamletConfig, Hamlet, Input as HamletInput},
     media::{inspect, observations, reports, Outlet},
@@ -418,14 +420,22 @@ fn integrated_review(args: &[String]) -> Result<(), Box<dyn Error>> {
 }
 
 fn circulation_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
-    let [_, mode, days] = args else { return Err("expected circulation-scenario normal|shock DAYS".into()); };
+    let [_, mode, days] = args else {
+        return Err("expected circulation-scenario normal|shock DAYS".into());
+    };
     let days = days.parse::<u64>()?;
-    if !(1..=365).contains(&days) || !matches!(mode.as_str(), "normal" | "shock") { return Err("expected normal|shock and 1..365 days".into()); }
+    if !(1..=365).contains(&days) || !matches!(mode.as_str(), "normal" | "shock") {
+        return Err("expected normal|shock and 1..365 days".into());
+    }
     let mut w = Circulation::new(CirculationConfig::default())?;
     let mut previous = w.stats();
     for day in 1..=days {
-        if mode == "shock" && day == 31 { w.apply(CirculationInput::SupplyCapacity(0))?; }
-        if mode == "shock" && day == 61 { w.apply(CirculationInput::SupplyCapacity(12))?; }
+        if mode == "shock" && day == 31 {
+            w.apply(CirculationInput::SupplyCapacity(0))?;
+        }
+        if mode == "shock" && day == 61 {
+            w.apply(CirculationInput::SupplyCapacity(12))?;
+        }
         w.apply(CirculationInput::Advance(1))?;
         assert!(w.balanced());
         if day % 30 == 0 || day == days {
@@ -434,8 +444,15 @@ fn circulation_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
             previous = s;
         }
     }
-    assert_eq!(Circulation::restore(&w.snapshot())?,w);
-    println!("final days={} stats={:?} events={} transactions={} cash_total={} replay_equal=true",w.day(),w.stats(),w.events().len(),w.economy().journal().len(),w.economy().total_cash());
+    assert_eq!(Circulation::restore(&w.snapshot())?, w);
+    println!(
+        "final days={} stats={:?} events={} transactions={} cash_total={} replay_equal=true",
+        w.day(),
+        w.stats(),
+        w.events().len(),
+        w.economy().journal().len(),
+        w.economy().total_cash()
+    );
     Ok(())
 }
 

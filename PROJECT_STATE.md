@@ -115,3 +115,6 @@ CI 49019160947 passed both toolchains, all 23 unit tests, six matched seed/mode 
 
 ## E01 initial implementation
 Added multi-commodity genesis and checked atomic inventory recipe to C02 Economy; new Circulation daily fixture owns one Economy, explicit regional input source and export sink, milk/bread production, real wholesale/export/retail trades, paid fixed assigned work and household consumption. Default finite regional cash 10000, fixed recipe 2 input -> 1 milk + 1 bread, daily capacity 6 batches, local and export caps 3 per good, prices input1 wholesale5 export4 retail6, wage12. Player idle placeholder. 90-day normal vs days31–60 interrupted raw supply, late-window metrics, finite-funds test, atomic recipe rollback, ORDE0001 canonical replay, CLI checks. No hiring/debt/player control/media integration yet. Initial CI pending; inspect actual outcomes, restore strict formatting. No owner action.
+
+## E01 initial verification passed
+CI 49022916228 passed host and pinned Nix after temporary candidate formatting, including 27 unit tests and 90-day normal/interruption scenarios. Recorded actual output in docs/E01_CIRCULATION.md. Restored exact runner-formatted sources and removed temporary formatting from both jobs. Strict verification pending; no model semantics changed. Next verify strict CI and close E01 before E02. No owner action.

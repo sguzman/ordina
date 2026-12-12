@@ -15,3 +15,23 @@ nix develop --command bash scripts/check.sh
 ```
 
 Matched interruption days 31–60 sets upstream capacity 0, restores 12 on day 61. Hypotheses: 90-day normal consumption 270 of each, paid shifts 270; shock 180 each and 180 paid shifts, 30 idle days; both late-window consumption 90 each. No automatic rescue. Finite regional and firm cash fixture tests missed wages, unmet demand, no money creation. Atomic recipe rejects overflow/insufficient inputs/duplicates without mutation; replay checked. Initial CI pending, outcomes not yet measured.
+
+## Initial measured evidence
+[CI 49022916228](https://github.com/sguzman/ordina/actions/runs/49022916228) passed both toolchains after candidate formatting. Host output:
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+day=30 milk=90 bread=90 unmet_milk=0 unmet_bread=0 paid_shifts=90 missed_wages=0 idle_days=0 export_revenue=720 wholesale_revenue=900 producer_cash=280 region_cash=9640 balanced=true
+day=60 milk=90 bread=90 unmet_milk=0 unmet_bread=0 paid_shifts=90 missed_wages=0 idle_days=0 export_revenue=720 wholesale_revenue=900 producer_cash=460 region_cash=9280 balanced=true
+day=90 milk=90 bread=90 unmet_milk=0 unmet_bread=0 paid_shifts=90 missed_wages=0 idle_days=0 export_revenue=720 wholesale_revenue=900 producer_cash=640 region_cash=8920 balanced=true
+final days=90 stats=Stats { imported: 1080, input_used: 1080, produced: [540, 540], exported: [270, 270], consumed: [270, 270], unmet: [0, 0], paid_shifts: 270, missed_wages: 0, idle_days: 0, wholesale_revenue: 2700, export_revenue: 2160 } events=2160 transactions=1260 cash_total=10336 replay_equal=true
+day=30 milk=90 bread=90 unmet_milk=0 unmet_bread=0 paid_shifts=90 missed_wages=0 idle_days=0 export_revenue=720 wholesale_revenue=900 producer_cash=280 region_cash=9640 balanced=true
+day=60 milk=0 bread=0 unmet_milk=90 unmet_bread=90 paid_shifts=0 missed_wages=0 idle_days=30 export_revenue=0 wholesale_revenue=0 producer_cash=280 region_cash=9640 balanced=true
+day=90 milk=90 bread=90 unmet_milk=0 unmet_bread=0 paid_shifts=90 missed_wages=0 idle_days=0 export_revenue=720 wholesale_revenue=900 producer_cash=460 region_cash=9280 balanced=true
+final days=90 stats=Stats { imported: 720, input_used: 720, produced: [360, 360], exported: [180, 180], consumed: [180, 180], unmet: [90, 90], paid_shifts: 180, missed_wages: 0, idle_days: 30, wholesale_revenue: 1800, export_revenue: 1440 } events=1832 transactions=840 cash_total=10336 replay_equal=true
+E01 renewable circulation and matched interruption checks passed
+```
+
+Strict follow-up pending. These are synthetic fixture results, not an empirically calibrated economy.
