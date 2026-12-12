@@ -35,3 +35,5 @@ E02 competing employment and cost shock checks passed
 ```
 
 Strict follow-up pending. Results describe the synthetic fixture, not empirical labor market estimates. No guarantee of recovery or indefinite sustainability.
+
+Final strict [CI 49025302182](https://github.com/sguzman/ordina/actions/runs/49025302182) passed both toolchains without temporary formatting, all 31 unit tests and C01–C06/E01/E02 CLI checks. E02 complete; E03 next.
