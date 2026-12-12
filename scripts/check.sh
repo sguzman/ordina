@@ -58,9 +58,9 @@ echo 'C04 autonomous hamlet CLI checks passed'
 grep -q 'milk out of stock at observation' "$tmp/news-shock"
 if grep -q 'milk out of stock at observation' "$tmp/news-normal"; then exit 1; fi
 grep -q 'wholesale milk quote 6; lead time for new orders 20 hours' "$tmp/news-shock"
-if grep -Eq 'AccountId|CommandId|receipt|DEBUG ONLY|announced receipt' "$tmp/news-shock"; then exit 1; fi
+if grep -Eq 'AccountId|CommandId|receipt|DEBUG ONLY|announced arrival' "$tmp/news-shock"; then exit 1; fi
 "$bin" news-scenario shock 24 | tee "$tmp/news-recovery"
-grep -q 'announced receipt of 5 units' "$tmp/news-recovery"
+grep -q 'announced arrival of 5 units' "$tmp/news-recovery"
 "$bin" news-scenario shock 24 > "$tmp/news-repeat"
 cmp "$tmp/news-recovery" "$tmp/news-repeat"
 echo 'C05 public news evidence and deterministic output checks passed'

@@ -34,7 +34,7 @@ impl fmt::Display for Report {
             PublicFact::PostedQuote { unit_price } => write!(f, "Grocer posted milk quote: {unit_price} per unit."),
             PublicFact::ShelfNotice { available: true } => write!(f, "Grocer shelf notice: milk available at observation."),
             PublicFact::ShelfNotice { available: false } => write!(f, "Grocer shelf notice: milk out of stock at observation."),
-            PublicFact::DeliveryAnnouncement { quantity } => write!(f, "Grocer announced receipt of {quantity} units of milk."),
+            PublicFact::DeliveryAnnouncement { quantity } => write!(f, "Grocer announced arrival of {quantity} units of milk."),
         }
     }
 }

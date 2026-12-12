@@ -73,3 +73,6 @@ CI 49016082797 passed host and pinned Nix after temporary candidate formatting, 
 
 ## C05 initial implementation
 Added explicit public shelf notice on genesis and changed availability after hourly phase or player purchase; public projections of market bulletins, posted quotes and delivery announcements, two distinct outlets, timestamped reports with evidence IDs and separate privileged DAG inspector. No private receipts, balances, order or household records in reports. ORDH0005 version explicitly rejects old ORDH0004 because public event IDs/history changed; C01–C03 preserved, C04 economic regressions retained. Four new tests and deterministic matched news CLI checks authored. Initial CI pending; inspect results and restore strict formatting. No owner action.
+
+## C05 initial CI correction
+CI 49017174275: host and pinned Nix compiled and passed lint after candidate formatting; 22/23 tests passed, one privacy text test rejected ordinary phrase 'receipt of milk'. Changed public delivery announcement to 'arrival of milk' and corresponding CLI expectations, preserving strict private receipt exclusion. No economic or visibility-policy changes. Corrected CI pending, then canonical formatting and strict gate. No owner action.
