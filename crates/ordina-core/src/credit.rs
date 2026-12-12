@@ -98,11 +98,31 @@ pub enum Kind {
         quantity: u64,
     },
     ExpiredService(u64),
-    CreditDecision { requested: u64, approved: bool },
-    LoanOpened { principal: u64, interest: u64, due_day: u64 },
-    Installment { principal: u64, interest: u64, paid: bool },
-    Default { principal: u64, interest: u64 },
-    RetailQuote { commodity: CommodityId, price: u64, target: u64, available: u64, wholesale: u64 },
+    CreditDecision {
+        requested: u64,
+        approved: bool,
+    },
+    LoanOpened {
+        principal: u64,
+        interest: u64,
+        due_day: u64,
+    },
+    Installment {
+        principal: u64,
+        interest: u64,
+        paid: bool,
+    },
+    Default {
+        principal: u64,
+        interest: u64,
+    },
+    RetailQuote {
+        commodity: CommodityId,
+        price: u64,
+        target: u64,
+        available: u64,
+        wholesale: u64,
+    },
     BillDue {
         household: AccountId,
         biller: AccountId,
@@ -217,16 +237,18 @@ pub struct CreditEconomy {
     stats: Stats,
     loan: Loan,
     credit: CreditStats,
-    prices: [u64;2],
-    targets: [u64;2],
-    sales: [u64;2],
-    shortages: [bool;2],
+    prices: [u64; 2],
+    targets: [u64; 2],
+    sales: [u64; 2],
+    shortages: [bool; 2],
     events: Vec<Event>,
     inputs: Vec<Input>,
 }
 impl CreditEconomy {
     pub fn new(config: Config) -> Result<Self, Reject> {
-        if config.credit_limit > MAX_LOAN { return Err(Reject::InvalidSnapshot); }
+        if config.credit_limit > MAX_LOAN {
+            return Err(Reject::InvalidSnapshot);
+        }
         let mut accounts = vec![
             (RESIDENT, 100),
             (SHOP, config.shop_cash),
@@ -255,9 +277,9 @@ impl CreditEconomy {
             loan: Loan::default(),
             credit: CreditStats::default(),
             prices: BASE_PRICES,
-            targets: [3;2],
-            sales: [3;2],
-            shortages: [false;2],
+            targets: [3; 2],
+            sales: [3; 2],
+            shortages: [false; 2],
             events: Vec::new(),
             inputs: Vec::new(),
         })
@@ -286,13 +308,24 @@ impl CreditEconomy {
     pub fn bills(&self) -> [[u64; 2]; 3] {
         self.bills
     }
-    pub fn loan(&self)->Loan { self.loan }
-    pub fn credit_stats(&self)->CreditStats { self.credit }
-    pub fn prices(&self)->[u64;2] { self.prices }
-    pub fn targets(&self)->[u64;2] { self.targets }
+    pub fn loan(&self) -> Loan {
+        self.loan
+    }
+    pub fn credit_stats(&self) -> CreditStats {
+        self.credit
+    }
+    pub fn prices(&self) -> [u64; 2] {
+        self.prices
+    }
+    pub fn targets(&self) -> [u64; 2] {
+        self.targets
+    }
     /// Cash minus contractual credit debt and unpaid wages, excluding inventory valuation.
-    pub fn producer_net_financial_position(&self)->i128 {
-        i128::from(self.cash(PRODUCER))-i128::from(self.loan.principal)-i128::from(self.loan.interest)-self.arrears[0].iter().map(|&v|i128::from(v)).sum::<i128>()
+    pub fn producer_net_financial_position(&self) -> i128 {
+        i128::from(self.cash(PRODUCER))
+            - i128::from(self.loan.principal)
+            - i128::from(self.loan.interest)
+            - self.arrears[0].iter().map(|&v| i128::from(v)).sum::<i128>()
     }
     pub fn balanced(&self) -> bool {
         self.economy.total_cash() == self.initial_cash
@@ -310,7 +343,9 @@ impl CreditEconomy {
                 })
             && self.credit.originated == self.credit.principal_paid + self.loan.principal
             && self.credit.interest_accrued == self.credit.interest_paid + self.loan.interest
-            && u128::from(self.config.lender_cash) + u128::from(self.credit.principal_paid) + u128::from(self.credit.interest_paid)
+            && u128::from(self.config.lender_cash)
+                + u128::from(self.credit.principal_paid)
+                + u128::from(self.credit.interest_paid)
                 == u128::from(self.cash(LENDER)) + u128::from(self.credit.originated)
             && self.stats.wage_paid + self.outstanding_wages() == self.stats.wage_due
             && self.household_stats.iter().map(|s| s.income).sum::<u128>() == self.stats.wage_paid
@@ -438,46 +473,107 @@ impl CreditEconomy {
         }
     }
     fn service_loan(&mut self) {
-        if self.loan.principal==0 || self.day<self.loan.next_due { return; }
-        let principal=self.loan.principal.min(40);
-        let interest=self.loan.interest;
-        let paid=self.trade(Purpose::LoanRepayment,Action::Transfer{from:PRODUCER,to:LENDER,amount:principal+interest});
+        if self.loan.principal == 0 || self.day < self.loan.next_due {
+            return;
+        }
+        let principal = self.loan.principal.min(40);
+        let interest = self.loan.interest;
+        let paid = self.trade(
+            Purpose::LoanRepayment,
+            Action::Transfer {
+                from: PRODUCER,
+                to: LENDER,
+                amount: principal + interest,
+            },
+        );
         if paid {
-            self.loan.principal-=principal;
-            self.loan.interest-=interest;
-            self.credit.principal_paid+=principal;
-            self.credit.interest_paid+=interest;
-            self.loan.missed_consecutive=0;
+            self.loan.principal -= principal;
+            self.loan.interest -= interest;
+            self.credit.principal_paid += principal;
+            self.credit.interest_paid += interest;
+            self.loan.missed_consecutive = 0;
         } else {
-            self.credit.missed+=1;
-            self.loan.missed_consecutive+=1;
-            if self.loan.missed_consecutive>=2 && !self.loan.defaulted {
-                self.loan.defaulted=true;
-                self.credit.defaults+=1;
-                self.emit(Kind::Default{principal:self.loan.principal,interest:self.loan.interest});
+            self.credit.missed += 1;
+            self.loan.missed_consecutive += 1;
+            if self.loan.missed_consecutive >= 2 && !self.loan.defaulted {
+                self.loan.defaulted = true;
+                self.credit.defaults += 1;
+                self.emit(Kind::Default {
+                    principal: self.loan.principal,
+                    interest: self.loan.interest,
+                });
             }
         }
-        self.loan.next_due=if self.loan.principal==0 {0} else {self.day+7};
-        self.emit(Kind::Installment{principal,interest,paid});
+        self.loan.next_due = if self.loan.principal == 0 {
+            0
+        } else {
+            self.day + 7
+        };
+        self.emit(Kind::Installment {
+            principal,
+            interest,
+            paid,
+        });
     }
-    fn consider_credit(&mut self, required:u64) {
-        if required==0 || self.cash(PRODUCER)>=required || self.credit.originated!=0 || self.arrears[0].iter().any(|&v|v!=0) {return;}
-        let requested=MAX_LOAN;
-        let approved=self.config.credit_limit>=requested && self.cash(LENDER)>=requested
-            && self.trade(Purpose::LoanDraw,Action::Transfer{from:LENDER,to:PRODUCER,amount:requested});
-        self.emit(Kind::CreditDecision{requested,approved});
-        if !approved {self.credit.denied+=1;return;}
-        let interest=requested.div_ceil(10);
-        self.loan=Loan{principal:requested,interest,next_due:self.day+7,missed_consecutive:0,defaulted:false};
-        self.credit.originated=requested;
-        self.credit.interest_accrued=interest;
-        self.emit(Kind::LoanOpened{principal:requested,interest,due_day:self.loan.next_due});
+    fn consider_credit(&mut self, required: u64) {
+        if required == 0
+            || self.cash(PRODUCER) >= required
+            || self.credit.originated != 0
+            || self.arrears[0].iter().any(|&v| v != 0)
+        {
+            return;
+        }
+        let requested = MAX_LOAN;
+        let approved = self.config.credit_limit >= requested
+            && self.cash(LENDER) >= requested
+            && self.trade(
+                Purpose::LoanDraw,
+                Action::Transfer {
+                    from: LENDER,
+                    to: PRODUCER,
+                    amount: requested,
+                },
+            );
+        self.emit(Kind::CreditDecision {
+            requested,
+            approved,
+        });
+        if !approved {
+            self.credit.denied += 1;
+            return;
+        }
+        let interest = requested.div_ceil(10);
+        self.loan = Loan {
+            principal: requested,
+            interest,
+            next_due: self.day + 7,
+            missed_consecutive: 0,
+            defaulted: false,
+        };
+        self.credit.originated = requested;
+        self.credit.interest_accrued = interest;
+        self.emit(Kind::LoanOpened {
+            principal: requested,
+            interest,
+            due_day: self.loan.next_due,
+        });
     }
-    fn retail_food(&mut self,buyer:AccountId,index:usize,quantity:u64)->bool {
-        let good=GOODS[index];
-        if self.stock(SHOP,good)<quantity && self.cash(buyer)>=quantity*self.prices[index] {self.shortages[index]=true;}
-        let paid=self.purchase(Purpose::Retail,buyer,SHOP,good,quantity,self.prices[index]);
-        if paid {self.sales[index]+=quantity;}
+    fn retail_food(&mut self, buyer: AccountId, index: usize, quantity: u64) -> bool {
+        let good = GOODS[index];
+        if self.stock(SHOP, good) < quantity && self.cash(buyer) >= quantity * self.prices[index] {
+            self.shortages[index] = true;
+        }
+        let paid = self.purchase(
+            Purpose::Retail,
+            buyer,
+            SHOP,
+            good,
+            quantity,
+            self.prices[index],
+        );
+        if paid {
+            self.sales[index] += quantity;
+        }
         paid
     }
     fn step(&mut self) {
@@ -506,7 +602,7 @@ impl CreditEconomy {
                 .min((12 - self.stock(PRODUCER, BREAD)) / 3),
             2,
         ];
-        self.consider_credit(capacity[0]*costs[0]);
+        self.consider_credit(capacity[0] * costs[0]);
         let mut slots = [0u64; 2];
         for (firm, &id) in FIRMS.iter().enumerate() {
             let cash = self.cash(id);
@@ -616,21 +712,41 @@ impl CreditEconomy {
                 units_per_good: output,
             });
         }
-        let wholesale=5+((self.input_price-1)/3).min(2);
+        let wholesale = 5 + ((self.input_price - 1) / 3).min(2);
         for (i, good) in GOODS.into_iter().enumerate() {
-            let prior_shortage=self.shortages[i];
-            self.targets[i]=(self.sales[i]+u64::from(prior_shortage)).clamp(3,6);
-            let quantity=self.targets[i].saturating_sub(self.stock(SHOP,good))
-                .min(self.stock(PRODUCER,good)).min(self.cash(SHOP)/wholesale);
-            if quantity>0 && self.purchase(Purpose::Wholesale,SHOP,PRODUCER,good,quantity,wholesale) {
-                self.stats.firm_revenue[0]+=u128::from(quantity)*u128::from(wholesale);
+            let prior_shortage = self.shortages[i];
+            self.targets[i] = (self.sales[i] + u64::from(prior_shortage)).clamp(3, 6);
+            let quantity = self.targets[i]
+                .saturating_sub(self.stock(SHOP, good))
+                .min(self.stock(PRODUCER, good))
+                .min(self.cash(SHOP) / wholesale);
+            if quantity > 0
+                && self.purchase(
+                    Purpose::Wholesale,
+                    SHOP,
+                    PRODUCER,
+                    good,
+                    quantity,
+                    wholesale,
+                )
+            {
+                self.stats.firm_revenue[0] += u128::from(quantity) * u128::from(wholesale);
             }
-            self.export(0,good,i,3,4);
-            let available=self.stock(SHOP,good);
-            self.prices[i]=BASE_PRICES[i]+(wholesale-5)+u64::from(prior_shortage)+u64::from(available<self.targets[i]);
-            self.emit(Kind::RetailQuote{commodity:good,price:self.prices[i],target:self.targets[i],available,wholesale});
-            self.sales[i]=0;
-            self.shortages[i]=false;
+            self.export(0, good, i, 3, 4);
+            let available = self.stock(SHOP, good);
+            self.prices[i] = BASE_PRICES[i]
+                + (wholesale - 5)
+                + u64::from(prior_shortage)
+                + u64::from(available < self.targets[i]);
+            self.emit(Kind::RetailQuote {
+                commodity: good,
+                price: self.prices[i],
+                target: self.targets[i],
+                available,
+                wholesale,
+            });
+            self.sales[i] = 0;
+            self.shortages[i] = false;
         }
         // Work earns a liability even if settlement fails. No double payment.
         for (firm, &id) in FIRMS.iter().enumerate() {
@@ -652,7 +768,7 @@ impl CreditEconomy {
         }
         // Player request is attempted once before autonomous shoppers, at the same posted prices.
         if let Some((good, quantity)) = self.player_order.take() {
-            let paid = self.retail_food(RESIDENT,usize::from(good==BREAD),quantity);
+            let paid = self.retail_food(RESIDENT, usize::from(good == BREAD), quantity);
             self.emit(Kind::PlayerPurchase {
                 commodity: good,
                 quantity,
@@ -666,7 +782,7 @@ impl CreditEconomy {
                 for index in [preferred, 1 - preferred] {
                     let good = GOODS[index];
                     let price = self.prices[index];
-                    if self.retail_food(household,index,1) {
+                    if self.retail_food(household, index, 1) {
                         self.household_stats[worker].food_spending += u128::from(price);
                         let result = self.economy.inventory_flow(household, &[(good, 1, 0)]);
                         self.emit(Kind::Consumption {
@@ -839,7 +955,8 @@ impl CreditEconomy {
         for (dst, src) in header.iter_mut().zip(bytes[8..88].as_chunks::<8>().0) {
             *dst = u64::from_le_bytes(*src);
         }
-        let [regional_cash, producer_cash, shop_cash, service_cash, a, b, c, lender_cash, credit_limit, count] = header;
+        let [regional_cash, producer_cash, shop_cash, service_cash, a, b, c, lender_cash, credit_limit, count] =
+            header;
         let (records, rest) = bytes[88..].as_chunks::<24>();
         if !rest.is_empty() || records.len() as u64 != count {
             return Err(Reject::InvalidSnapshot);
@@ -876,93 +993,144 @@ impl CreditEconomy {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
     #[test]
     fn baseline_and_shared_price_player() {
-        let mut w=CreditEconomy::new(Config::default()).unwrap();
-        w.apply(Input::PlayerOrder{commodity:MILK,quantity:3}).unwrap();
+        let mut w = CreditEconomy::new(Config::default()).unwrap();
+        w.apply(Input::PlayerOrder {
+            commodity: MILK,
+            quantity: 3,
+        })
+        .unwrap();
         w.apply(Input::Advance(1)).unwrap();
-        assert_eq!(w.economy().cash(RESIDENT),Some(82));
-        assert_eq!(w.economy().stock(RESIDENT,MILK),Some(3));
-        assert!(w.household_stats().iter().any(|s|s.unmet_food>0));
+        assert_eq!(w.economy().cash(RESIDENT), Some(82));
+        assert_eq!(w.economy().stock(RESIDENT, MILK), Some(3));
+        assert!(w.household_stats().iter().any(|s| s.unmet_food > 0));
         w.apply(Input::Advance(1)).unwrap();
-        assert!(w.prices().iter().any(|&p|p>6));
+        assert!(w.prices().iter().any(|&p| p > 6));
         w.apply(Input::Advance(88)).unwrap();
         assert!(w.balanced());
-        assert_eq!(CreditEconomy::restore(&w.snapshot()).unwrap(),w);
+        assert_eq!(CreditEconomy::restore(&w.snapshot()).unwrap(), w);
     }
     #[test]
     fn matched_credit_relief_and_replay() {
-        let mut enabled=CreditEconomy::new(Config::default()).unwrap();
-        let mut disabled=CreditEconomy::new(Config{credit_limit:0,..Config::default()}).unwrap();
-        for w in [&mut enabled,&mut disabled] {
+        let mut enabled = CreditEconomy::new(Config::default()).unwrap();
+        let mut disabled = CreditEconomy::new(Config {
+            credit_limit: 0,
+            ..Config::default()
+        })
+        .unwrap();
+        for w in [&mut enabled, &mut disabled] {
             w.apply(Input::Advance(30)).unwrap();
             w.apply(Input::InputPrice(8)).unwrap();
             w.apply(Input::Advance(30)).unwrap();
             assert!(w.balanced());
         }
-        assert_eq!(enabled.credit_stats().originated,240);
-        assert_eq!(disabled.credit_stats().originated,0);
-        assert!(disabled.credit_stats().denied>0);
-        assert!(enabled.stats().shifts[0]>disabled.stats().shifts[0]);
-        let mut resumed=CreditEconomy::restore(&enabled.snapshot()).unwrap();
-        for w in [&mut enabled,&mut resumed,&mut disabled] {
+        assert_eq!(enabled.credit_stats().originated, 240);
+        assert_eq!(disabled.credit_stats().originated, 0);
+        assert!(disabled.credit_stats().denied > 0);
+        assert!(enabled.stats().shifts[0] > disabled.stats().shifts[0]);
+        let mut resumed = CreditEconomy::restore(&enabled.snapshot()).unwrap();
+        for w in [&mut enabled, &mut resumed, &mut disabled] {
             w.apply(Input::InputPrice(1)).unwrap();
             w.apply(Input::Advance(30)).unwrap();
             assert!(w.balanced());
         }
-        assert_eq!(enabled,resumed);
+        assert_eq!(enabled, resumed);
     }
     #[test]
     fn contract_default_retains_claim_and_repayment_is_not_revenue() {
         // Direct contract-unit fixture: no other cash movement.
-        let mut w=CreditEconomy::new(Config{producer_cash:0,..Config::default()}).unwrap();
+        let mut w = CreditEconomy::new(Config {
+            producer_cash: 0,
+            ..Config::default()
+        })
+        .unwrap();
         w.consider_credit(128);
-        assert_eq!(w.loan.principal,240);
-        assert_eq!(w.loan.interest,24);
-        assert_eq!(w.producer_net_financial_position(),-24);
-        assert_eq!(w.cash(LENDER),60);
-        assert!(w.trade(Purpose::OperatingCost,Action::Transfer{from:PRODUCER,to:REGION,amount:240}));
-        w.day=7;w.service_loan();
-        w.day=14;w.service_loan();
+        assert_eq!(w.loan.principal, 240);
+        assert_eq!(w.loan.interest, 24);
+        assert_eq!(w.producer_net_financial_position(), -24);
+        assert_eq!(w.cash(LENDER), 60);
+        assert!(w.trade(
+            Purpose::OperatingCost,
+            Action::Transfer {
+                from: PRODUCER,
+                to: REGION,
+                amount: 240
+            }
+        ));
+        w.day = 7;
+        w.service_loan();
+        w.day = 14;
+        w.service_loan();
         assert!(w.loan.defaulted);
-        assert_eq!(w.credit.defaults,1);
-        assert_eq!(w.loan.principal,240);
-        assert_eq!(w.loan.interest,24);
-        w.day=15;w.service_loan();
-        assert_eq!(w.credit.missed,2);
-        assert!(w.trade(Purpose::Export,Action::Transfer{from:REGION,to:PRODUCER,amount:100}));
-        w.day=21;w.service_loan();
-        assert_eq!(w.loan.principal,200);
-        assert_eq!(w.loan.interest,0);
-        assert_eq!(w.credit.principal_paid,40);
-        assert_eq!(w.credit.interest_paid,24);
-        assert_eq!(w.cash(LENDER),124);
+        assert_eq!(w.credit.defaults, 1);
+        assert_eq!(w.loan.principal, 240);
+        assert_eq!(w.loan.interest, 24);
+        w.day = 15;
+        w.service_loan();
+        assert_eq!(w.credit.missed, 2);
+        assert!(w.trade(
+            Purpose::Export,
+            Action::Transfer {
+                from: REGION,
+                to: PRODUCER,
+                amount: 100
+            }
+        ));
+        w.day = 21;
+        w.service_loan();
+        assert_eq!(w.loan.principal, 200);
+        assert_eq!(w.loan.interest, 0);
+        assert_eq!(w.credit.principal_paid, 40);
+        assert_eq!(w.credit.interest_paid, 24);
+        assert_eq!(w.cash(LENDER), 124);
         assert!(w.loan.defaulted);
-        assert_eq!(w.credit.originated,w.loan.principal+w.credit.principal_paid);
-        assert_eq!(w.economy.total_cash(),w.initial_cash);
-        assert_eq!(w.stats.firm_revenue,[0,0]);
+        assert_eq!(
+            w.credit.originated,
+            w.loan.principal + w.credit.principal_paid
+        );
+        assert_eq!(w.economy.total_cash(), w.initial_cash);
+        assert_eq!(w.stats.firm_revenue, [0, 0]);
     }
     #[test]
     fn rejected_credit_and_snapshot_validation() {
-        let mut w=CreditEconomy::new(Config{producer_cash:0,lender_cash:239,..Config::default()}).unwrap();
-        let cash=w.economy.clone();
+        let mut w = CreditEconomy::new(Config {
+            producer_cash: 0,
+            lender_cash: 239,
+            ..Config::default()
+        })
+        .unwrap();
+        let cash = w.economy.clone();
         w.consider_credit(128);
-        assert_eq!(w.economy,cash);
-        assert_eq!(w.loan,Loan::default());
-        assert_eq!(w.credit.denied,1);
+        assert_eq!(w.economy, cash);
+        assert_eq!(w.loan, Loan::default());
+        assert_eq!(w.credit.denied, 1);
         assert!(w.balanced());
-        assert!(CreditEconomy::new(Config{credit_limit:241,..Config::default()}).is_err());
-        let mut model=CreditEconomy::new(Config::default()).unwrap();
-        model.apply(Input::PlayerOrder{commodity:BREAD,quantity:1}).unwrap();
-        let pending=model.clone();
-        assert!(model.apply(Input::PlayerOrder{commodity:MILK,quantity:1}).is_err());
-        assert_eq!(pending,model);
-        let bytes=model.snapshot();
-        assert_eq!(CreditEconomy::restore(&bytes).unwrap(),model);
-        assert!(CreditEconomy::restore(&bytes[..bytes.len()-1]).is_err());
+        assert!(CreditEconomy::new(Config {
+            credit_limit: 241,
+            ..Config::default()
+        })
+        .is_err());
+        let mut model = CreditEconomy::new(Config::default()).unwrap();
+        model
+            .apply(Input::PlayerOrder {
+                commodity: BREAD,
+                quantity: 1,
+            })
+            .unwrap();
+        let pending = model.clone();
+        assert!(model
+            .apply(Input::PlayerOrder {
+                commodity: MILK,
+                quantity: 1
+            })
+            .is_err());
+        assert_eq!(pending, model);
+        let bytes = model.snapshot();
+        assert_eq!(CreditEconomy::restore(&bytes).unwrap(), model);
+        assert!(CreditEconomy::restore(&bytes[..bytes.len() - 1]).is_err());
     }
 }

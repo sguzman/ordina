@@ -546,30 +546,47 @@ fn household_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
-fn credit_scenario(args:&[String])->Result<(),Box<dyn Error>> {
-    let [_,mode,days]=args else {return Err("expected credit-scenario normal|credit|constrained DAYS".into());};
-    let days=days.parse::<u64>()?;
-    if !(1..=365).contains(&days)||!matches!(mode.as_str(),"normal"|"credit"|"constrained"){return Err("expected normal|credit|constrained and 1..365 days".into());}
-    let mut config=CreditConfig::default();
-    if mode=="constrained"{config.credit_limit=0;}
-    let mut w=CreditEconomy::new(config)?;
+fn credit_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
+    let [_, mode, days] = args else {
+        return Err("expected credit-scenario normal|credit|constrained DAYS".into());
+    };
+    let days = days.parse::<u64>()?;
+    if !(1..=365).contains(&days) || !matches!(mode.as_str(), "normal" | "credit" | "constrained") {
+        return Err("expected normal|credit|constrained and 1..365 days".into());
+    }
+    let mut config = CreditConfig::default();
+    if mode == "constrained" {
+        config.credit_limit = 0;
+    }
+    let mut w = CreditEconomy::new(config)?;
     for day in 1..=days {
-        if mode!="normal"&&day==31 {w.apply(CreditInput::InputPrice(8))?;}
-        if mode!="normal"&&day==61 {w.apply(CreditInput::InputPrice(1))?;}
+        if mode != "normal" && day == 31 {
+            w.apply(CreditInput::InputPrice(8))?;
+        }
+        if mode != "normal" && day == 61 {
+            w.apply(CreditInput::InputPrice(1))?;
+        }
         w.apply(CreditInput::Advance(1))?;
-        if day%30==0||day==days {
-            let s=w.stats();
-            let c=w.credit_stats();
-            let l=w.loan();
+        if day % 30 == 0 || day == days {
+            let s = w.stats();
+            let c = w.credit_stats();
+            let l = w.loan();
             println!("day={day} producer_shifts={} jobless={} wages={} food={} unmet_food={} producer_cash={} net_financial={} lender_cash={} originated={} principal={} interest={} principal_paid={} interest_paid={} missed={} defaults={} denied={} prices={:?} targets={:?} shop_stock=[{}, {}] balanced={}",s.shifts[0],s.jobless_days,s.wage_paid,s.consumed[0]+s.consumed[1],s.unmet[0]+s.unmet[1],w.economy().cash(PRODUCER).unwrap(),w.producer_net_financial_position(),w.economy().cash(LENDER).unwrap(),c.originated,l.principal,l.interest,c.principal_paid,c.interest_paid,c.missed,c.defaults,c.denied,w.prices(),w.targets(),w.economy().stock(SHOP,MILK).unwrap(),w.economy().stock(SHOP,ordina_core::circulation::BREAD).unwrap(),w.balanced());
-            for (i,&account) in ordina_core::circulation::HOUSEHOLDS.iter().enumerate(){
-                let s=w.household_stats()[i];
+            for (i, &account) in ordina_core::circulation::HOUSEHOLDS.iter().enumerate() {
+                let s = w.household_stats()[i];
                 println!("credit_household day={day} id={} cash={} income={} food={} unmet={} arrears={:?}",account.0,w.economy().cash(account).unwrap(),s.income,s.food_servings,s.unmet_food,w.bills()[i]);
             }
         }
     }
-    assert_eq!(CreditEconomy::restore(&w.snapshot())?,w);
-    println!("credit_final days={} stats={:?} loan={:?} credit={:?} cash_total={} replay_equal=true",w.day(),w.stats(),w.loan(),w.credit_stats(),w.economy().total_cash());
+    assert_eq!(CreditEconomy::restore(&w.snapshot())?, w);
+    println!(
+        "credit_final days={} stats={:?} loan={:?} credit={:?} cash_total={} replay_equal=true",
+        w.day(),
+        w.stats(),
+        w.loan(),
+        w.credit_stats(),
+        w.economy().total_cash()
+    );
     Ok(())
 }
 
