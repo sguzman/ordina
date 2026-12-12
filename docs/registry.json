@@ -228,7 +228,7 @@
     {
       "id": "C00",
       "name": "Bootstrap",
-      "status": "Complete after verified push",
+      "status": "Complete — repository/registry verified",
       "scope": "Charter, registry, roadmap, architecture, durable handoff",
       "gate": "Repository files verified; no runtime claim"
     },

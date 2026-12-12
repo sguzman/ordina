@@ -4,7 +4,7 @@ C00–C06 are the proposed initial bounded development tranche; continue sequent
 
 | ID | Campaign | State | Scope | Acceptance gate |
 |---|---|---|---|---|
-| C00 | Bootstrap | Bootstrap authored; verify persistence | Charter, registry, roadmap, architecture, durable handoff | Repository files verified; no runtime claim |
+| C00 | Bootstrap | Complete — repository/registry verified | Charter, registry, roadmap, architecture, durable handoff | Repository files verified; no runtime claim |
 | C01 | Reproducible headless kernel | Next | Rust workspace; pinned Nix devshell; locked dependencies; deterministic clock/seed; headless CLI; CI; basic save/load schema | One command runs checks; identical seeded runs; save/load continuation matches; no renderer |
 | C02 | Economic transaction spine | Planned first slice | Typed IDs; currency minor units; atomic transfers, inventory and ledger; player and shop; budgets | Conservation, rejection atomicity, idempotence/replay, negative balances forbidden unless explicitly modeled |
 | C03 | The milk supply chain | Planned first slice | One provisional commodity, shop stock, opening hours, supplier, delayed deliveries, exogenous national shortage, inventory and price rules | Normal, unaffordable, out-of-stock and delayed delivery cases emerge from state; causal trace identifies inputs |
