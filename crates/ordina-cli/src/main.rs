@@ -1,7 +1,7 @@
 use ordina_core::{
     economy::{Action, Command, CommandId, MILK, RESIDENT, SHOP},
+    supply::{Genesis, Input, Supply},
     world::World,
-    supply::{Supply, Genesis, Input},
     Kernel,
 };
 use std::error::Error;
@@ -130,23 +130,48 @@ fn economy_run(args: &[String]) -> Result<(), Box<dyn Error>> {
 }
 
 fn milk_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
-    let [_, mode] = args else { return Err("expected milk-scenario normal|shock".into()); };
+    let [_, mode] = args else {
+        return Err("expected milk-scenario normal|shock".into());
+    };
     let mut s = Supply::new(42, Genesis::default());
     match mode.as_str() {
-        "normal" => {},
-        "shock" => s.apply(Input::Market { wholesale: 6, delay: 12 })?,
+        "normal" => {}
+        "shock" => s.apply(Input::Market {
+            wholesale: 6,
+            delay: 12,
+        })?,
         _ => return Err("expected normal|shock".into()),
     }
-    for input in [Input::Advance(8), Input::Buy(1), Input::Order(5), Input::Advance(4)] {
+    for input in [
+        Input::Advance(8),
+        Input::Buy(1),
+        Input::Order(5),
+        Input::Advance(4),
+    ] {
         s.apply(input)?;
     }
-    println!("scenario={mode} tick={} stock={} quote={}", s.tick(), s.economy().stock(SHOP, MILK).unwrap(), s.quote());
+    println!(
+        "scenario={mode} tick={} stock={} quote={}",
+        s.tick(),
+        s.economy().stock(SHOP, MILK).unwrap(),
+        s.quote()
+    );
     if mode == "shock" {
-        s.apply(Input::Market { wholesale: 3, delay: 4 })?;
+        s.apply(Input::Market {
+            wholesale: 3,
+            delay: 4,
+        })?;
         s.apply(Input::Advance(8))?;
-        println!("recovery tick={} stock={} quote={}", s.tick(), s.economy().stock(SHOP, MILK).unwrap(), s.quote());
+        println!(
+            "recovery tick={} stock={} quote={}",
+            s.tick(),
+            s.economy().stock(SHOP, MILK).unwrap(),
+            s.quote()
+        );
     }
-    for e in s.events() { println!("event={e:?}"); }
+    for e in s.events() {
+        println!("event={e:?}");
+    }
     assert_eq!(Supply::restore(&s.snapshot())?, s);
     Ok(())
 }

@@ -43,3 +43,6 @@ CI 49011153917 passed host and pinned Nix after temporary candidate formatting. 
 
 ## C03 initial implementation
 Separate Supply model uses configurable three-account genesis, authoritative C02 transaction engine, provisional hourly clock and shop hours, explicit shop orders, one delayed delivery with locked wholesale cost, aggregate market inputs, scarcity surcharge and causal event IDs. Versioned replay envelope includes genesis and all external inputs (including business refusals); derived state rebuilt. Matched normal/shock/recovery CLI and four unit tests authored. No autonomous orders/households, physical shipments, production or media. CI pending; inspect lint/runtime and restore strict formatting. No owner action.
+
+## C03 initial verification passed
+CI 49015053004 passed host and pinned Nix after temporary candidate formatting, including previous regressions and matched normal/shock/recovery scenarios. Restored exact runner-formatted sources and removed temporary formatting from both jobs. Strict verification pending. No model semantics changed. Next verify strict CI and close C03 before C04. No owner action.
