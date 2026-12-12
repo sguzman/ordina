@@ -256,14 +256,14 @@
     {
       "id": "C04",
       "name": "An autonomous hamlet",
-      "status": "Implemented; CI pending",
+      "status": "Complete — strict CI 49016213452",
       "scope": "Small fixture of households, schedules, wages/expenses and consumption; run without player",
       "gate": "NPC decisions affect shop and household state; no idle-player stall; multiday invariant checks and sensitivity"
     },
     {
       "id": "C05",
       "name": "World explains itself",
-      "status": "Planned first slice",
+      "status": "Next",
       "scope": "Event journal; fact vs claim; text radio/news reports; inspector; causal drilldown; no privileged data for diegetic media",
       "gate": "Every factual headline traces to event(s); no generated facts; observe national shortage reaching shop; one-command scenario report"
     },
