@@ -152,3 +152,13 @@ done
 cmp "$tmp/e07-1" "$tmp/e07-2"
 cat "$tmp/e07-1"
 echo 'E07 cash-flow diagnostics deterministic evidence passed'
+
+# E08: matched policy evidence, repeated without changing legacy fixtures.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core recirculation_tests::matched_provider_expenditure -- --nocapture > "$tmp/e08-raw-$attempt"
+  grep '^E08_ROW ' "$tmp/e08-raw-$attempt" > "$tmp/e08-$attempt"
+  test "$(wc -l < "$tmp/e08-$attempt")" -eq 8
+done
+cmp "$tmp/e08-1" "$tmp/e08-2"
+cat "$tmp/e08-1"
+echo 'E08 matched recirculation evidence passed'

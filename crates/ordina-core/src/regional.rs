@@ -18,6 +18,7 @@ const BASE_PRICES: [u64; 2] = [6, 5];
 pub const FIRMS: [AccountId; 2] = [PRODUCER, SERVICES];
 const WAGES: [u64; 2] = [16, 14];
 const MAGIC: &[u8; 8] = b"ORDE0005";
+const RECIRCULATION_MAGIC: &[u8; 8] = b"ORDE0006";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Config {
@@ -68,6 +69,8 @@ pub enum Purpose {
     Bill,
     LoanDraw,
     LoanRepayment,
+    ProviderMaintenance,
+    ProviderSupplies,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
@@ -116,6 +119,13 @@ pub enum Kind {
         quantity: u64,
     },
     ExpiredService(u64),
+    ProviderOrder {
+        provider: AccountId,
+        commodity: CommodityId,
+        requested: u64,
+        delivered: u64,
+        unit_price: u64,
+    },
     CreditDecision {
         requested: u64,
         approved: bool,
@@ -282,8 +292,18 @@ pub struct CreditStats {
     pub defaults: u64,
     pub denied: u64,
 }
+/// Weekly maintenance and supply procurement, separate from household needs.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct ProviderStats {
+    pub requested: [u64; 2],
+    pub delivered: [u64; 2],
+    pub spent: [u128; 2],
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RegionalEconomy {
+    recirculation: bool,
+    providers: ProviderStats,
     config: Config,
     economy: Economy,
     initial_cash: u128,
@@ -310,6 +330,9 @@ pub struct RegionalEconomy {
 }
 impl RegionalEconomy {
     pub fn new(config: Config) -> Result<Self, Reject> {
+        Self::with_recirculation(config, false)
+    }
+    pub fn with_recirculation(config: Config, recirculation: bool) -> Result<Self, Reject> {
         if config.credit_limit > MAX_LOAN {
             return Err(Reject::InvalidSnapshot);
         }
@@ -327,6 +350,8 @@ impl RegionalEconomy {
         let economy = Economy::multi_genesis(&accounts, &[MILK, BREAD, INPUT, SERVICE])?;
         let initial_cash = economy.total_cash();
         Ok(Self {
+            recirculation,
+            providers: ProviderStats::default(),
             config,
             economy,
             initial_cash,
@@ -351,6 +376,12 @@ impl RegionalEconomy {
             events: Vec::new(),
             inputs: Vec::new(),
         })
+    }
+    pub fn recirculation_enabled(&self) -> bool {
+        self.recirculation
+    }
+    pub fn provider_stats(&self) -> ProviderStats {
+        self.providers
     }
     pub fn config(&self) -> Config {
         self.config
@@ -403,7 +434,10 @@ impl RegionalEconomy {
     }
     pub fn balanced(&self) -> bool {
         self.economy.total_cash() == self.initial_cash
-            && self.economy.total_stock(INPUT) + self.stats.input_used == self.stats.imported
+            && self.economy.total_stock(INPUT)
+                + self.stats.input_used
+                + u128::from(self.providers.delivered[1])
+                == self.stats.imported
             && self.stats.input_used == self.stats.produced[0] + self.stats.produced[1]
             && [MILK, BREAD, SERVICE]
                 .into_iter()
@@ -412,7 +446,11 @@ impl RegionalEconomy {
                     self.economy.total_stock(c)
                         + self.stats.consumed[i]
                         + self.stats.exported[i]
-                        + if i == 2 { self.stats.expired } else { 0 }
+                        + if i == 2 {
+                            self.stats.expired + u128::from(self.providers.delivered[0])
+                        } else {
+                            0
+                        }
                         == self.stats.produced[i]
                 })
             && u128::from(self.config.regional_cash) + self.regional.cash_received
@@ -438,7 +476,7 @@ impl RegionalEconomy {
                     && s.food_servings + s.unmet_food == self.day * 2
             })
             && BILLERS.iter().enumerate().all(|(b, &id)| {
-                u128::from(self.cash(id))
+                u128::from(self.cash(id)) + self.providers.spent[b]
                     == self
                         .household_stats
                         .iter()
@@ -673,6 +711,45 @@ impl RegionalEconomy {
             self.sales[index] += quantity;
         }
         paid
+    }
+    fn procure_provider_needs(&mut self) {
+        if !self.recirculation || !self.day.is_multiple_of(7) {
+            return;
+        }
+        // Landlord buys up to six local maintenance service units; utility
+        // purchases up to four raw supply units from the finite regional stock.
+        // Both retain ten cash units and cannot spend absent revenue.
+        let orders = [
+            (LANDLORD, SERVICES, SERVICE, 6, 3, Purpose::ProviderMaintenance),
+            (UTILITY, REGION, INPUT, 4, self.input_price, Purpose::ProviderSupplies),
+        ];
+        for (i, (provider, seller, commodity, requested, price, purpose)) in
+            orders.into_iter().enumerate()
+        {
+            self.providers.requested[i] += requested;
+            let quantity = requested
+                .min(self.stock(seller, commodity))
+                .min(self.cash(provider).saturating_sub(10) / price);
+            let mut delivered = 0;
+            if quantity > 0 && self.purchase(purpose, provider, seller, commodity, quantity, price) {
+                self.economy
+                    .inventory_flow(provider, &[(commodity, quantity, 0)])
+                    .expect("committed provider purchase");
+                self.providers.delivered[i] += quantity;
+                self.providers.spent[i] += u128::from(quantity) * u128::from(price);
+                if i == 0 {
+                    self.stats.firm_revenue[1] += u128::from(quantity) * u128::from(price);
+                }
+                delivered = quantity;
+            }
+            self.emit(Kind::ProviderOrder {
+                provider,
+                commodity,
+                requested,
+                delivered,
+                unit_price: price,
+            });
+        }
     }
     fn step(&mut self) {
         self.day += 1;
@@ -967,6 +1044,7 @@ impl RegionalEconomy {
                 self.stats.unmet[2] += 1;
             }
         }
+        self.procure_provider_needs();
         self.export(1, SERVICE, 2, self.export_demand[1], 5);
         let expired = self.stock(SERVICES, SERVICE);
         if expired > 0 {
@@ -1049,7 +1127,12 @@ impl RegionalEconomy {
         Ok(())
     }
     pub fn snapshot(&self) -> Vec<u8> {
-        let mut bytes = MAGIC.to_vec();
+        let mut bytes = if self.recirculation {
+            RECIRCULATION_MAGIC
+        } else {
+            MAGIC
+        }
+        .to_vec();
         for v in [
             self.config.regional_cash,
             self.config.producer_cash,
@@ -1083,7 +1166,7 @@ impl RegionalEconomy {
         bytes
     }
     pub fn restore(bytes: &[u8]) -> Result<Self, Reject> {
-        if bytes.len() < 88 || &bytes[..8] != MAGIC {
+        if bytes.len() < 88 || (&bytes[..8] != MAGIC && &bytes[..8] != RECIRCULATION_MAGIC) {
             return Err(Reject::InvalidSnapshot);
         }
         let mut header = [0u64; 10];
@@ -1096,15 +1179,18 @@ impl RegionalEconomy {
         if !rest.is_empty() || records.len() as u64 != count {
             return Err(Reject::InvalidSnapshot);
         }
-        let mut w = Self::new(Config {
-            regional_cash,
-            producer_cash,
-            shop_cash,
-            service_cash,
-            household_cash: [a, b, c],
-            lender_cash,
-            credit_limit,
-        })?;
+        let mut w = Self::with_recirculation(
+            Config {
+                regional_cash,
+                producer_cash,
+                shop_cash,
+                service_cash,
+                household_cash: [a, b, c],
+                lender_cash,
+                credit_limit,
+            },
+            &bytes[..8] == RECIRCULATION_MAGIC,
+        )?;
         for record in records {
             let [tag, value, extra] = record.as_chunks::<8>().0 else {
                 return Err(Reject::InvalidSnapshot);
@@ -1273,5 +1359,89 @@ mod tests {
         let bytes = w.snapshot();
         assert_eq!(RegionalEconomy::restore(&bytes).unwrap(), w);
         assert!(RegionalEconomy::restore(&bytes[..bytes.len() - 1]).is_err());
+    }
+}
+
+#[cfg(test)]
+mod recirculation_tests {
+    use super::*;
+    use crate::diagnostics::audit;
+
+    #[test]
+    fn matched_provider_expenditure() {
+        for reserves in [1500, 20000] {
+            for days in [90, 365] {
+                for enabled in [false, true] {
+                    let config = Config {
+                        regional_cash: reserves,
+                        ..Config::default()
+                    };
+                    let opening = RegionalEconomy::with_recirculation(config, enabled).unwrap();
+                    let mut world = opening.clone();
+                    world.apply(Input::Advance(days / 2)).unwrap();
+                    let mut restored = RegionalEconomy::restore(&world.snapshot()).unwrap();
+                    world.apply(Input::Advance(days - days / 2)).unwrap();
+                    restored.apply(Input::Advance(days - days / 2)).unwrap();
+                    assert_eq!(world, restored);
+                    assert!(world.balanced());
+                    let report = audit(&opening, &world).unwrap();
+                    let p = world.provider_stats();
+                    let mut verified = ProviderStats::default();
+                    for event in world.events() {
+                        if let Kind::ProviderOrder {
+                            provider,
+                            requested,
+                            delivered,
+                            unit_price,
+                            ..
+                        } = event.kind
+                        {
+                            let i = usize::from(provider == UTILITY);
+                            assert!(event.day.is_multiple_of(7));
+                            assert!(delivered <= requested);
+                            verified.requested[i] += requested;
+                            verified.delivered[i] += delivered;
+                            verified.spent[i] += u128::from(delivered) * u128::from(unit_price);
+                        }
+                    }
+                    assert_eq!(verified, p);
+                    if enabled {
+                        assert_eq!(p.requested, [days / 7 * 6, days / 7 * 4]);
+                        assert_eq!(&world.snapshot()[..8], RECIRCULATION_MAGIC);
+                    } else {
+                        assert_eq!(p, ProviderStats::default());
+                        assert_eq!(&world.snapshot()[..8], MAGIC);
+                    }
+                    assert_eq!(RegionalEconomy::restore(&world.snapshot()).unwrap(), world);
+                    println!(
+                        "E08_ROW reserves={reserves} days={days} enabled={enabled} providers={p:?} bills={:?} audit={report:?}",
+                        world.bills()
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn no_provider_purchase_without_funds_or_supply() {
+        let mut world = RegionalEconomy::with_recirculation(
+            Config {
+                regional_cash: 0,
+                producer_cash: 0,
+                shop_cash: 0,
+                service_cash: 0,
+                household_cash: [0; 3],
+                lender_cash: 0,
+                credit_limit: 0,
+            },
+            true,
+        )
+        .unwrap();
+        world.apply(Input::SupplyCapacity(0)).unwrap();
+        world.apply(Input::Advance(14)).unwrap();
+        assert_eq!(world.provider_stats().requested, [12, 8]);
+        assert_eq!(world.provider_stats().delivered, [0, 0]);
+        assert_eq!(world.provider_stats().spent, [0, 0]);
+        assert!(world.balanced());
     }
 }

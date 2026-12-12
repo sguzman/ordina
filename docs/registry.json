@@ -434,7 +434,7 @@
         "name": "Financial recirculation",
         "scope": "Explicit bounded provider expenditure and regional economic counterparty circulation; preserve baseline replay.",
         "gate": "No money creation or unconditional bailouts; compare retained vs circulated receipts and low-reserve conditions, record real flows and hardship.",
-        "status": "Active — design and implementation pending"
+        "status": "Candidate implementation — strict CI pending"
       },
       {
         "id": "E09",
