@@ -26,3 +26,6 @@ nix develop --command bash scripts/check.sh
 ```
 
 Stop after verified E06 and seek owner assessment before any additional campaign.
+
+## Initial measured evidence
+[CI 49029897024](https://github.com/sguzman/ordina/actions/runs/49029897024) passed both toolchains after temporary candidate formatting. All 132 records identical across toolchains, with full repeated stdout checks, public audits and checkpoint/replay. [Machine-readable evidence](E06_EVIDENCE.json) includes every row, paired contrasts, and measured timing. Final strict CI and conclusions pending.
