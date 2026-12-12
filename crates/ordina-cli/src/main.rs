@@ -4,6 +4,7 @@ use ordina_core::{
     },
     economy::{Action, Command, CommandId, Reject, MILK, RESIDENT, SHOP},
     hamlet::{Config as HamletConfig, Hamlet, Input as HamletInput},
+    household::{Config as HouseholdConfig, HouseholdEconomy, Input as HouseholdInput},
     labor::{Config as LaborConfig, Input as LaborInput, Labor, SERVICES},
     media::{inspect, observations, reports, Outlet},
     supply::{Failure, Genesis, Input, Kind, Supply},
@@ -76,8 +77,11 @@ fn run() -> Result<(), Box<dyn Error>> {
     if args.first().is_some_and(|s| s == "labor-scenario") {
         return labor_scenario(&args);
     }
+    if args.first().is_some_and(|s| s == "household-scenario") {
+        return household_scenario(&args);
+    }
     if args.as_slice() == ["--help"] {
-        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock\nusage: ordina hamlet-scenario normal|shock DAYS\nusage: ordina news-scenario normal|shock HOURS [--inspect EVENT_ID]\nusage: ordina integrated-review SEED normal|shock [--save-checkpoint PATH]\nusage: ordina circulation-scenario normal|shock DAYS\nusage: ordina labor-scenario normal|shock DAYS");
+        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock\nusage: ordina hamlet-scenario normal|shock DAYS\nusage: ordina news-scenario normal|shock HOURS [--inspect EVENT_ID]\nusage: ordina integrated-review SEED normal|shock [--save-checkpoint PATH]\nusage: ordina circulation-scenario normal|shock DAYS\nusage: ordina labor-scenario normal|shock DAYS\nusage: ordina household-scenario normal|shock|player DAYS");
         return Ok(());
     }
     let (mut kernel, ticks) = match args.as_slice() {
@@ -486,6 +490,29 @@ fn labor_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
     }
     assert_eq!(Labor::restore(&w.snapshot())?, w);
     println!("final days={} stats={:?} jobs={:?} events={} transactions={} cash_total={} replay_equal=true",w.day(),w.stats(),w.jobs(),w.events().len(),w.economy().journal().len(),w.economy().total_cash());
+    Ok(())
+}
+
+fn household_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
+    let [_, mode, days] = args else { return Err("expected household-scenario normal|shock|player DAYS".into()); };
+    let days=days.parse::<u64>()?;
+    if !(1..=365).contains(&days) || !matches!(mode.as_str(),"normal"|"shock"|"player") { return Err("expected normal|shock|player and 1..365 days".into()); }
+    let mut w=HouseholdEconomy::new(HouseholdConfig::default())?;
+    if mode=="player" {w.apply(HouseholdInput::PlayerOrder{commodity:MILK,quantity:3})?;}
+    for day in 1..=days {
+        if mode=="shock"&&day==31 {w.apply(HouseholdInput::InputPrice(8))?;}
+        if mode=="shock"&&day==61 {w.apply(HouseholdInput::InputPrice(1))?;}
+        w.apply(HouseholdInput::Advance(1))?;
+        if day%30==0||day==days {
+            for (i,&account) in ordina_core::circulation::HOUSEHOLDS.iter().enumerate() {
+                let s=w.household_stats()[i];
+                println!("day={day} household={} cash={} income={} food={} unmet_food={} substitutions={} services={} bills_due={:?} bills_paid={:?} arrears={:?}",account.0,w.economy().cash(account).unwrap(),s.income,s.food_servings,s.unmet_food,s.substitutions,s.service_units,s.bills_due,s.bills_paid,w.bills()[i]);
+            }
+            println!("day={day} jobless={} producer_cash={} player_cash={} player_milk={} balanced={}",w.stats().jobless_days,w.economy().cash(PRODUCER).unwrap(),w.economy().cash(RESIDENT).unwrap(),w.economy().stock(RESIDENT,MILK).unwrap(),w.balanced());
+        }
+    }
+    assert_eq!(HouseholdEconomy::restore(&w.snapshot())?,w);
+    println!("final days={} stats={:?} cash_total={} events={} replay_equal=true",w.day(),w.stats(),w.economy().total_cash(),w.events().len());
     Ok(())
 }
 

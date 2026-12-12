@@ -102,3 +102,12 @@ grep -q '^day=90 producer_shifts=60 service_shifts=30 jobless=0 ' "$tmp/labor-no
 grep -Eq '^day=60 producer_shifts=[0-9]+ service_shifts=[0-9]+ jobless=[1-9][0-9]* ' "$tmp/labor-shock"
 grep -q '^final days=90 .*replay_equal=true$' "$tmp/labor-shock"
 echo 'E02 competing employment and cost shock checks passed'
+"$bin" household-scenario normal 90 | tee "$tmp/household-normal"
+"$bin" household-scenario shock 90 | tee "$tmp/household-shock"
+"$bin" household-scenario shock 90 > "$tmp/household-repeat"
+cmp "$tmp/household-shock" "$tmp/household-repeat"
+"$bin" household-scenario player 1 | tee "$tmp/household-player"
+grep -q '^day=1 jobless=.*player_cash=82 player_milk=3 balanced=true$' "$tmp/household-player"
+grep -q '^day=90 jobless=.*balanced=true$' "$tmp/household-normal"
+grep -q '^day=90 jobless=.*balanced=true$' "$tmp/household-shock"
+echo 'E03 heterogeneous household budgets, obligations and player checks passed'
