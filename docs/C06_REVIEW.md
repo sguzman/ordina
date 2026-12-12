@@ -13,3 +13,7 @@ Full suite additionally retains earlier idle, insufficient funds/stock, overflow
 Initial CI pending.
 
 Initial gate passed [CI 49019160947](https://github.com/sguzman/ordina/actions/runs/49019160947). See [measured evidence](C06_EVIDENCE.md) for actual outcomes and performance caveats. Strict follow-up pending.
+
+## Final gate and owner review
+
+Strict [CI 49019305216](https://github.com/sguzman/ordina/actions/runs/49019305216) passed host and pinned Nix without candidate formatting. C00–C06 complete. The technical first-slice gate passes: distinct modeled milk outcomes, autonomous idle activity, finite accounting, reproducible persistence and evidence-backed observation. No playability, fun, realism, sustained economy or renderer performance claim. Existing docs/C06_EVIDENCE.md contains measured initial-gate evidence. Recommend evaluating a thin low-poly 3D client (C07) and then physical milk errand (C08), with no engine rewrite or premature asset production; alternatively deepen renewable economics first or park. These are choices, not approvals. Stop until owner authorizes next scope.

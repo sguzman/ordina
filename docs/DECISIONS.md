@@ -16,3 +16,6 @@
 | D12 | Reuse upstream components with recorded provenance; no wholesale project ports by default | Provisional engineering choice |
 
 Do not mistake a fixture for a worldbuilding decision. Log changes with rationale, alternatives, evidence, owner authorization when necessary and superseded decisions.
+
+## C06 stop gate (2026-12-12)
+Initial headless tranche verified by strict CI 49019305216. No final renderer, camera, setting, currency, culture, population, license or release decision. C07–C17 remain candidates. Recommended next decision: authorize C07/C08 bounded client experiments, choose different campaign, or park. No downstream execution until owner approval.

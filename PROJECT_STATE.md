@@ -1,5 +1,14 @@
 # Project state — 2026-12-12
 
+STOP GATE: C00–C06 complete and verified. Strict host and pinned Nix CI 49019305216 passed at 2a7c30c779a83402dbdfe872a090990911e80599; 23 unit tests, C01–C06 CLI regressions, six integrated paired scenarios across seeds 0/7/42, repeat output/checkpoint bytes, save/resume state/public report equivalence, 365-day idle smoke and accounting passed. Evidence archived in docs/C06_EVIDENCE.md and owner review in docs/C06_REVIEW.md. No C07+ work authorized. Await explicit owner selection for next phase.
+
+Results: noon normal purchases succeeded in all three seeds at quote 5, with 3–4 units available; shock purchases rejected for stock at quote 10 with zero inventory. First delivery hour 5 vs 21. All hour-32 recovery purchases succeeded. Five-day NPC consumption 15 vs 13; player milk 2 vs 1, cash 90 vs 95, transactions 52 vs 48. All cash totals 580, milk accounting balanced, exact final snapshots 3080 bytes. Annual idle smoke: 59 units consumed, 4452 events, 192 transactions; finite resources constrain activity. Initial CI 49019160947 single debug timing 24/41 ms host/Nix including replay, not a benchmark guarantee.
+
+Recommendation for owner consideration: C07 low-poly thin client followed by C08 playable milk errand, preserving authoritative Rust simulation, Nix reproducibility and small scope; evaluate renderer with actual Linux builds before selection. Alternative: C12/C16 economic depth before graphics or park. No renderer selection, release, final population/country/currency/culture/camera/license, or production expansion approved. Human action: choose next authorized tranche (or stop). No scheduled tasks.
+
+## Historical record
+# Project state — 2026-12-12
+
 C00–C05 complete. Strict host and pinned Nix checks passed CI 49017837442 at 0613f6650248786937335f8ac25d4b8c7f4469c5. Twenty-three unit tests and C01–C05 CLI checks passed. C05 verified public radio and market bulletin reports, private-data projection, observation cutoffs and privileged modeled causal inspection. Shock scenario: shelf empty at hour 10, delivery/availability at hour 21, retail quote 7 -> 10 -> 8 (market shock persists). ORDH0005 replaces ORDH0004; C01–C03 formats preserved. All economic assumptions remain synthetic.
 
 Active: C06 integrated headless review and stop gate — scenario implementation; CI pending. Consolidate one reproducible end-to-end scenario exercising player purchase/refusal, autonomous households, external shock and recovery, pending delivery save/resume, public media and privileged causal evidence, accounting and deterministic repeat. Include normal control, several-day observation, clear limitations and documented runnable CLI; preserve all regressions. Audit campaign registry, README, acceptance criteria and decisions. No renderer, new domain systems, or downstream campaign implementation. Verify strict host/Nix gate, persist results and stop for owner review; C07+ not authorized yet.

@@ -59,3 +59,5 @@ real	0m0.024s
 day=365 consumed=59 shop_stock=2 quote=7 balanced=true
 C06 long-horizon smoke passed
 ```
+
+Final strict [CI 49019305216](https://github.com/sguzman/ordina/actions/runs/49019305216) passed both toolchains on 2a7c30c779a83402dbdfe872a090990911e80599 without temporary formatting. All initial gate assertions retained. The timings above remain the original measurements, not final-run timings.
