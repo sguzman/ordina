@@ -18,7 +18,7 @@ The playable geography is deliberately small; regional and national systems may 
 - [Current project state](PROJECT_STATE.md)
 - [Contributor/agent instructions](AGENTS.md)
 
-Status: C00–C06 verified; authorized E01–E06 economic depth tranche active (E01–E03 verified; E04 next); graphics deferred; no playable game yet. No final system roster, country, camera, release date or license selected. No external assets included.
+Status: C00–C06 verified; authorized E01–E06 economic depth tranche active (E01–E04 verified; E05 next); graphics deferred; no playable game yet. No final system roster, country, camera, release date or license selected. No external assets included.
 
 Full simulation check: `nix develop --command bash scripts/check.sh`. See [C01 kernel experiment](docs/C01_KERNEL.md).
 

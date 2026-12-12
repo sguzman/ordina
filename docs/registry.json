@@ -391,14 +391,14 @@
         "name": "Credit, obligations and business adaptation",
         "scope": "Bounded bilateral credit, principal/interest, due dates, missed payments, explicit restructuring/default, retailer reorder and pricing response.",
         "gate": "Debt assets/liabilities reconcile; cash not created by loans; liquidity failure propagates through firms and households; distinguish insolvency from temporary shortage.",
-        "status": "Implemented; CI pending"
+        "status": "Complete — strict CI 49027745560"
       },
       {
         "id": "E05",
         "name": "Regional economy and shock transmission",
         "scope": "Aggregate external counterparties, input cost, external demand and delivery capacity trajectories; supplier diversification where justified; public economic reporting.",
         "gate": "Matched supply, demand and credit shocks produce distinct chains, recovery or persistent damage; evidence-backed public aggregates, no omniscient household data.",
-        "status": "Authorized; pending"
+        "status": "Next"
       },
       {
         "id": "E06",

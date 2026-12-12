@@ -66,3 +66,5 @@ E04 bounded credit, adaptive retail and replay checks passed
 ```
 
 Strict follow-up pending. These results concern the synthetic bounded lending contract and retail rules, not empirical claims.
+
+Final strict [CI 49027745560](https://github.com/sguzman/ordina/actions/runs/49027745560) passed both toolchains without temporary formatting, all 39 unit tests and C01–C06/E01–E04 CLI checks. E04 complete; E05 next.
