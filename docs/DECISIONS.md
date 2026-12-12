@@ -19,3 +19,6 @@ Do not mistake a fixture for a worldbuilding decision. Log changes with rational
 
 ## C06 stop gate (2026-12-12)
 Initial headless tranche verified by strict CI 49019305216. No final renderer, camera, setting, currency, culture, population, license or release decision. C07–C17 remain candidates. Recommended next decision: authorize C07/C08 bounded client experiments, choose different campaign, or park. No downstream execution until owner approval.
+
+## D13 — Economic depth before graphics (owner direction, 2026-12-12)
+Owner selected economic simulation depth before human QA and delegated campaign selection/order. E01–E06 authorized as bounded headless tranche; C07/C08 deferred. Preserve earlier verified fixture and Rust/Nix workflow. No graphics, final worldbuilding, release or other domains approved. E06 consolidated automated review is next stop gate. Detailed ordering and gates are provisional engineering decisions within delegated scope.

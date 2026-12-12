@@ -1,6 +1,6 @@
 # Campaign roadmap
 
-C00–C06 are the proposed initial bounded development tranche; continue sequentially within that tranche at the owner's direction. C06 is a consolidated review and stop gate. C07–C17 are candidate campaigns, not authorized production or fixed ordering. Reprioritize based on evidence and owner direction. No release or final roster commitment.
+C00–C06 are the proposed initial bounded development tranche; continue sequentially within that tranche at the owner's direction. C06 is a consolidated review and stop gate. C07–C17 remain candidate campaigns, not authorized production or fixed ordering. Owner approved an intervening economic depth tranche E01–E06 on 2026-12-12; see [economic roadmap](ECONOMIC_TRANCHE.md). E06 is the next stop gate. Reprioritize based on evidence and owner direction. No release or final roster commitment.
 
 | ID | Campaign | State | Scope | Acceptance gate |
 |---|---|---|---|---|
@@ -11,16 +11,16 @@ C00–C06 are the proposed initial bounded development tranche; continue sequent
 | C04 | An autonomous hamlet | Complete — strict CI 49016213452 | Small fixture of households, schedules, wages/expenses and consumption; run without player | NPC decisions affect shop and household state; no idle-player stall; multiday invariant checks and sensitivity |
 | C05 | World explains itself | Complete — strict CI 49017837442 | Event journal; fact vs claim; text radio/news reports; inspector; causal drilldown; no privileged data for diegetic media | Every factual headline traces to event(s); no generated facts; observe national shortage reaching shop; one-command scenario report |
 | C06 | First integrated headless review | Complete — strict CI 49019305216; owner review gate | Run baselines/shocks, multiple seeds, replay/save, performance, model limitation audit; compact owner review | Milk outcomes causally distinct, evidence archived; stop for owner choice on next phase |
-| C07 | Low-poly 3D thin client | Candidate after C06 | Evaluate small renderer choices with actual Linux build; tiny streets, shop, player camera; simulation independent | Walk through scene from authoritative state; time continues; no engine rewrite or final art |
-| C08 | Playable milk errand | Candidate | Walking, basic interaction, shop purchase, clock, readable feedback, failure alternatives | Same headless scenario outcomes from physical interaction; real input and owner playtest |
+| C07 | Low-poly 3D thin client | Deferred until economic review | Evaluate small renderer choices with actual Linux build; tiny streets, shop, player camera; simulation independent | Walk through scene from authoritative state; time continues; no engine rewrite or final art |
+| C08 | Playable milk errand | Deferred until economic review | Walking, basic interaction, shop purchase, clock, readable feedback, failure alternatives | Same headless scenario outcomes from physical interaction; real input and owner playtest |
 | C09 | Maintenance and mobility | Candidate | Condition, failures, work orders, repair businesses, routes, vehicle prototype if useful | Damage creates costs and repair work, closure alters logistics; recoverable failures |
 | C10 | Hydrology and ecology | Candidate | Weather forcing, land cover, drainage, storage, runoff and local ecological state | Conservation; flood impacts routes, utilities, maintenance and businesses; sensitivity tests |
 | C11 | Politics, zoning and public finance | Candidate | Parcels, permits, council decisions, tax and spending constraints, competing preferences | A zoning decision affects development and runoff; funded vs unfunded repairs; explainable political outcomes |
-| C12 | Labor, household and finance depth | Candidate | Wages, vacancies, layoffs, rent, debt/credit, insolvency and stress | Shock transmission through budgets, jobs and shops; no unexplained money; distributional metrics |
+| C12 | Labor, household and finance depth | Partial scope authorized in E01–E06 | Wages, vacancies, layoffs, rent, debt/credit, insolvency and stress | Shock transmission through budgets, jobs and shops; no unexplained money; distributional metrics |
 | C13 | Psychology and social life | Candidate | Bounded decisions, schedules, needs, trust, networks, belief updates | Measured heterogeneous responses; understandable choices; no omniscience |
 | C14 | Justice, damage and liability | Candidate | Crime/damage incidents, witness knowledge, reporting, procedures, liability/repair | Evidence vs truth; cases progress in time; damage propagates; no obligatory crime gameplay |
 | C15 | Media ecology | Candidate | Domain-specific outlets, editorial selection, radio/podcast/TV formats, audience awareness, possible feedback | Same events produce differing attributed interpretations; truth/claims distinguished; player can tune in without admin UI |
-| C16 | World boundary and long horizon | Candidate | Regional/national aggregate expansion; weather and economic trajectories; migration and services only as selected | Stable multi-timescale runs; sensitivity and external balance; no unnecessary whole-country simulation |
+| C16 | World boundary and long horizon | Partial scope authorized in E05–E06 | Regional/national aggregate expansion; weather and economic trajectories; migration and services only as selected | Stable multi-timescale runs; sensitivity and external balance; no unnecessary whole-country simulation |
 | C17 | Integrated living hamlet review | Candidate gate | Cross-domain scenarios, idle and meddling player, save compatibility, performance, usability, evidence; prune weak systems | Owner chooses keep/refine/park; no release commitment |
 
 ## Execution rules

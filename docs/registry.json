@@ -277,14 +277,14 @@
     {
       "id": "C07",
       "name": "Low-poly 3D thin client",
-      "status": "Candidate after C06",
+      "status": "Deferred by owner; after economic review",
       "scope": "Evaluate small renderer choices with actual Linux build; tiny streets, shop, player camera; simulation independent",
       "gate": "Walk through scene from authoritative state; time continues; no engine rewrite or final art"
     },
     {
       "id": "C08",
       "name": "Playable milk errand",
-      "status": "Candidate",
+      "status": "Deferred by owner; after economic review",
       "scope": "Walking, basic interaction, shop purchase, clock, readable feedback, failure alternatives",
       "gate": "Same headless scenario outcomes from physical interaction; real input and owner playtest"
     },
@@ -312,7 +312,7 @@
     {
       "id": "C12",
       "name": "Labor, household and finance depth",
-      "status": "Candidate",
+      "status": "Candidate expanded in authorized E01–E06; full C12 not implied",
       "scope": "Wages, vacancies, layoffs, rent, debt/credit, insolvency and stress",
       "gate": "Shock transmission through budgets, jobs and shops; no unexplained money; distributional metrics"
     },
@@ -340,7 +340,7 @@
     {
       "id": "C16",
       "name": "World boundary and long horizon",
-      "status": "Candidate",
+      "status": "Candidate partially explored in E05–E06; full C16 not implied",
       "scope": "Regional/national aggregate expansion; weather and economic trajectories; migration and services only as selected",
       "gate": "Stable multi-timescale runs; sensitivity and external balance; no unnecessary whole-country simulation"
     },
@@ -351,5 +351,62 @@
       "scope": "Cross-domain scenarios, idle and meddling player, save compatibility, performance, usability, evidence; prune weak systems",
       "gate": "Owner chooses keep/refine/park; no release commitment"
     }
-  ]
+  ],
+  "economic_tranche": {
+    "status": "Authorized",
+    "order": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06"
+    ],
+    "stop_gate": "E06",
+    "scope": "Headless economic depth only; graphics deferred",
+    "campaigns": [
+      {
+        "id": "E01",
+        "name": "Renewable economic circulation",
+        "scope": "Explicit production/import/export, operating revenue, multiple commodities and checked physical flows; small synthetic fixture.",
+        "gate": "Balanced cash and per-commodity ledgers, reproducible 90-day baseline with ongoing consumption and employment funding, adverse boundary case, no automatic bailout.",
+        "status": "Next"
+      },
+      {
+        "id": "E02",
+        "name": "Firms and labor markets",
+        "scope": "Work capacity, payroll, vacancies, hiring/layoff, competing employers, local service demand and operating costs.",
+        "gate": "Demand or cost shock changes employment through firm budgets; job transitions and unpaid obligations observable; accounting and replay intact.",
+        "status": "Authorized; pending"
+      },
+      {
+        "id": "E03",
+        "name": "Household budgets and essential needs",
+        "scope": "Heterogeneous incomes, savings, recurring housing/utilities expenses, several essentials, substitution and unmet needs; player governed by same prices.",
+        "gate": "Matched income shock produces heterogeneous spending and arrears, not hard-coded poverty; no negative cash, no hidden subsidies.",
+        "status": "Authorized; pending"
+      },
+      {
+        "id": "E04",
+        "name": "Credit, obligations and business adaptation",
+        "scope": "Bounded bilateral credit, principal/interest, due dates, missed payments, explicit restructuring/default, retailer reorder and pricing response.",
+        "gate": "Debt assets/liabilities reconcile; cash not created by loans; liquidity failure propagates through firms and households; distinguish insolvency from temporary shortage.",
+        "status": "Authorized; pending"
+      },
+      {
+        "id": "E05",
+        "name": "Regional economy and shock transmission",
+        "scope": "Aggregate external counterparties, input cost, external demand and delivery capacity trajectories; supplier diversification where justified; public economic reporting.",
+        "gate": "Matched supply, demand and credit shocks produce distinct chains, recovery or persistent damage; evidence-backed public aggregates, no omniscient household data.",
+        "status": "Authorized; pending"
+      },
+      {
+        "id": "E06",
+        "name": "Integrated economic review",
+        "scope": "90-day and 365-day ensembles, idle and meddling player, sensitivity, reproducibility, performance, accounting, distributional metrics and model audit.",
+        "gate": "Archive baseline/stress outcomes, falsify brittle assumptions, verify strict host/Nix checks; stop for owner decision before graphics or further scope.",
+        "status": "Authorized; pending"
+      }
+    ]
+  }
 }

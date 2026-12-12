@@ -11,13 +11,14 @@ The playable geography is deliberately small; regional and national systems may 
 - [Technical architecture](docs/ARCHITECTURE.md)
 - [Systems registry](docs/SYSTEMS.md) and [machine-readable registry](docs/registry.json)
 - [Campaign roadmap](docs/ROADMAP.md)
+- [Economic depth tranche](docs/ECONOMIC_TRANCHE.md)
 - [Initial milk experiment](docs/FIRST_SLICE.md)
 - [Model research and verification](docs/MODEL_PROTOCOL.md)
 - [Decision ledger](docs/DECISIONS.md)
 - [Current project state](PROJECT_STATE.md)
 - [Contributor/agent instructions](AGENTS.md)
 
-Status: C00–C06 verified; initial headless phase complete, awaiting owner review; no playable game yet. No final system roster, country, camera, release date or license selected. No external assets included.
+Status: C00–C06 verified; authorized E01–E06 economic depth tranche active; graphics deferred; no playable game yet. No final system roster, country, camera, release date or license selected. No external assets included.
 
 Full simulation check: `nix develop --command bash scripts/check.sh`. See [C01 kernel experiment](docs/C01_KERNEL.md).
 
