@@ -249,7 +249,7 @@
     {
       "id": "C03",
       "name": "The milk supply chain",
-      "status": "Next",
+      "status": "Implemented; CI pending",
       "scope": "One provisional commodity, shop stock, opening hours, supplier, delayed deliveries, exogenous national shortage, inventory and price rules",
       "gate": "Normal, unaffordable, out-of-stock and delayed delivery cases emerge from state; causal trace identifies inputs"
     },

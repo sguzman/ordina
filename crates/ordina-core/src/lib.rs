@@ -1,5 +1,6 @@
 //! C01 deterministic kernel. Samples are technical fixtures, not world events.
 pub mod economy;
+pub mod supply;
 pub mod world;
 
 use std::fmt;

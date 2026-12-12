@@ -40,3 +40,9 @@ for args in '1 2 5' '3 1 999' '3 99 1'; do
   cmp "$tmp/e2" "$tmp/alternate"
 done
 echo 'C02 CLI transaction replay and rejection checks passed'
+"$bin" milk-scenario normal | tee "$tmp/normal.txt"
+grep -qx 'scenario=normal tick=12 stock=5 quote=5' "$tmp/normal.txt"
+"$bin" milk-scenario shock | tee "$tmp/shock.txt"
+grep -qx 'scenario=shock tick=12 stock=0 quote=10' "$tmp/shock.txt"
+grep -qx 'recovery tick=20 stock=5 quote=5' "$tmp/shock.txt"
+echo 'C03 CLI matched supply and recovery scenarios passed'

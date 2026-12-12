@@ -1,6 +1,7 @@
 use ordina_core::{
     economy::{Action, Command, CommandId, MILK, RESIDENT, SHOP},
     world::World,
+    supply::{Supply, Genesis, Input},
     Kernel,
 };
 use std::error::Error;
@@ -51,8 +52,11 @@ fn run() -> Result<(), Box<dyn Error>> {
     {
         return economy_run(&args);
     }
+    if args.first().is_some_and(|s| s == "milk-scenario") {
+        return milk_scenario(&args);
+    }
     if args.as_slice() == ["--help"] {
-        println!("{USAGE}\n{ECON_USAGE}");
+        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock");
         return Ok(());
     }
     let (mut kernel, ticks) = match args.as_slice() {
@@ -122,6 +126,28 @@ fn economy_run(args: &[String]) -> Result<(), Box<dyn Error>> {
         e.stock(SHOP, MILK).unwrap(),
         e.journal().len()
     );
+    Ok(())
+}
+
+fn milk_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
+    let [_, mode] = args else { return Err("expected milk-scenario normal|shock".into()); };
+    let mut s = Supply::new(42, Genesis::default());
+    match mode.as_str() {
+        "normal" => {},
+        "shock" => s.apply(Input::Market { wholesale: 6, delay: 12 })?,
+        _ => return Err("expected normal|shock".into()),
+    }
+    for input in [Input::Advance(8), Input::Buy(1), Input::Order(5), Input::Advance(4)] {
+        s.apply(input)?;
+    }
+    println!("scenario={mode} tick={} stock={} quote={}", s.tick(), s.economy().stock(SHOP, MILK).unwrap(), s.quote());
+    if mode == "shock" {
+        s.apply(Input::Market { wholesale: 3, delay: 4 })?;
+        s.apply(Input::Advance(8))?;
+        println!("recovery tick={} stock={} quote={}", s.tick(), s.economy().stock(SHOP, MILK).unwrap(), s.quote());
+    }
+    for e in s.events() { println!("event={e:?}"); }
+    assert_eq!(Supply::restore(&s.snapshot())?, s);
     Ok(())
 }
 

@@ -89,6 +89,15 @@ impl Economy {
         }
     }
 
+    pub(crate) fn genesis(accounts: &[(AccountId, u64, u64)]) -> Self {
+        Self {
+            cash: accounts.iter().map(|&(id, cash, _)| (id, cash)).collect(),
+            stock: accounts.iter().map(|&(id, _, stock)| ((id, MILK), stock)).collect(),
+            journal: Vec::new(),
+            committed: BTreeMap::new(),
+        }
+    }
+
     pub fn cash(&self, account: AccountId) -> Option<u64> {
         self.cash.get(&account).copied()
     }
