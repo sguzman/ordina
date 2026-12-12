@@ -62,3 +62,5 @@ E05 regional boundaries and public evidence checks passed
 ```
 
 Strict follow-up pending. Results are bounded synthetic experiments, not empirical forecasts. Public bulletins represent completed days and opening retail stock, not end-of-day inventories or private causal explanations.
+
+Final strict [CI 49028829221](https://github.com/sguzman/ordina/actions/runs/49028829221) passed both toolchains without temporary formatting, all 43 unit tests and C01–C06/E01–E05 CLI checks. E05 complete; E06 next.

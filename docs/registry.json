@@ -398,14 +398,14 @@
         "name": "Regional economy and shock transmission",
         "scope": "Aggregate external counterparties, input cost, external demand and delivery capacity trajectories; supplier diversification where justified; public economic reporting.",
         "gate": "Matched supply, demand and credit shocks produce distinct chains, recovery or persistent damage; evidence-backed public aggregates, no omniscient household data.",
-        "status": "Implemented; CI pending"
+        "status": "Complete — strict CI 49028829221"
       },
       {
         "id": "E06",
         "name": "Integrated economic review",
         "scope": "90-day and 365-day ensembles, idle and meddling player, sensitivity, reproducibility, performance, accounting, distributional metrics and model audit.",
         "gate": "Archive baseline/stress outcomes, falsify brittle assumptions, verify strict host/Nix checks; stop for owner decision before graphics or further scope.",
-        "status": "Authorized; pending"
+        "status": "Next"
       }
     ]
   }
