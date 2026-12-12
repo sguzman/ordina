@@ -15,8 +15,18 @@ pub const MILK: CommodityId = CommodityId(1);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Action {
-    Transfer { from: AccountId, to: AccountId, amount: u64 },
-    Purchase { buyer: AccountId, seller: AccountId, commodity: CommodityId, quantity: u64, unit_price: u64 },
+    Transfer {
+        from: AccountId,
+        to: AccountId,
+        amount: u64,
+    },
+    Purchase {
+        buyer: AccountId,
+        seller: AccountId,
+        commodity: CommodityId,
+        quantity: u64,
+        unit_price: u64,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -92,7 +102,11 @@ impl Economy {
         self.cash.values().map(|&v| u128::from(v)).sum()
     }
     pub fn total_stock(&self, commodity: CommodityId) -> u128 {
-        self.stock.iter().filter(|((_, c), _)| *c == commodity).map(|(_, &v)| u128::from(v)).sum()
+        self.stock
+            .iter()
+            .filter(|((_, c), _)| *c == commodity)
+            .map(|(_, &v)| u128::from(v))
+            .sum()
     }
 
     pub fn apply(&mut self, tick: u64, command: Command) -> Result<Outcome, Reject> {
@@ -108,7 +122,13 @@ impl Economy {
         }
         let (from, to, amount, goods) = match command.action {
             Action::Transfer { from, to, amount } => (from, to, amount, None),
-            Action::Purchase { buyer, seller, commodity, quantity, unit_price } => {
+            Action::Purchase {
+                buyer,
+                seller,
+                commodity,
+                quantity,
+                unit_price,
+            } => {
                 if quantity == 0 || unit_price == 0 {
                     return Err(Reject::ZeroAmount);
                 }
@@ -128,8 +148,16 @@ impl Economy {
         let credit_after = credit.checked_add(amount).ok_or(Reject::Overflow)?;
         let stock_updates = if let Some((commodity, quantity)) = goods {
             let seller = self.stock(to, commodity).ok_or(Reject::UnknownCommodity)?;
-            let buyer = self.stock(from, commodity).ok_or(Reject::UnknownCommodity)?;
-            Some((commodity, seller.checked_sub(quantity).ok_or(Reject::InsufficientStock)?, buyer.checked_add(quantity).ok_or(Reject::Overflow)?))
+            let buyer = self
+                .stock(from, commodity)
+                .ok_or(Reject::UnknownCommodity)?;
+            Some((
+                commodity,
+                seller
+                    .checked_sub(quantity)
+                    .ok_or(Reject::InsufficientStock)?,
+                buyer.checked_add(quantity).ok_or(Reject::Overflow)?,
+            ))
         } else {
             None
         };
@@ -140,7 +168,13 @@ impl Economy {
             self.stock.insert((to, commodity), seller);
             self.stock.insert((from, commodity), buyer);
         }
-        let receipt = Receipt { tick, command, debit: from, credit: to, amount };
+        let receipt = Receipt {
+            tick,
+            command,
+            debit: from,
+            credit: to,
+            amount,
+        };
         self.journal.push(receipt);
         self.committed.insert(command.id, receipt);
         Ok(Outcome::Committed(receipt))
@@ -152,17 +186,42 @@ mod tests {
     use super::*;
 
     fn buy(id: u64, quantity: u64, unit_price: u64) -> Command {
-        Command { id: CommandId(id), action: Action::Purchase { buyer: RESIDENT, seller: SHOP, commodity: MILK, quantity, unit_price } }
+        Command {
+            id: CommandId(id),
+            action: Action::Purchase {
+                buyer: RESIDENT,
+                seller: SHOP,
+                commodity: MILK,
+                quantity,
+                unit_price,
+            },
+        }
     }
 
     #[test]
     fn purchase_and_transfer_conserve_and_balance() {
         let mut e = Economy::fixture();
-        let Outcome::Committed(r) = e.apply(1, buy(1, 2, 5)).unwrap() else { panic!("expected commit") };
+        let Outcome::Committed(r) = e.apply(1, buy(1, 2, 5)).unwrap() else {
+            panic!("expected commit")
+        };
         assert_eq!((r.debit, r.credit, r.amount), (RESIDENT, SHOP, 10));
         assert_eq!((e.cash(RESIDENT), e.cash(SHOP)), (Some(90), Some(60)));
-        assert_eq!((e.stock(RESIDENT, MILK), e.stock(SHOP, MILK)), (Some(2), Some(8)));
-        e.apply(2, Command { id: CommandId(2), action: Action::Transfer { from: SHOP, to: RESIDENT, amount: 7 } }).unwrap();
+        assert_eq!(
+            (e.stock(RESIDENT, MILK), e.stock(SHOP, MILK)),
+            (Some(2), Some(8))
+        );
+        e.apply(
+            2,
+            Command {
+                id: CommandId(2),
+                action: Action::Transfer {
+                    from: SHOP,
+                    to: RESIDENT,
+                    amount: 7,
+                },
+            },
+        )
+        .unwrap();
         assert_eq!((e.cash(RESIDENT), e.cash(SHOP)), (Some(97), Some(53)));
         assert_eq!((e.total_cash(), e.total_stock(MILK)), (150, 10));
         assert_eq!(e.journal().len(), 2);
@@ -178,9 +237,41 @@ mod tests {
             (buy(3, 2, u64::MAX), Reject::Overflow),
             (buy(4, 0, 1), Reject::ZeroAmount),
             (buy(5, 1, 0), Reject::ZeroAmount),
-            (Command { id: CommandId(6), action: Action::Transfer { from: RESIDENT, to: RESIDENT, amount: 1 } }, Reject::SameAccount),
-            (Command { id: CommandId(7), action: Action::Transfer { from: RESIDENT, to: AccountId(99), amount: 1 } }, Reject::UnknownAccount),
-            (Command { id: CommandId(8), action: Action::Purchase { buyer: RESIDENT, seller: SHOP, commodity: CommodityId(99), quantity: 1, unit_price: 1 } }, Reject::UnknownCommodity),
+            (
+                Command {
+                    id: CommandId(6),
+                    action: Action::Transfer {
+                        from: RESIDENT,
+                        to: RESIDENT,
+                        amount: 1,
+                    },
+                },
+                Reject::SameAccount,
+            ),
+            (
+                Command {
+                    id: CommandId(7),
+                    action: Action::Transfer {
+                        from: RESIDENT,
+                        to: AccountId(99),
+                        amount: 1,
+                    },
+                },
+                Reject::UnknownAccount,
+            ),
+            (
+                Command {
+                    id: CommandId(8),
+                    action: Action::Purchase {
+                        buyer: RESIDENT,
+                        seller: SHOP,
+                        commodity: CommodityId(99),
+                        quantity: 1,
+                        unit_price: 1,
+                    },
+                },
+                Reject::UnknownCommodity,
+            ),
         ] {
             assert_eq!(e.apply(1, cmd), Err(reason));
             assert_eq!(e, before);
@@ -204,13 +295,18 @@ mod tests {
     #[test]
     fn duplicate_ids_and_ordering() {
         let mut e = Economy::fixture();
-        let Outcome::Committed(r) = e.apply(3, buy(1, 1, 5)).unwrap() else { panic!("expected commit") };
+        let Outcome::Committed(r) = e.apply(3, buy(1, 1, 5)).unwrap() else {
+            panic!("expected commit")
+        };
         let before = e.clone();
         assert_eq!(e.apply(9, buy(1, 1, 5)), Ok(Outcome::Replayed(r)));
         assert_eq!(e.apply(9, buy(1, 2, 5)), Err(Reject::IdConflict));
         assert_eq!(e.apply(2, buy(2, 1, 5)), Err(Reject::TimeReversal));
         assert_eq!(e, before);
         assert_eq!(e.apply(4, buy(2, 100, 1)), Err(Reject::InsufficientFunds));
-        assert!(matches!(e.apply(4, buy(2, 1, 5)), Ok(Outcome::Committed(_))));
+        assert!(matches!(
+            e.apply(4, buy(2, 1, 5)),
+            Ok(Outcome::Committed(_))
+        ));
     }
 }

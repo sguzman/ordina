@@ -28,3 +28,6 @@ Closed fixture with two accounts, one commodity, unsigned integer minor units, p
 
 ## C02 lint correction
 Initial CI 49009070000 failed on both host and Nix before runtime tests: Clippy chunks_exact_to_as_chunks in world snapshot decoder. Replaced both fixed-width iterators with typed as_chunks arrays and retained remainder validation. No lint suppression, transaction semantics or snapshot format change. Corrected CI pending; runtime verification still outstanding. Next inspect results, archive formatting and restore strict gates.
+
+## C02 first successful gate
+CI 49011153917 passed host and pinned Nix after temporary candidate formatting. Restored exact runner-formatted sources and removed temporary formatting from both jobs. Strict verification pending. No changes to transaction rules or snapshot layout. Next verify strict run, close C02, proceed C03. No owner action.

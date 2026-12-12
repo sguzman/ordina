@@ -13,3 +13,5 @@ nix develop --command cargo run --locked -p ordina-cli -- economy-buy /tmp/ordin
 nix develop --command bash scripts/check.sh
 ```
 Price is supplied by this experimental CLI, not a game-facing authority. C03 must obtain validated quotes from shop state. All CLI purchases occur at tick zero; core world time can advance independently. Initial CI pending.
+
+Corrected CI [49011153917](https://github.com/sguzman/ordina/actions/runs/49011153917) passed both toolchains after candidate formatting, including C01 regressions and C02 CLI transaction replay/rejection checks. Strict formatting follow-up pending.
