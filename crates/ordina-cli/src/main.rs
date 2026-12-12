@@ -1,8 +1,8 @@
 use ordina_core::{
     economy::{Action, Command, CommandId, MILK, RESIDENT, SHOP},
     hamlet::{Config as HamletConfig, Hamlet, Input as HamletInput},
+    media::{inspect, observations, reports, Outlet},
     supply::{Genesis, Input, Supply},
-    media::{observations, reports, inspect, Outlet},
     world::World,
     Kernel,
 };
@@ -226,23 +226,32 @@ fn hamlet_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
 fn news_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
     let (mode, hours, root) = match args {
         [_, mode, hours] => (mode, hours, None),
-        [_, mode, hours, flag, id] if flag == "--inspect" => (mode, hours, Some(id.parse::<u64>()?)),
+        [_, mode, hours, flag, id] if flag == "--inspect" => {
+            (mode, hours, Some(id.parse::<u64>()?))
+        }
         _ => return Err("expected news-scenario normal|shock HOURS [--inspect EVENT_ID]".into()),
     };
     let mut h = Hamlet::new(HamletConfig::default())?;
     match mode.as_str() {
-        "normal" => {},
-        "shock" => h.apply(HamletInput::Market { wholesale: 6, delay: 20 })?,
+        "normal" => {}
+        "shock" => h.apply(HamletInput::Market {
+            wholesale: 6,
+            delay: 20,
+        })?,
         _ => return Err("expected normal|shock".into()),
     }
     h.apply(HamletInput::Advance(hours.parse()?))?;
     let public = observations(h.events(), h.tick());
     for outlet in [Outlet::LocalRadio, Outlet::MarketBulletin] {
-        for report in reports(&public, outlet, h.tick()) { println!("{report}"); }
+        for report in reports(&public, outlet, h.tick()) {
+            println!("{report}");
+        }
     }
     if let Some(root) = root {
         println!("DEBUG ONLY: modeled dependencies for event {root}");
-        for event in inspect(h.events(), root)? { println!("{event:?}"); }
+        for event in inspect(h.events(), root)? {
+            println!("{event:?}");
+        }
     }
     Ok(())
 }

@@ -13,3 +13,5 @@ nix develop --command cargo run --locked -p ordina-cli -- news-scenario shock 24
 Tests: visibility allowlist, time cutoff, distinct outlets, normal vs shock, actual arrivals vs future schedule, backward refs, deterministic restore, version rejection. Initial CI pending; C06 consolidates review.
 
 Initial CI 49017174275 failed a single privacy assertion on the ordinary word receipt in a delivery announcement. Public wording changed to arrival; no private data fields or checks relaxed. Corrected runtime and CLI verification pending.
+
+Corrected [CI 49017425779](https://github.com/sguzman/ordina/actions/runs/49017425779) passed both toolchains, all 23 unit tests and public news CLI checks after candidate formatting. Strict formatting follow-up pending.

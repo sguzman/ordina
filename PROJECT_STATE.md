@@ -76,3 +76,6 @@ Added explicit public shelf notice on genesis and changed availability after hou
 
 ## C05 initial CI correction
 CI 49017174275: host and pinned Nix compiled and passed lint after candidate formatting; 22/23 tests passed, one privacy text test rejected ordinary phrase 'receipt of milk'. Changed public delivery announcement to 'arrival of milk' and corresponding CLI expectations, preserving strict private receipt exclusion. No economic or visibility-policy changes. Corrected CI pending, then canonical formatting and strict gate. No owner action.
+
+## C05 corrected verification passed
+CI 49017425779 passed host and pinned Nix after temporary candidate formatting, including 23 unit tests and public news CLI checks. Restored exact runner-formatted sources and removed temporary formatting from both jobs. Strict verification pending; no model semantics changed. Next verify strict CI, close C05 and execute C06 integrated review before owner stop gate.

@@ -43,7 +43,9 @@ pub enum Kind {
         delay: u64,
     },
     Quote(u64),
-    ShelfNotice { available: bool },
+    ShelfNotice {
+        available: bool,
+    },
     Order {
         quantity: u64,
         due: u64,
