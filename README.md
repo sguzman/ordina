@@ -17,6 +17,6 @@ The playable geography is deliberately small; regional and national systems may 
 - [Current project state](PROJECT_STATE.md)
 - [Contributor/agent instructions](AGENTS.md)
 
-Status: C01 verified; C02 next; no playable game or economic simulation yet. No final system roster, country, camera, release date or license selected. No external assets included.
+Status: C01 verified; C02 transaction implementation pending CI; no playable game yet. No final system roster, country, camera, release date or license selected. No external assets included.
 
 Kernel check: `nix develop --command bash scripts/check.sh`. See [C01 kernel experiment](docs/C01_KERNEL.md).

@@ -25,3 +25,18 @@ if "$bin" run 42 1 --bogus "$tmp/full"; then exit 1; fi
 cmp "$tmp/full" "$tmp/resumed"
 cat "$tmp/full.txt"
 echo 'C01 CLI save/resume and rejection checks passed'
+"$bin" economy-new 42 --save "$tmp/e0"
+"$bin" economy-buy "$tmp/e0" 1 1 5 --save "$tmp/e1"
+"$bin" economy-buy "$tmp/e1" 1 1 5 --save "$tmp/retry" | tee "$tmp/retry.txt"
+grep -q '^outcome=Replayed' "$tmp/retry.txt"
+cmp "$tmp/e1" "$tmp/retry"
+"$bin" economy-buy "$tmp/e1" 2 2 5 --save "$tmp/e2" | tee "$tmp/e2.txt"
+grep -qx 'tick=0 resident_cash=85 shop_cash=65 resident_milk=3 shop_milk=7 transactions=2' "$tmp/e2.txt"
+"$bin" economy-buy "$tmp/e0" 1 1 5 --save "$tmp/alternate"
+"$bin" economy-buy "$tmp/alternate" 2 2 5 --save "$tmp/alternate"
+cmp "$tmp/e2" "$tmp/alternate"
+for args in '1 2 5' '3 1 999' '3 99 1'; do
+  if "$bin" economy-buy "$tmp/e2" $args --save "$tmp/e2"; then exit 1; fi
+  cmp "$tmp/e2" "$tmp/alternate"
+done
+echo 'C02 CLI transaction replay and rejection checks passed'

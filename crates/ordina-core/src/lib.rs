@@ -1,4 +1,7 @@
 //! C01 deterministic kernel. Samples are technical fixtures, not world events.
+pub mod economy;
+pub mod world;
+
 use std::fmt;
 
 const MAGIC: &[u8; 8] = b"ORDINA01";

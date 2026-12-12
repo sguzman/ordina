@@ -2,7 +2,7 @@
 
 C00 and C01 complete. Strict host and pinned Nix full check suites passed CI 49008016320 on 93842f0717013c4abd1973a8ff68a9c813bc098c. Four kernel tests, CLI snapshot equivalence and rejection checks, locked build, formatting and lint passed. Initial CI 49006493438 also passed. No economy or playable world yet.
 
-Next: C02 economic transaction spine. Implement typed account, commodity and command IDs, integer minor-unit balances, finite inventory, atomic purchase/transfer and balanced journal, explicit rejection reasons, idempotent successful command replay and deterministic reconstruction from fixture plus commands. Preserve C01 regression; extend persistence to economic state before declaring C02 complete. No prices responding to markets, delivery scheduling, autonomy or renderer yet.
+Active: C02 economic transaction spine — initial implementation committed; verification pending. Implement typed account, commodity and command IDs, integer minor-unit balances, finite inventory, atomic purchase/transfer and balanced journal, explicit rejection reasons, idempotent successful command replay and deterministic reconstruction from fixture plus commands. Preserve C01 regression; extend persistence to economic state before declaring C02 complete. No prices responding to markets, delivery scheduling, autonomy or renderer yet.
 
 C03–C06 remain bounded first tranche; stop at C06 owner review. Later campaigns candidates only. Owner choices: tiny modern settlement, low-poly 3D, citizen gameplay, systems-first, media, milk premise, roster open. Setting, currency, culture, camera, license and release reserved. No owner action or scheduled tasks.
 
@@ -22,3 +22,6 @@ Added dependency-free Rust workspace, deterministic SplitMix64 sample/abstract c
 
 ## C01 first CI gate passed
 Run 49006493438 passed host check script (after candidate formatting) and locked Nix shell tests. Recovered exact runner-formatted Rust sources; removed temporary formatting step and upgraded Nix gate to full check script. Strict host and full pinned Nix verification pending. No new simulation features. Next inspect strict CI and close C01 before C02.
+
+## C02 initial implementation
+Closed fixture with two accounts, one commodity, unsigned integer minor units, paired debit/credit journal, atomic transfer/purchase, typed command IDs, committed-only idempotence and fixed-fixture replay envelope ORDW0002 preserving clock and receipts. CLI new/buy persists via C01 atomic save. Tests authored for conservation, failure atomicity, overflow, conflicts, time ordering, replay and malformed logs; strict previous checks retained after temporary candidate formatting. No market prices, delivery, opening hours or autonomy yet; user-provided unit price is a fixture input, not a trusted future gameplay price. CI pending; inspect both jobs, restore exact formatting and strict checks before closing C02. No human action.

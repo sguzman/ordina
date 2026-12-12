@@ -1,4 +1,4 @@
-use ordina_core::Kernel;
+use ordina_core::{Kernel, economy::{Action, Command, CommandId, RESIDENT, SHOP, MILK}, world::World};
 use std::error::Error;
 use std::fs::{self, OpenOptions};
 use std::io::{self, Write};
@@ -41,8 +41,11 @@ fn atomic_save(path: &Path, bytes: &[u8]) -> io::Result<()> {
 
 fn run() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().is_some_and(|s| s == "economy-new" || s == "economy-buy") {
+        return economy_run(&args);
+    }
     if args.as_slice() == ["--help"] {
-        println!("{USAGE}");
+        println!("{USAGE}\n{ECON_USAGE}");
         return Ok(());
     }
     let (mut kernel, ticks) = match args.as_slice() {
@@ -71,6 +74,27 @@ fn run() -> Result<(), Box<dyn Error>> {
         kernel.seed(),
         kernel.tick()
     );
+    Ok(())
+}
+
+const ECON_USAGE: &str = "usage: ordina economy-new SEED --save PATH | ordina economy-buy PATH ID QUANTITY UNIT_PRICE --save PATH";
+
+fn economy_run(args: &[String]) -> Result<(), Box<dyn Error>> {
+    let (world, save) = match args {
+        [cmd, seed, flag, save] if cmd == "economy-new" && flag == "--save" => (World::fixture(seed.parse()?), save),
+        [cmd, path, id, quantity, price, flag, save] if cmd == "economy-buy" && flag == "--save" => {
+            let mut world = World::restore(&fs::read(path)?)?;
+            let command = Command { id: CommandId(id.parse()?), action: Action::Purchase { buyer: RESIDENT, seller: SHOP, commodity: MILK, quantity: quantity.parse()?, unit_price: price.parse()? } };
+            let outcome = world.apply(command)?;
+            println!("outcome={outcome:?}");
+            (world, save)
+        }
+        _ => return Err(ECON_USAGE.into()),
+    };
+    atomic_save(Path::new(save), &world.snapshot())?;
+    let e = world.economy();
+    println!("tick={} resident_cash={} shop_cash={} resident_milk={} shop_milk={} transactions={}",
+        world.tick(), e.cash(RESIDENT).unwrap(), e.cash(SHOP).unwrap(), e.stock(RESIDENT, MILK).unwrap(), e.stock(SHOP, MILK).unwrap(), e.journal().len());
     Ok(())
 }
 
