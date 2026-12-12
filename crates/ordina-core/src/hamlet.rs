@@ -5,7 +5,7 @@ use crate::{
 };
 
 pub const EMPLOYER: AccountId = AccountId(4);
-const MAGIC: &[u8; 8] = b"ORDH0004";
+const MAGIC: &[u8; 8] = b"ORDH0005";
 pub const MAX_HOURS: u64 = 8760;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -38,6 +38,7 @@ pub struct Hamlet {
     config: Config,
     supply: Supply,
     consumed: u128,
+    last_available: bool,
     initial_cash: u128,
     initial_milk: u128,
     inputs: Vec<Input>,
@@ -51,7 +52,7 @@ impl Hamlet {
         for i in 0..config.households {
             extra.push((AccountId(10 + i), config.household_cash, 0));
         }
-        let supply = Supply::with_accounts(
+        let mut supply = Supply::with_accounts(
             config.seed,
             Genesis {
                 supplier_stock: config.supplier_stock,
@@ -59,12 +60,14 @@ impl Hamlet {
             },
             &extra,
         );
+        let last_available = supply.publish_availability(None);
         let initial_cash = supply.economy().total_cash();
         let initial_milk = supply.economy().total_stock(MILK);
         Ok(Self {
             config,
             supply,
             consumed: 0,
+            last_available,
             initial_cash,
             initial_milk,
             inputs: Vec::new(),
@@ -123,6 +126,7 @@ impl Hamlet {
                 self.supply.apply(SupplyInput::Order(qty))?;
             }
         }
+        self.last_available = self.supply.publish_availability(Some(self.last_available));
         debug_assert!(self.balanced());
         self.inputs.push(Input::Advance(1));
         Ok(())
@@ -145,7 +149,10 @@ impl Hamlet {
             Input::Market { wholesale, delay } => self
                 .supply
                 .apply(SupplyInput::Market { wholesale, delay })?,
-            Input::PlayerBuy(qty) => self.supply.apply(SupplyInput::Buy(qty))?,
+            Input::PlayerBuy(qty) => {
+                self.supply.apply(SupplyInput::Buy(qty))?;
+                self.last_available = self.supply.publish_availability(Some(self.last_available));
+            }
         }
         self.inputs.push(input);
         Ok(())

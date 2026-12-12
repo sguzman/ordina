@@ -263,7 +263,7 @@
     {
       "id": "C05",
       "name": "World explains itself",
-      "status": "Next",
+      "status": "Implemented; CI pending",
       "scope": "Event journal; fact vs claim; text radio/news reports; inspector; causal drilldown; no privileged data for diegetic media",
       "gate": "Every factual headline traces to event(s); no generated facts; observe national shortage reaching shop; one-command scenario report"
     },

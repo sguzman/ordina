@@ -43,6 +43,7 @@ pub enum Kind {
         delay: u64,
     },
     Quote(u64),
+    ShelfNotice { available: bool },
     Order {
         quantity: u64,
         due: u64,
@@ -230,6 +231,14 @@ impl Supply {
                 self.emit(Kind::DeliveryFailed { reason }, [Some(p.event), None]);
             }
         }
+    }
+    // Synthetic public shelf notice, not a disclosure of a customer's transaction.
+    pub(crate) fn publish_availability(&mut self, previous: Option<bool>) -> bool {
+        let available = self.economy.stock(SHOP, MILK).unwrap() > 0;
+        if previous != Some(available) {
+            self.emit(Kind::ShelfNotice { available }, [self.stock_event, None]);
+        }
+        available
     }
     pub(crate) fn household_buy(&mut self, buyer: AccountId) {
         let causes = [Some(self.quote_event), self.stock_event];

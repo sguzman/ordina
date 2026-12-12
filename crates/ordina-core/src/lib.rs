@@ -1,6 +1,7 @@
 //! C01 deterministic kernel. Samples are technical fixtures, not world events.
 pub mod economy;
 pub mod hamlet;
+pub mod media;
 pub mod supply;
 pub mod world;
 
