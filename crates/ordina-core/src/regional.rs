@@ -720,8 +720,22 @@ impl RegionalEconomy {
         // purchases up to four raw supply units from the finite regional stock.
         // Both retain ten cash units and cannot spend absent revenue.
         let orders = [
-            (LANDLORD, SERVICES, SERVICE, 6, 3, Purpose::ProviderMaintenance),
-            (UTILITY, REGION, INPUT, 4, self.input_price, Purpose::ProviderSupplies),
+            (
+                LANDLORD,
+                SERVICES,
+                SERVICE,
+                6,
+                3,
+                Purpose::ProviderMaintenance,
+            ),
+            (
+                UTILITY,
+                REGION,
+                INPUT,
+                4,
+                self.input_price,
+                Purpose::ProviderSupplies,
+            ),
         ];
         for (i, (provider, seller, commodity, requested, price, purpose)) in
             orders.into_iter().enumerate()
@@ -731,7 +745,8 @@ impl RegionalEconomy {
                 .min(self.stock(seller, commodity))
                 .min(self.cash(provider).saturating_sub(10) / price);
             let mut delivered = 0;
-            if quantity > 0 && self.purchase(purpose, provider, seller, commodity, quantity, price) {
+            if quantity > 0 && self.purchase(purpose, provider, seller, commodity, quantity, price)
+            {
                 self.economy
                     .inventory_flow(provider, &[(commodity, quantity, 0)])
                     .expect("committed provider purchase");
