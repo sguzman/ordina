@@ -55,6 +55,7 @@ pub fn audit(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<Audit, A
     let new = close.economy().journal();
     if open.config() != close.config()
         || open.recirculation_enabled() != close.recirculation_enabled()
+        || open.allocation() != close.allocation()
         || open.day() > close.day()
         || !open.balanced()
         || !close.balanced()

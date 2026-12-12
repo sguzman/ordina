@@ -1,5 +1,10 @@
 # Project state — 2026-12-12
 
+E09 candidate implemented: legacy ORDE0005/6 preserved, phased fixed ORDE0007 and rotated ORDE0008 with recirculation, two food rounds, player atomic slot, fixed bill/service ordering after food. 24 matched cases, direct scarcity test, private allocation events and audit policy identity, replay and deterministic evidence in strict CI. Candidate not verified; inspect CI, resolve issues, archive actual distributional results and exact legacy evidence before E10. E12 stop gate, no graphics.
+
+## Historical record
+# Project state — 2026-12-12
+
 E08 complete: strict CI 49034280626 at 73d653fecd9ea10f66a9898358683feb6d0f8629 passed host and pinned Nix, 50 tests, previous regressions and eight repeated exact policy cases across toolchains. Evidence docs/E08_EVIDENCE.json. Annual low reserve food548→626, jobless840→804, wages3902→4464, trades1692→2032, bill arrears2176→2065; provider spend276; households still finish at zero, region2, service cash4. Normal food2190 unchanged, regional closing9230→10250, service closing2912→2504 due to lower-price local maintenance replacing exports; utility supply zero under normal production. No universal recovery or maintenance quality claim.
 
 Active E09 design: docs/E09_ALLOCATION.md, deterministic rotating retail access and bounded player ordering, version new policy, preserve ORDE0005/6 exact, inspect phase ordering and isolate changes where practical. Direct scarce-stock test and matched distributional evidence, strict CI before E10. E10–E12 pending; no graphics or interim human QA, E12 stop gate.

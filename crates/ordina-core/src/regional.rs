@@ -19,6 +19,8 @@ pub const FIRMS: [AccountId; 2] = [PRODUCER, SERVICES];
 const WAGES: [u64; 2] = [16, 14];
 const MAGIC: &[u8; 8] = b"ORDE0005";
 const RECIRCULATION_MAGIC: &[u8; 8] = b"ORDE0006";
+const PHASED_MAGIC: &[u8; 8] = b"ORDE0007";
+const ROTATED_MAGIC: &[u8; 8] = b"ORDE0008";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Config {
@@ -119,6 +121,11 @@ pub enum Kind {
         quantity: u64,
     },
     ExpiredService(u64),
+    RetailTurn {
+        buyer: AccountId,
+        round: u8,
+        position: u8,
+    },
     ProviderOrder {
         provider: AccountId,
         commodity: CommodityId,
@@ -300,8 +307,16 @@ pub struct ProviderStats {
     pub spent: [u128; 2],
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Allocation {
+    Legacy,
+    PhasedFixed,
+    Rotated,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RegionalEconomy {
+    allocation: Allocation,
     recirculation: bool,
     providers: ProviderStats,
     config: Config,
@@ -333,6 +348,16 @@ impl RegionalEconomy {
         Self::with_recirculation(config, false)
     }
     pub fn with_recirculation(config: Config, recirculation: bool) -> Result<Self, Reject> {
+        Self::with_policy(config, recirculation, Allocation::Legacy)
+    }
+    pub fn with_allocation(config: Config, allocation: Allocation) -> Result<Self, Reject> {
+        Self::with_policy(config, true, allocation)
+    }
+    fn with_policy(
+        config: Config,
+        recirculation: bool,
+        allocation: Allocation,
+    ) -> Result<Self, Reject> {
         if config.credit_limit > MAX_LOAN {
             return Err(Reject::InvalidSnapshot);
         }
@@ -350,6 +375,7 @@ impl RegionalEconomy {
         let economy = Economy::multi_genesis(&accounts, &[MILK, BREAD, INPUT, SERVICE])?;
         let initial_cash = economy.total_cash();
         Ok(Self {
+            allocation,
             recirculation,
             providers: ProviderStats::default(),
             config,
@@ -376,6 +402,9 @@ impl RegionalEconomy {
             events: Vec::new(),
             inputs: Vec::new(),
         })
+    }
+    pub fn allocation(&self) -> Allocation {
+        self.allocation
     }
     pub fn recirculation_enabled(&self) -> bool {
         self.recirculation
@@ -766,6 +795,159 @@ impl RegionalEconomy {
             });
         }
     }
+    fn player_retail_turn(&mut self) {
+        if let Some((good, quantity)) = self.player_order.take() {
+            let paid = self.retail_food(RESIDENT, usize::from(good == BREAD), quantity);
+            self.emit(Kind::PlayerPurchase {
+                commodity: good,
+                quantity,
+                paid,
+            });
+        }
+    }
+    fn household_food_turn(&mut self, worker: usize, preferred: usize) {
+        let household = HOUSEHOLDS[worker];
+        let mut chosen = None;
+        for index in [preferred, 1 - preferred] {
+            let good = GOODS[index];
+            let price = self.prices[index];
+            if self.retail_food(household, index, 1) {
+                self.household_stats[worker].food_spending += u128::from(price);
+                let result = self.economy.inventory_flow(household, &[(good, 1, 0)]);
+                self.emit(Kind::Consumption {
+                    household,
+                    commodity: good,
+                    result,
+                });
+                result.expect("just purchased food");
+                self.stats.consumed[index] += 1;
+                self.household_stats[worker].food_servings += 1;
+                chosen = Some(index);
+                break;
+            }
+        }
+        if let Some(actual) = chosen {
+            if actual != preferred {
+                self.household_stats[worker].substitutions += 1;
+                self.emit(Kind::Substitution {
+                    household,
+                    preferred: GOODS[preferred],
+                    actual: GOODS[actual],
+                });
+            }
+        } else {
+            self.stats.unmet[preferred] += 1;
+            self.household_stats[worker].unmet_food += 1;
+        }
+    }
+    fn household_other_needs(&mut self, worker: usize) {
+        let household = HOUSEHOLDS[worker];
+        // Weekly rent/utilities accrue once; partial payments use available cash,
+        // rent first. No interest, eviction or automatic writeoff in E03.
+        for (b, &biller) in BILLERS.iter().enumerate() {
+            if self.day.is_multiple_of(7) {
+                let amount = CHARGES[worker][b];
+                self.bills[worker][b] += amount;
+                self.household_stats[worker].bills_due[b] += u128::from(amount);
+                self.emit(Kind::BillDue {
+                    household,
+                    biller,
+                    amount,
+                });
+            }
+            let amount = self.bills[worker][b].min(self.cash(household));
+            if amount > 0 {
+                let paid = self.trade(
+                    Purpose::Bill,
+                    Action::Transfer {
+                        from: household,
+                        to: biller,
+                        amount,
+                    },
+                );
+                if paid {
+                    self.bills[worker][b] -= amount;
+                    self.household_stats[worker].bills_paid[b] += u128::from(amount);
+                }
+                self.emit(Kind::BillSettlement {
+                    household,
+                    biller,
+                    amount,
+                    paid,
+                });
+            }
+        }
+        // Savings target applies to discretionary services only.
+        if self.cash(household).saturating_sub(RESERVES[worker]) >= 2
+            && self.bills[worker] == [0, 0]
+            && self.purchase(Purpose::Retail, household, SERVICES, SERVICE, 1, 2)
+        {
+            self.household_stats[worker].service_spending += 2;
+            self.stats.firm_revenue[1] += 2;
+            let result = self.economy.inventory_flow(household, &[(SERVICE, 1, 0)]);
+            self.emit(Kind::Consumption {
+                household,
+                commodity: SERVICE,
+                result,
+            });
+            result.expect("just purchased service");
+            self.stats.consumed[2] += 1;
+            self.household_stats[worker].service_units += 1;
+        } else {
+            self.stats.unmet[2] += 1;
+        }
+    }
+    fn allocate_retail(&mut self) {
+        if self.allocation == Allocation::Legacy {
+            self.player_retail_turn();
+            for worker in 0..HOUSEHOLDS.len() {
+                for preferred in FOOD_ORDER[worker] {
+                    self.household_food_turn(worker, preferred);
+                }
+                self.household_other_needs(worker);
+            }
+            return;
+        }
+        // Both experimental policies use identical food-first phases.
+        // Fixed grants player first access; rotated cycles all four slots.
+        let rotation = if self.allocation == Allocation::Rotated {
+            (self.day.saturating_sub(1) % 4) as usize
+        } else {
+            0
+        };
+        for position in 0..4 {
+            let slot = (position + rotation) % 4;
+            let buyer = if slot == 0 { RESIDENT } else { HOUSEHOLDS[slot - 1] };
+            self.emit(Kind::RetailTurn {
+                buyer,
+                round: 0,
+                position: position as u8,
+            });
+            if slot == 0 {
+                self.player_retail_turn();
+            } else {
+                self.household_food_turn(slot - 1, FOOD_ORDER[slot - 1][0]);
+            }
+        }
+        let second_rotation = if self.allocation == Allocation::Rotated {
+            (self.day.saturating_sub(1) % 3) as usize
+        } else {
+            0
+        };
+        for position in 0..3 {
+            let worker = (position + second_rotation) % 3;
+            self.emit(Kind::RetailTurn {
+                buyer: HOUSEHOLDS[worker],
+                round: 1,
+                position: position as u8,
+            });
+            self.household_food_turn(worker, FOOD_ORDER[worker][1]);
+        }
+        // Fixed secondary service order isolates essential retail access.
+        for worker in 0..HOUSEHOLDS.len() {
+            self.household_other_needs(worker);
+        }
+    }
     fn step(&mut self) {
         self.day += 1;
         let previous = self.stats;
@@ -959,106 +1141,7 @@ impl RegionalEconomy {
                 }
             }
         }
-        // Player request is attempted once before autonomous shoppers, at the same posted prices.
-        if let Some((good, quantity)) = self.player_order.take() {
-            let paid = self.retail_food(RESIDENT, usize::from(good == BREAD), quantity);
-            self.emit(Kind::PlayerPurchase {
-                commodity: good,
-                quantity,
-                paid,
-            });
-        }
-        for (worker, &household) in HOUSEHOLDS.iter().enumerate() {
-            // Food is prioritized, with a same-food-basket fallback for each desired serving.
-            for preferred in FOOD_ORDER[worker] {
-                let mut chosen = None;
-                for index in [preferred, 1 - preferred] {
-                    let good = GOODS[index];
-                    let price = self.prices[index];
-                    if self.retail_food(household, index, 1) {
-                        self.household_stats[worker].food_spending += u128::from(price);
-                        let result = self.economy.inventory_flow(household, &[(good, 1, 0)]);
-                        self.emit(Kind::Consumption {
-                            household,
-                            commodity: good,
-                            result,
-                        });
-                        result.expect("just purchased food");
-                        self.stats.consumed[index] += 1;
-                        self.household_stats[worker].food_servings += 1;
-                        chosen = Some(index);
-                        break;
-                    }
-                }
-                if let Some(actual) = chosen {
-                    if actual != preferred {
-                        self.household_stats[worker].substitutions += 1;
-                        self.emit(Kind::Substitution {
-                            household,
-                            preferred: GOODS[preferred],
-                            actual: GOODS[actual],
-                        });
-                    }
-                } else {
-                    self.stats.unmet[preferred] += 1;
-                    self.household_stats[worker].unmet_food += 1;
-                }
-            }
-            // Weekly rent/utilities accrue once; partial payments use available cash,
-            // rent first. No interest, eviction or automatic writeoff in E03.
-            for (b, &biller) in BILLERS.iter().enumerate() {
-                if self.day.is_multiple_of(7) {
-                    let amount = CHARGES[worker][b];
-                    self.bills[worker][b] += amount;
-                    self.household_stats[worker].bills_due[b] += u128::from(amount);
-                    self.emit(Kind::BillDue {
-                        household,
-                        biller,
-                        amount,
-                    });
-                }
-                let amount = self.bills[worker][b].min(self.cash(household));
-                if amount > 0 {
-                    let paid = self.trade(
-                        Purpose::Bill,
-                        Action::Transfer {
-                            from: household,
-                            to: biller,
-                            amount,
-                        },
-                    );
-                    if paid {
-                        self.bills[worker][b] -= amount;
-                        self.household_stats[worker].bills_paid[b] += u128::from(amount);
-                    }
-                    self.emit(Kind::BillSettlement {
-                        household,
-                        biller,
-                        amount,
-                        paid,
-                    });
-                }
-            }
-            // Savings target applies to discretionary services only.
-            if self.cash(household).saturating_sub(RESERVES[worker]) >= 2
-                && self.bills[worker] == [0, 0]
-                && self.purchase(Purpose::Retail, household, SERVICES, SERVICE, 1, 2)
-            {
-                self.household_stats[worker].service_spending += 2;
-                self.stats.firm_revenue[1] += 2;
-                let result = self.economy.inventory_flow(household, &[(SERVICE, 1, 0)]);
-                self.emit(Kind::Consumption {
-                    household,
-                    commodity: SERVICE,
-                    result,
-                });
-                result.expect("just purchased service");
-                self.stats.consumed[2] += 1;
-                self.household_stats[worker].service_units += 1;
-            } else {
-                self.stats.unmet[2] += 1;
-            }
-        }
+        self.allocate_retail();
         self.procure_provider_needs();
         self.export(1, SERVICE, 2, self.export_demand[1], 5);
         let expired = self.stock(SERVICES, SERVICE);
@@ -1142,10 +1225,11 @@ impl RegionalEconomy {
         Ok(())
     }
     pub fn snapshot(&self) -> Vec<u8> {
-        let mut bytes = if self.recirculation {
-            RECIRCULATION_MAGIC
-        } else {
-            MAGIC
+        let mut bytes = match self.allocation {
+            Allocation::PhasedFixed => PHASED_MAGIC,
+            Allocation::Rotated => ROTATED_MAGIC,
+            Allocation::Legacy if self.recirculation => RECIRCULATION_MAGIC,
+            Allocation::Legacy => MAGIC,
         }
         .to_vec();
         for v in [
@@ -1181,9 +1265,16 @@ impl RegionalEconomy {
         bytes
     }
     pub fn restore(bytes: &[u8]) -> Result<Self, Reject> {
-        if bytes.len() < 88 || (&bytes[..8] != MAGIC && &bytes[..8] != RECIRCULATION_MAGIC) {
+        if bytes.len() < 88 {
             return Err(Reject::InvalidSnapshot);
         }
+        let (recirculation, allocation) = match &bytes[..8] {
+            magic if magic == MAGIC => (false, Allocation::Legacy),
+            magic if magic == RECIRCULATION_MAGIC => (true, Allocation::Legacy),
+            magic if magic == PHASED_MAGIC => (true, Allocation::PhasedFixed),
+            magic if magic == ROTATED_MAGIC => (true, Allocation::Rotated),
+            _ => return Err(Reject::InvalidSnapshot),
+        };
         let mut header = [0u64; 10];
         for (dst, src) in header.iter_mut().zip(bytes[8..88].as_chunks::<8>().0) {
             *dst = u64::from_le_bytes(*src);
@@ -1194,7 +1285,7 @@ impl RegionalEconomy {
         if !rest.is_empty() || records.len() as u64 != count {
             return Err(Reject::InvalidSnapshot);
         }
-        let mut w = Self::with_recirculation(
+        let mut w = Self::with_policy(
             Config {
                 regional_cash,
                 producer_cash,
@@ -1204,7 +1295,8 @@ impl RegionalEconomy {
                 lender_cash,
                 credit_limit,
             },
-            &bytes[..8] == RECIRCULATION_MAGIC,
+            recirculation,
+            allocation,
         )?;
         for record in records {
             let [tag, value, extra] = record.as_chunks::<8>().0 else {
@@ -1458,5 +1550,94 @@ mod recirculation_tests {
         assert_eq!(world.provider_stats().delivered, [0, 0]);
         assert_eq!(world.provider_stats().spent, [0, 0]);
         assert!(world.balanced());
+    }
+}
+
+#[cfg(test)]
+mod allocation_tests {
+    use super::*;
+    use crate::diagnostics::audit;
+
+    #[test]
+    fn scarce_stock_rotates_first_household() {
+        for (day, expected) in [(1, 0), (3, 1), (4, 2)] {
+            let mut world = RegionalEconomy::with_allocation(
+                Config {
+                    household_cash: [100; 3],
+                    ..Config::default()
+                },
+                Allocation::Rotated,
+            )
+            .unwrap();
+            world.day = day;
+            world.economy.inventory_flow(SHOP, &[(MILK, 0, 1)]).unwrap();
+            world.allocate_retail();
+            let food = world.household_stats().map(|h| h.food_servings);
+            assert_eq!(food.iter().sum::<u64>(), 1);
+            assert_eq!(food[expected], 1);
+            assert_eq!(world.economy.total_stock(MILK), 0);
+        }
+    }
+
+    #[test]
+    fn matched_allocation_evidence() {
+        for days in [90, 365] {
+            for constrained in [false, true] {
+                for player in [false, true] {
+                    for allocation in [Allocation::Legacy, Allocation::PhasedFixed, Allocation::Rotated] {
+                        let opening = RegionalEconomy::with_allocation(
+                            Config {
+                                household_cash: [49, 49, 50],
+                                ..Config::default()
+                            },
+                            allocation,
+                        )
+                        .unwrap();
+                        let mut world = opening.clone();
+                        for day in 1..=days {
+                            if constrained && day == 31 {
+                                world.apply(Input::SupplyCapacity(3)).unwrap();
+                            }
+                            if constrained && day == 61 {
+                                world.apply(Input::SupplyCapacity(12)).unwrap();
+                            }
+                            if player && day % 7 == 1 {
+                                let commodity = if day % 2 == 1 { MILK } else { BREAD };
+                                world.apply(Input::PlayerOrder { commodity, quantity: 3 }).unwrap();
+                            }
+                            world.apply(Input::Advance(1)).unwrap();
+                            if day == days / 2 {
+                                let restored = RegionalEconomy::restore(&world.snapshot()).unwrap();
+                                assert_eq!(world, restored);
+                                world = restored;
+                            }
+                        }
+                        assert!(world.balanced());
+                        assert_eq!(RegionalEconomy::restore(&world.snapshot()).unwrap(), world);
+                        let report = audit(&opening, &world).unwrap();
+                        assert_eq!(report.food_servings + report.unmet_food, days * 6);
+                        let households = world.household_stats();
+                        let mut player_success = 0;
+                        let mut player_failure = 0;
+                        let mut turns = 0;
+                        for event in world.events() {
+                            match event.kind {
+                                Kind::PlayerPurchase { paid: true, .. } => player_success += 1,
+                                Kind::PlayerPurchase { paid: false, .. } => player_failure += 1,
+                                Kind::RetailTurn { .. } => turns += 1,
+                                _ => {}
+                            }
+                        }
+                        assert_eq!(player_success + player_failure, if player { (days + 6) / 7 } else { 0 });
+                        assert_eq!(turns, if allocation == Allocation::Legacy { 0 } else { days * 7 });
+                        println!(
+                            "E09_ROW days={days} constrained={constrained} player={player} allocation={allocation:?} player_success={player_success} player_failure={player_failure} prices={:?} bills={:?} households={households:?} audit={report:?}",
+                            world.prices(),
+                            world.bills()
+                        );
+                    }
+                }
+            }
+        }
     }
 }

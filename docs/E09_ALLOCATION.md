@@ -15,3 +15,7 @@ Introduce opt-in deterministic daily rotation of retail access among households 
 - Strict host and pinned Nix, deterministic evidence, full replay/checkpoint, and exact legacy regressions before E10. No empirical fairness claim or graphics. E12 is the owner review gate.
 
 Status: active design, implementation pending.
+
+## Candidate implementation
+
+ORDE0007 phased fixed and ORDE0008 rotated both enable E08 recirculation. Legacy ORDE0005/6 retain exact player-first and per-household food/bill/service ordering through extracted helpers. New policies first execute one atomic player order and one serving opportunity per household in four slots; then one serving per household in three slots; then settle other household needs in fixed identity order. Rotated offsets are (day-1)%4 and (day-1)%3 respectively; fixed offsets zero. Inactive player slot is a no-op. RetailTurn events record positions even for an inactive player. Same price, stock, transaction and substitution rules; no employment or credit changes. Three-way comparison isolates phase ordering from rotation. 24 cases: 90/365 days × normal or supply capacity3 during days31–60 × idle or player order3 alternating milk/bread every seven days × three policies with equal-total near-equal opening household budgets [49,49,50]. Direct stock test places one milk unit with equal household cash and no player order; verifies three different recipients and no inventory creation. Strict CI pending.

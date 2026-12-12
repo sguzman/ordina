@@ -441,7 +441,7 @@
         "name": "Market allocation and competition",
         "scope": "Bounded deterministic household allocation alternatives, competing demand, shared player quotes, inventory and purchasing access.",
         "gate": "Matched scarcity runs distinguish aggregate and distributional effects, avoid fixed-ID privilege, preserve physical and cash accounting.",
-        "status": "Active — design, implementation pending"
+        "status": "Candidate implementation — strict CI pending"
       },
       {
         "id": "E10",

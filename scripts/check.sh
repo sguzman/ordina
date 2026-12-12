@@ -162,3 +162,13 @@ done
 cmp "$tmp/e08-1" "$tmp/e08-2"
 cat "$tmp/e08-1"
 echo 'E08 matched recirculation evidence passed'
+
+# E09: isolate phase ordering from rotation, compare deterministic evidence.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core allocation_tests::matched_allocation_evidence -- --nocapture > "$tmp/e09-raw-$attempt"
+  grep '^E09_ROW ' "$tmp/e09-raw-$attempt" > "$tmp/e09-$attempt"
+  test "$(wc -l < "$tmp/e09-$attempt")" -eq 24
+done
+cmp "$tmp/e09-1" "$tmp/e09-2"
+cat "$tmp/e09-1"
+echo 'E09 matched market allocation evidence passed'
