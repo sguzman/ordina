@@ -917,7 +917,11 @@ impl RegionalEconomy {
         };
         for position in 0..4 {
             let slot = (position + rotation) % 4;
-            let buyer = if slot == 0 { RESIDENT } else { HOUSEHOLDS[slot - 1] };
+            let buyer = if slot == 0 {
+                RESIDENT
+            } else {
+                HOUSEHOLDS[slot - 1]
+            };
             self.emit(Kind::RetailTurn {
                 buyer,
                 round: 0,
@@ -1584,7 +1588,11 @@ mod allocation_tests {
         for days in [90, 365] {
             for constrained in [false, true] {
                 for player in [false, true] {
-                    for allocation in [Allocation::Legacy, Allocation::PhasedFixed, Allocation::Rotated] {
+                    for allocation in [
+                        Allocation::Legacy,
+                        Allocation::PhasedFixed,
+                        Allocation::Rotated,
+                    ] {
                         let opening = RegionalEconomy::with_allocation(
                             Config {
                                 household_cash: [49, 49, 50],
@@ -1603,7 +1611,12 @@ mod allocation_tests {
                             }
                             if player && day % 7 == 1 {
                                 let commodity = if day % 2 == 1 { MILK } else { BREAD };
-                                world.apply(Input::PlayerOrder { commodity, quantity: 3 }).unwrap();
+                                world
+                                    .apply(Input::PlayerOrder {
+                                        commodity,
+                                        quantity: 3,
+                                    })
+                                    .unwrap();
                             }
                             world.apply(Input::Advance(1)).unwrap();
                             if day == days / 2 {
@@ -1628,8 +1641,18 @@ mod allocation_tests {
                                 _ => {}
                             }
                         }
-                        assert_eq!(player_success + player_failure, if player { (days + 6) / 7 } else { 0 });
-                        assert_eq!(turns, if allocation == Allocation::Legacy { 0 } else { days * 7 });
+                        assert_eq!(
+                            player_success + player_failure,
+                            if player { (days + 6) / 7 } else { 0 }
+                        );
+                        assert_eq!(
+                            turns,
+                            if allocation == Allocation::Legacy {
+                                0
+                            } else {
+                                days * 7
+                            }
+                        );
                         println!(
                             "E09_ROW days={days} constrained={constrained} player={player} allocation={allocation:?} player_success={player_success} player_failure={player_failure} prices={:?} bills={:?} households={households:?} audit={report:?}",
                             world.prices(),
