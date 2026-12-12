@@ -4,7 +4,7 @@ use ordina_core::{
     },
     economy::{Action, Command, CommandId, Reject, MILK, RESIDENT, SHOP},
     hamlet::{Config as HamletConfig, Hamlet, Input as HamletInput},
-    labor::{Labor, Config as LaborConfig, Input as LaborInput, SERVICES},
+    labor::{Config as LaborConfig, Input as LaborInput, Labor, SERVICES},
     media::{inspect, observations, reports, Outlet},
     supply::{Failure, Genesis, Input, Kind, Supply},
     world::World,
@@ -460,23 +460,31 @@ fn circulation_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
-fn labor_scenario(args:&[String])->Result<(),Box<dyn Error>>{
-    let [_,mode,days]=args else{return Err("expected labor-scenario normal|shock DAYS".into());};
-    let days=days.parse::<u64>()?;
-    if !(1..=365).contains(&days)||!matches!(mode.as_str(),"normal"|"shock"){return Err("expected normal|shock and 1..365 days".into());}
-    let mut w=Labor::new(LaborConfig::default())?;
-    let mut prev=w.stats();
+fn labor_scenario(args: &[String]) -> Result<(), Box<dyn Error>> {
+    let [_, mode, days] = args else {
+        return Err("expected labor-scenario normal|shock DAYS".into());
+    };
+    let days = days.parse::<u64>()?;
+    if !(1..=365).contains(&days) || !matches!(mode.as_str(), "normal" | "shock") {
+        return Err("expected normal|shock and 1..365 days".into());
+    }
+    let mut w = Labor::new(LaborConfig::default())?;
+    let mut prev = w.stats();
     for day in 1..=days {
-        if mode=="shock"&&day==31{w.apply(LaborInput::InputPrice(8))?;}
-        if mode=="shock"&&day==61{w.apply(LaborInput::InputPrice(1))?;}
+        if mode == "shock" && day == 31 {
+            w.apply(LaborInput::InputPrice(8))?;
+        }
+        if mode == "shock" && day == 61 {
+            w.apply(LaborInput::InputPrice(1))?;
+        }
         w.apply(LaborInput::Advance(1))?;
-        if day%30==0||day==days{
-            let s=w.stats();
+        if day % 30 == 0 || day == days {
+            let s = w.stats();
             println!("day={day} producer_shifts={} service_shifts={} jobless={} hires={} layoffs={} switches={} vacancies={} milk={} bread={} services={} unmet_milk={} unmet_bread={} unmet_services={} producer_cash={} service_cash={} wage_due={} wage_paid={} outstanding={} balanced={}",s.shifts[0]-prev.shifts[0],s.shifts[1]-prev.shifts[1],s.jobless_days-prev.jobless_days,s.hires-prev.hires,s.layoffs-prev.layoffs,s.switches-prev.switches,s.vacancies-prev.vacancies,s.consumed[0]-prev.consumed[0],s.consumed[1]-prev.consumed[1],s.consumed[2]-prev.consumed[2],s.unmet[0]-prev.unmet[0],s.unmet[1]-prev.unmet[1],s.unmet[2]-prev.unmet[2],w.economy().cash(PRODUCER).unwrap(),w.economy().cash(SERVICES).unwrap(),s.wage_due-prev.wage_due,s.wage_paid-prev.wage_paid,w.outstanding_wages(),w.balanced());
-            prev=s;
+            prev = s;
         }
     }
-    assert_eq!(Labor::restore(&w.snapshot())?,w);
+    assert_eq!(Labor::restore(&w.snapshot())?, w);
     println!("final days={} stats={:?} jobs={:?} events={} transactions={} cash_total={} replay_equal=true",w.day(),w.stats(),w.jobs(),w.events().len(),w.economy().journal().len(),w.economy().total_cash());
     Ok(())
 }

@@ -15,3 +15,23 @@ nix develop --command bash scripts/check.sh
 ```
 
 Initial CI 49024813826 failed the extreme overflow test's assumption of guaranteed repayment by day three (actual outstanding 30). Corrected test separates persistent arrears from a nearby initial-balance scenario with successful prior-wage settlement. No payroll policy changed; corrected CI pending.
+
+## Measured evidence
+Corrected [CI 49025020538](https://github.com/sguzman/ordina/actions/runs/49025020538) passed both toolchains after candidate formatting. Host output:
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+day=30 producer_shifts=60 service_shifts=30 jobless=0 hires=3 layoffs=0 switches=0 vacancies=30 milk=90 bread=90 services=90 unmet_milk=0 unmet_bread=0 unmet_services=0 producer_cash=400 service_cash=250 wage_due=1380 wage_paid=1380 outstanding=0 balanced=true
+day=60 producer_shifts=60 service_shifts=30 jobless=0 hires=0 layoffs=0 switches=0 vacancies=30 milk=90 bread=90 services=90 unmet_milk=0 unmet_bread=0 unmet_services=0 producer_cash=700 service_cash=400 wage_due=1380 wage_paid=1380 outstanding=0 balanced=true
+day=90 producer_shifts=60 service_shifts=30 jobless=0 hires=0 layoffs=0 switches=0 vacancies=30 milk=90 bread=90 services=90 unmet_milk=0 unmet_bread=0 unmet_services=0 producer_cash=1000 service_cash=550 wage_due=1380 wage_paid=1380 outstanding=0 balanced=true
+final days=90 stats=Stats { imported: 1080, input_used: 1080, produced: [540, 540, 540], consumed: [270, 270, 270], unmet: [0, 0, 0], exported: [270, 270, 270], expired: 0, shifts: [180, 90], jobless_days: 0, hires: 3, layoffs: 0, switches: 0, vacancies: 90, wage_due: 4140, wage_paid: 4140, missed_payments: 0, firm_revenue: [4860, 1890], operating_cost: [1080, 180] } jobs=[Some(AccountId(3)), Some(AccountId(3)), Some(AccountId(5))] events=3963 transactions=1710 cash_total=20436 replay_equal=true
+day=30 producer_shifts=60 service_shifts=30 jobless=0 hires=3 layoffs=0 switches=0 vacancies=30 milk=90 bread=90 services=90 unmet_milk=0 unmet_bread=0 unmet_services=0 producer_cash=400 service_cash=250 wage_due=1380 wage_paid=1380 outstanding=0 balanced=true
+day=60 producer_shifts=10 service_shifts=56 jobless=24 hires=0 layoffs=1 switches=1 vacancies=4 milk=18 bread=18 services=90 unmet_milk=72 unmet_bread=72 unmet_services=0 producer_cash=36 service_cash=374 wage_due=944 wage_paid=944 outstanding=0 balanced=true
+day=90 producer_shifts=59 service_shifts=31 jobless=0 hires=1 layoffs=0 switches=1 vacancies=29 milk=90 bread=90 services=90 unmet_milk=0 unmet_bread=0 unmet_services=0 producer_cash=334 service_cash=523 wage_due=1378 wage_paid=1378 outstanding=0 balanced=true
+final days=90 stats=Stats { imported: 774, input_used: 774, produced: [387, 387, 702], consumed: [198, 198, 270], unmet: [72, 72, 0], exported: [189, 189, 351], expired: 81, shifts: [129, 117], jobless_days: 24, hires: 4, layoffs: 1, switches: 2, vacancies: 63, wage_due: 3702, wage_paid: 3702, missed_payments: 0, firm_revenue: [3492, 2295], operating_cost: [1194, 234] } jobs=[Some(AccountId(3)), Some(AccountId(3)), Some(AccountId(5))] events=3696 transactions=1416 cash_total=20436 replay_equal=true
+E02 competing employment and cost shock checks passed
+```
+
+Strict follow-up pending. Results describe the synthetic fixture, not empirical labor market estimates. No guarantee of recovery or indefinite sustainability.

@@ -133,3 +133,6 @@ Separate ORDE0002 Labor successor uses same Economy authority and E01 IDs/commod
 
 ## E02 initial CI correction
 CI 49024813826: both host and pinned Nix compiled/linted, 30/31 tests passed. Extreme destination-overflow wage test incorrectly required arrears to clear by day three; actual retained obligations 30 (producer 16 and service 14). No model change: assert persistent arrears and repeated failures; add separate MAX-8 opening balance case verifying one successful day-two settlement of original wage after household spending opens headroom, plus reconciliation/replay. Corrected CI and CLI measurements pending. No owner action.
+
+## E02 corrected verification passed
+CI 49025020538 passed both host and pinned Nix with 31 unit tests and all C01–C06/E01/E02 CLI checks after temporary candidate formatting. Measured labor scenarios archived in docs/E02_LABOR.md. Exact runner-formatted sources restored; temporary format steps removed. Strict verification pending. Next check strict CI and close E02 before E03. No owner action.
