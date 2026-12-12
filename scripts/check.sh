@@ -142,3 +142,13 @@ cmp "$tmp/economic-review" "$tmp/economic-repeat"
 test "$(grep -c '^E06_ROW ' "$tmp/economic-review")" -eq 132
 grep -q '^E06_COMPLETE cases=132 balanced=true replay_equal=true public_audit=true$' "$tmp/economic-review"
 echo 'E06 ensemble accounting, public evidence and deterministic stdout checks passed'
+
+# E07: deterministic private diagnostic evidence (not public media).
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core diagnostics::tests::annual_reserve_comparison_and_reconciliation -- --nocapture > "$tmp/e07-raw-$attempt"
+  grep '^E07_RESERVE=' "$tmp/e07-raw-$attempt" > "$tmp/e07-$attempt"
+  test "$(wc -l < "$tmp/e07-$attempt")" -eq 2
+done
+cmp "$tmp/e07-1" "$tmp/e07-2"
+cat "$tmp/e07-1"
+echo 'E07 cash-flow diagnostics deterministic evidence passed'
