@@ -263,14 +263,14 @@
     {
       "id": "C05",
       "name": "World explains itself",
-      "status": "Implemented; CI pending",
+      "status": "Complete — strict CI 49017837442",
       "scope": "Event journal; fact vs claim; text radio/news reports; inspector; causal drilldown; no privileged data for diegetic media",
       "gate": "Every factual headline traces to event(s); no generated facts; observe national shortage reaching shop; one-command scenario report"
     },
     {
       "id": "C06",
       "name": "First integrated headless review",
-      "status": "Gate",
+      "status": "Next",
       "scope": "Run baselines/shocks, multiple seeds, replay/save, performance, model limitation audit; compact owner review",
       "gate": "Milk outcomes causally distinct, evidence archived; stop for owner choice on next phase"
     },

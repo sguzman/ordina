@@ -15,3 +15,5 @@ Tests: visibility allowlist, time cutoff, distinct outlets, normal vs shock, act
 Initial CI 49017174275 failed a single privacy assertion on the ordinary word receipt in a delivery announcement. Public wording changed to arrival; no private data fields or checks relaxed. Corrected runtime and CLI verification pending.
 
 Corrected [CI 49017425779](https://github.com/sguzman/ordina/actions/runs/49017425779) passed both toolchains, all 23 unit tests and public news CLI checks after candidate formatting. Strict formatting follow-up pending.
+
+Final strict CI [49017837442](https://github.com/sguzman/ordina/actions/runs/49017837442) passed both toolchains without candidate formatting. C05 complete, 23 unit tests and all CLI regressions passed. No audio, editorial psychology or independent fact checking claimed.
