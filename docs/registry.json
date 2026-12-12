@@ -405,7 +405,7 @@
         "name": "Integrated economic review",
         "scope": "90-day and 365-day ensembles, idle and meddling player, sensitivity, reproducibility, performance, accounting, distributional metrics and model audit.",
         "gate": "Archive baseline/stress outcomes, falsify brittle assumptions, verify strict host/Nix checks; stop for owner decision before graphics or further scope.",
-        "status": "Next"
+        "status": "Implemented; CI pending"
       }
     ]
   }

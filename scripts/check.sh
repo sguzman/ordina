@@ -133,3 +133,12 @@ grep -q '^regional day=60 .*requested=\[90, 90, 180\] ' "$tmp/regional-demand"
 grep -q '^regional day=60 .*credit=240 ' "$tmp/regional-credit-open"
 grep -q '^regional day=60 .*credit=0 ' "$tmp/regional-credit-closed"
 echo 'E05 regional boundaries and public evidence checks passed'
+echo 'E06 full engineering ensemble timing (debug executable, includes checkpoint and full replay):'
+TIMEFORMAT='E06_TIMING real=%R user=%U sys=%S'
+time "$bin" economic-review > "$tmp/economic-review"
+cat "$tmp/economic-review"
+"$bin" economic-review > "$tmp/economic-repeat"
+cmp "$tmp/economic-review" "$tmp/economic-repeat"
+test "$(grep -c '^E06_ROW ' "$tmp/economic-review")" -eq 132
+grep -q '^E06_COMPLETE cases=132 balanced=true replay_equal=true public_audit=true$' "$tmp/economic-review"
+echo 'E06 ensemble accounting, public evidence and deterministic stdout checks passed'

@@ -1,3 +1,4 @@
+mod review;
 use ordina_core::{
     circulation::{
         Circulation, Config as CirculationConfig, Input as CirculationInput, PRODUCER, REGION,
@@ -88,8 +89,11 @@ fn run() -> Result<(), Box<dyn Error>> {
     if args.first().is_some_and(|s| s == "regional-scenario") {
         return regional_scenario(&args);
     }
+    if args.first().is_some_and(|s| s == "economic-review") {
+        return review::run(&args);
+    }
     if args.as_slice() == ["--help"] {
-        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock\nusage: ordina hamlet-scenario normal|shock DAYS\nusage: ordina news-scenario normal|shock HOURS [--inspect EVENT_ID]\nusage: ordina integrated-review SEED normal|shock [--save-checkpoint PATH]\nusage: ordina circulation-scenario normal|shock DAYS\nusage: ordina labor-scenario normal|shock DAYS\nusage: ordina household-scenario normal|shock|player DAYS\nusage: ordina credit-scenario normal|credit|constrained DAYS\nusage: ordina regional-scenario normal|supply|demand|credit-open|credit-closed DAYS");
+        println!("{USAGE}\n{ECON_USAGE}\nusage: ordina milk-scenario normal|shock\nusage: ordina hamlet-scenario normal|shock DAYS\nusage: ordina news-scenario normal|shock HOURS [--inspect EVENT_ID]\nusage: ordina integrated-review SEED normal|shock [--save-checkpoint PATH]\nusage: ordina circulation-scenario normal|shock DAYS\nusage: ordina labor-scenario normal|shock DAYS\nusage: ordina household-scenario normal|shock|player DAYS\nusage: ordina credit-scenario normal|credit|constrained DAYS\nusage: ordina regional-scenario normal|supply|demand|credit-open|credit-closed DAYS\nusage: ordina economic-review");
         return Ok(());
     }
     let (mut kernel, ticks) = match args.as_slice() {
