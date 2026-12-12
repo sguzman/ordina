@@ -384,14 +384,14 @@
         "name": "Household budgets and essential needs",
         "scope": "Heterogeneous incomes, savings, recurring housing/utilities expenses, several essentials, substitution and unmet needs; player governed by same prices.",
         "gate": "Matched income shock produces heterogeneous spending and arrears, not hard-coded poverty; no negative cash, no hidden subsidies.",
-        "status": "Implemented; CI pending"
+        "status": "Complete — strict CI 49026574112"
       },
       {
         "id": "E04",
         "name": "Credit, obligations and business adaptation",
         "scope": "Bounded bilateral credit, principal/interest, due dates, missed payments, explicit restructuring/default, retailer reorder and pricing response.",
         "gate": "Debt assets/liabilities reconcile; cash not created by loans; liquidity failure propagates through firms and households; distinguish insolvency from temporary shortage.",
-        "status": "Authorized; pending"
+        "status": "Next"
       },
       {
         "id": "E05",

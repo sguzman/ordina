@@ -65,3 +65,5 @@ E03 heterogeneous household budgets, obligations and player checks passed
 ```
 
 Strict follow-up pending. All monetary and behavioral parameters are synthetic; no empirical claim. Household outcomes reflect the explicit allocation order, prices and bill rules.
+
+Final strict [CI 49026574112](https://github.com/sguzman/ordina/actions/runs/49026574112) passed both toolchains without temporary formatting, all 35 unit tests and C01–C06/E01–E03 CLI checks. E03 complete; E04 next.
