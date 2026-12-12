@@ -1,0 +1,1037 @@
+{
+  "schema_version": 1,
+  "commit": "73d653fecd9ea10f66a9898358683feb6d0f8629",
+  "ci_run": 49034280626,
+  "host_job": 150825301700,
+  "nix_job": 150825301292,
+  "unit_tests": 50,
+  "exact_cross_toolchain": true,
+  "rows": [
+    {
+      "opening_regional_cash": 1500,
+      "days": 90,
+      "recirculation": false,
+      "providers": {
+        "requested": [
+          0,
+          0
+        ],
+        "delivered": [
+          0,
+          0
+        ],
+        "spent": [
+          0,
+          0
+        ]
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          33,
+          14
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 343,
+          "received": 2788,
+          "spent": 2545
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 885,
+          "received": 4217,
+          "spent": 3432
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 2,
+          "received": 1114,
+          "spent": 2612
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 4,
+          "received": 1328,
+          "spent": 1424
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 471,
+          "received": 471,
+          "spent": 0
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 130,
+          "received": 130,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 112,
+          "received": 1376,
+          "spent": 1272
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 1,
+          "received": 1260,
+          "spent": 1299
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1106,
+          "spent": 1206
+        }
+      ],
+      "purposes": {
+        "Input": 936,
+        "OperatingCost": 178,
+        "Wholesale": 2545,
+        "Export": 2612,
+        "Payroll": 3742,
+        "Retail": 3176,
+        "Bill": 601
+      },
+      "rejections": {
+        "InsufficientStock": 15,
+        "InsufficientFunds": 68
+      },
+      "committed": 1577,
+      "food_servings": 506,
+      "unmet_food": 34,
+      "jobless_worker_days": 25
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 90,
+      "recirculation": true,
+      "providers": {
+        "requested": [
+          72,
+          48
+        ],
+        "delivered": [
+          46,
+          4
+        ],
+        "spent": [
+          138,
+          4
+        ]
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          14
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 355,
+          "received": 2915,
+          "spent": 2660
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 926,
+          "received": 4456,
+          "spent": 3630
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 0,
+          "received": 1186,
+          "spent": 2686
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 4,
+          "received": 1440,
+          "spent": 1536
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 351,
+          "received": 489,
+          "spent": 138
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 126,
+          "received": 130,
+          "spent": 4
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 168,
+          "received": 1440,
+          "spent": 1280
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 18,
+          "received": 1354,
+          "spent": 1376
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1190,
+          "spent": 1290
+        }
+      ],
+      "purposes": {
+        "Input": 990,
+        "OperatingCost": 192,
+        "Wholesale": 2660,
+        "Export": 2686,
+        "Payroll": 3984,
+        "Retail": 3327,
+        "Bill": 619,
+        "ProviderMaintenance": 138,
+        "ProviderSupplies": 4
+      },
+      "rejections": {
+        "InsufficientStock": 10,
+        "InsufficientFunds": 20
+      },
+      "committed": 1669,
+      "food_servings": 530,
+      "unmet_food": 10,
+      "jobless_worker_days": 9
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 365,
+      "recirculation": false,
+      "providers": {
+        "requested": [
+          0,
+          0
+        ],
+        "delivered": [
+          0,
+          0
+        ],
+        "spent": [
+          0,
+          0
+        ]
+      },
+      "bill_arrears": [
+        [
+          259,
+          111
+        ],
+        [
+          559,
+          160
+        ],
+        [
+          873,
+          214
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 370,
+          "received": 3030,
+          "spent": 2760
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 940,
+          "received": 4492,
+          "spent": 3652
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 2,
+          "received": 1174,
+          "spent": 2672
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 4,
+          "received": 1328,
+          "spent": 1424
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 493,
+          "received": 493,
+          "spent": 0
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 139,
+          "received": 139,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 0,
+          "received": 1536,
+          "spent": 1544
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 1260,
+          "spent": 1300
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1106,
+          "spent": 1206
+        }
+      ],
+      "purposes": {
+        "Input": 996,
+        "OperatingCost": 178,
+        "Wholesale": 2760,
+        "Export": 2672,
+        "Payroll": 3902,
+        "Retail": 3418,
+        "Bill": 632
+      },
+      "rejections": {
+        "InsufficientStock": 36,
+        "InsufficientFunds": 3284
+      },
+      "committed": 1692,
+      "food_servings": 548,
+      "unmet_food": 1642,
+      "jobless_worker_days": 840
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 365,
+      "recirculation": true,
+      "providers": {
+        "requested": [
+          312,
+          208
+        ],
+        "delivered": [
+          46,
+          138
+        ],
+        "spent": [
+          138,
+          138
+        ]
+      },
+      "bill_arrears": [
+        [
+          181,
+          102
+        ],
+        [
+          553,
+          160
+        ],
+        [
+          855,
+          214
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 397,
+          "received": 3457,
+          "spent": 3160
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1078,
+          "received": 5268,
+          "spent": 4290
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 2,
+          "received": 1500,
+          "spent": 2998
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 4,
+          "received": 1440,
+          "spent": 1536
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 457,
+          "received": 595,
+          "spent": 138
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 10,
+          "received": 148,
+          "spent": 138
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 0,
+          "received": 1920,
+          "spent": 1928
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 1354,
+          "spent": 1394
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1190,
+          "spent": 1290
+        }
+      ],
+      "purposes": {
+        "Input": 1170,
+        "OperatingCost": 192,
+        "Wholesale": 3160,
+        "Export": 2998,
+        "Payroll": 4464,
+        "Retail": 3869,
+        "Bill": 743,
+        "ProviderMaintenance": 138,
+        "ProviderSupplies": 138
+      },
+      "rejections": {
+        "InsufficientStock": 50,
+        "InsufficientFunds": 3128
+      },
+      "committed": 2032,
+      "food_servings": 626,
+      "unmet_food": 1564,
+      "jobless_worker_days": 804
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 90,
+      "recirculation": false,
+      "providers": {
+        "requested": [
+          0,
+          0
+        ],
+        "delivered": [
+          0,
+          0
+        ],
+        "spent": [
+          0,
+          0
+        ]
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 370,
+          "received": 2970,
+          "spent": 2700
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1000,
+          "received": 4860,
+          "spent": 3960
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17480,
+          "received": 1260,
+          "spent": 3780
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 712,
+          "received": 2052,
+          "spent": 1440
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 504,
+          "received": 504,
+          "spent": 0
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 130,
+          "received": 130,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 158,
+          "received": 1440,
+          "spent": 1290
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 94,
+          "received": 1440,
+          "spent": 1386
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1260,
+          "spent": 1360
+        }
+      ],
+      "purposes": {
+        "Input": 1080,
+        "OperatingCost": 180,
+        "Wholesale": 2700,
+        "Export": 3780,
+        "Payroll": 4140,
+        "Retail": 3402,
+        "Bill": 634
+      },
+      "rejections": {},
+      "committed": 1757,
+      "food_servings": 540,
+      "unmet_food": 0,
+      "jobless_worker_days": 0
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 90,
+      "recirculation": true,
+      "providers": {
+        "requested": [
+          72,
+          48
+        ],
+        "delivered": [
+          44,
+          0
+        ],
+        "spent": [
+          132,
+          0
+        ]
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 370,
+          "received": 2970,
+          "spent": 2700
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1000,
+          "received": 4860,
+          "spent": 3960
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17700,
+          "received": 1260,
+          "spent": 3560
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 624,
+          "received": 1964,
+          "spent": 1440
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 372,
+          "received": 504,
+          "spent": 132
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 130,
+          "received": 130,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 158,
+          "received": 1440,
+          "spent": 1290
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 94,
+          "received": 1440,
+          "spent": 1386
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1260,
+          "spent": 1360
+        }
+      ],
+      "purposes": {
+        "Input": 1080,
+        "OperatingCost": 180,
+        "Wholesale": 2700,
+        "Export": 3560,
+        "Payroll": 4140,
+        "Retail": 3402,
+        "Bill": 634,
+        "ProviderMaintenance": 132
+      },
+      "rejections": {},
+      "committed": 1757,
+      "food_servings": 540,
+      "unmet_food": 0,
+      "jobless_worker_days": 0
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 365,
+      "recirculation": false,
+      "providers": {
+        "requested": [
+          0,
+          0
+        ],
+        "delivered": [
+          0,
+          0
+        ],
+        "spent": [
+          0,
+          0
+        ]
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          214
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1195,
+          "received": 12045,
+          "spent": 10950
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3750,
+          "received": 19710,
+          "spent": 16060
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 9230,
+          "received": 5110,
+          "spent": 15880
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2912,
+          "received": 8652,
+          "spent": 5840
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 2169,
+          "received": 2169,
+          "spent": 0
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 410,
+          "received": 410,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 583,
+          "received": 5840,
+          "spent": 5265
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 199,
+          "received": 5840,
+          "spent": 5681
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5210
+        }
+      ],
+      "purposes": {
+        "Input": 4380,
+        "OperatingCost": 730,
+        "Wholesale": 10950,
+        "Export": 15880,
+        "Payroll": 16790,
+        "Retail": 13577,
+        "Bill": 2579
+      },
+      "rejections": {},
+      "committed": 7142,
+      "food_servings": 2190,
+      "unmet_food": 0,
+      "jobless_worker_days": 0
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 365,
+      "recirculation": true,
+      "providers": {
+        "requested": [
+          312,
+          208
+        ],
+        "delivered": [
+          204,
+          0
+        ],
+        "spent": [
+          612,
+          0
+        ]
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          214
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1195,
+          "received": 12045,
+          "spent": 10950
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3750,
+          "received": 19710,
+          "spent": 16060
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10250,
+          "received": 5110,
+          "spent": 14860
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2504,
+          "received": 8244,
+          "spent": 5840
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1557,
+          "received": 2169,
+          "spent": 612
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 410,
+          "received": 410,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 583,
+          "received": 5840,
+          "spent": 5265
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 199,
+          "received": 5840,
+          "spent": 5681
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5210
+        }
+      ],
+      "purposes": {
+        "Input": 4380,
+        "OperatingCost": 730,
+        "Wholesale": 10950,
+        "Export": 14860,
+        "Payroll": 16790,
+        "Retail": 13577,
+        "Bill": 2579,
+        "ProviderMaintenance": 612
+      },
+      "rejections": {},
+      "committed": 7142,
+      "food_servings": 2190,
+      "unmet_food": 0,
+      "jobless_worker_days": 0
+    }
+  ]
+}

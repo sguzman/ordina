@@ -434,14 +434,14 @@
         "name": "Financial recirculation",
         "scope": "Explicit bounded provider expenditure and regional economic counterparty circulation; preserve baseline replay.",
         "gate": "No money creation or unconditional bailouts; compare retained vs circulated receipts and low-reserve conditions, record real flows and hardship.",
-        "status": "Candidate implementation — strict CI pending"
+        "status": "Complete — strict CI 49034280626"
       },
       {
         "id": "E09",
         "name": "Market allocation and competition",
         "scope": "Bounded deterministic household allocation alternatives, competing demand, shared player quotes, inventory and purchasing access.",
         "gate": "Matched scarcity runs distinguish aggregate and distributional effects, avoid fixed-ID privilege, preserve physical and cash accounting.",
-        "status": "Pending"
+        "status": "Active — design, implementation pending"
       },
       {
         "id": "E10",
