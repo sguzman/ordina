@@ -235,14 +235,14 @@
     {
       "id": "C01",
       "name": "Reproducible headless kernel",
-      "status": "Implemented; CI verification pending",
+      "status": "Complete — strict CI 49008016320",
       "scope": "Rust workspace; pinned Nix devshell; locked dependencies; deterministic clock/seed; headless CLI; CI; basic save/load schema",
       "gate": "One command runs checks; identical seeded runs; save/load continuation matches; no renderer"
     },
     {
       "id": "C02",
       "name": "Economic transaction spine",
-      "status": "Planned first slice",
+      "status": "Next",
       "scope": "Typed IDs; currency minor units; atomic transfers, inventory and ledger; player and shop; budgets",
       "gate": "Conservation, rejection atomicity, idempotence/replay, negative balances forbidden unless explicitly modeled"
     },

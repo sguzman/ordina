@@ -1,5 +1,14 @@
 # Project state — 2026-12-12
 
+C00 and C01 complete. Strict host and pinned Nix full check suites passed CI 49008016320 on 93842f0717013c4abd1973a8ff68a9c813bc098c. Four kernel tests, CLI snapshot equivalence and rejection checks, locked build, formatting and lint passed. Initial CI 49006493438 also passed. No economy or playable world yet.
+
+Next: C02 economic transaction spine. Implement typed account, commodity and command IDs, integer minor-unit balances, finite inventory, atomic purchase/transfer and balanced journal, explicit rejection reasons, idempotent successful command replay and deterministic reconstruction from fixture plus commands. Preserve C01 regression; extend persistence to economic state before declaring C02 complete. No prices responding to markets, delivery scheduling, autonomy or renderer yet.
+
+C03–C06 remain bounded first tranche; stop at C06 owner review. Later campaigns candidates only. Owner choices: tiny modern settlement, low-poly 3D, citizen gameplay, systems-first, media, milk premise, roster open. Setting, currency, culture, camera, license and release reserved. No owner action or scheduled tasks.
+
+## Historical record
+# Project state — 2026-12-12
+
 Active: Ordina, new project. Owner delegated bootstrap/campaign planning. C00 complete: bootstrap commit cda20d15 persisted on main; recursive tree and registry checked (12 expected files including original .gitignore, 18 unique domain IDs, 18 unique campaign IDs, all domain references resolve). No code, Nix pin, executable or CI yet. Existing .gitignore preserved. Public repository; no license selected or private data added.
 
 Next: C01 reproducible headless kernel. Start with a minimal Rust workspace, deterministic seeded clock/stream, versioned save/replay experiment, Nix pin and one-command checks with CI. Record actual toolchain and tests; no renderer or broad domain implementation. Then C02 atomic economy, C03 milk supply, C04 autonomous household fixture, C05 observation, C06 review gate. Later campaigns are candidates and require owner authorization.
