@@ -4,7 +4,8 @@ use std::fs::{self, OpenOptions};
 use std::io::{self, Write};
 use std::path::Path;
 
-const USAGE: &str = "usage: ordina run SEED TICKS [--save PATH] | ordina resume PATH TICKS [--save PATH]";
+const USAGE: &str =
+    "usage: ordina run SEED TICKS [--save PATH] | ordina resume PATH TICKS [--save PATH]";
 
 fn atomic_save(path: &Path, bytes: &[u8]) -> io::Result<()> {
     let parent = path.parent().filter(|p| !p.as_os_str().is_empty());
@@ -65,7 +66,11 @@ fn run() -> Result<(), Box<dyn Error>> {
     let sample = kernel
         .last_sample()
         .map_or_else(|| "none".to_owned(), |s| format!("{:016x}", s.value));
-    println!("seed={} tick={} sample={sample}", kernel.seed(), kernel.tick());
+    println!(
+        "seed={} tick={} sample={sample}",
+        kernel.seed(),
+        kernel.tick()
+    );
     Ok(())
 }
 

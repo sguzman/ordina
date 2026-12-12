@@ -10,3 +10,6 @@ Verification: no simulation tests exist; repository bootstrap tree and registry 
 
 ## C01 initial implementation
 Added dependency-free Rust workspace, deterministic SplitMix64 sample/abstract clock, versioned snapshot validation, Linux same-directory atomic save and CLI run/resume, four unit tests, CLI equivalence/rejection checks, Nix devshell pinned using existing nix-pilot lock, and host/Nix CI. No graphics or economy. No local Rust/Nix available in assistant container; actual checks pending CI. Temporary format-normalizing host step emits exact sources for strict follow-up. Nix job currently runs locked tests; final strict Nix gate must run full check script. Next inspect CI, fix failures, archive exact formatting, then run strict gates and record results. No owner action.
+
+## C01 first CI gate passed
+Run 49006493438 passed host check script (after candidate formatting) and locked Nix shell tests. Recovered exact runner-formatted Rust sources; removed temporary formatting step and upgraded Nix gate to full check script. Strict host and full pinned Nix verification pending. No new simulation features. Next inspect strict CI and close C01 before C02.

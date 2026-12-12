@@ -14,3 +14,5 @@ nix develop --command cargo run --locked -p ordina-cli -- resume /tmp/ordina.sav
 ```
 
 Acceptance: same seed and tick produce exact state; chunked and resumed equal uninterrupted; malformed snapshot rejected; overflow atomic; CLI rejection leaves save untouched; strict formatting, Clippy, locked tests, actual Nix shell checked. Initial implementation pending CI.
+
+First CI run 49006493438 passed host checks after formatting and locked Nix unit tests. Strict host and full Nix check script pending follow-up.

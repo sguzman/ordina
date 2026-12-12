@@ -66,7 +66,10 @@ impl Kernel {
     }
 
     pub fn advance(&mut self, steps: u64) -> Result<(), KernelError> {
-        let tick = self.tick.checked_add(steps).ok_or(KernelError::TickOverflow)?;
+        let tick = self
+            .tick
+            .checked_add(steps)
+            .ok_or(KernelError::TickOverflow)?;
         // Equivalent to one stream draw per tick. No domain transitions exist yet.
         self.rng_state = self.rng_state.wrapping_add(GAMMA.wrapping_mul(steps));
         self.tick = tick;

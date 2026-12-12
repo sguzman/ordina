@@ -10,12 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Format candidate and emit exact rustfmt output
-        run: |
-          cargo fmt --all
-          for file in crates/ordina-core/src/lib.rs crates/ordina-cli/src/main.rs; do
-            base64 -w 2048 "$file" | sed "s|^|FMT:$file:|"
-          done
       - run: bash scripts/check.sh
   nix:
     runs-on: ubuntu-latest
@@ -24,5 +18,5 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - name: Verify locked development shell
         run: |
-          nix develop --no-write-lock-file --command bash -c 'rustc --version && cargo --version && cargo test --locked --workspace'
+          nix develop --no-write-lock-file --command bash scripts/check.sh
           git diff --exit-code -- flake.lock Cargo.lock
