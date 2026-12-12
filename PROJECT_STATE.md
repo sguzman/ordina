@@ -25,3 +25,6 @@ Run 49006493438 passed host check script (after candidate formatting) and locked
 
 ## C02 initial implementation
 Closed fixture with two accounts, one commodity, unsigned integer minor units, paired debit/credit journal, atomic transfer/purchase, typed command IDs, committed-only idempotence and fixed-fixture replay envelope ORDW0002 preserving clock and receipts. CLI new/buy persists via C01 atomic save. Tests authored for conservation, failure atomicity, overflow, conflicts, time ordering, replay and malformed logs; strict previous checks retained after temporary candidate formatting. No market prices, delivery, opening hours or autonomy yet; user-provided unit price is a fixture input, not a trusted future gameplay price. CI pending; inspect both jobs, restore exact formatting and strict checks before closing C02. No human action.
+
+## C02 lint correction
+Initial CI 49009070000 failed on both host and Nix before runtime tests: Clippy chunks_exact_to_as_chunks in world snapshot decoder. Replaced both fixed-width iterators with typed as_chunks arrays and retained remainder validation. No lint suppression, transaction semantics or snapshot format change. Corrected CI pending; runtime verification still outstanding. Next inspect results, archive formatting and restore strict gates.

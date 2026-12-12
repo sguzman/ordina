@@ -41,13 +41,13 @@ impl World {
             return Err(Reject::InvalidSnapshot);
         }
         let clock = Kernel::restore(&bytes[8..header]).map_err(|_| Reject::InvalidSnapshot)?;
-        let records = bytes[header..].chunks_exact(RECORD_LEN);
-        if !records.remainder().is_empty() { return Err(Reject::InvalidSnapshot); }
+        let (records, remainder) = bytes[header..].as_chunks::<RECORD_LEN>();
+        if !remainder.is_empty() { return Err(Reject::InvalidSnapshot); }
         let mut economy = Economy::fixture();
         for record in records {
             let mut v = [0u64; 8];
-            for (dst, chunk) in v.iter_mut().zip(record.chunks_exact(8)) {
-                *dst = u64::from_le_bytes(chunk.try_into().unwrap());
+            for (dst, chunk) in v.iter_mut().zip(record.as_chunks::<8>().0) {
+                *dst = u64::from_le_bytes(*chunk);
             }
             let [tick, id, tag, a, b, c, q, p] = v;
             if tick > clock.tick() { return Err(Reject::InvalidSnapshot); }
