@@ -391,7 +391,7 @@
         "name": "Credit, obligations and business adaptation",
         "scope": "Bounded bilateral credit, principal/interest, due dates, missed payments, explicit restructuring/default, retailer reorder and pricing response.",
         "gate": "Debt assets/liabilities reconcile; cash not created by loans; liquidity failure propagates through firms and households; distinguish insolvency from temporary shortage.",
-        "status": "Next"
+        "status": "Implemented; CI pending"
       },
       {
         "id": "E05",

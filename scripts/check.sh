@@ -111,3 +111,13 @@ grep -q '^day=1 jobless=.*player_cash=82 player_milk=3 balanced=true$' "$tmp/hou
 grep -q '^day=90 jobless=.*balanced=true$' "$tmp/household-normal"
 grep -q '^day=90 jobless=.*balanced=true$' "$tmp/household-shock"
 echo 'E03 heterogeneous household budgets, obligations and player checks passed'
+for mode in normal credit constrained; do
+  "$bin" credit-scenario "$mode" 90 | tee "$tmp/credit-$mode"
+  grep -q '^day=90 .*balanced=true$' "$tmp/credit-$mode"
+  grep -q '^credit_final days=90 .*replay_equal=true$' "$tmp/credit-$mode"
+done
+"$bin" credit-scenario credit 90 > "$tmp/credit-repeat"
+cmp "$tmp/credit-credit" "$tmp/credit-repeat"
+grep -q '^day=60 .*originated=240 ' "$tmp/credit-credit"
+grep -q '^day=60 .*originated=0 ' "$tmp/credit-constrained"
+echo 'E04 bounded credit, adaptive retail and replay checks passed'
