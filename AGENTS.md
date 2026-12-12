@@ -1,0 +1,5 @@
+# Ordina contributor handoff
+
+Read PROJECT_STATE.md, docs/DESIGN.md, docs/ROADMAP.md, docs/DECISIONS.md and the active campaign before work. GitHub is the source of truth, not chat history. Continue means execute the next bounded unfinished portion, not invent campaigns. C06 is a stop gate; later phases need owner authorization. Preserve user changes and verify current head before writing; no force pushes. Use small commits and recorded tests.
+
+Prioritize model integrity and observable consequences over visual polish. Do not silently commit to final roster, geography, politics, culture, camera, story or licensing. No paid assets/services or release steps without permission. Prefer reproducible Nix development with locked Rust dependencies. Keep local commands in repo; avoid forcing manual QA before consolidated gate. Never claim tests or screenshots that did not run. Record blockers, pending/unverified items and next step in PROJECT_STATE.md; keep registry and roadmap consistent. If stopped/parked, do not restart without explicit direction.

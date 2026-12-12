@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "principle": "Candidates are not feature promises; statuses describe roadmap scope, not implementation.",
+  "domains": [
+    {
+      "id": "S01",
+      "name": "Economy and retail",
+      "scope": "Household purchases, stocks, prices, expenses, supply and demand",
+      "candidate_interfaces": [
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "acceptance_hypothesis": "Stock, cash and delivery conservation; shortages without scripts",
+      "status": "first-slice"
+    },
+    {
+      "id": "S02",
+      "name": "Finance and accounting",
+      "scope": "Cash, transfers, double-entry journal, debt, interest, credit, insurance",
+      "candidate_interfaces": [
+        "S01",
+        "S03"
+      ],
+      "acceptance_hypothesis": "Balanced transfers; no accidental money creation; defaults explicit",
+      "status": "first-slice (cash only)"
+    },
+    {
+      "id": "S03",
+      "name": "Households and employment",
+      "scope": "Income, schedules, vacancies, layoffs, consumption, budgets",
+      "candidate_interfaces": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "acceptance_hypothesis": "Household budgets and labor constraints propagate into demand",
+      "status": "first-slice (budget only)"
+    },
+    {
+      "id": "S04",
+      "name": "Logistics and external economy",
+      "scope": "Regional deliveries, wholesale markets, transport costs, national shortages",
+      "candidate_interfaces": [
+        "S01",
+        "S02",
+        "S10"
+      ],
+      "acceptance_hypothesis": "A supplier disruption propagates through stock and price; explicit boundaries",
+      "status": "first-slice"
+    },
+    {
+      "id": "S05",
+      "name": "Psychology and social relations",
+      "scope": "Needs, habits, stress, trust, decisions, relationships",
+      "candidate_interfaces": [
+        "S03",
+        "S06",
+        "S07"
+      ],
+      "acceptance_hypothesis": "Agents differ without stereotypes; decisions bounded and explainable",
+      "status": "candidate"
+    },
+    {
+      "id": "S06",
+      "name": "Politics and governance",
+      "scope": "Council, elections, budgets, public decisions, policy, competing interests",
+      "candidate_interfaces": [
+        "S02",
+        "S07",
+        "S08",
+        "S09"
+      ],
+      "acceptance_hypothesis": "Public choices have budget costs and distributional effects",
+      "status": "candidate"
+    },
+    {
+      "id": "S07",
+      "name": "Information and media",
+      "scope": "Facts, awareness, reports, radio, podcasts, TV, editorial selection, misinformation",
+      "candidate_interfaces": [
+        "S01",
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "acceptance_hypothesis": "Reports trace to events or attributed claims; distinguish truth from belief",
+      "status": "first-slice (text only)"
+    },
+    {
+      "id": "S08",
+      "name": "Land, housing and zoning",
+      "scope": "Parcels, ownership, rent, land-use rules, permits, development",
+      "candidate_interfaces": [
+        "S02",
+        "S06",
+        "S09",
+        "S11"
+      ],
+      "acceptance_hypothesis": "Permissions constrain construction; property costs and runoff change",
+      "status": "candidate"
+    },
+    {
+      "id": "S09",
+      "name": "Infrastructure and maintenance",
+      "scope": "Roads, utilities, condition, failures, repairs, staffing, budgets",
+      "candidate_interfaces": [
+        "S02",
+        "S03",
+        "S06",
+        "S10",
+        "S11"
+      ],
+      "acceptance_hypothesis": "Wear creates repair work and costs; service changes propagate",
+      "status": "candidate"
+    },
+    {
+      "id": "S10",
+      "name": "Mobility and transport",
+      "scope": "Walkability, road network, traffic, commutes, vehicles and deliveries",
+      "candidate_interfaces": [
+        "S04",
+        "S08",
+        "S09"
+      ],
+      "acceptance_hypothesis": "Travel consumes time; damaged or flooded roads alter routes",
+      "status": "candidate"
+    },
+    {
+      "id": "S11",
+      "name": "Hydrology and weather",
+      "scope": "Rain, runoff, infiltration, storage, drainage, flooding, demand",
+      "candidate_interfaces": [
+        "S08",
+        "S09",
+        "S12"
+      ],
+      "acceptance_hypothesis": "Water balance with explicit imports and losses; flooding causal",
+      "status": "candidate"
+    },
+    {
+      "id": "S12",
+      "name": "Ecology and environment",
+      "scope": "Soil, vegetation, pollution, habitats, weather response",
+      "candidate_interfaces": [
+        "S08",
+        "S11"
+      ],
+      "acceptance_hypothesis": "Conservation or declared source/sink; observable environmental change",
+      "status": "candidate"
+    },
+    {
+      "id": "S13",
+      "name": "Crime, justice and liability",
+      "scope": "Incidents, witnesses, reporting, investigation, due process, sanctions, civil liability",
+      "candidate_interfaces": [
+        "S05",
+        "S06",
+        "S07",
+        "S09"
+      ],
+      "acceptance_hypothesis": "Evidence distinct from ground truth; non-omniscient institutions; consequences proportional to model",
+      "status": "candidate"
+    },
+    {
+      "id": "S14",
+      "name": "Demographics and life course",
+      "scope": "Household formation, age, births/deaths, migration, population",
+      "candidate_interfaces": [
+        "S03",
+        "S05",
+        "S08"
+      ],
+      "acceptance_hypothesis": "Population accounting; long-run scenario sensitivity",
+      "status": "candidate"
+    },
+    {
+      "id": "S15",
+      "name": "Health and care",
+      "scope": "Illness, injury, access, staffing, costs, recovery",
+      "candidate_interfaces": [
+        "S02",
+        "S03",
+        "S05",
+        "S09"
+      ],
+      "acceptance_hypothesis": "Limited service capacity and modeled consequences; no clinical realism claim",
+      "status": "candidate"
+    },
+    {
+      "id": "S16",
+      "name": "Energy and utilities",
+      "scope": "Energy supply, loads, bills, water services, outages",
+      "candidate_interfaces": [
+        "S02",
+        "S09",
+        "S11"
+      ],
+      "acceptance_hypothesis": "Balance supply/demand and track interruption effects",
+      "status": "candidate"
+    },
+    {
+      "id": "S17",
+      "name": "Education and skills",
+      "scope": "Training, school capacity, skills, labor transitions",
+      "candidate_interfaces": [
+        "S03",
+        "S05",
+        "S06"
+      ],
+      "acceptance_hypothesis": "Time/cost constraints and delayed effects",
+      "status": "candidate"
+    },
+    {
+      "id": "S18",
+      "name": "Culture and public life",
+      "scope": "Community institutions, associations, leisure, rituals, local norms",
+      "candidate_interfaces": [
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "acceptance_hypothesis": "Distinct activities and social networks without hard-coded cultural judgments",
+      "status": "candidate"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "C00",
+      "name": "Bootstrap",
+      "status": "Complete after verified push",
+      "scope": "Charter, registry, roadmap, architecture, durable handoff",
+      "gate": "Repository files verified; no runtime claim"
+    },
+    {
+      "id": "C01",
+      "name": "Reproducible headless kernel",
+      "status": "Next",
+      "scope": "Rust workspace; pinned Nix devshell; locked dependencies; deterministic clock/seed; headless CLI; CI; basic save/load schema",
+      "gate": "One command runs checks; identical seeded runs; save/load continuation matches; no renderer"
+    },
+    {
+      "id": "C02",
+      "name": "Economic transaction spine",
+      "status": "Planned first slice",
+      "scope": "Typed IDs; currency minor units; atomic transfers, inventory and ledger; player and shop; budgets",
+      "gate": "Conservation, rejection atomicity, idempotence/replay, negative balances forbidden unless explicitly modeled"
+    },
+    {
+      "id": "C03",
+      "name": "The milk supply chain",
+      "status": "Planned first slice",
+      "scope": "One provisional commodity, shop stock, opening hours, supplier, delayed deliveries, exogenous national shortage, inventory and price rules",
+      "gate": "Normal, unaffordable, out-of-stock and delayed delivery cases emerge from state; causal trace identifies inputs"
+    },
+    {
+      "id": "C04",
+      "name": "An autonomous hamlet",
+      "status": "Planned first slice",
+      "scope": "Small fixture of households, schedules, wages/expenses and consumption; run without player",
+      "gate": "NPC decisions affect shop and household state; no idle-player stall; multiday invariant checks and sensitivity"
+    },
+    {
+      "id": "C05",
+      "name": "World explains itself",
+      "status": "Planned first slice",
+      "scope": "Event journal; fact vs claim; text radio/news reports; inspector; causal drilldown; no privileged data for diegetic media",
+      "gate": "Every factual headline traces to event(s); no generated facts; observe national shortage reaching shop; one-command scenario report"
+    },
+    {
+      "id": "C06",
+      "name": "First integrated headless review",
+      "status": "Gate",
+      "scope": "Run baselines/shocks, multiple seeds, replay/save, performance, model limitation audit; compact owner review",
+      "gate": "Milk outcomes causally distinct, evidence archived; stop for owner choice on next phase"
+    },
+    {
+      "id": "C07",
+      "name": "Low-poly 3D thin client",
+      "status": "Candidate after C06",
+      "scope": "Evaluate small renderer choices with actual Linux build; tiny streets, shop, player camera; simulation independent",
+      "gate": "Walk through scene from authoritative state; time continues; no engine rewrite or final art"
+    },
+    {
+      "id": "C08",
+      "name": "Playable milk errand",
+      "status": "Candidate",
+      "scope": "Walking, basic interaction, shop purchase, clock, readable feedback, failure alternatives",
+      "gate": "Same headless scenario outcomes from physical interaction; real input and owner playtest"
+    },
+    {
+      "id": "C09",
+      "name": "Maintenance and mobility",
+      "status": "Candidate",
+      "scope": "Condition, failures, work orders, repair businesses, routes, vehicle prototype if useful",
+      "gate": "Damage creates costs and repair work, closure alters logistics; recoverable failures"
+    },
+    {
+      "id": "C10",
+      "name": "Hydrology and ecology",
+      "status": "Candidate",
+      "scope": "Weather forcing, land cover, drainage, storage, runoff and local ecological state",
+      "gate": "Conservation; flood impacts routes, utilities, maintenance and businesses; sensitivity tests"
+    },
+    {
+      "id": "C11",
+      "name": "Politics, zoning and public finance",
+      "status": "Candidate",
+      "scope": "Parcels, permits, council decisions, tax and spending constraints, competing preferences",
+      "gate": "A zoning decision affects development and runoff; funded vs unfunded repairs; explainable political outcomes"
+    },
+    {
+      "id": "C12",
+      "name": "Labor, household and finance depth",
+      "status": "Candidate",
+      "scope": "Wages, vacancies, layoffs, rent, debt/credit, insolvency and stress",
+      "gate": "Shock transmission through budgets, jobs and shops; no unexplained money; distributional metrics"
+    },
+    {
+      "id": "C13",
+      "name": "Psychology and social life",
+      "status": "Candidate",
+      "scope": "Bounded decisions, schedules, needs, trust, networks, belief updates",
+      "gate": "Measured heterogeneous responses; understandable choices; no omniscience"
+    },
+    {
+      "id": "C14",
+      "name": "Justice, damage and liability",
+      "status": "Candidate",
+      "scope": "Crime/damage incidents, witness knowledge, reporting, procedures, liability/repair",
+      "gate": "Evidence vs truth; cases progress in time; damage propagates; no obligatory crime gameplay"
+    },
+    {
+      "id": "C15",
+      "name": "Media ecology",
+      "status": "Candidate",
+      "scope": "Domain-specific outlets, editorial selection, radio/podcast/TV formats, audience awareness, possible feedback",
+      "gate": "Same events produce differing attributed interpretations; truth/claims distinguished; player can tune in without admin UI"
+    },
+    {
+      "id": "C16",
+      "name": "World boundary and long horizon",
+      "status": "Candidate",
+      "scope": "Regional/national aggregate expansion; weather and economic trajectories; migration and services only as selected",
+      "gate": "Stable multi-timescale runs; sensitivity and external balance; no unnecessary whole-country simulation"
+    },
+    {
+      "id": "C17",
+      "name": "Integrated living hamlet review",
+      "status": "Candidate gate",
+      "scope": "Cross-domain scenarios, idle and meddling player, save compatibility, performance, usability, evidence; prune weak systems",
+      "gate": "Owner chooses keep/refine/park; no release commitment"
+    }
+  ]
+}
