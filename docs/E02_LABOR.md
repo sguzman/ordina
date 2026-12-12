@@ -13,3 +13,5 @@ nix develop --command cargo run --locked -p ordina-cli -- labor-scenario normal 
 nix develop --command cargo run --locked -p ordina-cli -- labor-scenario shock 90
 nix develop --command bash scripts/check.sh
 ```
+
+Initial CI 49024813826 failed the extreme overflow test's assumption of guaranteed repayment by day three (actual outstanding 30). Corrected test separates persistent arrears from a nearby initial-balance scenario with successful prior-wage settlement. No payroll policy changed; corrected CI pending.

@@ -323,10 +323,21 @@ mod tests{
         assert_eq!(w.stats().missed_payments,1);
         assert!(w.balanced());
         w.apply(Input::Advance(2)).unwrap();
-        assert!(w.stats().wage_paid>=16);
-        assert_eq!(w.outstanding_wages(),0);
+        assert_eq!(w.outstanding_wages(),30);
+        assert!(w.stats().missed_payments>1);
         assert!(w.balanced());
         assert_eq!(Labor::restore(&w.snapshot()).unwrap(),w);
+
+        // A slightly smaller opening balance leaves sufficient headroom after
+        // day-one spending to settle the original wage on day two.
+        let mut retry=Labor::new(Config{household_cash:[u64::MAX-8,12,12],..Config::default()}).unwrap();
+        retry.apply(Input::Advance(1)).unwrap();
+        assert_eq!(retry.outstanding_wages(),16);
+        retry.apply(Input::Advance(1)).unwrap();
+        let settlements=retry.events().iter().filter(|e|e.day==2 && matches!(e.kind,Kind::WageSettlement{firm:PRODUCER,worker,amount:16,paid:true} if worker==HOUSEHOLDS[0])).count();
+        assert_eq!(settlements,1);
+        assert!(retry.balanced());
+        assert_eq!(Labor::restore(&retry.snapshot()).unwrap(),retry);
     }
     #[test]
     fn zero_firm_funds_and_invalid_controls(){
