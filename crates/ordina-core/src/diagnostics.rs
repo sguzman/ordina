@@ -183,16 +183,14 @@ mod tests {
             assert_eq!(report.accounts.len(), 11);
             assert_eq!(report.food_servings + report.unmet_food, 365 * 6);
             let gross: u128 = report.purposes.iter().map(|p| p.1).sum();
-            assert_eq!(
-                gross,
-                report.accounts.iter().map(|a| a.spent).sum::<u128>()
-            );
+            assert_eq!(gross, report.accounts.iter().map(|a| a.spent).sum::<u128>());
             assert_eq!(
                 gross,
                 report.accounts.iter().map(|a| a.received).sum::<u128>()
             );
             let restored = RegionalEconomy::restore(&closing.snapshot()).unwrap();
             assert_eq!(audit(&opening, &restored).unwrap(), report);
+            println!("E07_RESERVE={regional_cash} {report:?}");
             reports.push(report);
         }
         assert!(reports[0].food_servings > reports[1].food_servings);
@@ -228,10 +226,7 @@ mod tests {
             report.committed,
             close.economy().journal().len() - open.economy().journal().len()
         );
-        assert_eq!(
-            audit(&close, &open),
-            Err(AuditError::IncompatibleEndpoints)
-        );
+        assert_eq!(audit(&close, &open), Err(AuditError::IncompatibleEndpoints));
         let other = RegionalEconomy::new(Config {
             regional_cash: 1,
             ..Config::default()
