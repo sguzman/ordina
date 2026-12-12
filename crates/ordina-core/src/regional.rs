@@ -47,7 +47,10 @@ pub enum Input {
     Advance(u64),
     InputPrice(u64),
     SupplyCapacity(u64),
-    ExportDemand { goods: u64, services: u64 },
+    ExportDemand {
+        goods: u64,
+        services: u64,
+    },
     CreditAccess(bool),
     PlayerOrder {
         commodity: CommodityId,
@@ -70,9 +73,16 @@ pub enum Purpose {
 pub enum Kind {
     InputPrice(u64),
     SupplyCapacity(u64),
-    ExportDemand { goods: u64, services: u64 },
+    ExportDemand {
+        goods: u64,
+        services: u64,
+    },
     CreditAccess(bool),
-    ExportRequest { commodity: CommodityId, requested: u64, fulfilled: u64 },
+    ExportRequest {
+        commodity: CommodityId,
+        requested: u64,
+        fulfilled: u64,
+    },
     PublicMarket(PublicMarket),
     Offer {
         firm: AccountId,
@@ -177,10 +187,10 @@ pub enum Kind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct PublicMarket {
     pub imported: u64,
-    pub exported: [u64;3],
-    pub export_requested: [u64;3],
-    pub prices: [u64;2],
-    pub opening_stock: [u64;2],
+    pub exported: [u64; 3],
+    pub export_requested: [u64; 3],
+    pub prices: [u64; 2],
+    pub opening_stock: [u64; 2],
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Bulletin {
@@ -191,16 +201,27 @@ pub struct Bulletin {
 }
 /// Read-only whitelist: never projects private receipts, household or credit records.
 pub fn bulletins(events: &[Event], as_of: u64) -> Vec<Bulletin> {
-    events.iter().filter(|e| e.day<=as_of).filter_map(|e| {
-        if let Kind::PublicMarket(market)=e.kind {
-            Some(Bulletin{evidence_id:e.id,observed_day:e.day,published_day:e.day,market})
-        } else {None}
-    }).collect()
+    events
+        .iter()
+        .filter(|e| e.day <= as_of)
+        .filter_map(|e| {
+            if let Kind::PublicMarket(market) = e.kind {
+                Some(Bulletin {
+                    evidence_id: e.id,
+                    observed_day: e.day,
+                    published_day: e.day,
+                    market,
+                })
+            } else {
+                None
+            }
+        })
+        .collect()
 }
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct RegionalStats {
-    pub requested: [u128;3],
-    pub unfulfilled: [u128;3],
+    pub requested: [u128; 3],
+    pub unfulfilled: [u128; 3],
     pub cash_received: u128,
     pub cash_spent: u128,
 }
@@ -269,7 +290,7 @@ pub struct RegionalEconomy {
     day: u64,
     input_price: u64,
     supply_capacity: u64,
-    export_demand: [u64;2],
+    export_demand: [u64; 2],
     credit_access: bool,
     regional: RegionalStats,
     jobs: [Option<AccountId>; 3],
@@ -312,7 +333,7 @@ impl RegionalEconomy {
             day: 0,
             input_price: 1,
             supply_capacity: 12,
-            export_demand: [3,6],
+            export_demand: [3, 6],
             credit_access: true,
             regional: RegionalStats::default(),
             jobs: [None; 3],
@@ -355,7 +376,9 @@ impl RegionalEconomy {
     pub fn bills(&self) -> [[u64; 2]; 3] {
         self.bills
     }
-    pub fn regional_stats(&self)->RegionalStats {self.regional}
+    pub fn regional_stats(&self) -> RegionalStats {
+        self.regional
+    }
     pub fn loan(&self) -> Loan {
         self.loan
     }
@@ -389,8 +412,11 @@ impl RegionalEconomy {
                         + if i == 2 { self.stats.expired } else { 0 }
                         == self.stats.produced[i]
                 })
-            && u128::from(self.config.regional_cash)+self.regional.cash_received==u128::from(self.cash(REGION))+self.regional.cash_spent
-            && (0..3).all(|i|self.regional.requested[i]==self.regional.unfulfilled[i]+self.stats.exported[i])
+            && u128::from(self.config.regional_cash) + self.regional.cash_received
+                == u128::from(self.cash(REGION)) + self.regional.cash_spent
+            && (0..3).all(|i| {
+                self.regional.requested[i] == self.regional.unfulfilled[i] + self.stats.exported[i]
+            })
             && self.credit.originated == self.credit.principal_paid + self.loan.principal
             && self.credit.interest_accrued == self.credit.interest_paid + self.loan.interest
             && u128::from(self.config.lender_cash)
@@ -437,9 +463,13 @@ impl RegionalEconomy {
             .apply(self.day, Command { id, action })
             .map(|_| id);
         if result.is_ok() {
-            let receipt=self.economy.journal().last().expect("committed trade");
-            if receipt.credit==REGION {self.regional.cash_received+=u128::from(receipt.amount);}
-            if receipt.debit==REGION {self.regional.cash_spent+=u128::from(receipt.amount);}
+            let receipt = self.economy.journal().last().expect("committed trade");
+            if receipt.credit == REGION {
+                self.regional.cash_received += u128::from(receipt.amount);
+            }
+            if receipt.debit == REGION {
+                self.regional.cash_spent += u128::from(receipt.amount);
+            }
         }
         self.emit(Kind::Trade {
             purpose,
@@ -503,8 +533,8 @@ impl RegionalEconomy {
         limit: u64,
         price: u64,
     ) {
-        self.regional.requested[index]+=u128::from(limit);
-        let mut fulfilled=0;
+        self.regional.requested[index] += u128::from(limit);
+        let mut fulfilled = 0;
         let quantity = limit
             .min(self.stock(FIRMS[firm], commodity))
             .min(self.cash(REGION) / price);
@@ -521,7 +551,7 @@ impl RegionalEconomy {
             self.economy
                 .inventory_flow(REGION, &[(commodity, quantity, 0)])
                 .expect("committed export");
-            fulfilled=quantity;
+            fulfilled = quantity;
             self.stats.exported[index] += u128::from(quantity);
             self.stats.firm_revenue[firm] += u128::from(quantity) * u128::from(price);
             self.emit(Kind::Export {
@@ -529,8 +559,12 @@ impl RegionalEconomy {
                 quantity,
             });
         }
-        self.regional.unfulfilled[index]+=u128::from(limit-fulfilled);
-        self.emit(Kind::ExportRequest{commodity,requested:limit,fulfilled});
+        self.regional.unfulfilled[index] += u128::from(limit - fulfilled);
+        self.emit(Kind::ExportRequest {
+            commodity,
+            requested: limit,
+            fulfilled,
+        });
     }
     fn service_loan(&mut self) {
         if self.loan.principal == 0 || self.day < self.loan.next_due {
@@ -584,7 +618,8 @@ impl RegionalEconomy {
             return;
         }
         let requested = MAX_LOAN;
-        let approved = self.credit_access && self.config.credit_limit >= requested
+        let approved = self.credit_access
+            && self.config.credit_limit >= requested
             && self.cash(LENDER) >= requested
             && self.trade(
                 Purpose::LoanDraw,
@@ -638,8 +673,8 @@ impl RegionalEconomy {
     }
     fn step(&mut self) {
         self.day += 1;
-        let previous=self.stats;
-        let prior_regional=self.regional;
+        let previous = self.stats;
+        let prior_regional = self.regional;
         // Prior earned wages get first claim on available cash.
         for firm in 0..2 {
             for worker in 0..3 {
@@ -810,7 +845,7 @@ impl RegionalEconomy {
             self.sales[i] = 0;
             self.shortages[i] = false;
         }
-        let opening_stock=[self.stock(SHOP,MILK),self.stock(SHOP,BREAD)];
+        let opening_stock = [self.stock(SHOP, MILK), self.stock(SHOP, BREAD)];
         // Work earns a liability even if settlement fails. No double payment.
         for (firm, &id) in FIRMS.iter().enumerate() {
             if completed[firm] > 0 {
@@ -939,11 +974,15 @@ impl RegionalEconomy {
             self.emit(Kind::ExpiredService(expired));
         }
         // Daily publication is an explicit observation, not a projection of scenario controls.
-        let market=PublicMarket {
-            imported:(self.stats.imported-previous.imported) as u64,
-            exported:std::array::from_fn(|i|(self.stats.exported[i]-previous.exported[i]) as u64),
-            export_requested:std::array::from_fn(|i|(self.regional.requested[i]-prior_regional.requested[i]) as u64),
-            prices:self.prices,
+        let market = PublicMarket {
+            imported: (self.stats.imported - previous.imported) as u64,
+            exported: std::array::from_fn(|i| {
+                (self.stats.exported[i] - previous.exported[i]) as u64
+            }),
+            export_requested: std::array::from_fn(|i| {
+                (self.regional.requested[i] - prior_regional.requested[i]) as u64
+            }),
+            prices: self.prices,
             opening_stock,
         };
         self.emit(Kind::PublicMarket(market));
@@ -969,17 +1008,21 @@ impl RegionalEconomy {
                 self.emit(Kind::InputPrice(price));
             }
             Input::SupplyCapacity(value) => {
-                if value>12 {return Err(Reject::InvalidSnapshot);}
-                self.supply_capacity=value;
+                if value > 12 {
+                    return Err(Reject::InvalidSnapshot);
+                }
+                self.supply_capacity = value;
                 self.emit(Kind::SupplyCapacity(value));
             }
-            Input::ExportDemand {goods,services} => {
-                if goods>6 || services>12 {return Err(Reject::InvalidSnapshot);}
-                self.export_demand=[goods,services];
-                self.emit(Kind::ExportDemand{goods,services});
+            Input::ExportDemand { goods, services } => {
+                if goods > 6 || services > 12 {
+                    return Err(Reject::InvalidSnapshot);
+                }
+                self.export_demand = [goods, services];
+                self.emit(Kind::ExportDemand { goods, services });
             }
             Input::CreditAccess(value) => {
-                self.credit_access=value;
+                self.credit_access = value;
                 self.emit(Kind::CreditAccess(value));
             }
             Input::PlayerOrder {
@@ -1022,9 +1065,9 @@ impl RegionalEconomy {
             let (tag, value, extra) = match input {
                 Input::Advance(v) => (0u64, v, 0),
                 Input::InputPrice(v) => (1, v, 0),
-                Input::SupplyCapacity(v)=>(3,v,0),
-                Input::ExportDemand{goods,services}=>(4,goods,services),
-                Input::CreditAccess(v)=>(5,u64::from(v),0),
+                Input::SupplyCapacity(v) => (3, v, 0),
+                Input::ExportDemand { goods, services } => (4, goods, services),
+                Input::CreditAccess(v) => (5, u64::from(v), 0),
                 Input::PlayerOrder {
                     commodity,
                     quantity,
@@ -1070,10 +1113,13 @@ impl RegionalEconomy {
             ) {
                 (0, 1, 0) => Input::Advance(1),
                 (1, v, 0) => Input::InputPrice(v),
-                (3,v,0)=>Input::SupplyCapacity(v),
-                (4,g,s)=>Input::ExportDemand{goods:g,services:s},
-                (5,0,0)=>Input::CreditAccess(false),
-                (5,1,0)=>Input::CreditAccess(true),
+                (3, v, 0) => Input::SupplyCapacity(v),
+                (4, g, s) => Input::ExportDemand {
+                    goods: g,
+                    services: s,
+                },
+                (5, 0, 0) => Input::CreditAccess(false),
+                (5, 1, 0) => Input::CreditAccess(true),
                 (2, c, q) => Input::PlayerOrder {
                     commodity: CommodityId(c),
                     quantity: q,
@@ -1086,89 +1132,143 @@ impl RegionalEconomy {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    fn run(shock:Option<Input>)->RegionalEconomy {
-        let mut w=RegionalEconomy::new(Config::default()).unwrap();
+    fn run(shock: Option<Input>) -> RegionalEconomy {
+        let mut w = RegionalEconomy::new(Config::default()).unwrap();
         w.apply(Input::Advance(30)).unwrap();
-        if let Some(s)=shock{w.apply(s).unwrap();}
+        if let Some(s) = shock {
+            w.apply(s).unwrap();
+        }
         w.apply(Input::Advance(30)).unwrap();
         w
     }
     #[test]
-    fn supply_and_demand_are_distinct_boundary_paths(){
-        let normal=run(None);
-        let mut supply=run(Some(Input::SupplyCapacity(0)));
-        let mut demand=run(Some(Input::ExportDemand{goods:0,services:0}));
-        assert_eq!(normal.stats().imported,720);
-        assert_eq!(supply.stats().imported,360);
-        assert_eq!(supply.regional_stats().requested,normal.regional_stats().requested);
-        assert!(supply.regional_stats().unfulfilled[0]>normal.regional_stats().unfulfilled[0]);
-        assert_eq!(demand.regional_stats().requested,[90,90,180]);
-        assert_eq!(demand.stats().exported,[90,90,90]);
-        assert!(demand.stats().imported>supply.stats().imported);
-        assert!(demand.stats().shifts[0]<normal.stats().shifts[0]);
-        for (w,control) in [(&mut supply,Input::SupplyCapacity(12)),(&mut demand,Input::ExportDemand{goods:3,services:6})]{
-            let mut restored=RegionalEconomy::restore(&w.snapshot()).unwrap();
-            for m in [&mut *w,&mut restored] {m.apply(control).unwrap();m.apply(Input::Advance(30)).unwrap();assert!(m.balanced());}
-            assert_eq!(*w,restored);
-            assert_eq!(RegionalEconomy::restore(&restored.snapshot()).unwrap(),restored);
+    fn supply_and_demand_are_distinct_boundary_paths() {
+        let normal = run(None);
+        let mut supply = run(Some(Input::SupplyCapacity(0)));
+        let mut demand = run(Some(Input::ExportDemand {
+            goods: 0,
+            services: 0,
+        }));
+        assert_eq!(normal.stats().imported, 720);
+        assert_eq!(supply.stats().imported, 360);
+        assert_eq!(
+            supply.regional_stats().requested,
+            normal.regional_stats().requested
+        );
+        assert!(supply.regional_stats().unfulfilled[0] > normal.regional_stats().unfulfilled[0]);
+        assert_eq!(demand.regional_stats().requested, [90, 90, 180]);
+        assert_eq!(demand.stats().exported, [90, 90, 90]);
+        assert!(demand.stats().imported > supply.stats().imported);
+        assert!(demand.stats().shifts[0] < normal.stats().shifts[0]);
+        for (w, control) in [
+            (&mut supply, Input::SupplyCapacity(12)),
+            (
+                &mut demand,
+                Input::ExportDemand {
+                    goods: 3,
+                    services: 6,
+                },
+            ),
+        ] {
+            let mut restored = RegionalEconomy::restore(&w.snapshot()).unwrap();
+            for m in [&mut *w, &mut restored] {
+                m.apply(control).unwrap();
+                m.apply(Input::Advance(30)).unwrap();
+                assert!(m.balanced());
+            }
+            assert_eq!(*w, restored);
+            assert_eq!(
+                RegionalEconomy::restore(&restored.snapshot()).unwrap(),
+                restored
+            );
         }
     }
     #[test]
-    fn credit_conditions_change_loan_not_physical_delivery(){
-        let mut open=RegionalEconomy::new(Config::default()).unwrap();
+    fn credit_conditions_change_loan_not_physical_delivery() {
+        let mut open = RegionalEconomy::new(Config::default()).unwrap();
         open.apply(Input::Advance(30)).unwrap();
-        let mut closed=open.clone();
+        let mut closed = open.clone();
         closed.apply(Input::CreditAccess(false)).unwrap();
-        for w in [&mut open,&mut closed] {w.apply(Input::InputPrice(8)).unwrap();w.apply(Input::Advance(30)).unwrap();assert!(w.balanced());}
-        assert_eq!(open.credit_stats().originated,240);
-        assert_eq!(closed.credit_stats().originated,0);
-        assert!(closed.credit_stats().denied>0);
-        assert_eq!(open.regional_stats().requested,closed.regional_stats().requested);
-        assert!(open.stats().shifts[0]>closed.stats().shifts[0]);
+        for w in [&mut open, &mut closed] {
+            w.apply(Input::InputPrice(8)).unwrap();
+            w.apply(Input::Advance(30)).unwrap();
+            assert!(w.balanced());
+        }
+        assert_eq!(open.credit_stats().originated, 240);
+        assert_eq!(closed.credit_stats().originated, 0);
+        assert!(closed.credit_stats().denied > 0);
+        assert_eq!(
+            open.regional_stats().requested,
+            closed.regional_stats().requested
+        );
+        assert!(open.stats().shifts[0] > closed.stats().shifts[0]);
         closed.apply(Input::CreditAccess(true)).unwrap();
         closed.apply(Input::InputPrice(1)).unwrap();
         closed.apply(Input::Advance(30)).unwrap();
-        assert_eq!(RegionalEconomy::restore(&closed.snapshot()).unwrap(),closed);
+        assert_eq!(
+            RegionalEconomy::restore(&closed.snapshot()).unwrap(),
+            closed
+        );
     }
     #[test]
-    fn public_daily_evidence_and_time_boundary(){
-        let w=run(Some(Input::SupplyCapacity(0)));
-        let before=w.snapshot();
-        let public=bulletins(w.events(),45);
-        assert_eq!(public.len(),45);
-        assert_eq!(public[30].market.imported,0);
-        assert_eq!(public[30].market.export_requested,[3,3,6]);
-        assert_eq!(public[30].market.opening_stock,[0,0]);
+    fn public_daily_evidence_and_time_boundary() {
+        let w = run(Some(Input::SupplyCapacity(0)));
+        let before = w.snapshot();
+        let public = bulletins(w.events(), 45);
+        assert_eq!(public.len(), 45);
+        assert_eq!(public[30].market.imported, 0);
+        assert_eq!(public[30].market.export_requested, [3, 3, 6]);
+        assert_eq!(public[30].market.opening_stock, [0, 0]);
         for report in &public {
-            let e=w.events()[(report.evidence_id-1) as usize];
-            assert_eq!(e.kind,Kind::PublicMarket(report.market));
-            assert_eq!(e.day,report.observed_day);
-            assert_eq!(report.observed_day,report.published_day);
-            assert!(report.published_day<=45);
+            let e = w.events()[(report.evidence_id - 1) as usize];
+            assert_eq!(e.kind, Kind::PublicMarket(report.market));
+            assert_eq!(e.day, report.observed_day);
+            assert_eq!(report.observed_day, report.published_day);
+            assert!(report.published_day <= 45);
         }
-        let all=bulletins(w.events(),60);
-        assert_eq!(all.len(),60);
-        assert_eq!(all.iter().map(|b|u128::from(b.market.imported)).sum::<u128>(),w.stats().imported);
-        assert_eq!(before,w.snapshot());
-        assert_eq!(bulletins(RegionalEconomy::restore(&before).unwrap().events(),45),public);
+        let all = bulletins(w.events(), 60);
+        assert_eq!(all.len(), 60);
+        assert_eq!(
+            all.iter()
+                .map(|b| u128::from(b.market.imported))
+                .sum::<u128>(),
+            w.stats().imported
+        );
+        assert_eq!(before, w.snapshot());
+        assert_eq!(
+            bulletins(RegionalEconomy::restore(&before).unwrap().events(), 45),
+            public
+        );
     }
     #[test]
-    fn invalid_controls_and_finite_region(){
-        let mut w=RegionalEconomy::new(Config{regional_cash:0,producer_cash:0,service_cash:0,shop_cash:0,credit_limit:0,..Config::default()}).unwrap();
-        let before=w.clone();
+    fn invalid_controls_and_finite_region() {
+        let mut w = RegionalEconomy::new(Config {
+            regional_cash: 0,
+            producer_cash: 0,
+            service_cash: 0,
+            shop_cash: 0,
+            credit_limit: 0,
+            ..Config::default()
+        })
+        .unwrap();
+        let before = w.clone();
         assert!(w.apply(Input::SupplyCapacity(13)).is_err());
-        assert!(w.apply(Input::ExportDemand{goods:7,services:0}).is_err());
-        assert_eq!(before,w);
+        assert!(w
+            .apply(Input::ExportDemand {
+                goods: 7,
+                services: 0
+            })
+            .is_err());
+        assert_eq!(before, w);
         w.apply(Input::Advance(90)).unwrap();
-        assert_eq!(w.stats().exported,[0;3]);
-        assert_eq!(w.regional_stats().unfulfilled,[270,270,540]);
+        assert_eq!(w.stats().exported, [0; 3]);
+        assert_eq!(w.regional_stats().unfulfilled, [270, 270, 540]);
         assert!(w.balanced());
-        let bytes=w.snapshot();
-        assert_eq!(RegionalEconomy::restore(&bytes).unwrap(),w);
-        assert!(RegionalEconomy::restore(&bytes[..bytes.len()-1]).is_err());
+        let bytes = w.snapshot();
+        assert_eq!(RegionalEconomy::restore(&bytes).unwrap(), w);
+        assert!(RegionalEconomy::restore(&bytes[..bytes.len() - 1]).is_err());
     }
 }
