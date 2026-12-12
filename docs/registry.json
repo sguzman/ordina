@@ -370,14 +370,14 @@
         "name": "Renewable economic circulation",
         "scope": "Explicit production/import/export, operating revenue, multiple commodities and checked physical flows; small synthetic fixture.",
         "gate": "Balanced cash and per-commodity ledgers, reproducible 90-day baseline with ongoing consumption and employment funding, adverse boundary case, no automatic bailout.",
-        "status": "Implemented; CI pending"
+        "status": "Complete — strict CI 49023863196"
       },
       {
         "id": "E02",
         "name": "Firms and labor markets",
         "scope": "Work capacity, payroll, vacancies, hiring/layoff, competing employers, local service demand and operating costs.",
         "gate": "Demand or cost shock changes employment through firm budgets; job transitions and unpaid obligations observable; accounting and replay intact.",
-        "status": "Authorized; pending"
+        "status": "Next"
       },
       {
         "id": "E03",

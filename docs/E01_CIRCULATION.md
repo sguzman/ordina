@@ -35,3 +35,5 @@ E01 renewable circulation and matched interruption checks passed
 ```
 
 Strict follow-up pending. These are synthetic fixture results, not an empirically calibrated economy.
+
+Final strict [CI 49023863196](https://github.com/sguzman/ordina/actions/runs/49023863196) passed both toolchains without temporary formatting, all 27 unit tests and previous CLI regressions. E01 complete. E02 next.
