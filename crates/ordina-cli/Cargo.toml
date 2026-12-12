@@ -1,0 +1,11 @@
+[package]
+name = "ordina-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "ordina"
+path = "src/main.rs"
+
+[dependencies]
+ordina-core = { path = "../ordina-core" }

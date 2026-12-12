@@ -7,3 +7,6 @@ Next: C01 reproducible headless kernel. Start with a minimal Rust workspace, det
 Owner choices already settled: tiny bounded modern settlement, low-poly 3D, ordinary citizen gameplay, systems-first, media, milk premise, roster open. Reserved: setting, culture, final roster, camera, licensing and release. See docs/DECISIONS.md.
 
 Verification: no simulation tests exist; repository bootstrap tree and registry verified. No human action needed to begin C01 on Continue. No scheduled tasks configured.
+
+## C01 initial implementation
+Added dependency-free Rust workspace, deterministic SplitMix64 sample/abstract clock, versioned snapshot validation, Linux same-directory atomic save and CLI run/resume, four unit tests, CLI equivalence/rejection checks, Nix devshell pinned using existing nix-pilot lock, and host/Nix CI. No graphics or economy. No local Rust/Nix available in assistant container; actual checks pending CI. Temporary format-normalizing host step emits exact sources for strict follow-up. Nix job currently runs locked tests; final strict Nix gate must run full check script. Next inspect CI, fix failures, archive exact formatting, then run strict gates and record results. No owner action.

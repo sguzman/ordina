@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+rustc --version
+cargo --version
+cargo fmt --all --check
+cargo clippy --locked --workspace --all-targets -- -D warnings
+cargo test --locked --workspace
+cargo build --locked --workspace
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+bin=target/debug/ordina
+"$bin" run 42 1000 --save "$tmp/full" > "$tmp/full.txt"
+"$bin" run 42 321 --save "$tmp/part"
+"$bin" resume "$tmp/part" 679 --save "$tmp/resumed" > "$tmp/resumed.txt"
+cmp "$tmp/full" "$tmp/resumed"
+cmp "$tmp/full.txt" "$tmp/resumed.txt"
+"$bin" resume "$tmp/resumed" 0 --save "$tmp/resumed" > "$tmp/overwrite.txt"
+cmp "$tmp/full" "$tmp/resumed"
+cmp "$tmp/full.txt" "$tmp/overwrite.txt"
+printf invalid > "$tmp/bad"
+if "$bin" resume "$tmp/bad" 1 --save "$tmp/full"; then exit 1; fi
+cmp "$tmp/full" "$tmp/resumed"
+if "$bin" run 42 1 --bogus "$tmp/full"; then exit 1; fi
+cmp "$tmp/full" "$tmp/resumed"
+cat "$tmp/full.txt"
+echo 'C01 CLI save/resume and rejection checks passed'

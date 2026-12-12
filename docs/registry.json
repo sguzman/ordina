@@ -235,7 +235,7 @@
     {
       "id": "C01",
       "name": "Reproducible headless kernel",
-      "status": "Next",
+      "status": "Implemented; CI verification pending",
       "scope": "Rust workspace; pinned Nix devshell; locked dependencies; deterministic clock/seed; headless CLI; CI; basic save/load schema",
       "gate": "One command runs checks; identical seeded runs; save/load continuation matches; no renderer"
     },
