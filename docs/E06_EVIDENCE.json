@@ -22741,5 +22741,27 @@
       "food_delta": 0,
       "arrears_delta": 4
     }
-  ]
+  ],
+  "strict_verification": {
+    "run": 49030047122,
+    "commit": "d9818204b97c33d6759d0dcda3df5918a8af7cc0",
+    "cross_toolchain_and_archived_rows_exact": true,
+    "rows_per_toolchain": 132,
+    "unit_tests": {
+      "core": 43,
+      "cli": 3
+    },
+    "timing_seconds": {
+      "kernel": {
+        "real": 5.847,
+        "user": 5.755,
+        "sys": 0.09
+      },
+      "nix": {
+        "real": 4.627,
+        "user": 4.566,
+        "sys": 0.06
+      }
+    }
+  }
 }

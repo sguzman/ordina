@@ -18,8 +18,10 @@ The playable geography is deliberately small; regional and national systems may 
 - [Current project state](PROJECT_STATE.md)
 - [Contributor/agent instructions](AGENTS.md)
 
-Status: C00–C06 verified; authorized E01–E06 economic depth tranche active (E01–E05 verified; E06 next); graphics deferred; no playable game yet. No final system roster, country, camera, release date or license selected. No external assets included.
+Status: C00–C06 verified; authorized E01–E06 economic depth tranche complete; owner review gate reached; graphics deferred; no playable game yet. No final system roster, country, camera, release date or license selected. No external assets included.
 
 Full simulation check: `nix develop --command bash scripts/check.sh`. See [C01 kernel experiment](docs/C01_KERNEL.md).
 
 Integrated experiment: `nix develop --command cargo run --locked -p ordina-cli -- integrated-review 42 shock` (or normal). See [C06 review](docs/C06_REVIEW.md).
+
+Economic audit: `nix develop --command cargo run --locked -p ordina-cli -- economic-review`. See [final E06 review](docs/E06_REVIEW.md) and [132-case evidence](docs/E06_EVIDENCE.json). No further tranche authorized.
