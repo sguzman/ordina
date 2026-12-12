@@ -11,3 +11,5 @@ nix develop --command cargo run --locked -p ordina-cli -- integrated-review 42 s
 Full suite additionally retains earlier idle, insufficient funds/stock, overflow, duplicate and private-data tests. Bounded 365-day debug CLI smoke measures wall time including replay and output redirected, not a throughput benchmark, frame budget or hardware guarantee. No empirical calibration or sustainable economy. Seed sensitivity only shifts schedules, not random behavior. No physical world or real audio. ORDH0004 rejected, no migration; ORDH0005 replay-only, no checksum, O(history). Public projections not an access-control sandbox. Fixed price/expense rules, finite employer/supplier, single commodity and shop, no production. Causal links partial, not causal proof. Review gate requires archived measured results and final strict CI before owner chooses next campaign. No C07+ implementation authorized.
 
 Initial CI pending.
+
+Initial gate passed [CI 49019160947](https://github.com/sguzman/ordina/actions/runs/49019160947). See [measured evidence](C06_EVIDENCE.md) for actual outcomes and performance caveats. Strict follow-up pending.

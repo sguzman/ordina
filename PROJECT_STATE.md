@@ -91,3 +91,6 @@ CI 49017425779 passed host and pinned Nix after temporary candidate formatting, 
 
 ## C06 initial integrated experiment
 Added integrated-review CLI with matched normal/shock (seeds 0,7,42), closed/cash/noon/recovered player attempts, real checkpoint save and reload, per-hour accounting after reset, five-day replay equality, evidence-backed noon news and privileged first-delivery ancestry. Shell checks deterministic reruns and checkpoint bytes, distinct noon outcomes, delivery timing and one-year bounded smoke with debug executable timing. No model changes, renderer or later domains. Initial CI pending; capture results, restore strict checks, audit docs and stop at owner gate. No owner action until review.
+
+## C06 initial verification passed
+CI 49019160947 passed both toolchains, all 23 unit tests, six matched seed/mode scenarios and byte-exact replay/disk checkpoint repeats, 365-day smoke. Archived measured evidence in docs/C06_EVIDENCE.md. Canonical runner formatting restored and temporary formatting removed from CI. Strict verification pending. Next check strict run and close owner review gate; no downstream work authorized.
