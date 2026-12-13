@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+Physical Fabric P01 COMPLETE. Strict CI 49139426695 at 9a0e41f8d02f832908b62b82af0d8383b2022fd7 passed host/Nix 84 core + 3 integration each; 24 exact repeated matched rows. Evidence docs/P01_EVIDENCE.json. ORDPHY01 preserves ORDSOC06; immutable 12 parcels, 10 site anchors, 17 shared edges, 120000 m². No ownership or active utilities inferred.
+
+Active P02 docs/P02_ZONING.md: immutable typed legal title register, actual vs permitted land use, municipal ordinance rules, deterministic read-only permit eligibility/denial and conformity checks; ORDPHY02 opt-in, preserve old physical/social/economic states. No taxes, construction, title transfers, policing or new funded accounts. Implement and verify before P03. P07 owner gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 Owner approved Physical Fabric P01–P07 after C13 closure. Active P01 candidate: docs/PHYSICAL_TRANCHE.md, docs/P01_TOPOLOGY.md; immutable 12-parcel/10-site topology, stable typed identities and containment/adjacency, ORDPHY01 wraps ORDSOC06. Strict CI pending; no production economic/social changes. Next verify and archive P01, then P02. P07 owner stop gate. Electricity, water, detailed justice (nonfatal by default, small jail, evidence/forgiveness) and municipal finance directions recorded as proposals, not authorized implementations.
 
 ## Prior checkpoint
@@ -51,9 +58,4 @@ Active H05 design docs/H05_BELIEFS.md: ORDSOC05 bounded dated propositions, firs
 ## Prior checkpoint
 # Project state — 2026-12-13
 
-H01–H03 complete and verified. H04 candidate implemented: ORDSOC04 directed six-tie network, rotating bilateral invitations, own-state decision inputs, accepted/refused encounters, one-hour debit per participant, bounded asymmetric trust/familiarity/affinity and explicit no-contact decay. 30-day traces and cumulative accounting, no economic/psychological feedback. 24 matched H03/H04 cases plus direct tests; strict CI pending. Inspect/fix/archive before H05. H07 owner gate.
-
-## Prior checkpoint
-# Project state — 2026-12-13
-
-H01–H03 complete. H03 strict CI 49065273037 at f4036f719a23842edbb1a39c0a9b98d72460d2e0 passed host/Nix (66 core + 3 integration tests each), 24 exact repeated matched rows. Evidence docs/H03_EVIDENCE.json. Daily 24h conservation, exact H02 psychology/history and economic equality, snapshot replay verified. Seed0 normal high-reserve annual social availability [365,0,1087]h vs 
+H01–H03 complete and verified. H04 candidate implemented: ORDSOC04 directed six-tie network, rotating bilateral invitations, own-state decision inputs, accepted/refused encounters, one-hour debit per participant, bounded asymmetric trust/familiarity/affinity and explicit no-contact decay. 30-day traces and cumulati

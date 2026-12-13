@@ -9,3 +9,7 @@ ORDPHY01 wraps the exact canonical ORDSOC06 snapshot; restore rejects old inner 
 Acceptance: geometry/ID/anchor validation, shared edge/corner and boundary tests, canonical order and stable site bindings; 24 repeated matched seed/reserve/90–365d normal/shock scenarios against ORDSOC06, full equality and exact snapshot wrapping, midpoint/final replay, invalid inputs and envelope checks. Strict host/pinned Nix and archived rows before P02.
 
 Status: candidate implementation; strict CI pending.
+
+## Verified closure
+
+Strict [CI #96](https://github.com/sguzman/ordina/actions/runs/49139426695) at 9a0e41f8d02f832908b62b82af0d8383b2022fd7: 84 core + 3 integration tests per toolchain, 24 repeated rows byte-identical across host/Nix. [Evidence](P01_EVIDENCE.json). Geometry, stable IDs, anchor/account bindings, nonoverlap, boundary and shared-edge semantics, exact social state, midpoint/final replay and invalid input rejection passed. CI #95 failed formatting only; corrected. ORDPHY01 adds eight bytes to canonical ORDSOC06, reconstructs an immutable fixture. No legal title, actual buildings, roads or operational utilities inferred. P01 complete.

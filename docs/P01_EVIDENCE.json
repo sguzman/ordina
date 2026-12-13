@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "commit": "9a0e41f8d02f832908b62b82af0d8383b2022fd7",
+  "ci_run": 49139426695,
+  "host_job": 151160642814,
+  "nix_job": 151160643140,
+  "tests_per_toolchain": {
+    "core": 84,
+    "integration": 3
+  },
+  "exact_cross_toolchain": true,
+  "repeated_byte_identical": true,
+  "rows": [
+    "P01_ROW seed=0 reserve=1500 days=90 shock=false parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=2272 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=0 reserve=1500 days=90 shock=true parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=2320 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=0 reserve=1500 days=365 shock=false parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=8872 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=0 reserve=1500 days=365 shock=true parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=8920 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=0 reserve=20000 days=90 shock=false parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=2272 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=0 reserve=20000 days=90 shock=true parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=2320 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=0 reserve=20000 days=365 shock=false parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=8872 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=0 reserve=20000 days=365 shock=true parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=8920 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=1 reserve=1500 days=90 shock=false parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=2272 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=1 reserve=1500 days=90 shock=true parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=2320 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=1 reserve=1500 days=365 shock=false parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=8872 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=1 reserve=1500 days=365 shock=true parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=8920 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=1 reserve=20000 days=90 shock=false parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=2272 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=1 reserve=20000 days=90 shock=true parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=2320 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=1 reserve=20000 days=365 shock=false parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=8872 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=1 reserve=20000 days=365 shock=true parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=8920 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=42 reserve=1500 days=90 shock=false parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=2272 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=42 reserve=1500 days=90 shock=true parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=2320 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=42 reserve=1500 days=365 shock=false parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=8872 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=42 reserve=1500 days=365 shock=true parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=8920 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=42 reserve=20000 days=90 shock=false parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=2272 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=42 reserve=20000 days=90 shock=true parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=2320 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=42 reserve=20000 days=365 shock=false parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=8872 social_equal=true replay_equal=true topology_equal=true",
+    "P01_ROW seed=42 reserve=20000 days=365 shock=true parcels=12 assets=10 edges=17 area=120000 snapshot_bytes=8920 social_equal=true replay_equal=true topology_equal=true"
+  ]
+}
