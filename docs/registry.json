@@ -531,5 +531,51 @@
         "status": "Complete — strict CI 49135508533; mandatory owner review gate"
       }
     ]
+  },
+  "physical_tranche": {
+    "status": "Active — owner authorized 2026-12-13",
+    "parent_campaigns": [
+      "C09",
+      "C11"
+    ],
+    "stop_gate": "P07",
+    "scope": "Headless physical foundations; preserve prior social/economic trajectories; no utilities solvers or justice implementation in this tranche",
+    "campaigns": [
+      {
+        "id": "P01",
+        "name": "Parcels, spatial topology and asset identities",
+        "status": "Candidate implementation — strict CI pending"
+      },
+      {
+        "id": "P02",
+        "name": "Ownership, zoning and ordinances",
+        "status": "Pending"
+      },
+      {
+        "id": "P03",
+        "name": "Buildings, occupancy and utility ports",
+        "status": "Pending"
+      },
+      {
+        "id": "P04",
+        "name": "Roads and accessibility",
+        "status": "Pending"
+      },
+      {
+        "id": "P05",
+        "name": "Asset condition and damage",
+        "status": "Pending"
+      },
+      {
+        "id": "P06",
+        "name": "Work orders and repair resources",
+        "status": "Pending"
+      },
+      {
+        "id": "P07",
+        "name": "Integrated physical review",
+        "status": "Pending"
+      }
+    ]
   }
 }

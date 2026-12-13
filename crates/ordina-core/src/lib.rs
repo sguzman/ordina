@@ -8,6 +8,7 @@ pub mod hamlet;
 pub mod household;
 pub mod labor;
 pub mod media;
+pub mod physical;
 pub mod regional;
 pub mod review;
 pub mod social;

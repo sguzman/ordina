@@ -274,3 +274,13 @@ done
 cmp "$tmp/h07-1" "$tmp/h07-2"
 cat "$tmp/h07-1"
 echo 'H07 integrated social matrix passed'
+
+# P01: stable topology and exact social/economic transparency.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core physical::tests::matched_physical_evidence -- --nocapture > "$tmp/p01-raw-$attempt"
+  grep '^P01_ROW ' "$tmp/p01-raw-$attempt" > "$tmp/p01-$attempt"
+  test "$(wc -l < "$tmp/p01-$attempt")" -eq 24
+done
+cmp "$tmp/p01-1" "$tmp/p01-2"
+cat "$tmp/p01-1"
+echo 'P01 matched physical topology passed'
