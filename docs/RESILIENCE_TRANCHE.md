@@ -14,3 +14,8 @@ Owner explicitly authorized further economic depth on 2026-12-12, with delegated
 ## Boundaries
 
 Preserve exact C-series/E01–E06 fixtures and ORDE0005 semantics. Add a separately versioned successor for behavior changes (or explicitly versioned compatible opt-in policies). Use one authoritative checked ledger per world. No empirical calibration, implicit subsidies, infinite money, final setting, new dependencies without justification, release or other domain commitments. E07 is read-only. Each campaign must pass strict host/Nix CI and preserve durable evidence before the next; batch human review at E12. Do not tune away genuine crises or guarantee recovery. Stop after E12, including if evidence invalidates a proposed mechanism. Record actual results and limitations.
+
+
+## Final disposition
+
+E07–E12 completed and verified at strict [CI #71](https://github.com/sguzman/ordina/actions/runs/49056110223). The integrated report and full E12 evidence are archived. Stop for owner review before any new work.

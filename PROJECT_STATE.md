@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+E07–E12 complete. Strict [CI #71](https://github.com/sguzman/ordina/actions/runs/49056110223) passed host and pinned Nix: 57 core + 3 integration tests each; 48 integrated rows repeated byte-identically and matched cross-toolchain. All prior E07–E11 evidence fixtures rerun twice. E12 verified ORDE0005–ORDE0010 snapshot magic, midpoint restore, continued replay, balanced state, 11-account cash/receipt audit and household food accounting across two reserve levels, 90/365-day horizons, normal/combined 30-day shock. Evidence docs/E12_EVIDENCE.json. Integrated findings and limitations docs/RESILIENCE_REVIEW.md.
+
+**STOP — OWNER REVIEW REQUIRED.** Do not start new economic behavior, parameter tuning, graphics or gameplay integration until owner reviews the report and chooses the next scope.
+
+## Historical record
+# Project state — 2026-12-13
+
 E07–E10 complete and archived. E11 complete at CI 49055732831 (host/Nix 56 core + 3 integration tests each, four deterministic trace rows); evidence docs/E11_EVIDENCE.json. ORDE0010 is diagnostic-only; ORDE0005–0009 unchanged. One-input counterfactual includes source event/receipt ranges.
 
 Active E12 final review: test-only matrix covers six snapshot versions ORDE0005–0010 × two reserve levels × 90/365 days × normal/combined 30-day supply/export/credit shock = 48 cases. Checks exact version magic, midpoint restore, continued replay equality, balanced state, 11-account ledger reconciliation, and food accounting. Strict CI repeats rows byte-for-byte and across host/Nix. No economic behavior changes. Inspect CI, correct any issues, archive evidence and integrated report. Then STOP for owner review; no graphics or further policy changes.
