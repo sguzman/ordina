@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+H01–H06 complete. H06 strict CI 49131003117 at 07cc2ba5a9fc16649ded6c1f9a18cc62ecb06a0e passed host/Nix (78 core + 3 integration tests each); 24 exact repeated rows. Evidence docs/H06_EVIDENCE.json. Consent/helpful/neutral/refusal and finite adjustments verified. Seed0 annual low reserve normal requests743/offers28/accepted19/helpful13; shock285/31/20/12. High reserve normal2/2/2/1; shock16/9/9/7. All prior trajectories exact. Support output only, no material feedback.
+
+Active H07 final integrated review docs/H07_INTEGRATED_REVIEW.md: 144 versioned matched rows across ORDSOC01–06, 90/365d, 3 seeds, 2 reserves, normal/shock; compare authoritative economy, applicable prior social layers, compatibility/replay, time, privacy, limitations and controlled fixture evidence. Implement and verify, archive, then STOP at mandatory owner gate; no new scope.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01–H05 complete and verified. H06 candidate implemented: ORDSOC06, voluntary requests/offers/consent, one-hour nonmaterial companionship debited from both participants' unused H04 social time, one event per resident/day, separate bounded relief/belonging/fatigue with decay and effective psychology. Earlier policy state unchanged by design; 24 matched cases and controlled fixtures. Strict CI pending. Inspect/fix/archive before H07 integrated review and mandatory owner stop gate.
 
 ## Prior checkpoint
@@ -53,11 +60,4 @@ Active H03 design docs/H03_DAILY_LIFE.md: ORDSOC03 finite 24h daily allocations 
 ## Prior checkpoint
 # Project state — 2026-12-13
 
-H01 verified complete (CI 49062013587, 60 core + 3 integration tests, 12 exact rows), evidence docs/H01_EVIDENCE.json. H02 candidate implemented: ORDSOC02 opt-in, 30-day own-household memory, decaying hardship, bounded integer psychological updates with stress-sensitivity differences; belonging unchanged. Daily observation source event ranges, replay, no economic feedback, 24 matched cases; strict CI pending. Preserve ORDSOC01 and all economic regressions. Verify and archive H02 before H03. H07 owner stop gate.
-
-## Prior checkpoint
-# Project state — 2026-12-13
-
-H01 complete: strict CI 49062013587 at 1c09e545a5bb67beccba3bb7a8dd18aa52979b7a passed host/Nix (60 core + 3 integration tests each); 12 repeated exact matched rows. Evidence docs/H01_EVIDENCE.json. Daily full economic equality, stable identity and immutable seeded psychology verified.
-
-Active H02 design docs/H02
+H01 verified complete (CI 49062013587, 60 core + 3 integration tests, 12 exact rows), evidence docs/H01_EVIDENCE.json. H02 candidate implemented: ORDSOC02 opt-in, 30-day own-household memory, decaying hardship, bounded integer psychological updates with stress-sensitivity differences; belonging unchanged. Daily observation source event ranges, r
