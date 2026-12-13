@@ -337,7 +337,8 @@ pub fn trace(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<TraceRep
                 findings.push(Finding {
                     day: event.day,
                     outcome_layer: EvidenceLayer::Observed,
-                    explanation_layer: if explanation == Explanation::BillInsufficientFundsObserved {
+                    explanation_layer: if explanation == Explanation::BillInsufficientFundsObserved
+                    {
                         EvidenceLayer::Mechanistic
                     } else {
                         EvidenceLayer::Unresolved
@@ -587,9 +588,8 @@ pub fn compare_counterfactual(
         let food_after: u64 = after_households.iter().map(|h| h.food_servings).sum();
         let unmet_before: u64 = before_households.iter().map(|h| h.unmet_food).sum();
         let unmet_after: u64 = after_households.iter().map(|h| h.unmet_food).sum();
-        let bill_total = |bills: [[u64; 2]; 3]| -> i128 {
-            bills.iter().flatten().map(|&v| i128::from(v)).sum()
-        };
+        let bill_total =
+            |bills: [[u64; 2]; 3]| -> i128 { bills.iter().flatten().map(|&v| i128::from(v)).sum() };
         Ok(OutcomeMetrics {
             food_servings: food_after
                 .checked_sub(food_before)
@@ -602,14 +602,10 @@ pub fn compare_counterfactual(
                 .jobless_days
                 .checked_sub(open.stats().jobless_days)
                 .ok_or(TraceError::CounterfactualMismatch)?,
-            producer_shifts: world
-                .stats()
-                .shifts[0]
+            producer_shifts: world.stats().shifts[0]
                 .checked_sub(open.stats().shifts[0])
                 .ok_or(TraceError::CounterfactualMismatch)?,
-            service_shifts: world
-                .stats()
-                .shifts[1]
+            service_shifts: world.stats().shifts[1]
                 .checked_sub(open.stats().shifts[1])
                 .ok_or(TraceError::CounterfactualMismatch)?,
             wage_paid: world
@@ -822,8 +818,7 @@ mod tests {
         counterfactual.apply(Input::SupplyCapacity(3)).unwrap();
         observed.apply(Input::Advance(30)).unwrap();
         counterfactual.apply(Input::Advance(30)).unwrap();
-        let comparison =
-            compare_counterfactual(&opening, &observed, &counterfactual).unwrap();
+        let comparison = compare_counterfactual(&opening, &observed, &counterfactual).unwrap();
         assert_eq!(comparison.layer, EvidenceLayer::Counterfactual);
         assert_eq!(comparison.changed_input_index, 0);
         assert_eq!(comparison.observed_input, Input::SupplyCapacity(0));
