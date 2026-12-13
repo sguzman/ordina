@@ -253,11 +253,19 @@ mod tests {
         let before = w.clone();
         assert_eq!(w.damage(hit), Err(DamageError::InvalidId));
         assert_eq!(
-            w.damage(Damage { id: 2, loss: 0, ..hit }),
+            w.damage(Damage {
+                id: 2,
+                loss: 0,
+                ..hit
+            }),
             Err(DamageError::InvalidLoss)
         );
         assert_eq!(
-            w.damage(Damage { id: 2, loss: 1001, ..hit }),
+            w.damage(Damage {
+                id: 2,
+                loss: 1001,
+                ..hit
+            }),
             Err(DamageError::InvalidLoss)
         );
         assert_eq!(
@@ -369,7 +377,10 @@ mod tests {
         }
         let before = a.snapshot();
         assert_eq!(
-            a.damage(Damage { id: u64::MAX, ..hit }),
+            a.damage(Damage {
+                id: u64::MAX,
+                ..hit
+            }),
             Err(DamageError::Capacity)
         );
         assert_eq!(a.snapshot(), before);
