@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+H01–H02 complete. H02 strict CI 49063653003 at e91a278a56edc2e9e183a7748b06bda163b889df passed host/Nix (63 core + 3 integration tests), 24 exact repeated rows. Evidence docs/H02_EVIDENCE.json. Seed0 high-reserve resident1 stress day60 15 normal/99 shock; day90 15/24; day365 both15. Low-reserve annual stress saturates100 for seed0; explicitly synthetic limitation. Exact economic equality, memory bound and replay verified.
+
+Active H03 design docs/H03_DAILY_LIFE.md: ORDSOC03 finite 24h daily allocations with work reservation, rest, personal routines, solitude, leisure and social availability. No actual social encounters until H04; no modification to H02 psychological dynamics or economics. Implement and verify before H04. H07 stop gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01 verified complete (CI 49062013587, 60 core + 3 integration tests, 12 exact rows), evidence docs/H01_EVIDENCE.json. H02 candidate implemented: ORDSOC02 opt-in, 30-day own-household memory, decaying hardship, bounded integer psychological updates with stress-sensitivity differences; belonging unchanged. Daily observation source event ranges, replay, no economic feedback, 24 matched cases; strict CI pending. Preserve ORDSOC01 and all economic regressions. Verify and archive H02 before H03. H07 owner stop gate.
 
 ## Prior checkpoint
@@ -54,11 +61,4 @@ E11 candidate implemented in causality.rs with ORDE0010. Adds private per-meal s
 ## Historical record
 # Project state — 2026-12-13
 
-E10 complete: strict CI 49054285491 at 73f8ff7c4bf82dcc5d4c48585f43ada27476b2c1 passed host and pinned Nix (52 core tests + 3 integration tests each), all 32 rows repeated identically and exact cross-toolchain match. Evidence docs/E10_EVIDENCE.json. Conditional service-business recovery works when demand signal exists and lender funds are available; 365d normal reserves after temporary export/credit closure: service shifts48→355, food1196→2114, unmet994→76, jobless510→51, loan repaid. Zero initial service cash normal reserves: shifts0→365, food1152→2190, jobless536→0, repaid. Low reserves improvements smaller; 365d normal low-reserve default leaves40 principal after38 missed payments; supply shock default leaves48+5. No universal or durable recovery claim.
-
-Active E11 design: docs/E11_OBSERVABILITY.md. Read-only, evidence-linked causal traces; separate observed/mechanistic/counterfactual/unresolved; preserve ORDE0005–0009 and all E07–E10 evidence. E12 owner review stop gate. Implement E11 and strict CI; no graphics.
-
-## Historical record
-# Project state — 2026-12-12
-
-E10 candidate: ORDE0009, separate one-time service debt48 + interest5, weekly installment8, default retained; funded current-day prospective demand, wage priority, shared lender liquidity and principal cap
+E10 complete: strict CI 49054285491 at 73f8ff7c4bf82dcc5d4c48585f43ada27476b2c1 passed host and pinned Nix (52 core tests + 3 integration tests each), all 32 rows repeated identically and exact cross-toolchain match. Evidence docs/E10_EVIDENCE.json. Conditional service-business recovery works when demand signal exists and lender funds are available; 365d normal reserves after temporary export/credit closure: service shifts48→355, food1196→2114, unmet994→76, jobless510→51, loan repaid. Zero initial service cash normal reserves: shifts0→365, food1152→2190, jobless536→0, repaid. Low reserves improvements smaller; 365d normal low-reserve default leaves40 principal after38 missed payments; supply shock default leaves

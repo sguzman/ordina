@@ -493,14 +493,14 @@
         "name": "Experiences and psychological dynamics",
         "scope": "Daily firsthand experiences from economic checkpoints; bounded memory and deterministic adaptation, stress, perceived security, energy, optimism and belonging.",
         "gate": "Matched shocks and recovery distinguish dispositions, retain provenance, avoid double-counting experiences, preserve bounded state and replay.",
-        "status": "Candidate implementation — strict CI pending"
+        "status": "Complete — strict CI 49063653003"
       },
       {
         "id": "H03",
         "name": "Autonomous daily life",
         "scope": "Finite time budget; economically authoritative work obligations, rest, solitude, leisure and social activity choices.",
         "gate": "Feasible daily schedules; autonomous activity without player; explainable heterogeneous choices; no duplicate employment or extra resources.",
-        "status": "Pending"
+        "status": "Active — design, implementation pending"
       },
       {
         "id": "H04",
