@@ -1,5 +1,10 @@
 # Project state — 2026-12-13
 
+C13 The Social Fabric H01–H07 COMPLETE. Mandatory owner review gate reached; STOP, no further campaign authorized. H07 strict CI 49135508533 at ed6097e9f5a05e2ac5f9fdd96c3a9d4ae9d46aee passed both host/Nix, 80 core + 3 integration tests each; 144 exact repeated rows match cross-toolchain. Evidence docs/H07_EVIDENCE.json and review docs/H07_INTEGRATED_REVIEW.md. Six social envelopes and all earlier economic/social trajectories verified. No production changes in H07. Known limitations: synthetic three-person cast, finite memory, test-only rumors, output-only transient support, no clinical/empirical claims. Await explicit owner authorization before further development.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01–H06 verified. H07 candidate integrated review harness implemented: 144 versioned rows, full daily economic and earlier layer equality, bilateral and total time accounting, bounded knowledge, midpoint/final checkpoint compatibility, invalid-input atomicity, separate chunking across six versions. Strict CI pending. Archive cross-toolchain evidence and limitations, then STOP at mandatory owner gate. No further campaign authorized.
 
 ## Prior checkpoint
@@ -53,9 +58,4 @@ Active H04 design docs/H04_RELATIONSHIPS.md: ORDSOC04 directed ties, bounded tru
 ## Prior checkpoint
 # Project state — 2026-12-13
 
-H01–H02 complete, archived and verified. H03 candidate implemented: ORDSOC03 daily 24h allocation, work/personal/rest reservations, diminishing marginal priorities for discretionary rest/solitude/leisure/social availability, routine persistence, 30-day schedule history and cumulative time. 24 matched cases compare exact H02 psychology/history and economy; prior saves preserved. No actual encounters, clock placement or feedback. Strict CI pending; inspect/fix/archive before H04. H07 owner gate.
-
-## Prior checkpoint
-# Project state — 2026-12-13
-
-H01–H02 complete. H02 strict CI 49063653003 at e91a278a56edc2e9e183a7748b06bda163b889df passed host/Nix (63 core + 3 integration tests), 24 exact repeated rows. Evidence docs/H02_EVIDENCE.json. Seed0 high-reserve resident1 stress day60
+H01–H02 complete, archived and verified. H03 candidate implemented: ORDSOC03 daily 24h allocation, work/personal/rest reservations, diminishing marginal priorities for discretionary rest/solitude/leisure/social availability, routine persistence, 30-day schedule history and cumulative time. 24 matc

@@ -39,3 +39,5 @@ H04 complete — strict CI 49122032399; H05 active, [bounded design](H05_BELIEFS
 H05 complete — strict CI 49129265143; H06 active, [bounded design](H06_SUPPORT.md).
 
 H06 complete — strict CI 49131003117; H07 active, [integrated review](H07_INTEGRATED_REVIEW.md). Stop at owner gate after verified closure.
+
+H07 complete — strict CI 49135508533; [integrated review](H07_INTEGRATED_REVIEW.md) and [evidence](H07_EVIDENCE.json). C13 complete; mandatory owner review gate reached. No further scope authorized.

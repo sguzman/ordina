@@ -467,7 +467,7 @@
     ]
   },
   "social_tranche": {
-    "status": "Active — owner authorized 2026-12-13",
+    "status": "Complete — owner review gate; no further work authorized",
     "parent_campaign": "C13",
     "order": [
       "H01",
@@ -528,7 +528,7 @@
         "name": "Integrated social review",
         "scope": "90/365-day matched baselines, hardship, recovery, isolation, unequal resources, misinformation and support experiments; privacy, compatibility, performance and limitations.",
         "gate": "Strict host/Nix, deterministic rows, economic regressions, reproducible evidence and owner-review stop gate.",
-        "status": "Candidate integrated review — strict CI pending"
+        "status": "Complete — strict CI 49135508533; mandatory owner review gate"
       }
     ]
   }
