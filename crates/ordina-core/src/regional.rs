@@ -786,8 +786,7 @@ impl RegionalEconomy {
         } else {
             0
         };
-        let exports = self
-            .export_demand[1]
+        let exports = self.export_demand[1]
             .min(6 - maintenance)
             .min(self.cash(REGION) / 5);
         maintenance * 3 + exports * 5
