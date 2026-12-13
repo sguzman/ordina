@@ -1,5 +1,10 @@
 # Project state — 2026-12-13
 
+H01–H04 verified. H05 host CI #84 passed; Nix failed old E11 raw output ordering comparison before H05. Candidate fix serializes E11 test output without relaxing byte comparison; strengthened end-to-end false rumor fixture uses actual encounter and belief delivery pipeline, bounded deterministic seed search. Strict retry pending; archive only after both toolchains pass. H07 owner gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01–H04 complete and verified. H05 candidate implemented: ORDSOC05, bounded dated beliefs (24 propositions per resident, max3 independent sources), firsthand economic observations, voluntary attributed testimony on accepted H04 encounters, source deduplication, confidence and correction, 30-day provenance traces. Scenario false claims test-only; no additional persistent input log. Prior social/economic behavior unchanged by design. 24 matched cases plus direct tests; strict CI pending. Verify, strengthen end-to-end rumor fixture if needed, archive before H06. H07 owner gate.
 
 ## Prior checkpoint
@@ -55,11 +60,4 @@ Active H01 candidate: crates/ordina-core/src/social.rs, separate ORDSOC01 envelo
 ## Historical record
 # Project state — 2026-12-13
 
-E07–E12 complete. Strict [CI #71](https://github.com/sguzman/ordina/actions/runs/49056110223) passed host and pinned Nix: 57 core + 3 integration tests each; 48 integrated rows repeated byte-identically and matched cross-toolchain. All prior E07–E11 evidence fixtures rerun twice. E12 verified ORDE0005–ORDE0010 snapshot magic, midpoint restore, continued replay, balanced state, 11-account cash/receipt audit and household food accounting across two reserve levels, 90/365-day horizons, normal/combined 30-day shock. Evidence docs/E12_EVIDENCE.json. Integrated findings and limitations docs/RESILIENCE_REVIEW.md.
-
-**STOP — OWNER REVIEW REQUIRED.** Do not start new economic behavior, parameter tuning, graphics or gameplay integration until owner reviews the report and chooses the next scope.
-
-## Historical record
-# Project state — 2026-12-13
-
-E07–E10 complete and archived. E11 complete at CI 49055732831 (host/Nix 56 core + 3 integration tests each, four deterministic trace rows); evidence docs/E11_EVIDENCE.jso
+E07–E12 complete. Strict [CI #71](https://github.com/sguzman/ordina/actions/runs/49056110223) passed host and pinned Nix: 57 core + 3 integration tests each; 48 integrated rows repeated byte-identically and matched cross-toolchain. All prior E07–E11 evidence fixtures rerun twice. E12 verified ORDE0005–ORDE0010 snapshot magic, midpoint restore, continued replay, balanced state, 11-a

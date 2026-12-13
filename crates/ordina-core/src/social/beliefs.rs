@@ -336,7 +336,7 @@ impl BeliefLayer {
 mod tests {
     use super::*;
     use crate::regional::{Config, Input};
-    use crate::social::relationships::{SocialNetwork, Tie};
+    use crate::social::relationships::SocialNetwork;
     use crate::social::{residents, Score, SocialWorld};
 
     fn observation(day: u64, id: ResidentId) -> DailyExperience {
@@ -439,22 +439,25 @@ mod tests {
                 .value,
             Some(false)
         );
-        // Hold a single candidate in the speaker's store for a controlled relay.
-        // No global truth is supplied to the choice or delivery functions.
-        let mut relayed = injected;
-        let mut speaker = BeliefStore::default();
-        speaker.insert(ResidentId(1), injected);
-        let chosen = speaker.choose(&people[0], 100, 0).unwrap();
-        relayed.claim = chosen;
-        relayed.speaker = ResidentId(1);
-        relayed.encounter = Some(0);
-        relayed.received_day = 2;
-        relayed.weight = Tie::default().trust;
-        // Obtain an actual accepted encounter from the matching engine.
-        network.advance(0, 2, &people, [1, 1, 0]);
-        let encounter = network.recent().back().unwrap().decisions[0];
-        assert_eq!(encounter.outcome, Outcome::Accepted);
-        beliefs.stores[1].insert(ResidentId(2), relayed);
+        // Bounded deterministic seed search exercises the real matching and
+        // relay pipeline, rather than manually inserting a received claim.
+        let (mut beliefs, mut network) = (0..256)
+            .find_map(|seed| {
+                let mut candidate = beliefs.clone();
+                let mut contacts = network.clone();
+                contacts.advance(seed, 2, &people, [1, 1, 0]);
+                candidate.advance(
+                    seed,
+                    &people,
+                    people.map(|r| observation(2, r.id)),
+                    contacts.recent().back().unwrap(),
+                );
+                let transmitted = candidate.recent().back().unwrap().events.iter().any(|e| {
+                    e.receiver == ResidentId(2) && e.evidence.claim == injected.claim
+                });
+                transmitted.then_some((candidate, contacts))
+            })
+            .expect("bounded fixture must find an actual rumor relay");
         assert_eq!(
             beliefs.stores[1]
                 .judgment(ResidentId(2), key)
@@ -462,27 +465,50 @@ mod tests {
                 .value,
             Some(true)
         );
+        let relay = beliefs.stores[1].entries()[&key].evidence()[&ResidentId(1)];
+        assert_eq!(relay.claim, injected.claim);
+        assert_eq!(relay.speaker, ResidentId(1));
+        assert_eq!(relay.received_day, 2);
         assert_eq!(
-            beliefs.stores[1].entries()[&key].evidence()[&ResidentId(1)].claim,
-            injected.claim
+            network.recent().back().unwrap().decisions[relay.encounter.unwrap()].outcome,
+            Outcome::Accepted
         );
-        // Receiver 2 can forward the same original source without becoming it.
-        let mut forwarded = BeliefStore::default();
-        forwarded.insert(ResidentId(2), relayed);
-        let forwarded_claim = forwarded.choose(&people[1], 100, 0).unwrap();
-        assert_eq!(forwarded_claim, injected.claim);
-        let mut correction = relayed;
-        correction.claim = beliefs.stores[2].entries()[&key].evidence()[&ResidentId(3)].claim;
-        correction.speaker = ResidentId(3);
-        correction.weight = 100;
-        beliefs.stores[1].insert(ResidentId(2), correction);
+        // A second actual encounter can carry the rumor to its subject.
+        // Firsthand truth must survive even when attributed falsehood arrives.
+        let (forwarded, contacts) = (0..256)
+            .find_map(|seed| {
+                let mut candidate = beliefs.clone();
+                let mut contacts = network.clone();
+                contacts.advance(seed, 3, &people, [0, 1, 1]);
+                candidate.advance(
+                    seed,
+                    &people,
+                    people.map(|r| observation(3, r.id)),
+                    contacts.recent().back().unwrap(),
+                );
+                let transmitted = candidate.recent().back().unwrap().events.iter().any(|e| {
+                    e.receiver == ResidentId(3) && e.evidence.claim == injected.claim
+                });
+                transmitted.then_some((candidate, contacts))
+            })
+            .expect("bounded fixture must find an actual forwarded rumor");
+        beliefs = forwarded;
+        network = contacts;
+        let relay = beliefs.stores[2].entries()[&key].evidence()[&ResidentId(1)];
+        assert_eq!(relay.speaker, ResidentId(2));
+        assert_eq!(relay.claim.source, ResidentId(1));
         assert_eq!(
-            beliefs.stores[1]
-                .judgment(ResidentId(2), key)
+            network.recent().back().unwrap().decisions[relay.encounter.unwrap()].outcome,
+            Outcome::Accepted
+        );
+        assert_eq!(
+            beliefs.stores[2]
+                .judgment(ResidentId(3), key)
                 .unwrap()
                 .value,
             Some(false)
         );
+        assert_eq!(beliefs.stores[2].counts().conflicts, 1);
     }
 
     #[test]
