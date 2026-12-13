@@ -441,23 +441,25 @@ mod tests {
         );
         // Bounded deterministic seed search exercises the real matching and
         // relay pipeline, rather than manually inserting a received claim.
-        let (mut beliefs, mut network) = (0..256)
-            .find_map(|seed| {
-                let mut candidate = beliefs.clone();
-                let mut contacts = network.clone();
-                contacts.advance(seed, 2, &people, [1, 1, 0]);
-                candidate.advance(
-                    seed,
-                    &people,
-                    people.map(|r| observation(2, r.id)),
-                    contacts.recent().back().unwrap(),
-                );
-                let transmitted = candidate.recent().back().unwrap().events.iter().any(|e| {
-                    e.receiver == ResidentId(2) && e.evidence.claim == injected.claim
-                });
-                transmitted.then_some((candidate, contacts))
-            })
-            .expect("bounded fixture must find an actual rumor relay");
+        let (mut beliefs, mut network) =
+            (0..256)
+                .find_map(|seed| {
+                    let mut candidate = beliefs.clone();
+                    let mut contacts = network.clone();
+                    contacts.advance(seed, 2, &people, [1, 1, 0]);
+                    candidate.advance(
+                        seed,
+                        &people,
+                        people.map(|r| observation(2, r.id)),
+                        contacts.recent().back().unwrap(),
+                    );
+                    let transmitted =
+                        candidate.recent().back().unwrap().events.iter().any(|e| {
+                            e.receiver == ResidentId(2) && e.evidence.claim == injected.claim
+                        });
+                    transmitted.then_some((candidate, contacts))
+                })
+                .expect("bounded fixture must find an actual rumor relay");
         assert_eq!(
             beliefs.stores[1]
                 .judgment(ResidentId(2), key)
@@ -475,23 +477,25 @@ mod tests {
         );
         // A second actual encounter can carry the rumor to its subject.
         // Firsthand truth must survive even when attributed falsehood arrives.
-        let (forwarded, contacts) = (0..256)
-            .find_map(|seed| {
-                let mut candidate = beliefs.clone();
-                let mut contacts = network.clone();
-                contacts.advance(seed, 3, &people, [0, 1, 1]);
-                candidate.advance(
-                    seed,
-                    &people,
-                    people.map(|r| observation(3, r.id)),
-                    contacts.recent().back().unwrap(),
-                );
-                let transmitted = candidate.recent().back().unwrap().events.iter().any(|e| {
-                    e.receiver == ResidentId(3) && e.evidence.claim == injected.claim
-                });
-                transmitted.then_some((candidate, contacts))
-            })
-            .expect("bounded fixture must find an actual forwarded rumor");
+        let (forwarded, contacts) =
+            (0..256)
+                .find_map(|seed| {
+                    let mut candidate = beliefs.clone();
+                    let mut contacts = network.clone();
+                    contacts.advance(seed, 3, &people, [0, 1, 1]);
+                    candidate.advance(
+                        seed,
+                        &people,
+                        people.map(|r| observation(3, r.id)),
+                        contacts.recent().back().unwrap(),
+                    );
+                    let transmitted =
+                        candidate.recent().back().unwrap().events.iter().any(|e| {
+                            e.receiver == ResidentId(3) && e.evidence.claim == injected.claim
+                        });
+                    transmitted.then_some((candidate, contacts))
+                })
+                .expect("bounded fixture must find an actual forwarded rumor");
         beliefs = forwarded;
         network = contacts;
         let relay = beliefs.stores[2].entries()[&key].evidence()[&ResidentId(1)];
