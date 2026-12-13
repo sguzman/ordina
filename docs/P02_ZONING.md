@@ -19,3 +19,7 @@ The ordinance register is immutable in ORDPHY02; restore canonical wrapper aroun
 - Strict host and pinned Nix, all prior E/H/P tests, evidence archive before P03.
 
 Status: active design; implementation pending.
+
+## Candidate implementation
+
+Twelve legal records: household parcels 1–3, shop 4, producer 8 have account title; seven remaining parcels have municipal title. Zones follow the site designation; parcels 5 and 11 are mixed residential/commercial/vacant. Existing use is residential/commercial/production for the five economic sites; all other sites remain vacant, including jail/power/water reservations. Four synthetic ordinances: 1 registry identity, 2 title authority, 3 allowed land use, 4 existing-use change. Decision precedence unknown parcel → unknown applicant → wrong title holder → prohibited use → already existing → eligible. Eligibility does not issue a permit. Eight applicants (six known, two unknown), fourteen parcel IDs including two invalid, seven uses = 784 decisions per exhaustive fixture, expected counts [112,168,420,58,12,14] in that order. Immutable version-specific register; no new economic account. Strict verification pending.

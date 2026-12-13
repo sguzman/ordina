@@ -549,7 +549,7 @@
       {
         "id": "P02",
         "name": "Ownership, zoning and ordinances",
-        "status": "Active — bounded design, implementation pending"
+        "status": "Candidate implementation — strict CI pending"
       },
       {
         "id": "P03",

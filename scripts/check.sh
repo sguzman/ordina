@@ -284,3 +284,13 @@ done
 cmp "$tmp/p01-1" "$tmp/p01-2"
 cat "$tmp/p01-1"
 echo 'P01 matched physical topology passed'
+
+# P02: immutable title and ordinance eligibility.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core physical::zoning::tests::matched_zoning_evidence -- --nocapture > "$tmp/p02-raw-$attempt"
+  grep '^P02_ROW ' "$tmp/p02-raw-$attempt" > "$tmp/p02-$attempt"
+  test "$(wc -l < "$tmp/p02-$attempt")" -eq 24
+done
+cmp "$tmp/p02-1" "$tmp/p02-2"
+cat "$tmp/p02-1"
+echo 'P02 matched zoning passed'

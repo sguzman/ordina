@@ -4,7 +4,11 @@ use crate::economy::{AccountId, Reject, SHOP};
 use crate::regional::{Config, Input};
 use crate::social::SocialWorld;
 
+pub mod zoning;
+use zoning::LandRegister;
+
 const MAGIC: &[u8; 8] = b"ORDPHY01";
+const ZONING_MAGIC: &[u8; 8] = b"ORDPHY02";
 const LIMIT: usize = 256;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -273,6 +277,7 @@ impl Topology {
 pub struct PhysicalWorld {
     social: SocialWorld,
     topology: Topology,
+    land: Option<LandRegister>,
 }
 
 impl PhysicalWorld {
@@ -280,7 +285,19 @@ impl PhysicalWorld {
         Ok(Self {
             social: SocialWorld::with_support(config, seed)?,
             topology: Topology::fixture(),
+            land: None,
         })
+    }
+
+    pub fn with_zoning(config: Config, seed: u64) -> Result<Self, Reject> {
+        let mut world = Self::new(config, seed)?;
+        world.land = Some(LandRegister::fixture());
+        Ok(world)
+    }
+
+    /// Administrative land register, not an agent-facing knowledge interface.
+    pub fn land(&self) -> Option<&LandRegister> {
+        self.land.as_ref()
     }
 
     /// Private administrative inspection, not an agent's knowledge.
@@ -301,19 +318,29 @@ impl PhysicalWorld {
     }
 
     pub fn snapshot(&self) -> Vec<u8> {
-        let mut bytes = MAGIC.to_vec();
+        let mut bytes = if self.land.is_some() {
+            ZONING_MAGIC.to_vec()
+        } else {
+            MAGIC.to_vec()
+        };
         bytes.extend(self.social.snapshot());
         bytes
     }
 
     pub fn restore(bytes: &[u8]) -> Result<Self, Reject> {
-        if bytes.len() < 16 || &bytes[..8] != MAGIC || &bytes[8..16] != b"ORDSOC06" {
+        if bytes.len() < 16 || &bytes[8..16] != b"ORDSOC06" {
             return Err(Reject::InvalidSnapshot);
         }
+        let land = match &bytes[..8] {
+            magic if magic == MAGIC => None,
+            magic if magic == ZONING_MAGIC => Some(LandRegister::fixture()),
+            _ => return Err(Reject::InvalidSnapshot),
+        };
         let social = SocialWorld::restore(&bytes[8..])?;
         let world = Self {
             social,
             topology: Topology::fixture(),
+            land,
         };
         if world.snapshot() != bytes {
             return Err(Reject::InvalidSnapshot);

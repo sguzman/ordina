@@ -1,5 +1,10 @@
 # Project state — 2026-12-13
 
+P01 verified. P02 candidate implemented: immutable ORDPHY02 land register with typed municipality/account title, seven land uses and seven zones, four ordinance identifiers, total read-only eligibility evaluation and conformity. 784 fixture decisions per matrix, 24 matched cases, prior-state equality and versioned replay. Strict CI pending. No title transfer, permits issued, buildings, taxes, police or utility operations. P07 stop gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 Physical Fabric P01 COMPLETE. Strict CI 49139426695 at 9a0e41f8d02f832908b62b82af0d8383b2022fd7 passed host/Nix 84 core + 3 integration each; 24 exact repeated matched rows. Evidence docs/P01_EVIDENCE.json. ORDPHY01 preserves ORDSOC06; immutable 12 parcels, 10 site anchors, 17 shared edges, 120000 m². No ownership or active utilities inferred.
 
 Active P02 docs/P02_ZONING.md: immutable typed legal title register, actual vs permitted land use, municipal ordinance rules, deterministic read-only permit eligibility/denial and conformity checks; ORDPHY02 opt-in, preserve old physical/social/economic states. No taxes, construction, title transfers, policing or new funded accounts. Implement and verify before P03. P07 owner gate.
@@ -51,11 +56,4 @@ H01–H04 complete and verified. H05 candidate implemented: ORDSOC05, bounded da
 ## Prior checkpoint
 # Project state — 2026-12-13
 
-H01–H04 complete. H04 strict CI 49122032399 at dbdd883281ec1179d8118dbea16191e9bdedf2ba passed host/Nix (70 core + 3 integration tests each), 24 exact repeated rows. Evidence docs/H04_EVIDENCE.json. Seed0 high-reserve annual accepted encounters363 normal/324 shock; low-reserve120/74. Bilateral time, exact prior states and replay verified; some ties saturate or decay to neutral (synthetic limitation).
-
-Active H05 design docs/H05_BELIEFS.md: ORDSOC05 bounded dated propositions, firsthand observations and attributed testimony via actual accepted H04 encounters, confidence/conflict/deduplication, finite memory and explicit rumor experiment. Preserve prior trajectories, no feedback or omniscience. Implement and verify before H06. H07 owner gate.
-
-## Prior checkpoint
-# Project state — 2026-12-13
-
-H01–H03 complete and verified. H04 candidate implemented: ORDSOC04 directed six-tie network, rotating bilateral invitations, own-state decision inputs, accepted/refused encounters, one-hour debit per participant, bounded asymmetric trust/familiarity/affinity and explicit no-contact decay. 30-day traces and cumulati
+H01–H04 complete. H04 strict CI 49122032399 at dbdd883281ec1179d8118dbea16191e9bdedf2ba passed host/Nix (70 core + 3 integration tests each), 24 exact repeated rows. Evidence docs/H04_EVIDENCE.json. Seed0 high-reserve annual accepted encounters363 normal/324 shock; low-reserve120/74. Bilateral time, exact prior states and replay veri
