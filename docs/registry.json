@@ -319,7 +319,7 @@
     {
       "id": "C13",
       "name": "Psychology and social life",
-      "status": "Candidate",
+      "status": "Authorized partial scope — H01–H07 Social Fabric",
       "scope": "Bounded decisions, schedules, needs, trust, networks, belief updates",
       "gate": "Measured heterogeneous responses; understandable choices; no omniscience"
     },
@@ -410,7 +410,7 @@
     ]
   },
   "resilience_tranche": {
-    "status": "Active — owner authorized",
+    "status": "Complete — E12 owner gate reviewed; social tranche authorized",
     "order": [
       "E07",
       "E08",
@@ -463,6 +463,72 @@
         "scope": "Matched legacy/successor normal, scarcity, demand, credit and player experiments, 90/365/730-day horizons where bounded.",
         "gate": "Strict host/Nix and legacy replay; archive full measurements and failures; no empirical calibration claim; stop for owner review.",
         "status": "Complete — strict CI 49056110223; owner review required"
+      }
+    ]
+  },
+  "social_tranche": {
+    "status": "Active — owner authorized 2026-12-13",
+    "parent_campaign": "C13",
+    "order": [
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "H05",
+      "H06",
+      "H07"
+    ],
+    "stop_gate": "H07",
+    "scope": "Headless social simulation; preserve economic kernel; no new economic mechanism or graphics",
+    "campaigns": [
+      {
+        "id": "H01",
+        "name": "Persistent individuals",
+        "scope": "Stable resident IDs and household binding; seed-derived dispositions and bounded initial psychological state; independent social save envelope around the authoritative economy.",
+        "gate": "Same seed and inputs produce identical residents and trajectories; valid IDs and scores; economic transparency; malformed saves and rejected inputs do not mutate state.",
+        "status": "Candidate implementation — strict CI pending"
+      },
+      {
+        "id": "H02",
+        "name": "Experiences and psychological dynamics",
+        "scope": "Daily firsthand experiences from economic checkpoints; bounded memory and deterministic adaptation, stress, perceived security, energy, optimism and belonging.",
+        "gate": "Matched shocks and recovery distinguish dispositions, retain provenance, avoid double-counting experiences, preserve bounded state and replay.",
+        "status": "Pending"
+      },
+      {
+        "id": "H03",
+        "name": "Autonomous daily life",
+        "scope": "Finite time budget; economically authoritative work obligations, rest, solitude, leisure and social activity choices.",
+        "gate": "Feasible daily schedules; autonomous activity without player; explainable heterogeneous choices; no duplicate employment or extra resources.",
+        "status": "Pending"
+      },
+      {
+        "id": "H04",
+        "name": "Social relationships",
+        "scope": "Directional ties, trust, familiarity, affinity/tension, reciprocity, interaction history and decay.",
+        "gate": "Only actual encounters update ties; asymmetry and repair demonstrable; no self-ties or invalid IDs; deterministic replay.",
+        "status": "Pending"
+      },
+      {
+        "id": "H05",
+        "name": "Knowledge, beliefs and gossip",
+        "scope": "Firsthand observations, bounded attributed claims, testimony, source credibility and conflicting beliefs.",
+        "gate": "No private-state leakage or omniscience; distinguish claims from truth; controlled rumor and correction experiments.",
+        "status": "Pending"
+      },
+      {
+        "id": "H06",
+        "name": "Mutual support and community resilience",
+        "scope": "Voluntary nonmaterial support with finite time and capacity; acceptance, refusal, companionship and cooperation.",
+        "gate": "Matched material trajectories isolate social effects; assistance consumes finite time; rejection possible; no fabricated goods, cash or guaranteed recovery.",
+        "status": "Pending"
+      },
+      {
+        "id": "H07",
+        "name": "Integrated social review",
+        "scope": "90/365-day matched baselines, hardship, recovery, isolation, unequal resources, misinformation and support experiments; privacy, compatibility, performance and limitations.",
+        "gate": "Strict host/Nix, deterministic rows, economic regressions, reproducible evidence and owner-review stop gate.",
+        "status": "Pending"
       }
     ]
   }

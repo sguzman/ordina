@@ -48,3 +48,7 @@ E10 complete — strict CI 49054285491; E11 active, design recorded in [E11](E11
 E11 complete — strict CI 49055732831; E12 active as final integrated review and owner stop gate, specified in [E12](E12_INTEGRATED_REVIEW.md).
 
 E12 complete — strict CI 49056110223; E07–E12 tranche complete. Stop for owner review; see [integrated report](RESILIENCE_REVIEW.md).
+
+## H01–H07 — The Social Fabric
+
+Owner authorized partial C13 scope on 2026-12-13. See [bounded social roadmap](SOCIAL_TRANCHE.md). H01 candidate implemented; H07 next mandatory stop gate. E12 remains archived and verified. No graphics or economic-policy expansion.

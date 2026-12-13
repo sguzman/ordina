@@ -10,6 +10,7 @@ pub mod labor;
 pub mod media;
 pub mod regional;
 pub mod review;
+pub mod social;
 pub mod supply;
 pub mod world;
 

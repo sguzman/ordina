@@ -202,3 +202,13 @@ done
 cmp "$tmp/e12-1" "$tmp/e12-2"
 cat "$tmp/e12-1"
 echo 'E12 integrated policy matrix passed'
+
+# H01: seed-stable identities and unchanged economic trajectories.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core social::tests::matched_identity_evidence -- --nocapture > "$tmp/h01-raw-$attempt"
+  grep '^H01_ROW ' "$tmp/h01-raw-$attempt" > "$tmp/h01-$attempt"
+  test "$(wc -l < "$tmp/h01-$attempt")" -eq 12
+done
+cmp "$tmp/h01-1" "$tmp/h01-2"
+cat "$tmp/h01-1"
+echo 'H01 identity and economic transparency passed'

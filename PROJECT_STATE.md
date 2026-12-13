@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+Owner authorized C13 — The Social Fabric, H01–H07, following E12 review. New roadmap docs/SOCIAL_TRANCHE.md; H07 owner stop gate. E07–E12 remain complete. No changes to economic behavior, no graphics or additional domains.
+
+Active H01 candidate: crates/ordina-core/src/social.rs, separate ORDSOC01 envelope over unchanged ORDE0010; 3 stable provisional resident identities, bounded deterministic dispositions and immutable initial psychology; administrative own-household projection. Tests for invalid snapshots, atomic input rejection and 12 daily matched economic/replay cases. H01 unverified: inspect strict CI, resolve any issues, archive exact host/Nix evidence; then H02. H02–H07 pending.
+
+## Historical record
+# Project state — 2026-12-13
+
 E07–E12 complete. Strict [CI #71](https://github.com/sguzman/ordina/actions/runs/49056110223) passed host and pinned Nix: 57 core + 3 integration tests each; 48 integrated rows repeated byte-identically and matched cross-toolchain. All prior E07–E11 evidence fixtures rerun twice. E12 verified ORDE0005–ORDE0010 snapshot magic, midpoint restore, continued replay, balanced state, 11-account cash/receipt audit and household food accounting across two reserve levels, 90/365-day horizons, normal/combined 30-day shock. Evidence docs/E12_EVIDENCE.json. Integrated findings and limitations docs/RESILIENCE_REVIEW.md.
 
 **STOP — OWNER REVIEW REQUIRED.** Do not start new economic behavior, parameter tuning, graphics or gameplay integration until owner reviews the report and chooses the next scope.
