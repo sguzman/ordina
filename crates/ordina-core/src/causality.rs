@@ -3,7 +3,7 @@
 use crate::circulation::{HOUSEHOLDS, PRODUCER};
 use crate::diagnostics::{audit, AuditError};
 use crate::economy::{AccountId, Action, CommandId, CommodityId, Reject};
-use crate::regional::{Kind, Purpose, RegionalEconomy, SERVICES};
+use crate::regional::{Kind, Purpose, RegionalEconomy, LANDLORD, UTILITY};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EvidenceRef {
@@ -42,6 +42,7 @@ pub enum Explanation {
     NoMatchingRetailEvidence,
     BillInsufficientFundsObserved,
     NoMatchingBillEvidence,
+    BillArrearsUnpaidPortionNotRecorded,
     OperatingCashBelowSlotCost,
     DefaultAfterTwoRecordedMisses,
     DefaultWithoutTwoRecordedMisses,
@@ -55,6 +56,7 @@ pub enum MissingDependency {
     MatchingRetailAttempt,
     MealLevelEventUnavailable,
     MatchingBillTransfer,
+    UnpaidBillAmountPerDueEvent,
     TwoMissedInstallments,
     ProviderPreOrderCashAndInventory,
 }
@@ -142,6 +144,7 @@ fn summary(findings: &[Finding]) -> PublicSummary {
                 finding.explanation,
                 Explanation::NoMatchingRetailEvidence
                     | Explanation::NoMatchingBillEvidence
+                    | Explanation::BillArrearsUnpaidPortionNotRecorded
                     | Explanation::DefaultWithoutTwoRecordedMisses
                     | Explanation::ProviderShortfallCauseUnresolved
             )
@@ -387,6 +390,47 @@ pub fn trace(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<TraceRep
         }
     }
 
+    // The simulation records bill due and successful settlements, but does not
+    // emit an explicit unpaid settlement. Outstanding arrears are observed at
+    // the checkpoint; the exact unpaid portion per due event remains unresolved.
+    let before_bills = open.bills();
+    let after_bills = close.bills();
+    for household_index in 0..HOUSEHOLDS.len() {
+        for bill_index in 0..2 {
+            if after_bills[household_index][bill_index]
+                > before_bills[household_index][bill_index]
+            {
+                let household = HOUSEHOLDS[household_index];
+                let biller = if bill_index == 0 { LANDLORD } else { UTILITY };
+                let evidence = events
+                    .iter()
+                    .filter_map(|event| match event.kind {
+                        Kind::BillDue {
+                            household: id,
+                            biller: to,
+                            ..
+                        }
+                        | Kind::BillSettlement {
+                            household: id,
+                            biller: to,
+                            ..
+                        } if id == household && to == biller => {
+                            Some(ref_for(event.id, event.day, None))
+                        }
+                        _ => None,
+                    })
+                    .collect();
+                findings.push(Finding {
+                    day: close.day(),
+                    outcome: Outcome::UnpaidBill { household, biller },
+                    explanation: Explanation::BillArrearsUnpaidPortionNotRecorded,
+                    evidence,
+                    missing: vec![MissingDependency::UnpaidBillAmountPerDueEvent],
+                });
+            }
+        }
+    }
+
     // Legacy policies have no per-meal event. Report household deltas without
     // fabricating event IDs or assigning a cause.
     if !close.observability_enabled() {
@@ -568,10 +612,10 @@ mod tests {
             matches!(finding.outcome, Outcome::ProviderOrderShortfall { .. })
                 && finding.explanation == Explanation::ProviderShortfallCauseUnresolved
         }));
-        assert!(distress_trace
-            .findings
-            .iter()
-            .any(|finding| { matches!(finding.outcome, Outcome::UnpaidBill { .. }) }));
+        assert!(distress_trace.findings.iter().any(|finding| {
+            matches!(finding.outcome, Outcome::UnpaidBill { .. })
+                && finding.explanation == Explanation::BillArrearsUnpaidPortionNotRecorded
+        }));
         assert_eq!(distress_trace, trace(&opening, &distressed).unwrap());
         let restored = RegionalEconomy::restore(&distressed.snapshot()).unwrap();
         assert_eq!(distressed, restored);
