@@ -16,9 +16,7 @@ impl Adjustment {
     pub fn effective(self, base: Psychology) -> Psychology {
         Psychology {
             stress: Score::bounded(i32::from(base.stress.get()) - i32::from(self.relief)),
-            belonging: Score::bounded(
-                i32::from(base.belonging.get()) + i32::from(self.belonging),
-            ),
+            belonging: Score::bounded(i32::from(base.belonging.get()) + i32::from(self.belonging)),
             energy: Score::bounded(i32::from(base.energy.get()) - i32::from(self.fatigue)),
             ..base
         }
@@ -70,7 +68,8 @@ impl Choice {
     fn request(own: &Resident, tie: Tie, hardship: u8, variation: i32) -> Self {
         let mut c = Self::own(own, tie, variation);
         c.hardship = Some(hardship);
-        c.score = i32::from(c.stress) / 2 + i32::from(hardship) / 3
+        c.score = i32::from(c.stress) / 2
+            + i32::from(hardship) / 3
             + i32::from(c.sociability) / 4
             + i32::from(c.trust) / 4
             - i32::from(c.energy) / 5
@@ -80,8 +79,7 @@ impl Choice {
 
     fn offer(own: &Resident, tie: Tie, variation: i32) -> Self {
         let mut c = Self::own(own, tie, variation);
-        c.score = i32::from(c.sociability) / 2 + i32::from(c.energy) / 2
-            + i32::from(c.trust) / 4
+        c.score = i32::from(c.sociability) / 2 + i32::from(c.energy) / 2 + i32::from(c.trust) / 4
             - i32::from(c.stress) / 2
             + variation;
         c
@@ -89,16 +87,14 @@ impl Choice {
 
     fn consent(own: &Resident, tie: Tie, variation: i32) -> Self {
         let mut c = Self::own(own, tie, variation);
-        c.score = i32::from(c.trust) / 2 + i32::from(c.sociability) / 3
-            - i32::from(c.stress) / 5
+        c.score = i32::from(c.trust) / 2 + i32::from(c.sociability) / 3 - i32::from(c.stress) / 5
             + variation;
         c
     }
 
     fn response(own: &Resident, tie: Tie, variation: i32) -> Self {
         let mut c = Self::own(own, tie, variation);
-        c.score = i32::from(c.trust) / 3 + i32::from(c.sociability) / 4
-            - i32::from(c.stress) / 4
+        c.score = i32::from(c.trust) / 3 + i32::from(c.sociability) / 4 - i32::from(c.stress) / 4
             + variation;
         c
     }
@@ -341,7 +337,12 @@ mod tests {
             let found = (0..1024).find_map(|seed| {
                 let mut candidate = original.clone();
                 candidate.advance(seed, &people, [100; 3], &network);
-                let matching = candidate.recent().back().unwrap().opportunities.iter()
+                let matching = candidate
+                    .recent()
+                    .back()
+                    .unwrap()
+                    .opportunities
+                    .iter()
                     .any(|op| op.outcome == wanted);
                 matching.then_some(candidate)
             });
@@ -350,15 +351,29 @@ mod tests {
             let accepted = wanted != Outcome::Refused;
             assert_eq!(candidate.counts().accepted(), u64::from(accepted));
             assert_eq!(candidate.counts().refused, u64::from(!accepted));
-            assert_eq!(candidate.helped_hours().iter().sum::<u64>(), u64::from(accepted));
-            assert_eq!(candidate.received_hours().iter().sum::<u64>(), u64::from(accepted));
-            assert_eq!(day.after.iter().map(|a| u64::from(a.fatigue)).sum::<u64>(), if accepted { 3 } else { 0 });
-            assert_eq!(day.after.iter().map(|a| u64::from(a.relief)).sum::<u64>(), if wanted == Outcome::Helpful { 4 } else { 0 });
+            assert_eq!(
+                candidate.helped_hours().iter().sum::<u64>(),
+                u64::from(accepted)
+            );
+            assert_eq!(
+                candidate.received_hours().iter().sum::<u64>(),
+                u64::from(accepted)
+            );
+            assert_eq!(
+                day.after.iter().map(|a| u64::from(a.fatigue)).sum::<u64>(),
+                if accepted { 3 } else { 0 }
+            );
+            assert_eq!(
+                day.after.iter().map(|a| u64::from(a.relief)).sum::<u64>(),
+                if wanted == Outcome::Helpful { 4 } else { 0 }
+            );
         }
         let high = Choice::request(&people[0], Tie::default(), 100, 0);
         let low = Choice::request(&people[0], Tie::default(), 0, 0);
         assert!(high.score > low.score);
-        assert!(Choice::offer(&people[1], Tie::default(), 0).hardship.is_none());
+        assert!(Choice::offer(&people[1], Tie::default(), 0)
+            .hardship
+            .is_none());
     }
 
     #[test]
@@ -377,7 +392,10 @@ mod tests {
         assert!(world.apply(Input::SupplyCapacity(13)).is_err());
         assert_eq!(world, before);
         assert_eq!(SocialWorld::restore(&world.snapshot()).unwrap(), world);
-        assert!(SocialWorld::with_beliefs(config, 42).unwrap().support().is_none());
+        assert!(SocialWorld::with_beliefs(config, 42)
+            .unwrap()
+            .support()
+            .is_none());
     }
 
     #[test]
@@ -430,14 +448,25 @@ mod tests {
                                 assert_eq!(last.available[i], last.unused[i] + used[i]);
                                 assert_eq!(
                                     network.unused_hours()[i],
-                                    layer.helped_hours()[i] + layer.received_hours()[i] + layer.unused_hours()[i]
+                                    layer.helped_hours()[i]
+                                        + layer.received_hours()[i]
+                                        + layer.unused_hours()[i]
                                 );
                                 let a = layer.adjustment(r.id).unwrap();
                                 assert!(a.relief <= 20 && a.belonging <= 20 && a.fatigue <= 12);
-                                assert_eq!(world.effective_psychology(r.id).unwrap(), a.effective(r.psychology));
+                                assert_eq!(
+                                    world.effective_psychology(r.id).unwrap(),
+                                    a.effective(r.psychology)
+                                );
                             }
-                            assert_eq!(layer.helped_hours().iter().sum::<u64>(), layer.counts().accepted());
-                            assert_eq!(layer.received_hours().iter().sum::<u64>(), layer.counts().accepted());
+                            assert_eq!(
+                                layer.helped_hours().iter().sum::<u64>(),
+                                layer.counts().accepted()
+                            );
+                            assert_eq!(
+                                layer.received_hours().iter().sum::<u64>(),
+                                layer.counts().accepted()
+                            );
                             if day == days / 2 {
                                 let restored = SocialWorld::restore(&world.snapshot()).unwrap();
                                 assert_eq!(world, restored);
