@@ -384,10 +384,10 @@ impl RegionalEconomy {
         Self::with_recirculation(config, false)
     }
     pub fn with_recirculation(config: Config, recirculation: bool) -> Result<Self, Reject> {
-        Self::with_policy(config, recirculation, Allocation::Legacy, false)
+        Self::with_policy(config, recirculation, Allocation::Legacy, false, false)
     }
     pub fn with_allocation(config: Config, allocation: Allocation) -> Result<Self, Reject> {
-        Self::with_policy(config, true, allocation, false)
+        Self::with_policy(config, true, allocation, false, false)
     }
     pub fn with_recovery(config: Config) -> Result<Self, Reject> {
         Self::with_policy(config, true, Allocation::Rotated, true, false)
