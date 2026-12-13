@@ -168,9 +168,13 @@ fn integrated_social_matrix() {
                         }
                         let layer = worlds[5].support().unwrap();
                         support_days += u64::from(
-                            layer.recent().back().unwrap().after.iter().any(|a| {
-                                a.relief > 0 || a.belonging > 0 || a.fatigue > 0
-                            }),
+                            layer
+                                .recent()
+                                .back()
+                                .unwrap()
+                                .after
+                                .iter()
+                                .any(|a| a.relief > 0 || a.belonging > 0 || a.fatigue > 0),
                         );
                         if day == days / 2 {
                             for (i, world) in worlds.iter_mut().enumerate() {
@@ -185,15 +189,17 @@ fn integrated_social_matrix() {
                         assert_eq!(&snapshot[PREFIX_LEN..], baseline.snapshot());
                         let stats = world.economy().household_stats();
                         let stress = world.residents().map(|r| r.psychology.stress.get());
-                        let effective = world.residents().map(|r| {
-                            world.effective_psychology(r.id).unwrap().stress.get()
-                        });
-                        let availability = world.residents().map(|r| {
-                            world.routine(r.id).map(|history| history.totals()[5])
-                        });
+                        let effective = world
+                            .residents()
+                            .map(|r| world.effective_psychology(r.id).unwrap().stress.get());
+                        let availability = world
+                            .residents()
+                            .map(|r| world.routine(r.id).map(|history| history.totals()[5]));
                         let contacts = world.network().map(|n| n.accepted());
                         let testimony = world.beliefs().map(|b| {
-                            world.residents().map(|r| b.store(r.id).unwrap().counts().relays)
+                            world
+                                .residents()
+                                .map(|r| b.store(r.id).unwrap().counts().relays)
                         });
                         let assistance = world.support().map(|s| s.counts());
                         let days_adjusted = (i == 5).then_some(support_days);
