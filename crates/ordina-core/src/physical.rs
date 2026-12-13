@@ -4,11 +4,14 @@ use crate::economy::{AccountId, Reject, SHOP};
 use crate::regional::{Config, Input};
 use crate::social::SocialWorld;
 
+pub mod buildings;
 pub mod zoning;
+use buildings::BuildingRegister;
 use zoning::LandRegister;
 
 const MAGIC: &[u8; 8] = b"ORDPHY01";
 const ZONING_MAGIC: &[u8; 8] = b"ORDPHY02";
+const BUILDING_MAGIC: &[u8; 8] = b"ORDPHY03";
 const LIMIT: usize = 256;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -278,6 +281,7 @@ pub struct PhysicalWorld {
     social: SocialWorld,
     topology: Topology,
     land: Option<LandRegister>,
+    buildings: Option<BuildingRegister>,
 }
 
 impl PhysicalWorld {
@@ -286,6 +290,7 @@ impl PhysicalWorld {
             social: SocialWorld::with_support(config, seed)?,
             topology: Topology::fixture(),
             land: None,
+            buildings: None,
         })
     }
 
@@ -293,6 +298,17 @@ impl PhysicalWorld {
         let mut world = Self::new(config, seed)?;
         world.land = Some(LandRegister::fixture());
         Ok(world)
+    }
+
+    pub fn with_buildings(config: Config, seed: u64) -> Result<Self, Reject> {
+        let mut world = Self::with_zoning(config, seed)?;
+        world.buildings = Some(BuildingRegister::fixture(&world.topology, world.land.as_ref().unwrap()));
+        Ok(world)
+    }
+
+    /// Administrative building register, not real-time presence.
+    pub fn buildings(&self) -> Option<&BuildingRegister> {
+        self.buildings.as_ref()
     }
 
     /// Administrative land register, not an agent-facing knowledge interface.
@@ -318,7 +334,9 @@ impl PhysicalWorld {
     }
 
     pub fn snapshot(&self) -> Vec<u8> {
-        let mut bytes = if self.land.is_some() {
+        let mut bytes = if self.buildings.is_some() {
+            BUILDING_MAGIC.to_vec()
+        } else if self.land.is_some() {
             ZONING_MAGIC.to_vec()
         } else {
             MAGIC.to_vec()
@@ -333,14 +351,21 @@ impl PhysicalWorld {
         }
         let land = match &bytes[..8] {
             magic if magic == MAGIC => None,
-            magic if magic == ZONING_MAGIC => Some(LandRegister::fixture()),
+            magic if magic == ZONING_MAGIC || magic == BUILDING_MAGIC => Some(LandRegister::fixture()),
             _ => return Err(Reject::InvalidSnapshot),
         };
         let social = SocialWorld::restore(&bytes[8..])?;
+        let topology = Topology::fixture();
+        let buildings = if &bytes[..8] == BUILDING_MAGIC {
+            Some(BuildingRegister::fixture(&topology, land.as_ref().unwrap()))
+        } else {
+            None
+        };
         let world = Self {
             social,
-            topology: Topology::fixture(),
+            topology,
             land,
+            buildings,
         };
         if world.snapshot() != bytes {
             return Err(Reject::InvalidSnapshot);

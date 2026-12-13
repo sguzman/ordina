@@ -1,5 +1,10 @@
 # Project state — 2026-12-13
 
+P01–P02 verified. P03 candidate: ORDPHY03 fixed building register, five footprints, access points, three household assignments, 15 inert typed ports, geometry/identity/use/account/occupancy/port validation; 24 matched cases and old-envelope preservation. Strict CI pending. No actual service, additional population or change to economy/social schedules. P07 stop gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 Physical Fabric P01–P02 COMPLETE. P02 strict CI 49140790933 at 9f848012f9a9f055ddfbc4304fdbe70505126f0a passed host/Nix 88 core + 3 integration each; 24 exact repeated rows. Evidence docs/P02_EVIDENCE.json. All 12 parcels conform; 784 exhaustive eligibility combinations, 14 eligible; exact prior physical/social/economic states preserved. ORDPHY02 immutable title/use/zone register, no actual permit issuance or construction.
 
 Active P03 docs/P03_BUILDINGS.md: ORDPHY03, five existing occupied-use buildings, stable building/port IDs, contained footprints and access points, three household resident allocations, finite capacities, existing account bindings, fifteen inert utility ports. Reserve sites remain vacant. No actual network/service, extra residents, monetary or schedule changes. Implement and verify before P04. P07 owner gate.
@@ -53,9 +58,4 @@ Active H06 design docs/H06_SUPPORT.md: ORDSOC06 voluntary nonmaterial companions
 ## Prior checkpoint
 # Project state — 2026-12-13
 
-H01–H04 verified. H05 host CI #84 passed; Nix failed old E11 raw output ordering comparison before H05. Candidate fix serializes E11 test output without relaxing byte comparison; strengthened end-to-end false rumor fixture uses actual encounter and belief delivery pipeline, bounded deterministic seed search. Strict retry pending; archive only after both toolchains pass. H07 owner gate.
-
-## Prior checkpoint
-# Project state — 2026-12-13
-
-H01–H04 complete and verified. H05 candidate implemented: ORDSOC05, bounded dated beliefs (24 propositions per resident, max3 independent sources), firsthand economic observations, voluntary attributed testimony on accepted H04 encounters, source deduplication, confidence and correction, 30-day provenance traces. Scenario false claims test-only; no additional persistent input log. Prior social/economic behavior unchanged by design. 24 matched cases plus direct tests; stri
+H01–H04 verified. H05 ho

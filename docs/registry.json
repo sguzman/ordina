@@ -554,7 +554,7 @@
       {
         "id": "P03",
         "name": "Buildings, occupancy and utility ports",
-        "status": "Active — bounded design, implementation pending"
+        "status": "Candidate implementation — strict CI pending"
       },
       {
         "id": "P04",

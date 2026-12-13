@@ -20,3 +20,7 @@ The physical register is immutable and version-derived. Existing PhysicalWorld::
 - Strict host/pinned Nix; preserve prior E/H/P checks; archive evidence before P04. No extra mechanics beyond this slice.
 
 Status: active design; implementation pending.
+
+## Candidate implementation
+
+Five buildings anchored to P01 assets 1–5; three 20×16 m homes (capacity4 each), 30×24 m shop (12), 40×30 m producer (16). Total 2880 m² footprint and 40 nominal occupant slots; actual fixed residential allocation is three, not 40. Access lies on included min-y edge, service points on included min-x edge. Fixture uses stable IDs, sorted registers, three typed ports per building. No active connections or reserve buildings. Validation rejects invalid identity, references, geometry, use, operators, assignments and ports. Given three one-person households and exclusive household binding, overcapacity with a positive residential capacity is structurally unreachable in this slice; zero capacity is rejected. Likewise footprint overlaps are structurally excluded by nonoverlapping parcels and unique site bindings in the fixture; generic constructor retains explicit overlap check. Tests cover invalid records, ordering, old/new envelopes, and 24 matched cases. Strict CI pending.

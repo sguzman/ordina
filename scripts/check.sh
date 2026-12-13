@@ -294,3 +294,13 @@ done
 cmp "$tmp/p02-1" "$tmp/p02-2"
 cat "$tmp/p02-1"
 echo 'P02 matched zoning passed'
+
+# P03: fixed building geometry, occupancy and inert ports.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core physical::buildings::tests::matched_building_evidence -- --nocapture > "$tmp/p03-raw-$attempt"
+  grep '^P03_ROW ' "$tmp/p03-raw-$attempt" > "$tmp/p03-$attempt"
+  test "$(wc -l < "$tmp/p03-$attempt")" -eq 24
+done
+cmp "$tmp/p03-1" "$tmp/p03-2"
+cat "$tmp/p03-1"
+echo 'P03 matched buildings passed'
