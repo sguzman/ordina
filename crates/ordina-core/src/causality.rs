@@ -375,10 +375,8 @@ pub fn trace(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<TraceRep
                     },
                     explanation,
                     evidence,
-                    missing: if matches!(
-                        explanation,
-                        Explanation::ProviderShortfallCauseUnresolved
-                    ) {
+                    missing: if matches!(explanation, Explanation::ProviderShortfallCauseUnresolved)
+                    {
                         vec![MissingDependency::ProviderPreOrderCashAndInventory]
                     } else {
                         Vec::new()
@@ -534,8 +532,7 @@ mod tests {
         }));
         println!(
             "E11_TRACE food_affordability={:?} food_stockout={:?}",
-            poor_trace.public_summary,
-            empty_trace.public_summary
+            poor_trace.public_summary, empty_trace.public_summary
         );
     }
 
@@ -571,9 +568,10 @@ mod tests {
             matches!(finding.outcome, Outcome::ProviderOrderShortfall { .. })
                 && finding.explanation == Explanation::ProviderShortfallCauseUnresolved
         }));
-        assert!(distress_trace.findings.iter().any(|finding| {
-            matches!(finding.outcome, Outcome::UnpaidBill { .. })
-        }));
+        assert!(distress_trace
+            .findings
+            .iter()
+            .any(|finding| { matches!(finding.outcome, Outcome::UnpaidBill { .. }) }));
         assert_eq!(distress_trace, trace(&opening, &distressed).unwrap());
         let restored = RegionalEconomy::restore(&distressed.snapshot()).unwrap();
         assert_eq!(distressed, restored);
