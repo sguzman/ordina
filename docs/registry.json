@@ -441,14 +441,14 @@
         "name": "Market allocation and competition",
         "scope": "Bounded deterministic household allocation alternatives, competing demand, shared player quotes, inventory and purchasing access.",
         "gate": "Matched scarcity runs distinguish aggregate and distributional effects, avoid fixed-ID privilege, preserve physical and cash accounting.",
-        "status": "Candidate implementation — strict CI pending"
+        "status": "Complete — strict CI 49048106940"
       },
       {
         "id": "E10",
         "name": "Business distress and recovery",
         "scope": "Finite operating finance, contractual restructuring, restart decisions and competing claims.",
         "gate": "Distinguish liquidity and solvency; no automatic rescue; observe recoverable and unrecoverable distress with reconciled liabilities.",
-        "status": "Pending"
+        "status": "Active — design, implementation pending"
       },
       {
         "id": "E11",

@@ -1,5 +1,12 @@
 # Project state — 2026-12-12
 
+E09 complete: strict CI 49048106940 at 32c03a7b8fadb6b9b6b910b7e88eaaef7f97d920 passed host and pinned Nix, 52 tests, all prior regressions and 24 repeated exact allocation rows. Evidence docs/E09_EVIDENCE.json. Annual normal active-player unmet [0,6,12] legacy, [6,6,6] phased/rotated; total food2172 all. Annual constrained active-player unmet [32,40,46], [39,39,40], [40,39,39], food2072 and jobless17 all. 90-day constrained active-player food422/422/425, player success6/6/5, annual all6. Main benefit from rounds/phase ordering; rotation marginal in tested cases. No general fairness claim.
+
+Active E10 design: docs/E10_RECOVERY.md, inspect existing credit and design finite borrower-specific service restart with documented viable demand, shared lender, separate debt accounting and no unconditional rescue. Implementation pending. Preserve all prior versions/evidence, matched recovery experiments and strict CI before E11. E12 stop gate, no graphics or interim manual QA.
+
+## Historical record
+# Project state — 2026-12-12
+
 E09 candidate implemented: legacy ORDE0005/6 preserved, phased fixed ORDE0007 and rotated ORDE0008 with recirculation, two food rounds, player atomic slot, fixed bill/service ordering after food. 24 matched cases, direct scarcity test, private allocation events and audit policy identity, replay and deterministic evidence in strict CI. Candidate not verified; inspect CI, resolve issues, archive actual distributional results and exact legacy evidence before E10. E12 stop gate, no graphics.
 
 ## Historical record

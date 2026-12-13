@@ -1,0 +1,4246 @@
+{
+  "schema_version": 1,
+  "commit": "32c03a7b8fadb6b9b6b910b7e88eaaef7f97d920",
+  "ci_run": 49048106940,
+  "host_job": 150870332222,
+  "nix_job": 150870331872,
+  "unit_tests": 52,
+  "exact_cross_toolchain": true,
+  "rows": [
+    {
+      "days": 90,
+      "constrained": false,
+      "player": false,
+      "allocation": "Legacy",
+      "player_success": 0,
+      "player_failure": 0,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          26
+        ]
+      ],
+      "households": [
+        {
+          "income": 1440,
+          "food_spending": 990,
+          "service_spending": 180,
+          "food_servings": 180,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 90,
+          "bills_due": [
+            84,
+            36
+          ],
+          "bills_paid": [
+            84,
+            36
+          ]
+        },
+        {
+          "income": 1440,
+          "food_spending": 990,
+          "service_spending": 180,
+          "food_servings": 180,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 90,
+          "bills_due": [
+            168,
+            48
+          ],
+          "bills_paid": [
+            168,
+            48
+          ]
+        },
+        {
+          "income": 1260,
+          "food_spending": 990,
+          "service_spending": 34,
+          "food_servings": 180,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 17,
+          "bills_due": [
+            252,
+            60
+          ],
+          "bills_paid": [
+            252,
+            34
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 370,
+          "received": 2970,
+          "spent": 2700
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1000,
+          "received": 4860,
+          "spent": 3960
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17620,
+          "received": 1260,
+          "spent": 3640
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 675,
+          "received": 2015,
+          "spent": 1440
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 363,
+          "received": 504,
+          "spent": 141
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 118,
+          "received": 118,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 199,
+          "received": 1440,
+          "spent": 1290
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 103,
+          "received": 1440,
+          "spent": 1386
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 1260,
+          "spent": 1310
+        }
+      ],
+      "purposes": {
+        "Input": 1080,
+        "OperatingCost": 180,
+        "Wholesale": 2700,
+        "Export": 3640,
+        "Payroll": 4140,
+        "Retail": 3364,
+        "Bill": 622,
+        "ProviderMaintenance": 141
+      },
+      "rejections": {},
+      "committed": 1749,
+      "food_servings": 540,
+      "unmet_food": 0,
+      "jobless_worker_days": 0,
+      "raw": "E09_ROW days=90 constrained=false player=false allocation=Legacy player_success=0 player_failure=0 prices=[6, 5] bills=[[0, 0], [0, 0], [0, 26]] households=[HouseholdStats { income: 1440, food_spending: 990, service_spending: 180, food_servings: 180, unmet_food: 0, substitutions: 0, service_units: 90, bills_due: [84, 36], bills_paid: [84, 36] }, HouseholdStats { income: 1440, food_spending: 990, service_spending: 180, food_servings: 180, unmet_food: 0, substitutions: 0, service_units: 90, bills_due: [168, 48], bills_paid: [168, 48] }, HouseholdStats { income: 1260, food_spending: 990, service_spending: 34, food_servings: 180, unmet_food: 0, substitutions: 0, service_units: 17, bills_due: [252, 60], bills_paid: [252, 34] }] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 370, received: 2970, spent: 2700 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1000, received: 4860, spent: 3960 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17620, received: 1260, spent: 3640 }, AccountFlow { account: AccountId(5), opening: 100, closing: 675, received: 2015, spent: 1440 }, AccountFlow { account: AccountId(6), opening: 0, closing: 363, received: 504, spent: 141 }, AccountFlow { account: AccountId(7), opening: 0, closing: 118, received: 118, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 199, received: 1440, spent: 1290 }, AccountFlow { account: AccountId(11), opening: 49, closing: 103, received: 1440, spent: 1386 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 1260, spent: 1310 }], purposes: [(Input, 1080), (OperatingCost, 180), (Wholesale, 2700), (Export, 3640), (Payroll, 4140), (Retail, 3364), (Bill, 622), (ProviderMaintenance, 141)], rejections: [], committed: 1749, food_servings: 540, unmet_food: 0, jobless_worker_days: 0 }"
+    },
+    {
+      "days": 90,
+      "constrained": false,
+      "player": false,
+      "allocation": "PhasedFixed",
+      "player_success": 0,
+      "player_failure": 0,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          26
+        ]
+      ],
+      "households": [
+        {
+          "income": 1440,
+          "food_spending": 990,
+          "service_spending": 180,
+          "food_servings": 180,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 90,
+          "bills_due": [
+            84,
+            36
+          ],
+          "bills_paid": [
+            84,
+            36
+          ]
+        },
+        {
+          "income": 1440,
+          "food_spending": 990,
+          "service_spending": 180,
+          "food_servings": 180,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 90,
+          "bills_due": [
+            168,
+            48
+          ],
+          "bills_paid": [
+            168,
+            48
+          ]
+        },
+        {
+          "income": 1260,
+          "food_spending": 990,
+          "service_spending": 34,
+          "food_servings": 180,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 17,
+          "bills_due": [
+            252,
+            60
+          ],
+          "bills_paid": [
+            252,
+            34
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 370,
+          "received": 2970,
+          "spent": 2700
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1000,
+          "received": 4860,
+          "spent": 3960
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17620,
+          "received": 1260,
+          "spent": 3640
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 675,
+          "received": 2015,
+          "spent": 1440
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 363,
+          "received": 504,
+          "spent": 141
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 118,
+          "received": 118,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 199,
+          "received": 1440,
+          "spent": 1290
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 103,
+          "received": 1440,
+          "spent": 1386
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 1260,
+          "spent": 1310
+        }
+      ],
+      "purposes": {
+        "Input": 1080,
+        "OperatingCost": 180,
+        "Wholesale": 2700,
+        "Export": 3640,
+        "Payroll": 4140,
+        "Retail": 3364,
+        "Bill": 622,
+        "ProviderMaintenance": 141
+      },
+      "rejections": {},
+      "committed": 1749,
+      "food_servings": 540,
+      "unmet_food": 0,
+      "jobless_worker_days": 0,
+      "raw": "E09_ROW days=90 constrained=false player=false allocation=PhasedFixed player_success=0 player_failure=0 prices=[6, 5] bills=[[0, 0], [0, 0], [0, 26]] households=[HouseholdStats { income: 1440, food_spending: 990, service_spending: 180, food_servings: 180, unmet_food: 0, substitutions: 0, service_units: 90, bills_due: [84, 36], bills_paid: [84, 36] }, HouseholdStats { income: 1440, food_spending: 990, service_spending: 180, food_servings: 180, unmet_food: 0, substitutions: 0, service_units: 90, bills_due: [168, 48], bills_paid: [168, 48] }, HouseholdStats { income: 1260, food_spending: 990, service_spending: 34, food_servings: 180, unmet_food: 0, substitutions: 0, service_units: 17, bills_due: [252, 60], bills_paid: [252, 34] }] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 370, received: 2970, spent: 2700 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1000, received: 4860, spent: 3960 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17620, received: 1260, spent: 3640 }, AccountFlow { account: AccountId(5), opening: 100, closing: 675, received: 2015, spent: 1440 }, AccountFlow { account: AccountId(6), opening: 0, closing: 363, received: 504, spent: 141 }, AccountFlow { account: AccountId(7), opening: 0, closing: 118, received: 118, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 199, received: 1440, spent: 1290 }, AccountFlow { account: AccountId(11), opening: 49, closing: 103, received: 1440, spent: 1386 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 1260, spent: 1310 }], purposes: [(Input, 1080), (OperatingCost, 180), (Wholesale, 2700), (Export, 3640), (Payroll, 4140), (Retail, 3364), (Bill, 622), (ProviderMaintenance, 141)], rejections: [], committed: 1749, food_servings: 540, unmet_food: 0, jobless_worker_days: 0 }"
+    },
+    {
+      "days": 90,
+      "constrained": false,
+      "player": false,
+      "allocation": "Rotated",
+      "player_success": 0,
+      "player_failure": 0,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          26
+        ]
+      ],
+      "households": [
+        {
+          "income": 1440,
+          "food_spending": 990,
+          "service_spending": 180,
+          "food_servings": 180,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 90,
+          "bills_due": [
+            84,
+            36
+          ],
+          "bills_paid": [
+            84,
+            36
+          ]
+        },
+        {
+          "income": 1440,
+          "food_spending": 990,
+          "service_spending": 180,
+          "food_servings": 180,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 90,
+          "bills_due": [
+            168,
+            48
+          ],
+          "bills_paid": [
+            168,
+            48
+          ]
+        },
+        {
+          "income": 1260,
+          "food_spending": 990,
+          "service_spending": 34,
+          "food_servings": 180,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 17,
+          "bills_due": [
+            252,
+            60
+          ],
+          "bills_paid": [
+            252,
+            34
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 370,
+          "received": 2970,
+          "spent": 2700
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1000,
+          "received": 4860,
+          "spent": 3960
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17620,
+          "received": 1260,
+          "spent": 3640
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 675,
+          "received": 2015,
+          "spent": 1440
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 363,
+          "received": 504,
+          "spent": 141
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 118,
+          "received": 118,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 199,
+          "received": 1440,
+          "spent": 1290
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 103,
+          "received": 1440,
+          "spent": 1386
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 1260,
+          "spent": 1310
+        }
+      ],
+      "purposes": {
+        "Input": 1080,
+        "OperatingCost": 180,
+        "Wholesale": 2700,
+        "Export": 3640,
+        "Payroll": 4140,
+        "Retail": 3364,
+        "Bill": 622,
+        "ProviderMaintenance": 141
+      },
+      "rejections": {},
+      "committed": 1749,
+      "food_servings": 540,
+      "unmet_food": 0,
+      "jobless_worker_days": 0,
+      "raw": "E09_ROW days=90 constrained=false player=false allocation=Rotated player_success=0 player_failure=0 prices=[6, 5] bills=[[0, 0], [0, 0], [0, 26]] households=[HouseholdStats { income: 1440, food_spending: 990, service_spending: 180, food_servings: 180, unmet_food: 0, substitutions: 0, service_units: 90, bills_due: [84, 36], bills_paid: [84, 36] }, HouseholdStats { income: 1440, food_spending: 990, service_spending: 180, food_servings: 180, unmet_food: 0, substitutions: 0, service_units: 90, bills_due: [168, 48], bills_paid: [168, 48] }, HouseholdStats { income: 1260, food_spending: 990, service_spending: 34, food_servings: 180, unmet_food: 0, substitutions: 0, service_units: 17, bills_due: [252, 60], bills_paid: [252, 34] }] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 370, received: 2970, spent: 2700 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1000, received: 4860, spent: 3960 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17620, received: 1260, spent: 3640 }, AccountFlow { account: AccountId(5), opening: 100, closing: 675, received: 2015, spent: 1440 }, AccountFlow { account: AccountId(6), opening: 0, closing: 363, received: 504, spent: 141 }, AccountFlow { account: AccountId(7), opening: 0, closing: 118, received: 118, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 199, received: 1440, spent: 1290 }, AccountFlow { account: AccountId(11), opening: 49, closing: 103, received: 1440, spent: 1386 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 1260, spent: 1310 }], purposes: [(Input, 1080), (OperatingCost, 180), (Wholesale, 2700), (Export, 3640), (Payroll, 4140), (Retail, 3364), (Bill, 622), (ProviderMaintenance, 141)], rejections: [], committed: 1749, food_servings: 540, unmet_food: 0, jobless_worker_days: 0 }"
+    },
+    {
+      "days": 90,
+      "constrained": false,
+      "player": true,
+      "allocation": "Legacy",
+      "player_success": 6,
+      "player_failure": 7,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "households": [
+        {
+          "income": 1440,
+          "food_spending": 1002,
+          "service_spending": 180,
+          "food_servings": 180,
+          "unmet_food": 0,
+          "substitutions": 6,
+          "service_units": 90,
+          "bills_due": [
+            84,
+            36
+          ],
+          "bills_paid": [
+            84,
+            36
+          ]
+        },
+        {
+          "income": 1440,
+          "food_spending": 969,
+          "service_spending": 180,
+          "food_servings": 174,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 90,
+          "bills_due": [
+            168,
+            48
+          ],
+          "bills_paid": [
+            168,
+            48
+          ]
+        },
+        {
+          "income": 1260,
+          "food_spending": 936,
+          "service_spending": 74,
+          "food_servings": 168,
+          "unmet_food": 12,
+          "substitutions": 0,
+          "service_units": 37,
+          "bills_due": [
+            252,
+            60
+          ],
+          "bills_paid": [
+            252,
+            48
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 1,
+          "received": 0,
+          "spent": 99
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 406,
+          "received": 3006,
+          "spent": 2700
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 992,
+          "received": 4852,
+          "spent": 3960
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17718,
+          "received": 1260,
+          "spent": 3542
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 619,
+          "received": 1959,
+          "spent": 1440
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 369,
+          "received": 504,
+          "spent": 135
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 132,
+          "received": 132,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 187,
+          "received": 1440,
+          "spent": 1302
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 124,
+          "received": 1440,
+          "spent": 1365
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 1260,
+          "spent": 1310
+        }
+      ],
+      "purposes": {
+        "Input": 1080,
+        "OperatingCost": 180,
+        "Wholesale": 2700,
+        "Export": 3542,
+        "Payroll": 4140,
+        "Retail": 3440,
+        "Bill": 636,
+        "ProviderMaintenance": 135
+      },
+      "rejections": {
+        "InsufficientStock": 45,
+        "InsufficientFunds": 7
+      },
+      "committed": 1742,
+      "food_servings": 522,
+      "unmet_food": 18,
+      "jobless_worker_days": 0,
+      "raw": "E09_ROW days=90 constrained=false player=true allocation=Legacy player_success=6 player_failure=7 prices=[6, 5] bills=[[0, 0], [0, 0], [0, 12]] households=[HouseholdStats { income: 1440, food_spending: 1002, service_spending: 180, food_servings: 180, unmet_food: 0, substitutions: 6, service_units: 90, bills_due: [84, 36], bills_paid: [84, 36] }, HouseholdStats { income: 1440, food_spending: 969, service_spending: 180, food_servings: 174, unmet_food: 6, substitutions: 3, service_units: 90, bills_due: [168, 48], bills_paid: [168, 48] }, HouseholdStats { income: 1260, food_spending: 936, service_spending: 74, food_servings: 168, unmet_food: 12, substitutions: 0, service_units: 37, bills_due: [252, 60], bills_paid: [252, 48] }] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 1, received: 0, spent: 99 }, AccountFlow { account: AccountId(2), opening: 100, closing: 406, received: 3006, spent: 2700 }, AccountFlow { account: AccountId(3), opening: 100, closing: 992, received: 4852, spent: 3960 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17718, received: 1260, spent: 3542 }, AccountFlow { account: AccountId(5), opening: 100, closing: 619, received: 1959, spent: 1440 }, AccountFlow { account: AccountId(6), opening: 0, closing: 369, received: 504, spent: 135 }, AccountFlow { account: AccountId(7), opening: 0, closing: 132, received: 132, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 187, received: 1440, spent: 1302 }, AccountFlow { account: AccountId(11), opening: 49, closing: 124, received: 1440, spent: 1365 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 1260, spent: 1310 }], purposes: [(Input, 1080), (OperatingCost, 180), (Wholesale, 2700), (Export, 3542), (Payroll, 4140), (Retail, 3440), (Bill, 636), (ProviderMaintenance, 135)], rejections: [(InsufficientStock, 45), (InsufficientFunds, 7)], committed: 1742, food_servings: 522, unmet_food: 18, jobless_worker_days: 0 }"
+    },
+    {
+      "days": 90,
+      "constrained": false,
+      "player": true,
+      "allocation": "PhasedFixed",
+      "player_success": 6,
+      "player_failure": 7,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ]
+      ],
+      "households": [
+        {
+          "income": 1440,
+          "food_spending": 969,
+          "service_spending": 180,
+          "food_servings": 174,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 90,
+          "bills_due": [
+            84,
+            36
+          ],
+          "bills_paid": [
+            84,
+            36
+          ]
+        },
+        {
+          "income": 1440,
+          "food_spending": 969,
+          "service_spending": 180,
+          "food_servings": 174,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 90,
+          "bills_due": [
+            168,
+            48
+          ],
+          "bills_paid": [
+            168,
+            48
+          ]
+        },
+        {
+          "income": 1260,
+          "food_spending": 969,
+          "service_spending": 46,
+          "food_servings": 174,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 23,
+          "bills_due": [
+            252,
+            60
+          ],
+          "bills_paid": [
+            252,
+            43
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 1,
+          "received": 0,
+          "spent": 99
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 406,
+          "received": 3006,
+          "spent": 2700
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 992,
+          "received": 4852,
+          "spent": 3960
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17658,
+          "received": 1260,
+          "spent": 3602
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 657,
+          "received": 1997,
+          "spent": 1440
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 363,
+          "received": 504,
+          "spent": 141
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 127,
+          "received": 127,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 220,
+          "received": 1440,
+          "spent": 1269
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 124,
+          "received": 1440,
+          "spent": 1365
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 1260,
+          "spent": 1310
+        }
+      ],
+      "purposes": {
+        "Input": 1080,
+        "OperatingCost": 180,
+        "Wholesale": 2700,
+        "Export": 3602,
+        "Payroll": 4140,
+        "Retail": 3412,
+        "Bill": 631,
+        "ProviderMaintenance": 141
+      },
+      "rejections": {
+        "InsufficientStock": 45,
+        "InsufficientFunds": 7
+      },
+      "committed": 1734,
+      "food_servings": 522,
+      "unmet_food": 18,
+      "jobless_worker_days": 0,
+      "raw": "E09_ROW days=90 constrained=false player=true allocation=PhasedFixed player_success=6 player_failure=7 prices=[6, 5] bills=[[0, 0], [0, 0], [0, 17]] households=[HouseholdStats { income: 1440, food_spending: 969, service_spending: 180, food_servings: 174, unmet_food: 6, substitutions: 3, service_units: 90, bills_due: [84, 36], bills_paid: [84, 36] }, HouseholdStats { income: 1440, food_spending: 969, service_spending: 180, food_servings: 174, unmet_food: 6, substitutions: 3, service_units: 90, bills_due: [168, 48], bills_paid: [168, 48] }, HouseholdStats { income: 1260, food_spending: 969, service_spending: 46, food_servings: 174, unmet_food: 6, substitutions: 3, service_units: 23, bills_due: [252, 60], bills_paid: [252, 43] }] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 1, received: 0, spent: 99 }, AccountFlow { account: AccountId(2), opening: 100, closing: 406, received: 3006, spent: 2700 }, AccountFlow { account: AccountId(3), opening: 100, closing: 992, received: 4852, spent: 3960 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17658, received: 1260, spent: 3602 }, AccountFlow { account: AccountId(5), opening: 100, closing: 657, received: 1997, spent: 1440 }, AccountFlow { account: AccountId(6), opening: 0, closing: 363, received: 504, spent: 141 }, AccountFlow { account: AccountId(7), opening: 0, closing: 127, received: 127, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 220, received: 1440, spent: 1269 }, AccountFlow { account: AccountId(11), opening: 49, closing: 124, received: 1440, spent: 1365 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 1260, spent: 1310 }], purposes: [(Input, 1080), (OperatingCost, 180), (Wholesale, 2700), (Export, 3602), (Payroll, 4140), (Retail, 3412), (Bill, 631), (ProviderMaintenance, 141)], rejections: [(InsufficientStock, 45), (InsufficientFunds, 7)], committed: 1734, food_servings: 522, unmet_food: 18, jobless_worker_days: 0 }"
+    },
+    {
+      "days": 90,
+      "constrained": false,
+      "player": true,
+      "allocation": "Rotated",
+      "player_success": 6,
+      "player_failure": 7,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "households": [
+        {
+          "income": 1440,
+          "food_spending": 973,
+          "service_spending": 180,
+          "food_servings": 174,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 90,
+          "bills_due": [
+            84,
+            36
+          ],
+          "bills_paid": [
+            84,
+            36
+          ]
+        },
+        {
+          "income": 1440,
+          "food_spending": 973,
+          "service_spending": 180,
+          "food_servings": 174,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 90,
+          "bills_due": [
+            168,
+            48
+          ],
+          "bills_paid": [
+            168,
+            48
+          ]
+        },
+        {
+          "income": 1260,
+          "food_spending": 973,
+          "service_spending": 38,
+          "food_servings": 174,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 19,
+          "bills_due": [
+            252,
+            60
+          ],
+          "bills_paid": [
+            252,
+            47
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 1,
+          "received": 0,
+          "spent": 99
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 418,
+          "received": 3018,
+          "spent": 2700
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 992,
+          "received": 4852,
+          "spent": 3960
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17638,
+          "received": 1260,
+          "spent": 3622
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 669,
+          "received": 2009,
+          "spent": 1440
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 363,
+          "received": 504,
+          "spent": 141
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 131,
+          "received": 131,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 216,
+          "received": 1440,
+          "spent": 1273
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 120,
+          "received": 1440,
+          "spent": 1369
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 1260,
+          "spent": 1310
+        }
+      ],
+      "purposes": {
+        "Input": 1080,
+        "OperatingCost": 180,
+        "Wholesale": 2700,
+        "Export": 3622,
+        "Payroll": 4140,
+        "Retail": 3416,
+        "Bill": 635,
+        "ProviderMaintenance": 141
+      },
+      "rejections": {
+        "InsufficientStock": 49,
+        "InsufficientFunds": 3
+      },
+      "committed": 1735,
+      "food_servings": 522,
+      "unmet_food": 18,
+      "jobless_worker_days": 0,
+      "raw": "E09_ROW days=90 constrained=false player=true allocation=Rotated player_success=6 player_failure=7 prices=[6, 5] bills=[[0, 0], [0, 0], [0, 13]] households=[HouseholdStats { income: 1440, food_spending: 973, service_spending: 180, food_servings: 174, unmet_food: 6, substitutions: 3, service_units: 90, bills_due: [84, 36], bills_paid: [84, 36] }, HouseholdStats { income: 1440, food_spending: 973, service_spending: 180, food_servings: 174, unmet_food: 6, substitutions: 3, service_units: 90, bills_due: [168, 48], bills_paid: [168, 48] }, HouseholdStats { income: 1260, food_spending: 973, service_spending: 38, food_servings: 174, unmet_food: 6, substitutions: 3, service_units: 19, bills_due: [252, 60], bills_paid: [252, 47] }] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 1, received: 0, spent: 99 }, AccountFlow { account: AccountId(2), opening: 100, closing: 418, received: 3018, spent: 2700 }, AccountFlow { account: AccountId(3), opening: 100, closing: 992, received: 4852, spent: 3960 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17638, received: 1260, spent: 3622 }, AccountFlow { account: AccountId(5), opening: 100, closing: 669, received: 2009, spent: 1440 }, AccountFlow { account: AccountId(6), opening: 0, closing: 363, received: 504, spent: 141 }, AccountFlow { account: AccountId(7), opening: 0, closing: 131, received: 131, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 216, received: 1440, spent: 1273 }, AccountFlow { account: AccountId(11), opening: 49, closing: 120, received: 1440, spent: 1369 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 1260, spent: 1310 }], purposes: [(Input, 1080), (OperatingCost, 180), (Wholesale, 2700), (Export, 3622), (Payroll, 4140), (Retail, 3416), (Bill, 635), (ProviderMaintenance, 141)], rejections: [(InsufficientStock, 49), (InsufficientFunds, 3)], committed: 1735, food_servings: 522, unmet_food: 18, jobless_worker_days: 0 }"
+    },
+    {
+      "days": 90,
+      "constrained": true,
+      "player": false,
+      "allocation": "Legacy",
+      "player_success": 0,
+      "player_failure": 0,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "households": [
+        {
+          "income": 1182,
+          "food_spending": 829,
+          "service_spending": 180,
+          "food_servings": 146,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 90,
+          "bills_due": [
+            84,
+            36
+          ],
+          "bills_paid": [
+            84,
+            36
+          ]
+        },
+        {
+          "income": 1366,
+          "food_spending": 829,
+          "service_spending": 180,
+          "food_servings": 146,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 90,
+          "bills_due": [
+            168,
+            48
+          ],
+          "bills_paid": [
+            168,
+            48
+          ]
+        },
+        {
+          "income": 1260,
+          "food_spending": 829,
+          "service_spending": 144,
+          "food_servings": 146,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 72,
+          "bills_due": [
+            252,
+            60
+          ],
+          "bills_paid": [
+            252,
+            60
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 397,
+          "received": 2487,
+          "spent": 2190
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 804,
+          "received": 3630,
+          "spent": 2926
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17930,
+          "received": 1050,
+          "spent": 3120
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 520,
+          "received": 2340,
+          "spent": 1920
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 348,
+          "received": 504,
+          "spent": 156
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 132,
+          "received": 144,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 102,
+          "received": 1182,
+          "spent": 1129
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 190,
+          "received": 1366,
+          "spent": 1225
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 25,
+          "received": 1260,
+          "spent": 1285
+        }
+      ],
+      "purposes": {
+        "Input": 798,
+        "OperatingCost": 240,
+        "Wholesale": 2190,
+        "Export": 3120,
+        "Payroll": 3808,
+        "Retail": 2991,
+        "Bill": 648,
+        "ProviderMaintenance": 156,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 204
+      },
+      "committed": 1544,
+      "food_servings": 438,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "raw": "E09_ROW days=90 constrained=true player=false allocation=Legacy player_success=0 player_failure=0 prices=[6, 5] bills=[[0, 0], [0, 0], [0, 0]] households=[HouseholdStats { income: 1182, food_spending: 829, service_spending: 180, food_servings: 146, unmet_food: 34, substitutions: 0, service_units: 90, bills_due: [84, 36], bills_paid: [84, 36] }, HouseholdStats { income: 1366, food_spending: 829, service_spending: 180, food_servings: 146, unmet_food: 34, substitutions: 0, service_units: 90, bills_due: [168, 48], bills_paid: [168, 48] }, HouseholdStats { income: 1260, food_spending: 829, service_spending: 144, food_servings: 146, unmet_food: 34, substitutions: 0, service_units: 72, bills_due: [252, 60], bills_paid: [252, 60] }] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 397, received: 2487, spent: 2190 }, AccountFlow { account: AccountId(3), opening: 100, closing: 804, received: 3630, spent: 2926 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17930, received: 1050, spent: 3120 }, AccountFlow { account: AccountId(5), opening: 100, closing: 520, received: 2340, spent: 1920 }, AccountFlow { account: AccountId(6), opening: 0, closing: 348, received: 504, spent: 156 }, AccountFlow { account: AccountId(7), opening: 0, closing: 132, received: 144, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 102, received: 1182, spent: 1129 }, AccountFlow { account: AccountId(11), opening: 49, closing: 190, received: 1366, spent: 1225 }, AccountFlow { account: AccountId(12), opening: 50, closing: 25, received: 1260, spent: 1285 }], purposes: [(Input, 798), (OperatingCost, 240), (Wholesale, 2190), (Export, 3120), (Payroll, 3808), (Retail, 2991), (Bill, 648), (ProviderMaintenance, 156), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 204)], committed: 1544, food_servings: 438, unmet_food: 102, jobless_worker_days: 17 }"
+    },
+    {
+      "days": 90,
+      "constrained": true,
+      "player": false,
+      "allocation": "PhasedFixed",
+      "player_success": 0,
+      "player_failure": 0,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "households": [
+        {
+          "income": 1182,
+          "food_spending": 829,
+          "service_spending": 180,
+          "food_servings": 146,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 90,
+          "bills_due": [
+            84,
+            36
+          ],
+          "bills_paid": [
+            84,
+            36
+          ]
+        },
+        {
+          "income": 1366,
+          "food_spending": 829,
+          "service_spending": 180,
+          "food_servings": 146,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 90,
+          "bills_due": [
+            168,
+            48
+          ],
+          "bills_paid": [
+            168,
+            48
+          ]
+        },
+        {
+          "income": 1260,
+          "food_spending": 829,
+          "service_spending": 144,
+          "food_servings": 146,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 72,
+          "bills_due": [
+            252,
+            60
+          ],
+          "bills_paid": [
+            252,
+            60
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 397,
+          "received": 2487,
+          "spent": 2190
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 804,
+          "received": 3630,
+          "spent": 2926
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17930,
+          "received": 1050,
+          "spent": 3120
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 520,
+          "received": 2340,
+          "spent": 1920
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 348,
+          "received": 504,
+          "spent": 156
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 132,
+          "received": 144,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 102,
+          "received": 1182,
+          "spent": 1129
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 190,
+          "received": 1366,
+          "spent": 1225
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 25,
+          "received": 1260,
+          "spent": 1285
+        }
+      ],
+      "purposes": {
+        "Input": 798,
+        "OperatingCost": 240,
+        "Wholesale": 2190,
+        "Export": 3120,
+        "Payroll": 3808,
+        "Retail": 2991,
+        "Bill": 648,
+        "ProviderMaintenance": 156,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 204
+      },
+      "committed": 1544,
+      "food_servings": 438,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "raw": "E09_ROW days=90 constrained=true player=false allocation=PhasedFixed player_success=0 player_failure=0 prices=[6, 5] bills=[[0, 0], [0, 0], [0, 0]] households=[HouseholdStats { income: 1182, food_spending: 829, service_spending: 180, food_servings: 146, unmet_food: 34, substitutions: 0, service_units: 90, bills_due: [84, 36], bills_paid: [84, 36] }, HouseholdStats { income: 1366, food_spending: 829, service_spending: 180, food_servings: 146, unmet_food: 34, substitutions: 0, service_units: 90, bills_due: [168, 48], bills_paid: [168, 48] }, HouseholdStats { income: 1260, food_spending: 829, service_spending: 144, food_servings: 146, unmet_food: 34, substitutions: 0, service_units: 72, bills_due: [252, 60], bills_paid: [252, 60] }] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 397, received: 2487, spent: 2190 }, AccountFlow { account: AccountId(3), opening: 100, closing: 804, received: 3630, spent: 2926 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17930, received: 1050, spent: 3120 }, AccountFlow { account: AccountId(5), opening: 100, closing: 520, received: 2340, spent: 1920 }, AccountFlow { account: AccountId(6), opening: 0, closing: 348, received: 504, spent: 156 }, AccountFlow { account: AccountId(7), opening: 0, closing: 132, received: 144, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 102, received: 1182, spent: 1129 }, AccountFlow { account: AccountId(11), opening: 49, closing: 190, received: 1366, spent: 1225 }, AccountFlow { account: AccountId(12), opening: 50, closing: 25, received: 1260, spent: 1285 }], purposes: [(Input, 798), (OperatingCost, 240), (Wholesale, 2190), (Export, 3120), (Payroll, 3808), (Retail, 2991), (Bill, 648), (ProviderMaintenance, 156), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 204)], committed: 1544, food_servings: 438, unmet_food: 102, jobless_worker_days: 17 }"
+    },
+    {
+      "days": 90,
+      "constrained": true,
+      "player": false,
+      "allocation": "Rotated",
+      "player_success": 0,
+      "player_failure": 0,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "households": [
+        {
+          "income": 1182,
+          "food_spending": 829,
+          "service_spending": 180,
+          "food_servings": 146,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 90,
+          "bills_due": [
+            84,
+            36
+          ],
+          "bills_paid": [
+            84,
+            36
+          ]
+        },
+        {
+          "income": 1366,
+          "food_spending": 829,
+          "service_spending": 180,
+          "food_servings": 146,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 90,
+          "bills_due": [
+            168,
+            48
+          ],
+          "bills_paid": [
+            168,
+            48
+          ]
+        },
+        {
+          "income": 1260,
+          "food_spending": 829,
+          "service_spending": 144,
+          "food_servings": 146,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 72,
+          "bills_due": [
+            252,
+            60
+          ],
+          "bills_paid": [
+            252,
+            60
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 397,
+          "received": 2487,
+          "spent": 2190
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 804,
+          "received": 3630,
+          "spent": 2926
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17930,
+          "received": 1050,
+          "spent": 3120
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 520,
+          "received": 2340,
+          "spent": 1920
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 348,
+          "received": 504,
+          "spent": 156
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 132,
+          "received": 144,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 102,
+          "received": 1182,
+          "spent": 1129
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 190,
+          "received": 1366,
+          "spent": 1225
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 25,
+          "received": 1260,
+          "spent": 1285
+        }
+      ],
+      "purposes": {
+        "Input": 798,
+        "OperatingCost": 240,
+        "Wholesale": 2190,
+        "Export": 3120,
+        "Payroll": 3808,
+        "Retail": 2991,
+        "Bill": 648,
+        "ProviderMaintenance": 156,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 204
+      },
+      "committed": 1544,
+      "food_servings": 438,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "raw": "E09_ROW days=90 constrained=true player=false allocation=Rotated player_success=0 player_failure=0 prices=[6, 5] bills=[[0, 0], [0, 0], [0, 0]] households=[HouseholdStats { income: 1182, food_spending: 829, service_spending: 180, food_servings: 146, unmet_food: 34, substitutions: 0, service_units: 90, bills_due: [84, 36], bills_paid: [84, 36] }, HouseholdStats { income: 1366, food_spending: 829, service_spending: 180, food_servings: 146, unmet_food: 34, substitutions: 0, service_units: 90, bills_due: [168, 48], bills_paid: [168, 48] }, HouseholdStats { income: 1260, food_spending: 829, service_spending: 144, food_servings: 146, unmet_food: 34, substitutions: 0, service_units: 72, bills_due: [252, 60], bills_paid: [252, 60] }] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 397, received: 2487, spent: 2190 }, AccountFlow { account: AccountId(3), opening: 100, closing: 804, received: 3630, spent: 2926 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17930, received: 1050, spent: 3120 }, AccountFlow { account: AccountId(5), opening: 100, closing: 520, received: 2340, spent: 1920 }, AccountFlow { account: AccountId(6), opening: 0, closing: 348, received: 504, spent: 156 }, AccountFlow { account: AccountId(7), opening: 0, closing: 132, received: 144, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 102, received: 1182, spent: 1129 }, AccountFlow { account: AccountId(11), opening: 49, closing: 190, received: 1366, spent: 1225 }, AccountFlow { account: AccountId(12), opening: 50, closing: 25, received: 1260, spent: 1285 }], purposes: [(Input, 798), (OperatingCost, 240), (Wholesale, 2190), (Export, 3120), (Payroll, 3808), (Retail, 2991), (Bill, 648), (ProviderMaintenance, 156), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 204)], committed: 1544, food_servings: 438, unmet_food: 102, jobless_worker_days: 17 }"
+    },
+    {
+      "days": 90,
+      "constrained": true,
+      "player": true,
+      "allocation": "Legacy",
+      "player_success": 6,
+      "player_failure": 7,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "households": [
+        {
+          "income": 1182,
+          "food_spending": 854,
+          "service_spending": 180,
+          "food_servings": 148,
+          "unmet_food": 32,
+          "substitutions": 6,
+          "service_units": 90,
+          "bills_due": [
+            84,
+            36
+          ],
+          "bills_paid": [
+            84,
+            36
+          ]
+        },
+        {
+          "income": 1366,
+          "food_spending": 808,
+          "service_spending": 180,
+          "food_servings": 140,
+          "unmet_food": 40,
+          "substitutions": 3,
+          "service_units": 90,
+          "bills_due": [
+            168,
+            48
+          ],
+          "bills_paid": [
+            168,
+            48
+          ]
+        },
+        {
+          "income": 1260,
+          "food_spending": 775,
+          "service_spending": 178,
+          "food_servings": 134,
+          "unmet_food": 46,
+          "substitutions": 0,
+          "service_units": 89,
+          "bills_due": [
+            252,
+            60
+          ],
+          "bills_paid": [
+            252,
+            60
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 1,
+          "received": 0,
+          "spent": 99
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 436,
+          "received": 2536,
+          "spent": 2200
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 798,
+          "received": 3624,
+          "spent": 2926
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 18006,
+          "received": 1050,
+          "spent": 3044
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 485,
+          "received": 2305,
+          "spent": 1920
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 357,
+          "received": 504,
+          "spent": 147
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 132,
+          "received": 144,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 77,
+          "received": 1182,
+          "spent": 1154
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 211,
+          "received": 1366,
+          "spent": 1204
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 45,
+          "received": 1260,
+          "spent": 1265
+        }
+      ],
+      "purposes": {
+        "Input": 798,
+        "OperatingCost": 240,
+        "Wholesale": 2200,
+        "Export": 3044,
+        "Payroll": 3808,
+        "Retail": 3074,
+        "Bill": 648,
+        "ProviderMaintenance": 147,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 245,
+        "InsufficientFunds": 7
+      },
+      "committed": 1549,
+      "food_servings": 422,
+      "unmet_food": 118,
+      "jobless_worker_days": 17,
+      "raw": "E09_ROW days=90 constrained=true player=true allocation=Legacy player_success=6 player_failure=7 prices=[6, 5] bills=[[0, 0], [0, 0], [0, 0]] households=[HouseholdStats { income: 1182, food_spending: 854, service_spending: 180, food_servings: 148, unmet_food: 32, substitutions: 6, service_units: 90, bills_due: [84, 36], bills_paid: [84, 36] }, HouseholdStats { income: 1366, food_spending: 808, service_spending: 180, food_servings: 140, unmet_food: 40, substitutions: 3, service_units: 90, bills_due: [168, 48], bills_paid: [168, 48] }, HouseholdStats { income: 1260, food_spending: 775, service_spending: 178, food_servings: 134, unmet_food: 46, substitutions: 0, service_units: 89, bills_due: [252, 60], bills_paid: [252, 60] }] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 1, received: 0, spent: 99 }, AccountFlow { account: AccountId(2), opening: 100, closing: 436, received: 2536, spent: 2200 }, AccountFlow { account: AccountId(3), opening: 100, closing: 798, received: 3624, spent: 2926 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 18006, received: 1050, spent: 3044 }, AccountFlow { account: AccountId(5), opening: 100, closing: 485, received: 2305, spent: 1920 }, AccountFlow { account: AccountId(6), opening: 0, closing: 357, received: 504, spent: 147 }, AccountFlow { account: AccountId(7), opening: 0, closing: 132, received: 144, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 77, received: 1182, spent: 1154 }, AccountFlow { account: AccountId(11), opening: 49, closing: 211, received: 1366, spent: 1204 }, AccountFlow { account: AccountId(12), opening: 50, closing: 45, received: 1260, spent: 1265 }], purposes: [(Input, 798), (OperatingCost, 240), (Wholesale, 2200), (Export, 3044), (Payroll, 3808), (Retail, 3074), (Bill, 648), (ProviderMaintenance, 147), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 245), (InsufficientFunds, 7)], committed: 1549, food_servings: 422, unmet_food: 118, jobless_worker_days: 17 }"
+    },
+    {
+      "days": 90,
+      "constrained": true,
+      "player": true,
+      "allocation": "PhasedFixed",
+      "player_success": 6,
+      "player_failure": 7,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "households": [
+        {
+          "income": 1182,
+          "food_spending": 815,
+          "service_spending": 180,
+          "food_servings": 141,
+          "unmet_food": 39,
+          "substitutions": 3,
+          "service_units": 90,
+          "bills_due": [
+            84,
+            36
+          ],
+          "bills_paid": [
+            84,
+            36
+          ]
+        },
+        {
+          "income": 1366,
+          "food_spending": 814,
+          "service_spending": 180,
+          "food_servings": 141,
+          "unmet_food": 39,
+          "substitutions": 3,
+          "service_units": 90,
+          "bills_due": [
+            168,
+            48
+          ],
+          "bills_paid": [
+            168,
+            48
+          ]
+        },
+        {
+          "income": 1260,
+          "food_spending": 808,
+          "service_spending": 162,
+          "food_servings": 140,
+          "unmet_food": 40,
+          "substitutions": 3,
+          "service_units": 81,
+          "bills_due": [
+            252,
+            60
+          ],
+          "bills_paid": [
+            252,
+            60
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 1,
+          "received": 0,
+          "spent": 99
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 436,
+          "received": 2536,
+          "spent": 2200
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 798,
+          "received": 3624,
+          "spent": 2926
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17976,
+          "received": 1050,
+          "spent": 3074
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 505,
+          "received": 2325,
+          "spent": 1920
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 351,
+          "received": 504,
+          "spent": 153
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 132,
+          "received": 144,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 116,
+          "received": 1182,
+          "spent": 1115
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 205,
+          "received": 1366,
+          "spent": 1210
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 28,
+          "received": 1260,
+          "spent": 1282
+        }
+      ],
+      "purposes": {
+        "Input": 798,
+        "OperatingCost": 240,
+        "Wholesale": 2200,
+        "Export": 3074,
+        "Payroll": 3808,
+        "Retail": 3058,
+        "Bill": 648,
+        "ProviderMaintenance": 153,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 245,
+        "InsufficientFunds": 7
+      },
+      "committed": 1541,
+      "food_servings": 422,
+      "unmet_food": 118,
+      "jobless_worker_days": 17,
+      "raw": "E09_ROW days=90 constrained=true player=true allocation=PhasedFixed player_success=6 player_failure=7 prices=[6, 5] bills=[[0, 0], [0, 0], [0, 0]] households=[HouseholdStats { income: 1182, food_spending: 815, service_spending: 180, food_servings: 141, unmet_food: 39, substitutions: 3, service_units: 90, bills_due: [84, 36], bills_paid: [84, 36] }, HouseholdStats { income: 1366, food_spending: 814, service_spending: 180, food_servings: 141, unmet_food: 39, substitutions: 3, service_units: 90, bills_due: [168, 48], bills_paid: [168, 48] }, HouseholdStats { income: 1260, food_spending: 808, service_spending: 162, food_servings: 140, unmet_food: 40, substitutions: 3, service_units: 81, bills_due: [252, 60], bills_paid: [252, 60] }] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 1, received: 0, spent: 99 }, AccountFlow { account: AccountId(2), opening: 100, closing: 436, received: 2536, spent: 2200 }, AccountFlow { account: AccountId(3), opening: 100, closing: 798, received: 3624, spent: 2926 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17976, received: 1050, spent: 3074 }, AccountFlow { account: AccountId(5), opening: 100, closing: 505, received: 2325, spent: 1920 }, AccountFlow { account: AccountId(6), opening: 0, closing: 351, received: 504, spent: 153 }, AccountFlow { account: AccountId(7), opening: 0, closing: 132, received: 144, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 116, received: 1182, spent: 1115 }, AccountFlow { account: AccountId(11), opening: 49, closing: 205, received: 1366, spent: 1210 }, AccountFlow { account: AccountId(12), opening: 50, closing: 28, received: 1260, spent: 1282 }], purposes: [(Input, 798), (OperatingCost, 240), (Wholesale, 2200), (Export, 3074), (Payroll, 3808), (Retail, 3058), (Bill, 648), (ProviderMaintenance, 153), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 245), (InsufficientFunds, 7)], committed: 1541, food_servings: 422, unmet_food: 118, jobless_worker_days: 17 }"
+    },
+    {
+      "days": 90,
+      "constrained": true,
+      "player": true,
+      "allocation": "Rotated",
+      "player_success": 5,
+      "player_failure": 8,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "households": [
+        {
+          "income": 1182,
+          "food_spending": 815,
+          "service_spending": 180,
+          "food_servings": 141,
+          "unmet_food": 39,
+          "substitutions": 3,
+          "service_units": 90,
+          "bills_due": [
+            84,
+            36
+          ],
+          "bills_paid": [
+            84,
+            36
+          ]
+        },
+        {
+          "income": 1366,
+          "food_spending": 821,
+          "service_spending": 180,
+          "food_servings": 142,
+          "unmet_food": 38,
+          "substitutions": 2,
+          "service_units": 90,
+          "bills_due": [
+            168,
+            48
+          ],
+          "bills_paid": [
+            168,
+            48
+          ]
+        },
+        {
+          "income": 1260,
+          "food_spending": 822,
+          "service_spending": 150,
+          "food_servings": 142,
+          "unmet_food": 38,
+          "substitutions": 3,
+          "service_units": 75,
+          "bills_due": [
+            252,
+            60
+          ],
+          "bills_paid": [
+            252,
+            60
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 16,
+          "received": 0,
+          "spent": 84
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 442,
+          "received": 2542,
+          "spent": 2200
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 798,
+          "received": 3624,
+          "spent": 2926
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17961,
+          "received": 1050,
+          "spent": 3089
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 511,
+          "received": 2331,
+          "spent": 1920
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 348,
+          "received": 504,
+          "spent": 156
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 132,
+          "received": 144,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 116,
+          "received": 1182,
+          "spent": 1115
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 198,
+          "received": 1366,
+          "spent": 1217
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 26,
+          "received": 1260,
+          "spent": 1284
+        }
+      ],
+      "purposes": {
+        "Input": 798,
+        "OperatingCost": 240,
+        "Wholesale": 2200,
+        "Export": 3089,
+        "Payroll": 3808,
+        "Retail": 3052,
+        "Bill": 648,
+        "ProviderMaintenance": 156,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 246
+      },
+      "committed": 1538,
+      "food_servings": 425,
+      "unmet_food": 115,
+      "jobless_worker_days": 17,
+      "raw": "E09_ROW days=90 constrained=true player=true allocation=Rotated player_success=5 player_failure=8 prices=[6, 5] bills=[[0, 0], [0, 0], [0, 0]] households=[HouseholdStats { income: 1182, food_spending: 815, service_spending: 180, food_servings: 141, unmet_food: 39, substitutions: 3, service_units: 90, bills_due: [84, 36], bills_paid: [84, 36] }, HouseholdStats { income: 1366, food_spending: 821, service_spending: 180, food_servings: 142, unmet_food: 38, substitutions: 2, service_units: 90, bills_due: [168, 48], bills_paid: [168, 48] }, HouseholdStats { income: 1260, food_spending: 822, service_spending: 150, food_servings: 142, unmet_food: 38, substitutions: 3, service_units: 75, bills_due: [252, 60], bills_paid: [252, 60] }] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 16, received: 0, spent: 84 }, AccountFlow { account: AccountId(2), opening: 100, closing: 442, received: 2542, spent: 2200 }, AccountFlow { account: AccountId(3), opening: 100, closing: 798, received: 3624, spent: 2926 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17961, received: 1050, spent: 3089 }, AccountFlow { account: AccountId(5), opening: 100, closing: 511, received: 2331, spent: 1920 }, AccountFlow { account: AccountId(6), opening: 0, closing: 348, received: 504, spent: 156 }, AccountFlow { account: AccountId(7), opening: 0, closing: 132, received: 144, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 116, received: 1182, spent: 1115 }, AccountFlow { account: AccountId(11), opening: 49, closing: 198, received: 1366, spent: 1217 }, AccountFlow { account: AccountId(12), opening: 50, closing: 26, received: 1260, spent: 1284 }], purposes: [(Input, 798), (OperatingCost, 240), (Wholesale, 2200), (Export, 3089), (Payroll, 3808), (Retail, 3052), (Bill, 648), (ProviderMaintenance, 156), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 246)], committed: 1538, food_servings: 425, unmet_food: 115, jobless_worker_days: 17 }"
+    },
+    {
+      "days": 365,
+      "constrained": false,
+      "player": false,
+      "allocation": "Legacy",
+      "player_success": 0,
+      "player_failure": 0,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          226
+        ]
+      ],
+      "households": [
+        {
+          "income": 5840,
+          "food_spending": 4015,
+          "service_spending": 730,
+          "food_servings": 730,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 365,
+          "bills_due": [
+            364,
+            156
+          ],
+          "bills_paid": [
+            364,
+            156
+          ]
+        },
+        {
+          "income": 5840,
+          "food_spending": 4015,
+          "service_spending": 730,
+          "food_servings": 730,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 365,
+          "bills_due": [
+            728,
+            208
+          ],
+          "bills_paid": [
+            728,
+            208
+          ]
+        },
+        {
+          "income": 5110,
+          "food_spending": 4015,
+          "service_spending": 34,
+          "food_servings": 730,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 17,
+          "bills_due": [
+            1092,
+            260
+          ],
+          "bills_paid": [
+            1077,
+            34
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1195,
+          "received": 12045,
+          "spent": 10950
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3750,
+          "received": 19710,
+          "spent": 16060
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10170,
+          "received": 5110,
+          "spent": 14940
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2555,
+          "received": 8295,
+          "spent": 5840
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1548,
+          "received": 2169,
+          "spent": 621
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 398,
+          "received": 398,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 624,
+          "received": 5840,
+          "spent": 5265
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 208,
+          "received": 5840,
+          "spent": 5681
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5160
+        }
+      ],
+      "purposes": {
+        "Input": 4380,
+        "OperatingCost": 730,
+        "Wholesale": 10950,
+        "Export": 14940,
+        "Payroll": 16790,
+        "Retail": 13539,
+        "Bill": 2567,
+        "ProviderMaintenance": 621
+      },
+      "rejections": {},
+      "committed": 7134,
+      "food_servings": 2190,
+      "unmet_food": 0,
+      "jobless_worker_days": 0,
+      "raw": "E09_ROW days=365 constrained=false player=false allocation=Legacy player_success=0 player_failure=0 prices=[6, 5] bills=[[0, 0], [0, 0], [15, 226]] households=[HouseholdStats { income: 5840, food_spending: 4015, service_spending: 730, food_servings: 730, unmet_food: 0, substitutions: 0, service_units: 365, bills_due: [364, 156], bills_paid: [364, 156] }, HouseholdStats { income: 5840, food_spending: 4015, service_spending: 730, food_servings: 730, unmet_food: 0, substitutions: 0, service_units: 365, bills_due: [728, 208], bills_paid: [728, 208] }, HouseholdStats { income: 5110, food_spending: 4015, service_spending: 34, food_servings: 730, unmet_food: 0, substitutions: 0, service_units: 17, bills_due: [1092, 260], bills_paid: [1077, 34] }] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1195, received: 12045, spent: 10950 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3750, received: 19710, spent: 16060 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10170, received: 5110, spent: 14940 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2555, received: 8295, spent: 5840 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1548, received: 2169, spent: 621 }, AccountFlow { account: AccountId(7), opening: 0, closing: 398, received: 398, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 624, received: 5840, spent: 5265 }, AccountFlow { account: AccountId(11), opening: 49, closing: 208, received: 5840, spent: 5681 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 5110, spent: 5160 }], purposes: [(Input, 4380), (OperatingCost, 730), (Wholesale, 10950), (Export, 14940), (Payroll, 16790), (Retail, 13539), (Bill, 2567), (ProviderMaintenance, 621)], rejections: [], committed: 7134, food_servings: 2190, unmet_food: 0, jobless_worker_days: 0 }"
+    },
+    {
+      "days": 365,
+      "constrained": false,
+      "player": false,
+      "allocation": "PhasedFixed",
+      "player_success": 0,
+      "player_failure": 0,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          226
+        ]
+      ],
+      "households": [
+        {
+          "income": 5840,
+          "food_spending": 4015,
+          "service_spending": 730,
+          "food_servings": 730,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 365,
+          "bills_due": [
+            364,
+            156
+          ],
+          "bills_paid": [
+            364,
+            156
+          ]
+        },
+        {
+          "income": 5840,
+          "food_spending": 4015,
+          "service_spending": 730,
+          "food_servings": 730,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 365,
+          "bills_due": [
+            728,
+            208
+          ],
+          "bills_paid": [
+            728,
+            208
+          ]
+        },
+        {
+          "income": 5110,
+          "food_spending": 4015,
+          "service_spending": 34,
+          "food_servings": 730,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 17,
+          "bills_due": [
+            1092,
+            260
+          ],
+          "bills_paid": [
+            1077,
+            34
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1195,
+          "received": 12045,
+          "spent": 10950
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3750,
+          "received": 19710,
+          "spent": 16060
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10170,
+          "received": 5110,
+          "spent": 14940
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2555,
+          "received": 8295,
+          "spent": 5840
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1548,
+          "received": 2169,
+          "spent": 621
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 398,
+          "received": 398,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 624,
+          "received": 5840,
+          "spent": 5265
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 208,
+          "received": 5840,
+          "spent": 5681
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5160
+        }
+      ],
+      "purposes": {
+        "Input": 4380,
+        "OperatingCost": 730,
+        "Wholesale": 10950,
+        "Export": 14940,
+        "Payroll": 16790,
+        "Retail": 13539,
+        "Bill": 2567,
+        "ProviderMaintenance": 621
+      },
+      "rejections": {},
+      "committed": 7134,
+      "food_servings": 2190,
+      "unmet_food": 0,
+      "jobless_worker_days": 0,
+      "raw": "E09_ROW days=365 constrained=false player=false allocation=PhasedFixed player_success=0 player_failure=0 prices=[6, 5] bills=[[0, 0], [0, 0], [15, 226]] households=[HouseholdStats { income: 5840, food_spending: 4015, service_spending: 730, food_servings: 730, unmet_food: 0, substitutions: 0, service_units: 365, bills_due: [364, 156], bills_paid: [364, 156] }, HouseholdStats { income: 5840, food_spending: 4015, service_spending: 730, food_servings: 730, unmet_food: 0, substitutions: 0, service_units: 365, bills_due: [728, 208], bills_paid: [728, 208] }, HouseholdStats { income: 5110, food_spending: 4015, service_spending: 34, food_servings: 730, unmet_food: 0, substitutions: 0, service_units: 17, bills_due: [1092, 260], bills_paid: [1077, 34] }] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1195, received: 12045, spent: 10950 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3750, received: 19710, spent: 16060 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10170, received: 5110, spent: 14940 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2555, received: 8295, spent: 5840 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1548, received: 2169, spent: 621 }, AccountFlow { account: AccountId(7), opening: 0, closing: 398, received: 398, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 624, received: 5840, spent: 5265 }, AccountFlow { account: AccountId(11), opening: 49, closing: 208, received: 5840, spent: 5681 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 5110, spent: 5160 }], purposes: [(Input, 4380), (OperatingCost, 730), (Wholesale, 10950), (Export, 14940), (Payroll, 16790), (Retail, 13539), (Bill, 2567), (ProviderMaintenance, 621)], rejections: [], committed: 7134, food_servings: 2190, unmet_food: 0, jobless_worker_days: 0 }"
+    },
+    {
+      "days": 365,
+      "constrained": false,
+      "player": false,
+      "allocation": "Rotated",
+      "player_success": 0,
+      "player_failure": 0,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          226
+        ]
+      ],
+      "households": [
+        {
+          "income": 5840,
+          "food_spending": 4015,
+          "service_spending": 730,
+          "food_servings": 730,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 365,
+          "bills_due": [
+            364,
+            156
+          ],
+          "bills_paid": [
+            364,
+            156
+          ]
+        },
+        {
+          "income": 5840,
+          "food_spending": 4015,
+          "service_spending": 730,
+          "food_servings": 730,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 365,
+          "bills_due": [
+            728,
+            208
+          ],
+          "bills_paid": [
+            728,
+            208
+          ]
+        },
+        {
+          "income": 5110,
+          "food_spending": 4015,
+          "service_spending": 34,
+          "food_servings": 730,
+          "unmet_food": 0,
+          "substitutions": 0,
+          "service_units": 17,
+          "bills_due": [
+            1092,
+            260
+          ],
+          "bills_paid": [
+            1077,
+            34
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1195,
+          "received": 12045,
+          "spent": 10950
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3750,
+          "received": 19710,
+          "spent": 16060
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10170,
+          "received": 5110,
+          "spent": 14940
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2555,
+          "received": 8295,
+          "spent": 5840
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1548,
+          "received": 2169,
+          "spent": 621
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 398,
+          "received": 398,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 624,
+          "received": 5840,
+          "spent": 5265
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 208,
+          "received": 5840,
+          "spent": 5681
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5160
+        }
+      ],
+      "purposes": {
+        "Input": 4380,
+        "OperatingCost": 730,
+        "Wholesale": 10950,
+        "Export": 14940,
+        "Payroll": 16790,
+        "Retail": 13539,
+        "Bill": 2567,
+        "ProviderMaintenance": 621
+      },
+      "rejections": {},
+      "committed": 7134,
+      "food_servings": 2190,
+      "unmet_food": 0,
+      "jobless_worker_days": 0,
+      "raw": "E09_ROW days=365 constrained=false player=false allocation=Rotated player_success=0 player_failure=0 prices=[6, 5] bills=[[0, 0], [0, 0], [15, 226]] households=[HouseholdStats { income: 5840, food_spending: 4015, service_spending: 730, food_servings: 730, unmet_food: 0, substitutions: 0, service_units: 365, bills_due: [364, 156], bills_paid: [364, 156] }, HouseholdStats { income: 5840, food_spending: 4015, service_spending: 730, food_servings: 730, unmet_food: 0, substitutions: 0, service_units: 365, bills_due: [728, 208], bills_paid: [728, 208] }, HouseholdStats { income: 5110, food_spending: 4015, service_spending: 34, food_servings: 730, unmet_food: 0, substitutions: 0, service_units: 17, bills_due: [1092, 260], bills_paid: [1077, 34] }] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1195, received: 12045, spent: 10950 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3750, received: 19710, spent: 16060 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10170, received: 5110, spent: 14940 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2555, received: 8295, spent: 5840 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1548, received: 2169, spent: 621 }, AccountFlow { account: AccountId(7), opening: 0, closing: 398, received: 398, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 624, received: 5840, spent: 5265 }, AccountFlow { account: AccountId(11), opening: 49, closing: 208, received: 5840, spent: 5681 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 5110, spent: 5160 }], purposes: [(Input, 4380), (OperatingCost, 730), (Wholesale, 10950), (Export, 14940), (Payroll, 16790), (Retail, 13539), (Bill, 2567), (ProviderMaintenance, 621)], rejections: [], committed: 7134, food_servings: 2190, unmet_food: 0, jobless_worker_days: 0 }"
+    },
+    {
+      "days": 365,
+      "constrained": false,
+      "player": true,
+      "allocation": "Legacy",
+      "player_success": 6,
+      "player_failure": 47,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          212
+        ]
+      ],
+      "households": [
+        {
+          "income": 5840,
+          "food_spending": 4027,
+          "service_spending": 730,
+          "food_servings": 730,
+          "unmet_food": 0,
+          "substitutions": 6,
+          "service_units": 365,
+          "bills_due": [
+            364,
+            156
+          ],
+          "bills_paid": [
+            364,
+            156
+          ]
+        },
+        {
+          "income": 5840,
+          "food_spending": 3994,
+          "service_spending": 730,
+          "food_servings": 724,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 365,
+          "bills_due": [
+            728,
+            208
+          ],
+          "bills_paid": [
+            728,
+            208
+          ]
+        },
+        {
+          "income": 5110,
+          "food_spending": 3961,
+          "service_spending": 74,
+          "food_servings": 718,
+          "unmet_food": 12,
+          "substitutions": 0,
+          "service_units": 37,
+          "bills_due": [
+            1092,
+            260
+          ],
+          "bills_paid": [
+            1077,
+            48
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 1,
+          "received": 0,
+          "spent": 99
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1231,
+          "received": 12081,
+          "spent": 10950
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3742,
+          "received": 19702,
+          "spent": 16060
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10268,
+          "received": 5110,
+          "spent": 14842
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2499,
+          "received": 8239,
+          "spent": 5840
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1554,
+          "received": 2169,
+          "spent": 615
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 412,
+          "received": 412,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 612,
+          "received": 5840,
+          "spent": 5277
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 229,
+          "received": 5840,
+          "spent": 5660
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5160
+        }
+      ],
+      "purposes": {
+        "Input": 4380,
+        "OperatingCost": 730,
+        "Wholesale": 10950,
+        "Export": 14842,
+        "Payroll": 16790,
+        "Retail": 13615,
+        "Bill": 2581,
+        "ProviderMaintenance": 615
+      },
+      "rejections": {
+        "InsufficientStock": 45,
+        "InsufficientFunds": 47
+      },
+      "committed": 7127,
+      "food_servings": 2172,
+      "unmet_food": 18,
+      "jobless_worker_days": 0,
+      "raw": "E09_ROW days=365 constrained=false player=true allocation=Legacy player_success=6 player_failure=47 prices=[6, 5] bills=[[0, 0], [0, 0], [15, 212]] households=[HouseholdStats { income: 5840, food_spending: 4027, service_spending: 730, food_servings: 730, unmet_food: 0, substitutions: 6, service_units: 365, bills_due: [364, 156], bills_paid: [364, 156] }, HouseholdStats { income: 5840, food_spending: 3994, service_spending: 730, food_servings: 724, unmet_food: 6, substitutions: 3, service_units: 365, bills_due: [728, 208], bills_paid: [728, 208] }, HouseholdStats { income: 5110, food_spending: 3961, service_spending: 74, food_servings: 718, unmet_food: 12, substitutions: 0, service_units: 37, bills_due: [1092, 260], bills_paid: [1077, 48] }] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 1, received: 0, spent: 99 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1231, received: 12081, spent: 10950 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3742, received: 19702, spent: 16060 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10268, received: 5110, spent: 14842 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2499, received: 8239, spent: 5840 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1554, received: 2169, spent: 615 }, AccountFlow { account: AccountId(7), opening: 0, closing: 412, received: 412, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 612, received: 5840, spent: 5277 }, AccountFlow { account: AccountId(11), opening: 49, closing: 229, received: 5840, spent: 5660 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 5110, spent: 5160 }], purposes: [(Input, 4380), (OperatingCost, 730), (Wholesale, 10950), (Export, 14842), (Payroll, 16790), (Retail, 13615), (Bill, 2581), (ProviderMaintenance, 615)], rejections: [(InsufficientStock, 45), (InsufficientFunds, 47)], committed: 7127, food_servings: 2172, unmet_food: 18, jobless_worker_days: 0 }"
+    },
+    {
+      "days": 365,
+      "constrained": false,
+      "player": true,
+      "allocation": "PhasedFixed",
+      "player_success": 6,
+      "player_failure": 47,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          217
+        ]
+      ],
+      "households": [
+        {
+          "income": 5840,
+          "food_spending": 3994,
+          "service_spending": 730,
+          "food_servings": 724,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 365,
+          "bills_due": [
+            364,
+            156
+          ],
+          "bills_paid": [
+            364,
+            156
+          ]
+        },
+        {
+          "income": 5840,
+          "food_spending": 3994,
+          "service_spending": 730,
+          "food_servings": 724,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 365,
+          "bills_due": [
+            728,
+            208
+          ],
+          "bills_paid": [
+            728,
+            208
+          ]
+        },
+        {
+          "income": 5110,
+          "food_spending": 3994,
+          "service_spending": 46,
+          "food_servings": 724,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 23,
+          "bills_due": [
+            1092,
+            260
+          ],
+          "bills_paid": [
+            1077,
+            43
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 1,
+          "received": 0,
+          "spent": 99
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1231,
+          "received": 12081,
+          "spent": 10950
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3742,
+          "received": 19702,
+          "spent": 16060
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10208,
+          "received": 5110,
+          "spent": 14902
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2537,
+          "received": 8277,
+          "spent": 5840
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1548,
+          "received": 2169,
+          "spent": 621
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 407,
+          "received": 407,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 645,
+          "received": 5840,
+          "spent": 5244
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 229,
+          "received": 5840,
+          "spent": 5660
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5160
+        }
+      ],
+      "purposes": {
+        "Input": 4380,
+        "OperatingCost": 730,
+        "Wholesale": 10950,
+        "Export": 14902,
+        "Payroll": 16790,
+        "Retail": 13587,
+        "Bill": 2576,
+        "ProviderMaintenance": 621
+      },
+      "rejections": {
+        "InsufficientStock": 45,
+        "InsufficientFunds": 47
+      },
+      "committed": 7119,
+      "food_servings": 2172,
+      "unmet_food": 18,
+      "jobless_worker_days": 0,
+      "raw": "E09_ROW days=365 constrained=false player=true allocation=PhasedFixed player_success=6 player_failure=47 prices=[6, 5] bills=[[0, 0], [0, 0], [15, 217]] households=[HouseholdStats { income: 5840, food_spending: 3994, service_spending: 730, food_servings: 724, unmet_food: 6, substitutions: 3, service_units: 365, bills_due: [364, 156], bills_paid: [364, 156] }, HouseholdStats { income: 5840, food_spending: 3994, service_spending: 730, food_servings: 724, unmet_food: 6, substitutions: 3, service_units: 365, bills_due: [728, 208], bills_paid: [728, 208] }, HouseholdStats { income: 5110, food_spending: 3994, service_spending: 46, food_servings: 724, unmet_food: 6, substitutions: 3, service_units: 23, bills_due: [1092, 260], bills_paid: [1077, 43] }] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 1, received: 0, spent: 99 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1231, received: 12081, spent: 10950 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3742, received: 19702, spent: 16060 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10208, received: 5110, spent: 14902 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2537, received: 8277, spent: 5840 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1548, received: 2169, spent: 621 }, AccountFlow { account: AccountId(7), opening: 0, closing: 407, received: 407, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 645, received: 5840, spent: 5244 }, AccountFlow { account: AccountId(11), opening: 49, closing: 229, received: 5840, spent: 5660 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 5110, spent: 5160 }], purposes: [(Input, 4380), (OperatingCost, 730), (Wholesale, 10950), (Export, 14902), (Payroll, 16790), (Retail, 13587), (Bill, 2576), (ProviderMaintenance, 621)], rejections: [(InsufficientStock, 45), (InsufficientFunds, 47)], committed: 7119, food_servings: 2172, unmet_food: 18, jobless_worker_days: 0 }"
+    },
+    {
+      "days": 365,
+      "constrained": false,
+      "player": true,
+      "allocation": "Rotated",
+      "player_success": 6,
+      "player_failure": 47,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          213
+        ]
+      ],
+      "households": [
+        {
+          "income": 5840,
+          "food_spending": 3998,
+          "service_spending": 730,
+          "food_servings": 724,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 365,
+          "bills_due": [
+            364,
+            156
+          ],
+          "bills_paid": [
+            364,
+            156
+          ]
+        },
+        {
+          "income": 5840,
+          "food_spending": 3998,
+          "service_spending": 730,
+          "food_servings": 724,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 365,
+          "bills_due": [
+            728,
+            208
+          ],
+          "bills_paid": [
+            728,
+            208
+          ]
+        },
+        {
+          "income": 5110,
+          "food_spending": 3998,
+          "service_spending": 38,
+          "food_servings": 724,
+          "unmet_food": 6,
+          "substitutions": 3,
+          "service_units": 19,
+          "bills_due": [
+            1092,
+            260
+          ],
+          "bills_paid": [
+            1077,
+            47
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 1,
+          "received": 0,
+          "spent": 99
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1243,
+          "received": 12093,
+          "spent": 10950
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3742,
+          "received": 19702,
+          "spent": 16060
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10188,
+          "received": 5110,
+          "spent": 14922
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2549,
+          "received": 8289,
+          "spent": 5840
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1548,
+          "received": 2169,
+          "spent": 621
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 411,
+          "received": 411,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 641,
+          "received": 5840,
+          "spent": 5248
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 225,
+          "received": 5840,
+          "spent": 5664
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5160
+        }
+      ],
+      "purposes": {
+        "Input": 4380,
+        "OperatingCost": 730,
+        "Wholesale": 10950,
+        "Export": 14922,
+        "Payroll": 16790,
+        "Retail": 13591,
+        "Bill": 2580,
+        "ProviderMaintenance": 621
+      },
+      "rejections": {
+        "InsufficientStock": 49,
+        "InsufficientFunds": 43
+      },
+      "committed": 7120,
+      "food_servings": 2172,
+      "unmet_food": 18,
+      "jobless_worker_days": 0,
+      "raw": "E09_ROW days=365 constrained=false player=true allocation=Rotated player_success=6 player_failure=47 prices=[6, 5] bills=[[0, 0], [0, 0], [15, 213]] households=[HouseholdStats { income: 5840, food_spending: 3998, service_spending: 730, food_servings: 724, unmet_food: 6, substitutions: 3, service_units: 365, bills_due: [364, 156], bills_paid: [364, 156] }, HouseholdStats { income: 5840, food_spending: 3998, service_spending: 730, food_servings: 724, unmet_food: 6, substitutions: 3, service_units: 365, bills_due: [728, 208], bills_paid: [728, 208] }, HouseholdStats { income: 5110, food_spending: 3998, service_spending: 38, food_servings: 724, unmet_food: 6, substitutions: 3, service_units: 19, bills_due: [1092, 260], bills_paid: [1077, 47] }] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 1, received: 0, spent: 99 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1243, received: 12093, spent: 10950 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3742, received: 19702, spent: 16060 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10188, received: 5110, spent: 14922 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2549, received: 8289, spent: 5840 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1548, received: 2169, spent: 621 }, AccountFlow { account: AccountId(7), opening: 0, closing: 411, received: 411, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 641, received: 5840, spent: 5248 }, AccountFlow { account: AccountId(11), opening: 49, closing: 225, received: 5840, spent: 5664 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 5110, spent: 5160 }], purposes: [(Input, 4380), (OperatingCost, 730), (Wholesale, 10950), (Export, 14922), (Payroll, 16790), (Retail, 13591), (Bill, 2580), (ProviderMaintenance, 621)], rejections: [(InsufficientStock, 49), (InsufficientFunds, 43)], committed: 7120, food_servings: 2172, unmet_food: 18, jobless_worker_days: 0 }"
+    },
+    {
+      "days": 365,
+      "constrained": true,
+      "player": false,
+      "allocation": "Legacy",
+      "player_success": 0,
+      "player_failure": 0,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          175
+        ]
+      ],
+      "households": [
+        {
+          "income": 5582,
+          "food_spending": 3854,
+          "service_spending": 730,
+          "food_servings": 696,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 365,
+          "bills_due": [
+            364,
+            156
+          ],
+          "bills_paid": [
+            364,
+            156
+          ]
+        },
+        {
+          "income": 5766,
+          "food_spending": 3854,
+          "service_spending": 730,
+          "food_servings": 696,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 365,
+          "bills_due": [
+            728,
+            208
+          ],
+          "bills_paid": [
+            728,
+            208
+          ]
+        },
+        {
+          "income": 5110,
+          "food_spending": 3854,
+          "service_spending": 144,
+          "food_servings": 696,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 72,
+          "bills_due": [
+            1092,
+            260
+          ],
+          "bills_paid": [
+            1077,
+            85
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1222,
+          "received": 11562,
+          "spent": 10440
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3554,
+          "received": 18480,
+          "spent": 15026
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10480,
+          "received": 4900,
+          "spent": 14420
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2400,
+          "received": 8620,
+          "spent": 6320
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1533,
+          "received": 2169,
+          "spent": 636
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 437,
+          "received": 449,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 527,
+          "received": 5582,
+          "spent": 5104
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 295,
+          "received": 5766,
+          "spent": 5520
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5160
+        }
+      ],
+      "purposes": {
+        "Input": 4098,
+        "OperatingCost": 790,
+        "Wholesale": 10440,
+        "Export": 14420,
+        "Payroll": 16458,
+        "Retail": 13166,
+        "Bill": 2618,
+        "ProviderMaintenance": 636,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 204
+      },
+      "committed": 6918,
+      "food_servings": 2088,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "raw": "E09_ROW days=365 constrained=true player=false allocation=Legacy player_success=0 player_failure=0 prices=[6, 5] bills=[[0, 0], [0, 0], [15, 175]] households=[HouseholdStats { income: 5582, food_spending: 3854, service_spending: 730, food_servings: 696, unmet_food: 34, substitutions: 0, service_units: 365, bills_due: [364, 156], bills_paid: [364, 156] }, HouseholdStats { income: 5766, food_spending: 3854, service_spending: 730, food_servings: 696, unmet_food: 34, substitutions: 0, service_units: 365, bills_due: [728, 208], bills_paid: [728, 208] }, HouseholdStats { income: 5110, food_spending: 3854, service_spending: 144, food_servings: 696, unmet_food: 34, substitutions: 0, service_units: 72, bills_due: [1092, 260], bills_paid: [1077, 85] }] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1222, received: 11562, spent: 10440 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3554, received: 18480, spent: 15026 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10480, received: 4900, spent: 14420 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2400, received: 8620, spent: 6320 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1533, received: 2169, spent: 636 }, AccountFlow { account: AccountId(7), opening: 0, closing: 437, received: 449, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 527, received: 5582, spent: 5104 }, AccountFlow { account: AccountId(11), opening: 49, closing: 295, received: 5766, spent: 5520 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 5110, spent: 5160 }], purposes: [(Input, 4098), (OperatingCost, 790), (Wholesale, 10440), (Export, 14420), (Payroll, 16458), (Retail, 13166), (Bill, 2618), (ProviderMaintenance, 636), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 204)], committed: 6918, food_servings: 2088, unmet_food: 102, jobless_worker_days: 17 }"
+    },
+    {
+      "days": 365,
+      "constrained": true,
+      "player": false,
+      "allocation": "PhasedFixed",
+      "player_success": 0,
+      "player_failure": 0,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          175
+        ]
+      ],
+      "households": [
+        {
+          "income": 5582,
+          "food_spending": 3854,
+          "service_spending": 730,
+          "food_servings": 696,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 365,
+          "bills_due": [
+            364,
+            156
+          ],
+          "bills_paid": [
+            364,
+            156
+          ]
+        },
+        {
+          "income": 5766,
+          "food_spending": 3854,
+          "service_spending": 730,
+          "food_servings": 696,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 365,
+          "bills_due": [
+            728,
+            208
+          ],
+          "bills_paid": [
+            728,
+            208
+          ]
+        },
+        {
+          "income": 5110,
+          "food_spending": 3854,
+          "service_spending": 144,
+          "food_servings": 696,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 72,
+          "bills_due": [
+            1092,
+            260
+          ],
+          "bills_paid": [
+            1077,
+            85
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1222,
+          "received": 11562,
+          "spent": 10440
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3554,
+          "received": 18480,
+          "spent": 15026
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10480,
+          "received": 4900,
+          "spent": 14420
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2400,
+          "received": 8620,
+          "spent": 6320
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1533,
+          "received": 2169,
+          "spent": 636
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 437,
+          "received": 449,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 527,
+          "received": 5582,
+          "spent": 5104
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 295,
+          "received": 5766,
+          "spent": 5520
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5160
+        }
+      ],
+      "purposes": {
+        "Input": 4098,
+        "OperatingCost": 790,
+        "Wholesale": 10440,
+        "Export": 14420,
+        "Payroll": 16458,
+        "Retail": 13166,
+        "Bill": 2618,
+        "ProviderMaintenance": 636,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 204
+      },
+      "committed": 6918,
+      "food_servings": 2088,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "raw": "E09_ROW days=365 constrained=true player=false allocation=PhasedFixed player_success=0 player_failure=0 prices=[6, 5] bills=[[0, 0], [0, 0], [15, 175]] households=[HouseholdStats { income: 5582, food_spending: 3854, service_spending: 730, food_servings: 696, unmet_food: 34, substitutions: 0, service_units: 365, bills_due: [364, 156], bills_paid: [364, 156] }, HouseholdStats { income: 5766, food_spending: 3854, service_spending: 730, food_servings: 696, unmet_food: 34, substitutions: 0, service_units: 365, bills_due: [728, 208], bills_paid: [728, 208] }, HouseholdStats { income: 5110, food_spending: 3854, service_spending: 144, food_servings: 696, unmet_food: 34, substitutions: 0, service_units: 72, bills_due: [1092, 260], bills_paid: [1077, 85] }] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1222, received: 11562, spent: 10440 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3554, received: 18480, spent: 15026 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10480, received: 4900, spent: 14420 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2400, received: 8620, spent: 6320 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1533, received: 2169, spent: 636 }, AccountFlow { account: AccountId(7), opening: 0, closing: 437, received: 449, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 527, received: 5582, spent: 5104 }, AccountFlow { account: AccountId(11), opening: 49, closing: 295, received: 5766, spent: 5520 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 5110, spent: 5160 }], purposes: [(Input, 4098), (OperatingCost, 790), (Wholesale, 10440), (Export, 14420), (Payroll, 16458), (Retail, 13166), (Bill, 2618), (ProviderMaintenance, 636), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 204)], committed: 6918, food_servings: 2088, unmet_food: 102, jobless_worker_days: 17 }"
+    },
+    {
+      "days": 365,
+      "constrained": true,
+      "player": false,
+      "allocation": "Rotated",
+      "player_success": 0,
+      "player_failure": 0,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          175
+        ]
+      ],
+      "households": [
+        {
+          "income": 5582,
+          "food_spending": 3854,
+          "service_spending": 730,
+          "food_servings": 696,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 365,
+          "bills_due": [
+            364,
+            156
+          ],
+          "bills_paid": [
+            364,
+            156
+          ]
+        },
+        {
+          "income": 5766,
+          "food_spending": 3854,
+          "service_spending": 730,
+          "food_servings": 696,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 365,
+          "bills_due": [
+            728,
+            208
+          ],
+          "bills_paid": [
+            728,
+            208
+          ]
+        },
+        {
+          "income": 5110,
+          "food_spending": 3854,
+          "service_spending": 144,
+          "food_servings": 696,
+          "unmet_food": 34,
+          "substitutions": 0,
+          "service_units": 72,
+          "bills_due": [
+            1092,
+            260
+          ],
+          "bills_paid": [
+            1077,
+            85
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1222,
+          "received": 11562,
+          "spent": 10440
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3554,
+          "received": 18480,
+          "spent": 15026
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10480,
+          "received": 4900,
+          "spent": 14420
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2400,
+          "received": 8620,
+          "spent": 6320
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1533,
+          "received": 2169,
+          "spent": 636
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 437,
+          "received": 449,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 527,
+          "received": 5582,
+          "spent": 5104
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 295,
+          "received": 5766,
+          "spent": 5520
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5160
+        }
+      ],
+      "purposes": {
+        "Input": 4098,
+        "OperatingCost": 790,
+        "Wholesale": 10440,
+        "Export": 14420,
+        "Payroll": 16458,
+        "Retail": 13166,
+        "Bill": 2618,
+        "ProviderMaintenance": 636,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 204
+      },
+      "committed": 6918,
+      "food_servings": 2088,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "raw": "E09_ROW days=365 constrained=true player=false allocation=Rotated player_success=0 player_failure=0 prices=[6, 5] bills=[[0, 0], [0, 0], [15, 175]] households=[HouseholdStats { income: 5582, food_spending: 3854, service_spending: 730, food_servings: 696, unmet_food: 34, substitutions: 0, service_units: 365, bills_due: [364, 156], bills_paid: [364, 156] }, HouseholdStats { income: 5766, food_spending: 3854, service_spending: 730, food_servings: 696, unmet_food: 34, substitutions: 0, service_units: 365, bills_due: [728, 208], bills_paid: [728, 208] }, HouseholdStats { income: 5110, food_spending: 3854, service_spending: 144, food_servings: 696, unmet_food: 34, substitutions: 0, service_units: 72, bills_due: [1092, 260], bills_paid: [1077, 85] }] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1222, received: 11562, spent: 10440 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3554, received: 18480, spent: 15026 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10480, received: 4900, spent: 14420 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2400, received: 8620, spent: 6320 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1533, received: 2169, spent: 636 }, AccountFlow { account: AccountId(7), opening: 0, closing: 437, received: 449, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 527, received: 5582, spent: 5104 }, AccountFlow { account: AccountId(11), opening: 49, closing: 295, received: 5766, spent: 5520 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 5110, spent: 5160 }], purposes: [(Input, 4098), (OperatingCost, 790), (Wholesale, 10440), (Export, 14420), (Payroll, 16458), (Retail, 13166), (Bill, 2618), (ProviderMaintenance, 636), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 204)], committed: 6918, food_servings: 2088, unmet_food: 102, jobless_worker_days: 17 }"
+    },
+    {
+      "days": 365,
+      "constrained": true,
+      "player": true,
+      "allocation": "Legacy",
+      "player_success": 6,
+      "player_failure": 47,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          169
+        ]
+      ],
+      "households": [
+        {
+          "income": 5582,
+          "food_spending": 3879,
+          "service_spending": 730,
+          "food_servings": 698,
+          "unmet_food": 32,
+          "substitutions": 6,
+          "service_units": 365,
+          "bills_due": [
+            364,
+            156
+          ],
+          "bills_paid": [
+            364,
+            156
+          ]
+        },
+        {
+          "income": 5766,
+          "food_spending": 3833,
+          "service_spending": 730,
+          "food_servings": 690,
+          "unmet_food": 40,
+          "substitutions": 3,
+          "service_units": 365,
+          "bills_due": [
+            728,
+            208
+          ],
+          "bills_paid": [
+            728,
+            208
+          ]
+        },
+        {
+          "income": 5110,
+          "food_spending": 3800,
+          "service_spending": 192,
+          "food_servings": 684,
+          "unmet_food": 46,
+          "substitutions": 0,
+          "service_units": 96,
+          "bills_due": [
+            1092,
+            260
+          ],
+          "bills_paid": [
+            1077,
+            91
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 1,
+          "received": 0,
+          "spent": 99
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1261,
+          "received": 11611,
+          "spent": 10450
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3548,
+          "received": 18474,
+          "spent": 15026
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10586,
+          "received": 4900,
+          "spent": 14314
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2346,
+          "received": 8566,
+          "spent": 6320
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1545,
+          "received": 2169,
+          "spent": 624
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 443,
+          "received": 455,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 502,
+          "received": 5582,
+          "spent": 5129
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 316,
+          "received": 5766,
+          "spent": 5499
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5160
+        }
+      ],
+      "purposes": {
+        "Input": 4098,
+        "OperatingCost": 790,
+        "Wholesale": 10450,
+        "Export": 14314,
+        "Payroll": 16458,
+        "Retail": 13263,
+        "Bill": 2624,
+        "ProviderMaintenance": 624,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 245,
+        "InsufficientFunds": 47
+      },
+      "committed": 6925,
+      "food_servings": 2072,
+      "unmet_food": 118,
+      "jobless_worker_days": 17,
+      "raw": "E09_ROW days=365 constrained=true player=true allocation=Legacy player_success=6 player_failure=47 prices=[6, 5] bills=[[0, 0], [0, 0], [15, 169]] households=[HouseholdStats { income: 5582, food_spending: 3879, service_spending: 730, food_servings: 698, unmet_food: 32, substitutions: 6, service_units: 365, bills_due: [364, 156], bills_paid: [364, 156] }, HouseholdStats { income: 5766, food_spending: 3833, service_spending: 730, food_servings: 690, unmet_food: 40, substitutions: 3, service_units: 365, bills_due: [728, 208], bills_paid: [728, 208] }, HouseholdStats { income: 5110, food_spending: 3800, service_spending: 192, food_servings: 684, unmet_food: 46, substitutions: 0, service_units: 96, bills_due: [1092, 260], bills_paid: [1077, 91] }] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 1, received: 0, spent: 99 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1261, received: 11611, spent: 10450 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3548, received: 18474, spent: 15026 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10586, received: 4900, spent: 14314 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2346, received: 8566, spent: 6320 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1545, received: 2169, spent: 624 }, AccountFlow { account: AccountId(7), opening: 0, closing: 443, received: 455, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 502, received: 5582, spent: 5129 }, AccountFlow { account: AccountId(11), opening: 49, closing: 316, received: 5766, spent: 5499 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 5110, spent: 5160 }], purposes: [(Input, 4098), (OperatingCost, 790), (Wholesale, 10450), (Export, 14314), (Payroll, 16458), (Retail, 13263), (Bill, 2624), (ProviderMaintenance, 624), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 245), (InsufficientFunds, 47)], committed: 6925, food_servings: 2072, unmet_food: 118, jobless_worker_days: 17 }"
+    },
+    {
+      "days": 365,
+      "constrained": true,
+      "player": true,
+      "allocation": "PhasedFixed",
+      "player_success": 6,
+      "player_failure": 47,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          174
+        ]
+      ],
+      "households": [
+        {
+          "income": 5582,
+          "food_spending": 3840,
+          "service_spending": 730,
+          "food_servings": 691,
+          "unmet_food": 39,
+          "substitutions": 3,
+          "service_units": 365,
+          "bills_due": [
+            364,
+            156
+          ],
+          "bills_paid": [
+            364,
+            156
+          ]
+        },
+        {
+          "income": 5766,
+          "food_spending": 3839,
+          "service_spending": 730,
+          "food_servings": 691,
+          "unmet_food": 39,
+          "substitutions": 3,
+          "service_units": 365,
+          "bills_due": [
+            728,
+            208
+          ],
+          "bills_paid": [
+            728,
+            208
+          ]
+        },
+        {
+          "income": 5110,
+          "food_spending": 3833,
+          "service_spending": 164,
+          "food_servings": 690,
+          "unmet_food": 40,
+          "substitutions": 3,
+          "service_units": 82,
+          "bills_due": [
+            1092,
+            260
+          ],
+          "bills_paid": [
+            1077,
+            86
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 1,
+          "received": 0,
+          "spent": 99
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1261,
+          "received": 11611,
+          "spent": 10450
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3548,
+          "received": 18474,
+          "spent": 15026
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10531,
+          "received": 4900,
+          "spent": 14369
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2382,
+          "received": 8602,
+          "spent": 6320
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1536,
+          "received": 2169,
+          "spent": 633
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 438,
+          "received": 450,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 541,
+          "received": 5582,
+          "spent": 5090
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 310,
+          "received": 5766,
+          "spent": 5505
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5160
+        }
+      ],
+      "purposes": {
+        "Input": 4098,
+        "OperatingCost": 790,
+        "Wholesale": 10450,
+        "Export": 14369,
+        "Payroll": 16458,
+        "Retail": 13235,
+        "Bill": 2619,
+        "ProviderMaintenance": 633,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 245,
+        "InsufficientFunds": 47
+      },
+      "committed": 6916,
+      "food_servings": 2072,
+      "unmet_food": 118,
+      "jobless_worker_days": 17,
+      "raw": "E09_ROW days=365 constrained=true player=true allocation=PhasedFixed player_success=6 player_failure=47 prices=[6, 5] bills=[[0, 0], [0, 0], [15, 174]] households=[HouseholdStats { income: 5582, food_spending: 3840, service_spending: 730, food_servings: 691, unmet_food: 39, substitutions: 3, service_units: 365, bills_due: [364, 156], bills_paid: [364, 156] }, HouseholdStats { income: 5766, food_spending: 3839, service_spending: 730, food_servings: 691, unmet_food: 39, substitutions: 3, service_units: 365, bills_due: [728, 208], bills_paid: [728, 208] }, HouseholdStats { income: 5110, food_spending: 3833, service_spending: 164, food_servings: 690, unmet_food: 40, substitutions: 3, service_units: 82, bills_due: [1092, 260], bills_paid: [1077, 86] }] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 1, received: 0, spent: 99 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1261, received: 11611, spent: 10450 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3548, received: 18474, spent: 15026 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10531, received: 4900, spent: 14369 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2382, received: 8602, spent: 6320 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1536, received: 2169, spent: 633 }, AccountFlow { account: AccountId(7), opening: 0, closing: 438, received: 450, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 541, received: 5582, spent: 5090 }, AccountFlow { account: AccountId(11), opening: 49, closing: 310, received: 5766, spent: 5505 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 5110, spent: 5160 }], purposes: [(Input, 4098), (OperatingCost, 790), (Wholesale, 10450), (Export, 14369), (Payroll, 16458), (Retail, 13235), (Bill, 2619), (ProviderMaintenance, 633), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 245), (InsufficientFunds, 47)], committed: 6916, food_servings: 2072, unmet_food: 118, jobless_worker_days: 17 }"
+    },
+    {
+      "days": 365,
+      "constrained": true,
+      "player": true,
+      "allocation": "Rotated",
+      "player_success": 6,
+      "player_failure": 47,
+      "prices": [
+        6,
+        5
+      ],
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          173
+        ]
+      ],
+      "households": [
+        {
+          "income": 5582,
+          "food_spending": 3837,
+          "service_spending": 730,
+          "food_servings": 690,
+          "unmet_food": 40,
+          "substitutions": 3,
+          "service_units": 365,
+          "bills_due": [
+            364,
+            156
+          ],
+          "bills_paid": [
+            364,
+            156
+          ]
+        },
+        {
+          "income": 5766,
+          "food_spending": 3843,
+          "service_spending": 730,
+          "food_servings": 691,
+          "unmet_food": 39,
+          "substitutions": 3,
+          "service_units": 365,
+          "bills_due": [
+            728,
+            208
+          ],
+          "bills_paid": [
+            728,
+            208
+          ]
+        },
+        {
+          "income": 5110,
+          "food_spending": 3844,
+          "service_spending": 152,
+          "food_servings": 691,
+          "unmet_food": 39,
+          "substitutions": 3,
+          "service_units": 76,
+          "bills_due": [
+            1092,
+            260
+          ],
+          "bills_paid": [
+            1077,
+            87
+          ]
+        }
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 1,
+          "received": 0,
+          "spent": 99
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1273,
+          "received": 11623,
+          "spent": 10450
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3548,
+          "received": 18474,
+          "spent": 15026
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10516,
+          "received": 4900,
+          "spent": 14384
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2388,
+          "received": 8608,
+          "spent": 6320
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1533,
+          "received": 2169,
+          "spent": 636
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 439,
+          "received": 451,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 49,
+          "closing": 544,
+          "received": 5582,
+          "spent": 5087
+        },
+        {
+          "id": 11,
+          "opening": 49,
+          "closing": 306,
+          "received": 5766,
+          "spent": 5509
+        },
+        {
+          "id": 12,
+          "opening": 50,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5160
+        }
+      ],
+      "purposes": {
+        "Input": 4098,
+        "OperatingCost": 790,
+        "Wholesale": 10450,
+        "Export": 14384,
+        "Payroll": 16458,
+        "Retail": 13235,
+        "Bill": 2620,
+        "ProviderMaintenance": 636,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 253,
+        "InsufficientFunds": 39
+      },
+      "committed": 6910,
+      "food_servings": 2072,
+      "unmet_food": 118,
+      "jobless_worker_days": 17,
+      "raw": "E09_ROW days=365 constrained=true player=true allocation=Rotated player_success=6 player_failure=47 prices=[6, 5] bills=[[0, 0], [0, 0], [15, 173]] households=[HouseholdStats { income: 5582, food_spending: 3837, service_spending: 730, food_servings: 690, unmet_food: 40, substitutions: 3, service_units: 365, bills_due: [364, 156], bills_paid: [364, 156] }, HouseholdStats { income: 5766, food_spending: 3843, service_spending: 730, food_servings: 691, unmet_food: 39, substitutions: 3, service_units: 365, bills_due: [728, 208], bills_paid: [728, 208] }, HouseholdStats { income: 5110, food_spending: 3844, service_spending: 152, food_servings: 691, unmet_food: 39, substitutions: 3, service_units: 76, bills_due: [1092, 260], bills_paid: [1077, 87] }] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 1, received: 0, spent: 99 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1273, received: 11623, spent: 10450 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3548, received: 18474, spent: 15026 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10516, received: 4900, spent: 14384 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2388, received: 8608, spent: 6320 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1533, received: 2169, spent: 636 }, AccountFlow { account: AccountId(7), opening: 0, closing: 439, received: 451, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 49, closing: 544, received: 5582, spent: 5087 }, AccountFlow { account: AccountId(11), opening: 49, closing: 306, received: 5766, spent: 5509 }, AccountFlow { account: AccountId(12), opening: 50, closing: 0, received: 5110, spent: 5160 }], purposes: [(Input, 4098), (OperatingCost, 790), (Wholesale, 10450), (Export, 14384), (Payroll, 16458), (Retail, 13235), (Bill, 2620), (ProviderMaintenance, 636), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 253), (InsufficientFunds, 39)], committed: 6910, food_servings: 2072, unmet_food: 118, jobless_worker_days: 17 }"
+    }
+  ]
+}
