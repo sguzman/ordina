@@ -8,6 +8,7 @@ use std::collections::VecDeque;
 
 const MAGIC: &[u8; 8] = b"ORDSOC01";
 const EXPERIENCE_MAGIC: &[u8; 8] = b"ORDSOC02";
+const ROUTINE_MAGIC: &[u8; 8] = b"ORDSOC03";
 pub const MEMORY_DAYS: usize = 30;
 const PREFIX_LEN: usize = 16;
 
@@ -195,6 +196,153 @@ impl ExperienceHistory {
     }
 }
 
+/// Hours reserved or chosen in one day. Social availability is not an encounter.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct DailyHours {
+    pub work: u8,
+    pub personal: u8,
+    pub rest: u8,
+    pub solitude: u8,
+    pub leisure: u8,
+    pub social: u8,
+}
+
+impl DailyHours {
+    pub fn total(self) -> u16 {
+        u16::from(self.work)
+            + u16::from(self.personal)
+            + u16::from(self.rest)
+            + u16::from(self.solitude)
+            + u16::from(self.leisure)
+            + u16::from(self.social)
+    }
+
+    fn discretionary(self) -> [u8; 4] {
+        [
+            self.rest.saturating_sub(8),
+            self.solitude,
+            self.leisure,
+            self.social,
+        ]
+    }
+}
+
+/// Inspector-only decision trace. Index order is extra rest, solitude,
+/// leisure, social availability; equal marginal priorities use this order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct RoutineRecord {
+    pub day: u64,
+    pub resident: ResidentId,
+    pub employer: Option<AccountId>,
+    pub psychology: Psychology,
+    pub hardship: u8,
+    pub dispositions: Dispositions,
+    pub previous: Option<DailyHours>,
+    pub free_hours: u8,
+    pub base_priorities: [i32; 4],
+    pub hours: DailyHours,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct RoutineHistory {
+    total_days: u64,
+    totals: [u64; 6],
+    changes: u64,
+    recent: VecDeque<RoutineRecord>,
+}
+
+impl RoutineHistory {
+    pub fn total_days(&self) -> u64 {
+        self.total_days
+    }
+
+    /// Work, personal routines, rest, solitude, leisure, social availability.
+    pub fn totals(&self) -> [u64; 6] {
+        self.totals
+    }
+
+    pub fn changes(&self) -> u64 {
+        self.changes
+    }
+
+    pub fn recent(&self) -> &VecDeque<RoutineRecord> {
+        &self.recent
+    }
+
+    fn plan(&mut self, resident: &Resident, hardship: u8, day: u64, employer: Option<AccountId>) {
+        let p = resident.psychology;
+        let d = resident.dispositions;
+        let stress = i32::from(p.stress.get());
+        let energy = i32::from(p.energy.get());
+        let sociability = i32::from(d.sociability.get());
+        let h = i32::from(hardship);
+        let preference = i32::from(d.routine_preference.get());
+        let previous = self.recent.back().map(|r| r.hours);
+        let prior = previous.unwrap_or_default().discretionary();
+        let base_priorities = [
+            30 + (100 - energy) / 2 + h / 3,
+            20 + (100 - sociability) / 2 + stress / 3,
+            25 + energy / 3 + i32::from(p.optimism.get()) / 3 - h / 3,
+            15 + sociability * 2 / 3 + i32::from(p.belonging.get()) / 5 - stress / 2,
+        ];
+        let work = if employer.is_some() { 8 } else { 0 };
+        let free_hours = 24 - work - 2 - 8;
+        let mut chosen = [0u8; 4];
+        for _ in 0..free_hours {
+            let mut best = 0;
+            let mut best_priority = i32::MIN;
+            for i in 0..4 {
+                let priority = base_priorities[i] - 16 * i32::from(chosen[i])
+                    + if chosen[i] < prior[i] {
+                        preference / 4
+                    } else {
+                        0
+                    };
+                if priority > best_priority {
+                    best = i;
+                    best_priority = priority;
+                }
+            }
+            chosen[best] += 1;
+        }
+        let hours = DailyHours {
+            work,
+            personal: 2,
+            rest: 8 + chosen[0],
+            solitude: chosen[1],
+            leisure: chosen[2],
+            social: chosen[3],
+        };
+        self.total_days += 1;
+        self.changes += u64::from(previous.is_some_and(|prior| prior != hours));
+        for (total, hours) in self.totals.iter_mut().zip([
+            hours.work,
+            hours.personal,
+            hours.rest,
+            hours.solitude,
+            hours.leisure,
+            hours.social,
+        ]) {
+            *total += u64::from(hours);
+        }
+        if self.recent.len() == MEMORY_DAYS {
+            self.recent.pop_front();
+        }
+        self.recent.push_back(RoutineRecord {
+            day,
+            resident: resident.id,
+            employer,
+            psychology: p,
+            hardship,
+            dispositions: d,
+            previous,
+            free_hours,
+            base_priorities,
+            hours,
+        });
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SocialWorld {
     seed: u64,
@@ -202,25 +350,48 @@ pub struct SocialWorld {
     residents: [Resident; 3],
     experiences_enabled: bool,
     histories: [ExperienceHistory; 3],
+    routines_enabled: bool,
+    routines: [RoutineHistory; 3],
 }
 
 impl SocialWorld {
     pub fn new(config: Config, seed: u64) -> Result<Self, Reject> {
-        Self::with_policy(config, seed, false)
+        Self::with_policy(config, seed, false, false)
     }
 
     pub fn with_experiences(config: Config, seed: u64) -> Result<Self, Reject> {
-        Self::with_policy(config, seed, true)
+        Self::with_policy(config, seed, true, false)
     }
 
-    fn with_policy(config: Config, seed: u64, experiences_enabled: bool) -> Result<Self, Reject> {
+    pub fn with_routines(config: Config, seed: u64) -> Result<Self, Reject> {
+        Self::with_policy(config, seed, true, true)
+    }
+
+    fn with_policy(
+        config: Config,
+        seed: u64,
+        experiences_enabled: bool,
+        routines_enabled: bool,
+    ) -> Result<Self, Reject> {
         Ok(Self {
             seed,
             economy: RegionalEconomy::with_observability(config)?,
             residents: residents(seed),
             experiences_enabled,
             histories: std::array::from_fn(|_| ExperienceHistory::default()),
+            routines_enabled,
+            routines: std::array::from_fn(|_| RoutineHistory::default()),
         })
+    }
+
+    pub fn routines_enabled(&self) -> bool {
+        self.routines_enabled
+    }
+
+    /// Administrative inspection; availability does not imply social contact.
+    pub fn routine(&self, id: ResidentId) -> Option<&RoutineHistory> {
+        let index = self.residents.iter().position(|r| r.id == id)?;
+        self.routines_enabled.then_some(&self.routines[index])
     }
 
     pub fn experiences_enabled(&self) -> bool {
@@ -318,16 +489,21 @@ impl SocialWorld {
                 last_event,
             };
             history.observe(resident, experience);
+            if self.routines_enabled {
+                self.routines[i].plan(resident, history.hardship(), day, jobs[i]);
+            }
         }
         Ok(())
     }
 
-    /// Both policies reconstruct social state from the seed and canonical
+    /// All policies reconstruct social state from the seed and canonical
     /// economic input stream; H01 retains its original bytes and semantics.
     pub fn snapshot(&self) -> Vec<u8> {
         let inner = self.economy.snapshot();
         let mut bytes = Vec::with_capacity(PREFIX_LEN + inner.len());
-        bytes.extend(if self.experiences_enabled {
+        bytes.extend(if self.routines_enabled {
+            ROUTINE_MAGIC
+        } else if self.experiences_enabled {
             EXPERIENCE_MAGIC
         } else {
             MAGIC
@@ -341,9 +517,10 @@ impl SocialWorld {
         if bytes.len() < PREFIX_LEN {
             return Err(Reject::InvalidSnapshot);
         }
-        let experiences_enabled = match &bytes[..8] {
-            magic if magic == MAGIC => false,
-            magic if magic == EXPERIENCE_MAGIC => true,
+        let (experiences_enabled, routines_enabled) = match &bytes[..8] {
+            magic if magic == MAGIC => (false, false),
+            magic if magic == EXPERIENCE_MAGIC => (true, false),
+            magic if magic == ROUTINE_MAGIC => (true, true),
             _ => return Err(Reject::InvalidSnapshot),
         };
         let seed = u64::from_le_bytes(bytes[8..PREFIX_LEN].try_into().unwrap());
@@ -352,7 +529,7 @@ impl SocialWorld {
             return Err(Reject::InvalidSnapshot);
         }
         if experiences_enabled {
-            let mut world = Self::with_experiences(economy.config(), seed)?;
+            let mut world = Self::with_policy(economy.config(), seed, true, routines_enabled)?;
             for &input in economy.inputs() {
                 world.apply(input).map_err(|_| Reject::InvalidSnapshot)?;
             }
@@ -367,6 +544,8 @@ impl SocialWorld {
                 residents: residents(seed),
                 experiences_enabled,
                 histories: std::array::from_fn(|_| ExperienceHistory::default()),
+                routines_enabled,
+                routines: std::array::from_fn(|_| RoutineHistory::default()),
             })
         }
     }
@@ -625,6 +804,130 @@ mod experience_tests {
                             world.histories.each_ref().map(|h| h.total_days()),
                             stats.map(|s| s.food_servings),
                             stats.map(|s| s.unmet_food)
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod routine_tests {
+    use super::*;
+    use crate::circulation::PRODUCER;
+
+    #[test]
+    fn preferences_hardship_and_routine_persistence() {
+        let mut reserved = residents(42)[0];
+        reserved.dispositions.sociability = Score(0);
+        reserved.dispositions.routine_preference = Score(100);
+        reserved.psychology = Psychology {
+            stress: Score(20),
+            perceived_security: Score(80),
+            belonging: Score(50),
+            energy: Score(80),
+            optimism: Score(80),
+        };
+        let mut outgoing = reserved;
+        outgoing.dispositions.sociability = Score(100);
+        let mut a = RoutineHistory::default();
+        let mut b = RoutineHistory::default();
+        let mut c = RoutineHistory::default();
+        a.plan(&reserved, 0, 1, Some(PRODUCER));
+        b.plan(&outgoing, 0, 1, Some(PRODUCER));
+        c.plan(&outgoing, 100, 1, Some(PRODUCER));
+        let ar = a.recent().back().unwrap().hours;
+        let br = b.recent().back().unwrap().hours;
+        let cr = c.recent().back().unwrap().hours;
+        assert!(br.social > ar.social);
+        assert!(cr.rest > br.rest);
+        for day in 2..=90 {
+            b.plan(&outgoing, 0, day, Some(PRODUCER));
+        }
+        assert_eq!(b.recent().back().unwrap().hours, br);
+        assert_eq!(b.changes(), 0);
+        assert_eq!(b.total_days(), 90);
+        assert_eq!(b.recent().len(), MEMORY_DAYS);
+        assert_eq!(b.recent().front().unwrap().day, 61);
+        assert_eq!(b.totals().iter().sum::<u64>(), 90 * 24);
+    }
+
+    #[test]
+    fn chunking_restore_and_rejection() {
+        let config = Config::default();
+        let mut chunked = SocialWorld::with_routines(config, 42).unwrap();
+        let mut daily = chunked.clone();
+        chunked.apply(Input::Advance(60)).unwrap();
+        for _ in 0..60 {
+            daily.apply(Input::Advance(1)).unwrap();
+        }
+        assert_eq!(chunked, daily);
+        assert_eq!(&chunked.snapshot()[..8], ROUTINE_MAGIC);
+        let before = chunked.clone();
+        assert_eq!(chunked.apply(Input::Advance(306)), Err(Reject::Overflow));
+        assert!(chunked.apply(Input::SupplyCapacity(13)).is_err());
+        assert_eq!(chunked, before);
+        assert_eq!(SocialWorld::restore(&chunked.snapshot()).unwrap(), chunked);
+        let legacy = SocialWorld::with_experiences(config, 42).unwrap();
+        assert_eq!(&legacy.snapshot()[..8], EXPERIENCE_MAGIC);
+        assert!(legacy.routine(ResidentId(1)).is_none());
+        assert!(chunked.routine(ResidentId(0)).is_none());
+    }
+
+    #[test]
+    fn matched_routine_evidence() {
+        for seed in [0, 1, 42] {
+            for reserve in [1500, 20_000] {
+                for days in [90, 365] {
+                    for shock in [false, true] {
+                        let config = Config {
+                            regional_cash: reserve,
+                            ..Config::default()
+                        };
+                        let mut world = SocialWorld::with_routines(config, seed).unwrap();
+                        let mut baseline = SocialWorld::with_experiences(config, seed).unwrap();
+                        for day in 1..=days {
+                            if shock && (day == 31 || day == 61) {
+                                let capacity = if day == 31 { 3 } else { 12 };
+                                world.apply(Input::SupplyCapacity(capacity)).unwrap();
+                                baseline.apply(Input::SupplyCapacity(capacity)).unwrap();
+                            }
+                            world.apply(Input::Advance(1)).unwrap();
+                            baseline.apply(Input::Advance(1)).unwrap();
+                            assert_eq!(world.economy(), baseline.economy());
+                            assert_eq!(world.residents(), baseline.residents());
+                            for resident in world.residents() {
+                                assert_eq!(
+                                    world.history(resident.id),
+                                    baseline.history(resident.id)
+                                );
+                                let routine = world.routine(resident.id).unwrap();
+                                let last = routine.recent().back().unwrap();
+                                assert_eq!(last.day, day);
+                                assert_eq!(last.hours.total(), 24);
+                                assert_eq!(last.hours.personal, 2);
+                                assert!(last.hours.rest >= 8);
+                                assert_eq!(
+                                    last.hours.work,
+                                    if last.employer.is_some() { 8 } else { 0 }
+                                );
+                                assert_eq!(routine.total_days(), day);
+                                assert_eq!(routine.totals().iter().sum::<u64>(), day * 24);
+                                assert_eq!(routine.recent().len(), (day as usize).min(MEMORY_DAYS));
+                            }
+                            if day == days / 2 {
+                                let restored = SocialWorld::restore(&world.snapshot()).unwrap();
+                                assert_eq!(world, restored);
+                                world = restored;
+                            }
+                        }
+                        assert_eq!(SocialWorld::restore(&world.snapshot()).unwrap(), world);
+                        println!(
+                            "H03_ROW seed={seed} reserve={reserve} days={days} shock={shock} hours={:?} changes={:?} final={:?} economic_equal=true psychology_equal=true replay_equal=true",
+                            world.routines.each_ref().map(|r| r.totals()),
+                            world.routines.each_ref().map(|r| r.changes()),
+                            world.routines.each_ref().map(|r| r.recent().back().unwrap().hours)
                         );
                     }
                 }

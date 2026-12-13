@@ -1,5 +1,10 @@
 # Project state — 2026-12-13
 
+H01–H02 complete, archived and verified. H03 candidate implemented: ORDSOC03 daily 24h allocation, work/personal/rest reservations, diminishing marginal priorities for discretionary rest/solitude/leisure/social availability, routine persistence, 30-day schedule history and cumulative time. 24 matched cases compare exact H02 psychology/history and economy; prior saves preserved. No actual encounters, clock placement or feedback. Strict CI pending; inspect/fix/archive before H04. H07 owner gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01–H02 complete. H02 strict CI 49063653003 at e91a278a56edc2e9e183a7748b06bda163b889df passed host/Nix (63 core + 3 integration tests), 24 exact repeated rows. Evidence docs/H02_EVIDENCE.json. Seed0 high-reserve resident1 stress day60 15 normal/99 shock; day90 15/24; day365 both15. Low-reserve annual stress saturates100 for seed0; explicitly synthetic limitation. Exact economic equality, memory bound and replay verified.
 
 Active H03 design docs/H03_DAILY_LIFE.md: ORDSOC03 finite 24h daily allocations with work reservation, rest, personal routines, solitude, leisure and social availability. No actual social encounters until H04; no modification to H02 psychological dynamics or economics. Implement and verify before H04. H07 stop gate.
@@ -49,16 +54,4 @@ Active E12 final integrated review and owner stop gate: docs/E12_INTEGRATED_REVI
 
 E10 complete and verified at CI 49054285491 (host/Nix, 52 core + 3 integration tests each, 32 identical matched rows). Evidence docs/E10_EVIDENCE.json.
 
-E11 ORDE0010 candidate: private event-level FoodShortfall instrumentation; read-only event/receipt traces; observed outcomes explicitly separated from mechanistic and unresolved explanations; aggregate-only public summary. Paired deterministic counterfactual API requires same opening, equal horizon and exactly one differing non-time input, labels results Counterfactual. Legacy ORDE0005–0009 trajectories and snapshots preserved. E11 host tests 55 core + 3 integration passed at CI 49055363995; pinned Nix passed there too. Current extended counterfactual tranche is unverified; inspect strict CI, archive repeated trace/counterfactual outputs, and correct issues. E12 integrated review remains stop gate. No graphics.
-
-## Historical record
-# Project state — 2026-12-13
-
-E10 complete and verified at CI 49054285491 (host/Nix, 52 core + 3 integration tests each, 32 identical matched rows). Evidence docs/E10_EVIDENCE.json. Service credit can restart funded businesses; some scenarios repay, low-reserve scenarios can default.
-
-E11 candidate implemented in causality.rs with ORDE0010. Adds private per-meal shortfall events only in observability policy; previous ORDE0005–0009 event/snapshot formats unchanged. Trace findings cite event IDs and matching successful receipt IDs; separates observed retail rejection types, unpaid bills, unfunded offers, missed-loan defaults and unresolved provider shortfalls. Public summary only aggregate event counts. Three tests and repeated deterministic evidence in strict CI. Candidate unverified; inspect CI, correct issues, archive results. E12 integrated review remains stop gate. No graphics.
-
-## Historical record
-# Project state — 2026-12-13
-
-E10 complete: strict CI 49054285491 at 73f8ff7c4bf82dcc5d4c48585f43ada27476b2c1 passed host and pinned Nix (52 core tests + 3 integration tests each), all 32 rows repeated identically and exact cross-toolchain match. Evidence docs/E10_EVIDENCE.json. Conditional service-business recovery works when demand signal exists and lender funds are available; 365d normal reserves after temporary export/credit closure: service shifts48→355, food1196→2114, unmet994→76, jobless510→51, loan repaid. Zero initial service cash normal reserves: shifts0→365, food1152→2190, jobless536→0, repaid. Low reserves improvements smaller; 365d normal low-reserve default leaves40 principal after38 missed payments; supply shock default leaves
+E11 ORDE0010 candidate: private event-level FoodShortfall instrumentation; read-only event/receipt traces; observed outcomes explicitly separated from mechanistic and unresolved explanations; aggregate-only public summary. Paired deterministic counterfactual API requires same opening, equal horizon and exactly one differing non-time input, labels results Counterfactual. Legacy ORDE0005–0009 trajectories and snapshots preserved. E11 host tests 55 core + 3 integration passed at CI 49055363995; pinned Nix passed there too. Current extended counterfactual tranche is unverified; inspect strict CI, archive repeat

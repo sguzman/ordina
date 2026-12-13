@@ -222,3 +222,13 @@ done
 cmp "$tmp/h02-1" "$tmp/h02-2"
 cat "$tmp/h02-1"
 echo 'H02 matched psychological trajectories passed'
+
+# H03: finite daily schedules and preservation of H02 trajectories.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core social::routine_tests::matched_routine_evidence -- --nocapture > "$tmp/h03-raw-$attempt"
+  grep '^H03_ROW ' "$tmp/h03-raw-$attempt" > "$tmp/h03-$attempt"
+  test "$(wc -l < "$tmp/h03-$attempt")" -eq 24
+done
+cmp "$tmp/h03-1" "$tmp/h03-2"
+cat "$tmp/h03-1"
+echo 'H03 matched daily routines passed'

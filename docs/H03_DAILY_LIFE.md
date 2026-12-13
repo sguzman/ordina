@@ -14,3 +14,7 @@ Use deterministic bounded choices driven by the resident's own psychology, hards
 - Preserve prior formats and all E01–E12/H01–H02 regression gates, strict host/Nix and repeated identical rows. Archive before H04.
 
 Status: active design, implementation pending.
+
+## Candidate implementation
+
+ORDSOC03 adds a daily time allocation after H02 observation, with 8h work reservation for assigned employment, 2h personal routines, minimum 8h rest. The remaining 6h or 14h are assigned one hour at a time to extra rest, solitude, leisure or social availability. Base priorities: rest=30+(100-energy)/2+hardship/3; solitude=20+(100-sociability)/2+stress/3; leisure=25+energy/3+optimism/3-hardship/3; social=15+2*sociability/3+belonging/5-stress/2. Subtract 16 per previously assigned discretionary hour in that category, add routine_preference/4 while below yesterday's allocation. Ties favor rest, solitude, leisure, then social. Integer arithmetic; no claim of calibrated utility. Priorities, prior schedule, inputs, allocations and day retained for 30 days; lifetime hours and number of changed allocations counted. No actual time-of-day placement or contact yet, no material or psychological feedback. The same economic input log and seed reconstruct all schedules. All older envelopes retain their behavior. Candidate tests: controlled preferences, hardship, routine persistence, time accounting, chunked replay, rejected input atomicity, 24 matched H02/H03 scenarios. Runtime verification pending.

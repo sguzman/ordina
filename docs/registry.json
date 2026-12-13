@@ -500,7 +500,7 @@
         "name": "Autonomous daily life",
         "scope": "Finite time budget; economically authoritative work obligations, rest, solitude, leisure and social activity choices.",
         "gate": "Feasible daily schedules; autonomous activity without player; explainable heterogeneous choices; no duplicate employment or extra resources.",
-        "status": "Active — design, implementation pending"
+        "status": "Candidate implementation — strict CI pending"
       },
       {
         "id": "H04",
