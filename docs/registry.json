@@ -507,14 +507,14 @@
         "name": "Social relationships",
         "scope": "Directional ties, trust, familiarity, affinity/tension, reciprocity, interaction history and decay.",
         "gate": "Only actual encounters update ties; asymmetry and repair demonstrable; no self-ties or invalid IDs; deterministic replay.",
-        "status": "Candidate implementation — strict CI pending"
+        "status": "Complete — strict CI 49122032399"
       },
       {
         "id": "H05",
         "name": "Knowledge, beliefs and gossip",
         "scope": "Firsthand observations, bounded attributed claims, testimony, source credibility and conflicting beliefs.",
         "gate": "No private-state leakage or omniscience; distinguish claims from truth; controlled rumor and correction experiments.",
-        "status": "Pending"
+        "status": "Active — design, implementation pending"
       },
       {
         "id": "H06",

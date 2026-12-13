@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+H01–H04 complete. H04 strict CI 49122032399 at dbdd883281ec1179d8118dbea16191e9bdedf2ba passed host/Nix (70 core + 3 integration tests each), 24 exact repeated rows. Evidence docs/H04_EVIDENCE.json. Seed0 high-reserve annual accepted encounters363 normal/324 shock; low-reserve120/74. Bilateral time, exact prior states and replay verified; some ties saturate or decay to neutral (synthetic limitation).
+
+Active H05 design docs/H05_BELIEFS.md: ORDSOC05 bounded dated propositions, firsthand observations and attributed testimony via actual accepted H04 encounters, confidence/conflict/deduplication, finite memory and explicit rumor experiment. Preserve prior trajectories, no feedback or omniscience. Implement and verify before H06. H07 owner gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01–H03 complete and verified. H04 candidate implemented: ORDSOC04 directed six-tie network, rotating bilateral invitations, own-state decision inputs, accepted/refused encounters, one-hour debit per participant, bounded asymmetric trust/familiarity/affinity and explicit no-contact decay. 30-day traces and cumulative accounting, no economic/psychological feedback. 24 matched H03/H04 cases plus direct tests; strict CI pending. Inspect/fix/archive before H05. H07 owner gate.
 
 ## Prior checkpoint
@@ -57,4 +64,4 @@ Active E12 final review: test-only matrix covers six snapshot versions ORDE0005�
 ## Historical record
 # Project state — 2026-12-13
 
-E07–E10 complete and archived. E11 complete: ORDE0010 private diagnostic-only successor, legacy ORDE0005–0009 preserved. Strict [CI 49055732831](https://github.com/sguzman/ordina/actions/runs/49055732831) passed host and pinned Nix (56 core + 3 integration tests each), four trace outputs repeated identically and matched across toolchains. Evidence docs/E11_EVIDENCE.json. Observed/mechanistic/unresolved classes and one-input deterministic counterfactual comparisons include event/receipt source ranges. 30d supply-capacity counterfactual 0 vs3: food0→78, unmet180→102, jobless30→17, producer shifts0→
+E07–E10 complete and archived. E11 complete: ORDE0010 private diagnostic-o

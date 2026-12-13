@@ -1,0 +1,18 @@
+# H05 — Knowledge, beliefs and gossip
+
+## Bounded design
+
+Introduce opt-in ORDSOC05 over unchanged ORDE0010 and H01–H04 behavior. Preserve previous snapshot envelopes and exact prior trajectories. Maintain a private, bounded per-resident belief store for a finite set of dated binary propositions. Begin with personally experienced meal shortfall and employment assignment on a given day; use truth from the subject's actual own-household record, not hidden knowledge given to other residents. An explicit administrative test-only or versioned scenario rumor input may introduce a false attributed claim; it must never modify truth, economic state or firsthand history. No free-text generation, new dependencies, or public broadcasting.
+
+Knowledge origins: firsthand observation by subject only; testimony transmitted only during an accepted H04 encounter; attributed source and original observation/claim day; distinguish immediate speaker from original source. Preserve claim identity and provenance and prevent repeated relay of the same source from counting as independent corroboration. No implicit access to hidden scores, finances, beliefs, or global truth in decision functions. A resident may communicate an attributed claim selected from their own store, not another resident's unshared state. Self-reporting is a voluntary bounded communication choice, not automatic disclosure of the entire household record. Each accepted encounter can carry at most one claim in each direction, within the existing one-hour time cost. Use pre-encounter copies or deterministic staged delivery to prevent instantaneous multiple-hop transmission within a single encounter. Track speaker credibility from outgoing trust, not global accuracy. Use bounded integer confidence and explicit conflict resolution with firsthand evidence precedence; disagreement is not automatically resolved by truth available only to the inspector.
+
+Choose a deterministic bounded store and event retention limit, record evictions and distinguish absent knowledge from disbelief. Every claim must link to its origin event or explicit scenario injection, every relay to its accepted encounter. Maintain cumulative origin/relay/duplicate/conflict/eviction counts and a private inspection interface; any public output aggregate only. Truth-vs-belief diagnostics are privileged inspection, never fed back to agents. No effect on relationships, psychological state, routines or economy in this campaign. H06 remains the next mutual support stage.
+
+## Acceptance gates
+
+- Direct controlled cases: no encounter/no transmission; valid firsthand provenance; false claim can be believed and forwarded without changing truth; conflicting testimony and later firsthand correction; independent vs repeated source handling; deterministic capacity eviction and chronology; no omniscient truth access.
+- Valid identities, bounded confidence, no false claim represented as firsthand fact, replay of all social and rumor inputs, invalid inputs atomic, prior envelopes unchanged. If new input log is needed, version it explicitly rather than altering existing economic log.
+- Matched 3 seeds × 2 reserves × 2 horizons × normal/shock = 24 cases comparing full economy, psychological state, routines and H04 network with identical economic inputs. Add a small explicit rumor/correction fixture with controlled encounter availability. Record reach, disagreement, duplicates, provenance, bounded memory, midpoint/final replay, and zero transmission when isolated.
+- Strict host/Nix, all prior fixtures and repeated exact rows; archive before H06. No clinical, empirical or social welfare calibration claims.
+
+Status: active design; implementation pending.
