@@ -23,3 +23,9 @@ Consolidate E07–E11 into one reproducible review of the economic simulation. T
 - Once all gates pass, archive the report and evidence index, mark E12 complete, and stop. Human review is then required before any further simulation-policy changes or presentation/gameplay integration.
 
 Status: active; implementation/review pending.
+
+## Executed integrated review matrix
+
+Candidate E12 implementation is a test-only review module. It does not change economic behavior. The 48-case matrix covers six snapshot policies (ORDE0005–ORDE0010), two reserve levels (1,500/20,000), two horizons (90/365 days), and normal versus a matched 30-day combined supply/export/credit interruption followed by restoration. Every case checks the exact snapshot magic, midpoint restore equality, continued replay equality, balanced state, 11-account audit reconciliation, and food accounting. The strict CI script repeats all 48 rows and compares output byte-for-byte. Host/Nix cross-toolchain equality is checked by the same CI run.
+
+Status: implementation added; strict CI and evidence archival pending. This is the final approved campaign. After passing, archive E12 evidence and integrated report, then stop for owner review.

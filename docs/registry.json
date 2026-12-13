@@ -462,7 +462,7 @@
         "name": "Integrated resilience review",
         "scope": "Matched legacy/successor normal, scarcity, demand, credit and player experiments, 90/365/730-day horizons where bounded.",
         "gate": "Strict host/Nix and legacy replay; archive full measurements and failures; no empirical calibration claim; stop for owner review.",
-        "status": "Active — integrated review and owner stop gate"
+        "status": "Candidate review matrix implemented — strict CI pending"
       }
     ]
   }

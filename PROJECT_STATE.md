@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+E07–E10 complete and archived. E11 complete at CI 49055732831 (host/Nix 56 core + 3 integration tests each, four deterministic trace rows); evidence docs/E11_EVIDENCE.json. ORDE0010 is diagnostic-only; ORDE0005–0009 unchanged. One-input counterfactual includes source event/receipt ranges.
+
+Active E12 final review: test-only matrix covers six snapshot versions ORDE0005–0010 × two reserve levels × 90/365 days × normal/combined 30-day supply/export/credit shock = 48 cases. Checks exact version magic, midpoint restore, continued replay equality, balanced state, 11-account ledger reconciliation, and food accounting. Strict CI repeats rows byte-for-byte and across host/Nix. No economic behavior changes. Inspect CI, correct any issues, archive evidence and integrated report. Then STOP for owner review; no graphics or further policy changes.
+
+## Historical record
+# Project state — 2026-12-13
+
 E07–E10 complete and archived. E11 complete: ORDE0010 private diagnostic-only successor, legacy ORDE0005–0009 preserved. Strict [CI 49055732831](https://github.com/sguzman/ordina/actions/runs/49055732831) passed host and pinned Nix (56 core + 3 integration tests each), four trace outputs repeated identically and matched across toolchains. Evidence docs/E11_EVIDENCE.json. Observed/mechanistic/unresolved classes and one-input deterministic counterfactual comparisons include event/receipt source ranges. 30d supply-capacity counterfactual 0 vs3: food0→78, unmet180→102, jobless30→17, producer shifts0→13, wages840→1048, bill arrears32→7. Model counterfactual only. Provider shortfall and per-due bill provenance remain explicitly unresolved.
 
 Active E12 final integrated review and owner stop gate: docs/E12_INTEGRATED_REVIEW.md. Consolidate and rerun archived E07–E11 evidence, compatibility and accounting matrix, policy interactions, private distributional data and aggregate public outputs; strict host/Nix and byte-identical repeated evidence. No graphics, parameter tuning, or new economic behavior. Stop for owner review after E12.

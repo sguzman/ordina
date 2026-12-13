@@ -1,4 +1,5 @@
 //! C01 deterministic kernel. Samples are technical fixtures, not world events.
+pub mod review;
 pub mod causality;
 pub mod circulation;
 pub mod credit;

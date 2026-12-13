@@ -192,3 +192,13 @@ done
 cmp "$tmp/e11-1" "$tmp/e11-2"
 cat "$tmp/e11-1"
 echo 'E11 deterministic causal trace evidence passed'
+
+# E12: complete policy-version compatibility and matched shock matrix.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core review::tests::integrated_policy_matrix -- --nocapture > "$tmp/e12-raw-$attempt"
+  grep '^E12_ROW ' "$tmp/e12-raw-$attempt" > "$tmp/e12-$attempt"
+  test "$(wc -l < "$tmp/e12-$attempt")" -eq 48
+done
+cmp "$tmp/e12-1" "$tmp/e12-2"
+cat "$tmp/e12-1"
+echo 'E12 integrated policy matrix passed'
