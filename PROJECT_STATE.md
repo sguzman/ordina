@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+H01–H05 complete. H05 strict CI 49129265143 at 3de8a6ff60a3ff8a91fb49d4a17debfa037db3fe passed host/Nix (74 core + 3 integration tests each); 24 exact repeated rows and 4 canonical E11 traces match. Evidence docs/H05_EVIDENCE.json. Actual accepted-contact rumor fixture passed; firsthand correction and independent-source deduplication verified. Seed0 annual testimony receipts high reserve623 normal/542 shock, low reserve187/97; low reserve year-end other-subject beliefs zero. Scenario falsehoods test-only. E11 raw row ordering repaired by canonical sorting; failed serialization superseded.
+
+Active H06 design docs/H06_SUPPORT.md: ORDSOC06 voluntary nonmaterial companionship using unused H04 social time, bilateral accounting, requests and consent, bounded support stress/belonging/fatigue adjustments as separate effective output; preserve base H02–H05 state and economy. No material transfers or feedback into earlier policies. Implement and verify before H07 owner gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01–H04 verified. H05 host CI #84 passed; Nix failed old E11 raw output ordering comparison before H05. Candidate fix serializes E11 test output without relaxing byte comparison; strengthened end-to-end false rumor fixture uses actual encounter and belief delivery pipeline, bounded deterministic seed search. Strict retry pending; archive only after both toolchains pass. H07 owner gate.
 
 ## Prior checkpoint
@@ -55,9 +62,4 @@ Active H02 design docs/H02_EXPERIENCES.md: separate ORDSOC02 opt-in, own-househo
 
 Owner authorized C13 — The Social Fabric, H01–H07, following E12 review. New roadmap docs/SOCIAL_TRANCHE.md; H07 owner stop gate. E07–E12 remain complete. No changes to economic behavior, no graphics or additional domains.
 
-Active H01 candidate: crates/ordina-core/src/social.rs, separate ORDSOC01 envelope over unchanged ORDE0010; 3 stable provisional resident identities, bounded deterministic dispositions and immutable initial psychology; administrative own-household projection. Tests for invalid snapshots, atomic input rejection and 12 daily matched economic/replay cases. H01 unverified: inspect strict CI, resolve any issues, archive exact host/Nix evidence; then H02. H02–H07 pending.
-
-## Historical record
-# Project state — 2026-12-13
-
-E07–E12 complete. Strict [CI #71](https://github.com/sguzman/ordina/actions/runs/49056110223) passed host and pinned Nix: 57 core + 3 integration tests each; 48 integrated rows repeated byte-identically and matched cross-toolchain. All prior E07–E11 evidence fixtures rerun twice. E12 verified ORDE0005–ORDE0010 snapshot magic, midpoint restore, continued replay, balanced state, 11-a
+Active H01 candidate: crates/ordina-core/src/social.rs, separate ORDSOC01 envelope over unchanged ORDE0010; 3 stable provisional resident identities, bounded deterministic dispositions and immutable initial psychology; administrative own-household projection. Tests for invalid snapshots, atomic input rejection and 12 daily matched economic/replay cases. H01 unverified: inspect strict CI, resolve any issues, archive exact host/Nix evidence; then H02. H02–H07 pendi

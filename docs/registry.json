@@ -514,14 +514,14 @@
         "name": "Knowledge, beliefs and gossip",
         "scope": "Firsthand observations, bounded attributed claims, testimony, source credibility and conflicting beliefs.",
         "gate": "No private-state leakage or omniscience; distinguish claims from truth; controlled rumor and correction experiments.",
-        "status": "Candidate implementation — strict CI pending"
+        "status": "Complete — strict CI 49129265143"
       },
       {
         "id": "H06",
         "name": "Mutual support and community resilience",
         "scope": "Voluntary nonmaterial support with finite time and capacity; acceptance, refusal, companionship and cooperation.",
         "gate": "Matched material trajectories isolate social effects; assistance consumes finite time; rejection possible; no fabricated goods, cash or guaranteed recovery.",
-        "status": "Pending"
+        "status": "Active — design, implementation pending"
       },
       {
         "id": "H07",

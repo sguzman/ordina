@@ -35,3 +35,5 @@ H02 complete — strict CI 49063653003; H03 active, [bounded design](H03_DAILY_L
 H03 complete — strict CI 49065273037; H04 active, [bounded design](H04_RELATIONSHIPS.md).
 
 H04 complete — strict CI 49122032399; H05 active, [bounded design](H05_BELIEFS.md).
+
+H05 complete — strict CI 49129265143; H06 active, [bounded design](H06_SUPPORT.md).
