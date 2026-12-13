@@ -28,3 +28,5 @@ Status: P01 active; P02–P07 pending.
 P01 complete — strict CI 49139426695; P02 active, [bounded design](P02_ZONING.md).
 
 P02 complete — strict CI 49140790933; P03 active, [bounded design](P03_BUILDINGS.md).
+
+P03 complete — strict CI 49147212315; P04 active, [bounded design](P04_ROADS.md).

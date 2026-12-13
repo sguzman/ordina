@@ -554,12 +554,12 @@
       {
         "id": "P03",
         "name": "Buildings, occupancy and utility ports",
-        "status": "Candidate implementation — strict CI pending"
+        "status": "Complete — strict CI 49147212315"
       },
       {
         "id": "P04",
         "name": "Roads and accessibility",
-        "status": "Pending"
+        "status": "Active — bounded design, implementation pending"
       },
       {
         "id": "P05",

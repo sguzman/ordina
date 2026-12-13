@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+Physical Fabric P01–P03 COMPLETE. P03 strict CI 49147212315 at 13d84e816af4842553b331466ccc84757bb44ee4 passed host/Nix 93 core + 3 integration each; 24 exact repeated rows. Evidence docs/P03_EVIDENCE.json. ORDPHY03 preserves prior states. Five buildings, three assigned residents, fifteen inert ports, 2880 m² footprint, nominal capacity 40. No active utility services or new residents.
+
+Active P04 docs/P04_ROADS.md: ORDPHY04 finite orthogonal transport graph, stable nodes/edges, existing building entrances, external delivery gateway, walking/service vehicle integer costs, deterministic shortest paths and read-only closure/time-budget feasibility. No actual movement, new accounts, economic or schedule feedback, utility, police or final map. Implement and verify before P05. P07 owner gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 P01–P02 verified. P03 candidate: ORDPHY03 fixed building register, five footprints, access points, three household assignments, 15 inert typed ports, geometry/identity/use/account/occupancy/port validation; 24 matched cases and old-envelope preservation. Strict CI pending. No actual service, additional population or change to economy/social schedules. P07 stop gate.
 
 ## Prior checkpoint
@@ -53,9 +60,4 @@ H01–H05 complete and verified. H06 candidate implemented: ORDSOC06, voluntary 
 
 H01–H05 complete. H05 strict CI 49129265143 at 3de8a6ff60a3ff8a91fb49d4a17debfa037db3fe passed host/Nix (74 core + 3 integration tests each); 24 exact repeated rows and 4 canonical E11 traces match. Evidence docs/H05_EVIDENCE.json. Actual accepted-contact rumor fixture passed; firsthand correction and independent-source deduplication verified. Seed0 annual testimony receipts high reserve623 normal/542 shock, low reserve187/97; low reserve year-end other-subject beliefs zero. Scenario falsehoods test-only. E11 raw row ordering repaired by canonical sorting; failed serialization superseded.
 
-Active H06 design docs/H06_SUPPORT.md: ORDSOC06 voluntary nonmaterial companionship using unused H04 social time, bilateral accounting, requests and consent, bounded support stress/belonging/fatigue adjustments as separate effective output; preserve base H02–H05 state and economy. No material transfers or feedback into earlier policies. Implement and verify before H07 owner gate.
-
-## Prior checkpoint
-# Project state — 2026-12-13
-
-H01–H04 verified. H05 ho
+Active H06 design docs/H06_SUPPORT.md:

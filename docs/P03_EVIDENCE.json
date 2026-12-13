@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "commit": "13d84e816af4842553b331466ccc84757bb44ee4",
+  "ci_run": 49147212315,
+  "host_job": 151185585079,
+  "nix_job": 151185585463,
+  "tests_per_toolchain": {
+    "core": 93,
+    "integration": 3
+  },
+  "exact_cross_toolchain": true,
+  "repeated_byte_identical": true,
+  "fixture": {
+    "buildings": 5,
+    "home_assignments": 3,
+    "ports": 15,
+    "footprint_m2": 2880,
+    "nominal_capacity": 40
+  },
+  "rows": [
+    "P03_ROW seed=0 reserve=1500 days=90 shock=false buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=2272 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=0 reserve=1500 days=90 shock=true buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=2320 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=0 reserve=1500 days=365 shock=false buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=8872 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=0 reserve=1500 days=365 shock=true buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=8920 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=0 reserve=20000 days=90 shock=false buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=2272 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=0 reserve=20000 days=90 shock=true buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=2320 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=0 reserve=20000 days=365 shock=false buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=8872 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=0 reserve=20000 days=365 shock=true buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=8920 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=1 reserve=1500 days=90 shock=false buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=2272 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=1 reserve=1500 days=90 shock=true buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=2320 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=1 reserve=1500 days=365 shock=false buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=8872 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=1 reserve=1500 days=365 shock=true buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=8920 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=1 reserve=20000 days=90 shock=false buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=2272 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=1 reserve=20000 days=90 shock=true buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=2320 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=1 reserve=20000 days=365 shock=false buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=8872 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=1 reserve=20000 days=365 shock=true buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=8920 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=42 reserve=1500 days=90 shock=false buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=2272 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=42 reserve=1500 days=90 shock=true buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=2320 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=42 reserve=1500 days=365 shock=false buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=8872 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=42 reserve=1500 days=365 shock=true buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=8920 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=42 reserve=20000 days=90 shock=false buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=2272 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=42 reserve=20000 days=90 shock=true buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=2320 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=42 reserve=20000 days=365 shock=false buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=8872 prior_equal=true buildings_equal=true replay_equal=true",
+    "P03_ROW seed=42 reserve=20000 days=365 shock=true buildings=5 homes=3 ports=15 area=2880 capacity=40 snapshot_bytes=8920 prior_equal=true buildings_equal=true replay_equal=true"
+  ]
+}
