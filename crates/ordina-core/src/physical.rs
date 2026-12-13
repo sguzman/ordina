@@ -5,9 +5,11 @@ use crate::regional::{Config, Input};
 use crate::social::SocialWorld;
 
 pub mod buildings;
+pub mod damage;
 pub mod roads;
 pub mod zoning;
 use buildings::BuildingRegister;
+use damage::{ConditionRegister, Damage, DamageError, Incident};
 use roads::RoadGraph;
 use zoning::LandRegister;
 
@@ -15,6 +17,7 @@ const MAGIC: &[u8; 8] = b"ORDPHY01";
 const ZONING_MAGIC: &[u8; 8] = b"ORDPHY02";
 const BUILDING_MAGIC: &[u8; 8] = b"ORDPHY03";
 const ROAD_MAGIC: &[u8; 8] = b"ORDPHY04";
+const CONDITION_MAGIC: &[u8; 8] = b"ORDPHY05";
 const LIMIT: usize = 256;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -286,6 +289,7 @@ pub struct PhysicalWorld {
     land: Option<LandRegister>,
     buildings: Option<BuildingRegister>,
     roads: Option<RoadGraph>,
+    condition: Option<ConditionRegister>,
 }
 
 impl PhysicalWorld {
@@ -296,6 +300,7 @@ impl PhysicalWorld {
             land: None,
             buildings: None,
             roads: None,
+            condition: None,
         })
     }
 
@@ -321,6 +326,26 @@ impl PhysicalWorld {
             world.buildings.as_ref().unwrap(),
         ));
         Ok(world)
+    }
+
+    pub fn with_condition(config: Config, seed: u64) -> Result<Self, Reject> {
+        let mut world = Self::with_roads(config, seed)?;
+        world.condition = Some(ConditionRegister::fixture(
+            world.buildings.as_ref().unwrap(),
+            world.roads.as_ref().unwrap(),
+        ));
+        Ok(world)
+    }
+
+    pub fn condition(&self) -> Option<&ConditionRegister> {
+        self.condition.as_ref()
+    }
+
+    pub fn damage(&mut self, command: Damage) -> Result<Incident, DamageError> {
+        self.condition
+            .as_mut()
+            .ok_or(DamageError::Disabled)?
+            .damage(command)
     }
 
     pub fn roads(&self) -> Option<&RoadGraph> {
@@ -351,10 +376,23 @@ impl PhysicalWorld {
     }
 
     pub fn apply(&mut self, input: Input) -> Result<(), Reject> {
-        self.social.apply(input)
+        self.social.apply(input)?;
+        let day = self.social.day();
+        if let Some(condition) = &mut self.condition {
+            condition.advance_to(day);
+        }
+        Ok(())
     }
 
     pub fn snapshot(&self) -> Vec<u8> {
+        if let Some(condition) = &self.condition {
+            let inner = self.social.snapshot();
+            let mut bytes = CONDITION_MAGIC.to_vec();
+            bytes.extend((inner.len() as u64).to_le_bytes());
+            bytes.extend(inner);
+            condition.encode(&mut bytes);
+            return bytes;
+        }
         let mut bytes = if self.roads.is_some() {
             ROAD_MAGIC.to_vec()
         } else if self.buildings.is_some() {
@@ -369,6 +407,36 @@ impl PhysicalWorld {
     }
 
     pub fn restore(bytes: &[u8]) -> Result<Self, Reject> {
+        if bytes.starts_with(CONDITION_MAGIC) {
+            let length = bytes.get(8..16).ok_or(Reject::InvalidSnapshot)?;
+            let length = usize::try_from(u64::from_le_bytes(length.try_into().unwrap()))
+                .map_err(|_| Reject::InvalidSnapshot)?;
+            let end = 16usize.checked_add(length).ok_or(Reject::InvalidSnapshot)?;
+            let inner = bytes.get(16..end).ok_or(Reject::InvalidSnapshot)?;
+            let journal = bytes.get(end..).ok_or(Reject::InvalidSnapshot)?;
+            if !inner.starts_with(b"ORDSOC06") {
+                return Err(Reject::InvalidSnapshot);
+            }
+            let social = SocialWorld::restore(inner)?;
+            let topology = Topology::fixture();
+            let land = LandRegister::fixture();
+            let buildings = BuildingRegister::fixture(&topology, &land);
+            let roads = RoadGraph::fixture(&topology, &buildings);
+            let condition = ConditionRegister::decode(&buildings, &roads, social.day(), journal)
+                .map_err(|_| Reject::InvalidSnapshot)?;
+            let world = Self {
+                social,
+                topology,
+                land: Some(land),
+                buildings: Some(buildings),
+                roads: Some(roads),
+                condition: Some(condition),
+            };
+            if world.snapshot() != bytes {
+                return Err(Reject::InvalidSnapshot);
+            }
+            return Ok(world);
+        }
         if bytes.len() < 16 || &bytes[8..16] != b"ORDSOC06" {
             return Err(Reject::InvalidSnapshot);
         }
@@ -397,6 +465,7 @@ impl PhysicalWorld {
             land,
             buildings,
             roads,
+            condition: None,
         };
         if world.snapshot() != bytes {
             return Err(Reject::InvalidSnapshot);

@@ -314,3 +314,13 @@ done
 cmp "$tmp/p04-1" "$tmp/p04-2"
 cat "$tmp/p04-1"
 echo 'P04 matched roads passed'
+
+# P05: deterministic deterioration and explicit damage provenance.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core physical::damage::tests::matched_condition_evidence -- --nocapture > "$tmp/p05-raw-$attempt"
+  grep '^P05_ROW ' "$tmp/p05-raw-$attempt" > "$tmp/p05-$attempt"
+  test "$(wc -l < "$tmp/p05-$attempt")" -eq 24
+done
+cmp "$tmp/p05-1" "$tmp/p05-2"
+cat "$tmp/p05-1"
+echo 'P05 matched condition passed'

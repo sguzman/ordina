@@ -1,5 +1,10 @@
 # Project state — 2026-12-13
 
+P01–P04 verified. P05 candidate implemented: ORDPHY05 length-delimited ORDSOC06 and bounded explicit damage journal, derived condition register on 46 assets, monotonic daily wear, atomic typed damage, incident provenance, failed-road masks and building availability, 24 matched cases. Strict host/Nix verification pending. No repair, economic feedback, crime or active utilities. P07 owner stop gate. Verify P05 before P06.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 Physical Fabric P01–P04 COMPLETE. P04 strict CI 49150079340 at 64047d27103b0a8bbbef359faa788baf23d009c1 passed host/Nix 96 core + 3 integration each; 24 exact repeated rows identical across toolchains. Evidence docs/P04_EVIDENCE.json. ORDPHY04 30 nodes, 41 edges, 5 approaches, gateway; deterministic walking/service routing, closure detour and isolation verified. No active movement or earlier-state change.
 
 Active P05 docs/P05_DAMAGE.md: ORDPHY05 bounded condition register on buildings and road edges, daily wear, typed synthetic damage and incident provenance, derived failed-road closure and building feasibility, canonical replay and prior-state preservation. No repair, economic feedback, actual utility services, crime or new accounts. Implement and verify before P06. P07 owner gate.

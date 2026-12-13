@@ -564,7 +564,7 @@
       {
         "id": "P05",
         "name": "Asset condition and damage",
-        "status": "Active — bounded design, implementation pending"
+        "status": "Active — candidate implementation; strict CI pending"
       },
       {
         "id": "P06",

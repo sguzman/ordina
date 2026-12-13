@@ -16,4 +16,4 @@ Add an explicit typed synthetic damage command with known target, positive loss 
 - 24 repeated matched 90/365-day normal/shock scenarios across three seeds and two reserves; include controlled damage, closure and incident evidence, no actual repair. Strict host/pinned Nix CI including all E/H/P regressions, archive evidence before P06.
 - P06 may add explicit work orders, repair labor, travel and materials; no repair until that package. P07 mandatory owner gate.
 
-Status: active design; implementation pending.
+Candidate implemented: ORDPHY05 stores u64 inner length, canonical ORDSOC06, u16 incident count and fixed 27-byte records (id, day, target tag, target ID, requested loss). Condition and actual incident losses reconstructed by deterministic replay; provenance implicit synthetic/admin. Strict CI pending.
