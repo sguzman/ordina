@@ -1,0 +1,935 @@
+{
+  "schema_version": 1,
+  "commit": "f4036f719a23842edbb1a39c0a9b98d72460d2e0",
+  "ci_run": 49065273037,
+  "host_job": 150926002285,
+  "nix_job": 150926001920,
+  "tests_per_toolchain": {
+    "core": 66,
+    "integration": 3
+  },
+  "exact_cross_toolchain": true,
+  "repeated_byte_identical": true,
+  "activity_order": [
+    "work",
+    "personal",
+    "rest",
+    "solitude",
+    "leisure",
+    "social_availability"
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "reserve": 1500,
+      "days": 90,
+      "shock": false,
+      "hours": [
+        [
+          720,
+          180,
+          835,
+          90,
+          245,
+          90
+        ],
+        [
+          688,
+          180,
+          732,
+          274,
+          278,
+          8
+        ],
+        [
+          680,
+          180,
+          835,
+          11,
+          185,
+          269
+        ]
+      ],
+      "schedule_changes": [
+        2,
+        1,
+        5
+      ],
+      "raw": "H03_ROW seed=0 reserve=1500 days=90 shock=false hours=[[720, 180, 835, 90, 245, 90], [688, 180, 732, 274, 278, 8], [680, 180, 835, 11, 185, 269]] changes=[2, 1, 5] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 1, leisure: 3, social: 1 }, DailyHours { work: 0, personal: 2, rest: 11, solitude: 4, leisure: 5, social: 2 }, DailyHours { work: 0, personal: 2, rest: 13, solitude: 3, leisure: 2, social: 4 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 0,
+      "reserve": 1500,
+      "days": 90,
+      "shock": true,
+      "hours": [
+        [
+          592,
+          180,
+          991,
+          181,
+          146,
+          70
+        ],
+        [
+          712,
+          180,
+          862,
+          263,
+          141,
+          2
+        ],
+        [
+          720,
+          180,
+          917,
+          60,
+          113,
+          170
+        ]
+      ],
+      "schedule_changes": [
+        30,
+        6,
+        9
+      ],
+      "raw": "H03_ROW seed=0 reserve=1500 days=90 shock=true hours=[[592, 180, 991, 181, 146, 70], [712, 180, 862, 263, 141, 2], [720, 180, 917, 60, 113, 170]] changes=[30, 6, 9] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 1, leisure: 3, social: 1 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 3, leisure: 2, social: 0 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 1, leisure: 2, social: 2 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 0,
+      "reserve": 1500,
+      "days": 365,
+      "shock": false,
+      "hours": [
+        [
+          984,
+          730,
+          4748,
+          1324,
+          587,
+          387
+        ],
+        [
+          712,
+          730,
+          4816,
+          1639,
+          577,
+          286
+        ],
+        [
+          696,
+          730,
+          4679,
+          1097,
+          466,
+          1092
+        ]
+      ],
+      "schedule_changes": [
+        50,
+        8,
+        8
+      ],
+      "raw": "H03_ROW seed=0 reserve=1500 days=365 shock=false hours=[[984, 730, 4748, 1324, 587, 387], [712, 730, 4816, 1639, 577, 286], [696, 730, 4679, 1097, 466, 1092]] changes=[50, 8, 8] final=[DailyHours { work: 0, personal: 2, rest: 15, solitude: 5, leisure: 1, social: 1 }, DailyHours { work: 0, personal: 2, rest: 15, solitude: 5, leisure: 1, social: 1 }, DailyHours { work: 0, personal: 2, rest: 14, solitude: 4, leisure: 1, social: 3 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 0,
+      "reserve": 1500,
+      "days": 365,
+      "shock": true,
+      "hours": [
+        [
+          912,
+          730,
+          4882,
+          1380,
+          495,
+          361
+        ],
+        [
+          776,
+          730,
+          4885,
+          1858,
+          470,
+          41
+        ],
+        [
+          768,
+          730,
+          4735,
+          1125,
+          408,
+          994
+        ]
+      ],
+      "schedule_changes": [
+        76,
+        20,
+        16
+      ],
+      "raw": "H03_ROW seed=0 reserve=1500 days=365 shock=true hours=[[912, 730, 4882, 1380, 495, 361], [776, 730, 4885, 1858, 470, 41], [768, 730, 4735, 1125, 408, 994]] changes=[76, 20, 16] final=[DailyHours { work: 0, personal: 2, rest: 15, solitude: 5, leisure: 1, social: 1 }, DailyHours { work: 0, personal: 2, rest: 15, solitude: 6, leisure: 1, social: 0 }, DailyHours { work: 0, personal: 2, rest: 14, solitude: 4, leisure: 1, social: 3 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 0,
+      "reserve": 20000,
+      "days": 90,
+      "shock": false,
+      "hours": [
+        [
+          720,
+          180,
+          835,
+          90,
+          245,
+          90
+        ],
+        [
+          720,
+          180,
+          720,
+          270,
+          270,
+          0
+        ],
+        [
+          720,
+          180,
+          818,
+          0,
+          180,
+          262
+        ]
+      ],
+      "schedule_changes": [
+        2,
+        0,
+        1
+      ],
+      "raw": "H03_ROW seed=0 reserve=20000 days=90 shock=false hours=[[720, 180, 835, 90, 245, 90], [720, 180, 720, 270, 270, 0], [720, 180, 818, 0, 180, 262]] changes=[2, 0, 1] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 1, leisure: 3, social: 1 }, DailyHours { work: 8, personal: 2, rest: 8, solitude: 3, leisure: 3, social: 0 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 0, leisure: 2, social: 3 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 0,
+      "reserve": 20000,
+      "days": 90,
+      "shock": true,
+      "hours": [
+        [
+          592,
+          180,
+          991,
+          181,
+          146,
+          70
+        ],
+        [
+          712,
+          180,
+          862,
+          263,
+          141,
+          2
+        ],
+        [
+          720,
+          180,
+          917,
+          60,
+          113,
+          170
+        ]
+      ],
+      "schedule_changes": [
+        30,
+        6,
+        9
+      ],
+      "raw": "H03_ROW seed=0 reserve=20000 days=90 shock=true hours=[[592, 180, 991, 181, 146, 70], [712, 180, 862, 263, 141, 2], [720, 180, 917, 60, 113, 170]] changes=[30, 6, 9] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 1, leisure: 3, social: 1 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 3, leisure: 2, social: 0 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 1, leisure: 2, social: 2 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 0,
+      "reserve": 20000,
+      "days": 365,
+      "shock": false,
+      "hours": [
+        [
+          2920,
+          730,
+          3310,
+          365,
+          1070,
+          365
+        ],
+        [
+          2920,
+          730,
+          2920,
+          1095,
+          1095,
+          0
+        ],
+        [
+          2920,
+          730,
+          3293,
+          0,
+          730,
+          1087
+        ]
+      ],
+      "schedule_changes": [
+        2,
+        0,
+        1
+      ],
+      "raw": "H03_ROW seed=0 reserve=20000 days=365 shock=false hours=[[2920, 730, 3310, 365, 1070, 365], [2920, 730, 2920, 1095, 1095, 0], [2920, 730, 3293, 0, 730, 1087]] changes=[2, 0, 1] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 1, leisure: 3, social: 1 }, DailyHours { work: 8, personal: 2, rest: 8, solitude: 3, leisure: 3, social: 0 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 0, leisure: 2, social: 3 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 0,
+      "reserve": 20000,
+      "days": 365,
+      "shock": true,
+      "hours": [
+        [
+          2792,
+          730,
+          3466,
+          456,
+          971,
+          345
+        ],
+        [
+          2912,
+          730,
+          3337,
+          1088,
+          691,
+          2
+        ],
+        [
+          2920,
+          730,
+          3392,
+          64,
+          934,
+          720
+        ]
+      ],
+      "schedule_changes": [
+        30,
+        6,
+        10
+      ],
+      "raw": "H03_ROW seed=0 reserve=20000 days=365 shock=true hours=[[2792, 730, 3466, 456, 971, 345], [2912, 730, 3337, 1088, 691, 2], [2920, 730, 3392, 64, 934, 720]] changes=[30, 6, 10] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 1, leisure: 3, social: 1 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 3, leisure: 2, social: 0 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 0, leisure: 3, social: 2 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 1,
+      "reserve": 1500,
+      "days": 90,
+      "shock": false,
+      "hours": [
+        [
+          720,
+          180,
+          817,
+          0,
+          180,
+          263
+        ],
+        [
+          688,
+          180,
+          764,
+          188,
+          266,
+          74
+        ],
+        [
+          680,
+          180,
+          828,
+          280,
+          182,
+          10
+        ]
+      ],
+      "schedule_changes": [
+        1,
+        3,
+        4
+      ],
+      "raw": "H03_ROW seed=1 reserve=1500 days=90 shock=false hours=[[720, 180, 817, 0, 180, 263], [688, 180, 764, 188, 266, 74], [680, 180, 828, 280, 182, 10]] changes=[1, 3, 4] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 0, leisure: 2, social: 3 }, DailyHours { work: 0, personal: 2, rest: 11, solitude: 4, leisure: 4, social: 3 }, DailyHours { work: 0, personal: 2, rest: 13, solitude: 5, leisure: 2, social: 2 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 1,
+      "reserve": 1500,
+      "days": 90,
+      "shock": true,
+      "hours": [
+        [
+          592,
+          180,
+          958,
+          121,
+          130,
+          179
+        ],
+        [
+          712,
+          180,
+          894,
+          216,
+          135,
+          23
+        ],
+        [
+          720,
+          180,
+          880,
+          273,
+          107,
+          0
+        ]
+      ],
+      "schedule_changes": [
+        30,
+        10,
+        5
+      ],
+      "raw": "H03_ROW seed=1 reserve=1500 days=90 shock=true hours=[[592, 180, 958, 121, 130, 179], [712, 180, 894, 216, 135, 23], [720, 180, 880, 273, 107, 0]] changes=[30, 10, 5] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 1, leisure: 2, social: 2 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 2, social: 1 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 3, leisure: 2, social: 0 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 1,
+      "reserve": 1500,
+      "days": 365,
+      "shock": false,
+      "hours": [
+        [
+          984,
+          730,
+          4712,
+          998,
+          503,
+          833
+        ],
+        [
+          712,
+          730,
+          4855,
+          1548,
+          553,
+          362
+        ],
+        [
+          696,
+          730,
+          4937,
+          1906,
+          463,
+          28
+        ]
+      ],
+      "schedule_changes": [
+        51,
+        11,
+        8
+      ],
+      "raw": "H03_ROW seed=1 reserve=1500 days=365 shock=false hours=[[984, 730, 4712, 998, 503, 833], [712, 730, 4855, 1548, 553, 362], [696, 730, 4937, 1906, 463, 28]] changes=[51, 11, 8] final=[DailyHours { work: 0, personal: 2, rest: 15, solitude: 4, leisure: 1, social: 2 }, DailyHours { work: 0, personal: 2, rest: 15, solitude: 5, leisure: 1, social: 1 }, DailyHours { work: 0, personal: 2, rest: 15, solitude: 6, leisure: 1, social: 0 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 1,
+      "reserve": 1500,
+      "days": 365,
+      "shock": true,
+      "hours": [
+        [
+          912,
+          730,
+          4834,
+          1089,
+          459,
+          736
+        ],
+        [
+          776,
+          730,
+          4924,
+          1560,
+          456,
+          314
+        ],
+        [
+          768,
+          730,
+          4953,
+          1877,
+          404,
+          28
+        ]
+      ],
+      "schedule_changes": [
+        77,
+        24,
+        13
+      ],
+      "raw": "H03_ROW seed=1 reserve=1500 days=365 shock=true hours=[[912, 730, 4834, 1089, 459, 736], [776, 730, 4924, 1560, 456, 314], [768, 730, 4953, 1877, 404, 28]] changes=[77, 24, 13] final=[DailyHours { work: 0, personal: 2, rest: 15, solitude: 4, leisure: 1, social: 2 }, DailyHours { work: 0, personal: 2, rest: 15, solitude: 5, leisure: 1, social: 1 }, DailyHours { work: 0, personal: 2, rest: 15, solitude: 6, leisure: 1, social: 0 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 1,
+      "reserve": 20000,
+      "days": 90,
+      "shock": false,
+      "hours": [
+        [
+          720,
+          180,
+          817,
+          0,
+          180,
+          263
+        ],
+        [
+          720,
+          180,
+          752,
+          180,
+          262,
+          66
+        ],
+        [
+          720,
+          180,
+          810,
+          273,
+          177,
+          0
+        ]
+      ],
+      "schedule_changes": [
+        1,
+        2,
+        1
+      ],
+      "raw": "H03_ROW seed=1 reserve=20000 days=90 shock=false hours=[[720, 180, 817, 0, 180, 263], [720, 180, 752, 180, 262, 66], [720, 180, 810, 273, 177, 0]] changes=[1, 2, 1] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 0, leisure: 2, social: 3 }, DailyHours { work: 8, personal: 2, rest: 8, solitude: 2, leisure: 3, social: 1 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 3, leisure: 2, social: 0 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 1,
+      "reserve": 20000,
+      "days": 90,
+      "shock": true,
+      "hours": [
+        [
+          592,
+          180,
+          958,
+          121,
+          130,
+          179
+        ],
+        [
+          712,
+          180,
+          894,
+          216,
+          135,
+          23
+        ],
+        [
+          720,
+          180,
+          880,
+          273,
+          107,
+          0
+        ]
+      ],
+      "schedule_changes": [
+        30,
+        10,
+        5
+      ],
+      "raw": "H03_ROW seed=1 reserve=20000 days=90 shock=true hours=[[592, 180, 958, 121, 130, 179], [712, 180, 894, 216, 135, 23], [720, 180, 880, 273, 107, 0]] changes=[30, 10, 5] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 1, leisure: 2, social: 2 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 2, social: 1 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 3, leisure: 2, social: 0 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 1,
+      "reserve": 20000,
+      "days": 365,
+      "shock": false,
+      "hours": [
+        [
+          2920,
+          730,
+          3292,
+          0,
+          730,
+          1088
+        ],
+        [
+          2920,
+          730,
+          2952,
+          730,
+          1087,
+          341
+        ],
+        [
+          2920,
+          730,
+          3285,
+          1098,
+          727,
+          0
+        ]
+      ],
+      "schedule_changes": [
+        1,
+        2,
+        1
+      ],
+      "raw": "H03_ROW seed=1 reserve=20000 days=365 shock=false hours=[[2920, 730, 3292, 0, 730, 1088], [2920, 730, 2952, 730, 1087, 341], [2920, 730, 3285, 1098, 727, 0]] changes=[1, 2, 1] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 0, leisure: 2, social: 3 }, DailyHours { work: 8, personal: 2, rest: 8, solitude: 2, leisure: 3, social: 1 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 3, leisure: 2, social: 0 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 1,
+      "reserve": 20000,
+      "days": 365,
+      "shock": true,
+      "hours": [
+        [
+          2792,
+          730,
+          3433,
+          123,
+          953,
+          729
+        ],
+        [
+          2912,
+          730,
+          3369,
+          766,
+          685,
+          298
+        ],
+        [
+          2920,
+          730,
+          3355,
+          1098,
+          657,
+          0
+        ]
+      ],
+      "schedule_changes": [
+        31,
+        10,
+        5
+      ],
+      "raw": "H03_ROW seed=1 reserve=20000 days=365 shock=true hours=[[2792, 730, 3433, 123, 953, 729], [2912, 730, 3369, 766, 685, 298], [2920, 730, 3355, 1098, 657, 0]] changes=[31, 10, 5] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 0, leisure: 3, social: 2 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 2, social: 1 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 3, leisure: 2, social: 0 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 42,
+      "reserve": 1500,
+      "days": 90,
+      "shock": false,
+      "hours": [
+        [
+          720,
+          180,
+          810,
+          187,
+          263,
+          0
+        ],
+        [
+          688,
+          180,
+          735,
+          188,
+          273,
+          96
+        ],
+        [
+          680,
+          180,
+          847,
+          105,
+          248,
+          100
+        ]
+      ],
+      "schedule_changes": [
+        1,
+        4,
+        5
+      ],
+      "raw": "H03_ROW seed=42 reserve=1500 days=90 shock=false hours=[[720, 180, 810, 187, 263, 0], [688, 180, 735, 188, 273, 96], [680, 180, 847, 105, 248, 100]] changes=[1, 4, 5] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 3, social: 0 }, DailyHours { work: 0, personal: 2, rest: 12, solitude: 4, leisure: 4, social: 2 }, DailyHours { work: 0, personal: 2, rest: 13, solitude: 4, leisure: 2, social: 3 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 42,
+      "reserve": 1500,
+      "days": 90,
+      "shock": true,
+      "hours": [
+        [
+          592,
+          180,
+          937,
+          270,
+          165,
+          16
+        ],
+        [
+          712,
+          180,
+          882,
+          192,
+          160,
+          34
+        ],
+        [
+          720,
+          180,
+          930,
+          156,
+          127,
+          47
+        ]
+      ],
+      "schedule_changes": [
+        29,
+        12,
+        10
+      ],
+      "raw": "H03_ROW seed=42 reserve=1500 days=90 shock=true hours=[[592, 180, 937, 270, 165, 16], [712, 180, 882, 192, 160, 34], [720, 180, 930, 156, 127, 47]] changes=[29, 12, 10] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 3, social: 0 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 3, social: 0 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 2, social: 1 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 42,
+      "reserve": 1500,
+      "days": 365,
+      "shock": false,
+      "hours": [
+        [
+          984,
+          730,
+          4729,
+          1671,
+          598,
+          48
+        ],
+        [
+          712,
+          730,
+          4829,
+          1548,
+          561,
+          380
+        ],
+        [
+          696,
+          730,
+          4954,
+          1474,
+          521,
+          385
+        ]
+      ],
+      "schedule_changes": [
+        51,
+        12,
+        8
+      ],
+      "raw": "H03_ROW seed=42 reserve=1500 days=365 shock=false hours=[[984, 730, 4729, 1671, 598, 48], [712, 730, 4829, 1548, 561, 380], [696, 730, 4954, 1474, 521, 385]] changes=[51, 12, 8] final=[DailyHours { work: 0, personal: 2, rest: 15, solitude: 6, leisure: 1, social: 0 }, DailyHours { work: 0, personal: 2, rest: 15, solitude: 5, leisure: 1, social: 1 }, DailyHours { work: 0, personal: 2, rest: 15, solitude: 5, leisure: 1, social: 1 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 42,
+      "reserve": 1500,
+      "days": 365,
+      "shock": true,
+      "hours": [
+        [
+          912,
+          730,
+          4828,
+          1727,
+          506,
+          57
+        ],
+        [
+          776,
+          730,
+          4921,
+          1528,
+          482,
+          323
+        ],
+        [
+          768,
+          730,
+          4999,
+          1508,
+          414,
+          341
+        ]
+      ],
+      "schedule_changes": [
+        77,
+        27,
+        18
+      ],
+      "raw": "H03_ROW seed=42 reserve=1500 days=365 shock=true hours=[[912, 730, 4828, 1727, 506, 57], [776, 730, 4921, 1528, 482, 323], [768, 730, 4999, 1508, 414, 341]] changes=[77, 27, 18] final=[DailyHours { work: 0, personal: 2, rest: 15, solitude: 6, leisure: 1, social: 0 }, DailyHours { work: 0, personal: 2, rest: 15, solitude: 5, leisure: 1, social: 1 }, DailyHours { work: 0, personal: 2, rest: 15, solitude: 5, leisure: 1, social: 1 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 42,
+      "reserve": 20000,
+      "days": 90,
+      "shock": false,
+      "hours": [
+        [
+          720,
+          180,
+          810,
+          187,
+          263,
+          0
+        ],
+        [
+          720,
+          180,
+          722,
+          180,
+          268,
+          90
+        ],
+        [
+          720,
+          180,
+          830,
+          90,
+          250,
+          90
+        ]
+      ],
+      "schedule_changes": [
+        1,
+        1,
+        2
+      ],
+      "raw": "H03_ROW seed=42 reserve=20000 days=90 shock=false hours=[[720, 180, 810, 187, 263, 0], [720, 180, 722, 180, 268, 90], [720, 180, 830, 90, 250, 90]] changes=[1, 1, 2] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 3, social: 0 }, DailyHours { work: 8, personal: 2, rest: 8, solitude: 2, leisure: 3, social: 1 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 1, leisure: 3, social: 1 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 42,
+      "reserve": 20000,
+      "days": 90,
+      "shock": true,
+      "hours": [
+        [
+          592,
+          180,
+          937,
+          270,
+          165,
+          16
+        ],
+        [
+          712,
+          180,
+          882,
+          192,
+          160,
+          34
+        ],
+        [
+          720,
+          180,
+          930,
+          156,
+          127,
+          47
+        ]
+      ],
+      "schedule_changes": [
+        29,
+        12,
+        10
+      ],
+      "raw": "H03_ROW seed=42 reserve=20000 days=90 shock=true hours=[[592, 180, 937, 270, 165, 16], [712, 180, 882, 192, 160, 34], [720, 180, 930, 156, 127, 47]] changes=[29, 12, 10] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 3, social: 0 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 3, social: 0 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 2, social: 1 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 42,
+      "reserve": 20000,
+      "days": 365,
+      "shock": false,
+      "hours": [
+        [
+          2920,
+          730,
+          3285,
+          737,
+          1088,
+          0
+        ],
+        [
+          2920,
+          730,
+          2922,
+          730,
+          1093,
+          365
+        ],
+        [
+          2920,
+          730,
+          3305,
+          365,
+          1075,
+          365
+        ]
+      ],
+      "schedule_changes": [
+        1,
+        1,
+        2
+      ],
+      "raw": "H03_ROW seed=42 reserve=20000 days=365 shock=false hours=[[2920, 730, 3285, 737, 1088, 0], [2920, 730, 2922, 730, 1093, 365], [2920, 730, 3305, 365, 1075, 365]] changes=[1, 1, 2] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 3, social: 0 }, DailyHours { work: 8, personal: 2, rest: 8, solitude: 2, leisure: 3, social: 1 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 1, leisure: 3, social: 1 }] economic_equal=true psychology_equal=true replay_equal=true"
+    },
+    {
+      "seed": 42,
+      "reserve": 20000,
+      "days": 365,
+      "shock": true,
+      "hours": [
+        [
+          2792,
+          730,
+          3412,
+          820,
+          990,
+          16
+        ],
+        [
+          2912,
+          730,
+          3085,
+          742,
+          985,
+          306
+        ],
+        [
+          2920,
+          730,
+          3405,
+          706,
+          677,
+          322
+        ]
+      ],
+      "schedule_changes": [
+        29,
+        13,
+        10
+      ],
+      "raw": "H03_ROW seed=42 reserve=20000 days=365 shock=true hours=[[2792, 730, 3412, 820, 990, 16], [2912, 730, 3085, 742, 985, 306], [2920, 730, 3405, 706, 677, 322]] changes=[29, 13, 10] final=[DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 3, social: 0 }, DailyHours { work: 8, personal: 2, rest: 8, solitude: 2, leisure: 3, social: 1 }, DailyHours { work: 8, personal: 2, rest: 9, solitude: 2, leisure: 2, social: 1 }] economic_equal=true psychology_equal=true replay_equal=true"
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+H01–H03 complete. H03 strict CI 49065273037 at f4036f719a23842edbb1a39c0a9b98d72460d2e0 passed host/Nix (66 core + 3 integration tests each), 24 exact repeated matched rows. Evidence docs/H03_EVIDENCE.json. Daily 24h conservation, exact H02 psychology/history and economic equality, snapshot replay verified. Seed0 normal high-reserve annual social availability [365,0,1087]h vs shock [345,2,720]h; not actual contact.
+
+Active H04 design docs/H04_RELATIONSHIPS.md: ORDSOC04 directed ties, bounded trust/familiarity/affinity, voluntary bilateral one-hour encounters debited from H03 availability, explicit acceptance/refusal and tie updates, decay, no hidden-state access or economic/psychological feedback. Implement and verify before H05. H07 owner gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01–H02 complete, archived and verified. H03 candidate implemented: ORDSOC03 daily 24h allocation, work/personal/rest reservations, diminishing marginal priorities for discretionary rest/solitude/leisure/social availability, routine persistence, 30-day schedule history and cumulative time. 24 matched cases compare exact H02 psychology/history and economy; prior saves preserved. No actual encounters, clock placement or feedback. Strict CI pending; inspect/fix/archive before H04. H07 owner gate.
 
 ## Prior checkpoint
@@ -54,4 +61,4 @@ Active E12 final integrated review and owner stop gate: docs/E12_INTEGRATED_REVI
 
 E10 complete and verified at CI 49054285491 (host/Nix, 52 core + 3 integration tests each, 32 identical matched rows). Evidence docs/E10_EVIDENCE.json.
 
-E11 ORDE0010 candidate: private event-level FoodShortfall instrumentation; read-only event/receipt traces; observed outcomes explicitly separated from mechanistic and unresolved explanations; aggregate-only public summary. Paired deterministic counterfactual API requires same opening, equal horizon and exactly one differing non-time input, labels results Counterfactual. Legacy ORDE0005–0009 trajectories and snapshots preserved. E11 host tests 55 core + 3 integration passed at CI 49055363995; pinned Nix passed there too. Current extended counterfactual tranche is unverified; inspect strict CI, archive repeat
+E11 ORDE0010 candidate: private event-level FoodShortfall instru

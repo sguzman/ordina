@@ -500,14 +500,14 @@
         "name": "Autonomous daily life",
         "scope": "Finite time budget; economically authoritative work obligations, rest, solitude, leisure and social activity choices.",
         "gate": "Feasible daily schedules; autonomous activity without player; explainable heterogeneous choices; no duplicate employment or extra resources.",
-        "status": "Candidate implementation — strict CI pending"
+        "status": "Complete — strict CI 49065273037"
       },
       {
         "id": "H04",
         "name": "Social relationships",
         "scope": "Directional ties, trust, familiarity, affinity/tension, reciprocity, interaction history and decay.",
         "gate": "Only actual encounters update ties; asymmetry and repair demonstrable; no self-ties or invalid IDs; deterministic replay.",
-        "status": "Pending"
+        "status": "Active — design, implementation pending"
       },
       {
         "id": "H05",
