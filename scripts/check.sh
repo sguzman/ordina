@@ -187,7 +187,7 @@ echo 'E10 matched recovery evidence passed'
 for attempt in 1 2; do
   cargo test --locked -p ordina-core causality::tests -- --nocapture > "$tmp/e11-raw-$attempt"
   grep '^E11_TRACE ' "$tmp/e11-raw-$attempt" > "$tmp/e11-$attempt"
-  test "$(wc -l < "$tmp/e11-$attempt")" -eq 3
+  test "$(wc -l < "$tmp/e11-$attempt")" -eq 4
 done
 cmp "$tmp/e11-1" "$tmp/e11-2"
 cat "$tmp/e11-1"

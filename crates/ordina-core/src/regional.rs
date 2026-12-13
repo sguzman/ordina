@@ -488,6 +488,9 @@ impl RegionalEconomy {
     pub fn jobs(&self) -> [Option<AccountId>; 3] {
         self.jobs
     }
+    pub fn inputs(&self) -> &[Input] {
+        &self.inputs
+    }
     pub fn events(&self) -> &[Event] {
         &self.events
     }

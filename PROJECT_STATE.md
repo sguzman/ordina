@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+E10 complete and verified at CI 49054285491 (host/Nix, 52 core + 3 integration tests each, 32 identical matched rows). Evidence docs/E10_EVIDENCE.json.
+
+E11 ORDE0010 candidate: private event-level FoodShortfall instrumentation; read-only event/receipt traces; observed outcomes explicitly separated from mechanistic and unresolved explanations; aggregate-only public summary. Paired deterministic counterfactual API requires same opening, equal horizon and exactly one differing non-time input, labels results Counterfactual. Legacy ORDE0005–0009 trajectories and snapshots preserved. E11 host tests 55 core + 3 integration passed at CI 49055363995; pinned Nix passed there too. Current extended counterfactual tranche is unverified; inspect strict CI, archive repeated trace/counterfactual outputs, and correct issues. E12 integrated review remains stop gate. No graphics.
+
+## Historical record
+# Project state — 2026-12-13
+
 E10 complete and verified at CI 49054285491 (host/Nix, 52 core + 3 integration tests each, 32 identical matched rows). Evidence docs/E10_EVIDENCE.json. Service credit can restart funded businesses; some scenarios repay, low-reserve scenarios can default.
 
 E11 candidate implemented in causality.rs with ORDE0010. Adds private per-meal shortfall events only in observability policy; previous ORDE0005–0009 event/snapshot formats unchanged. Trace findings cite event IDs and matching successful receipt IDs; separates observed retail rejection types, unpaid bills, unfunded offers, missed-loan defaults and unresolved provider shortfalls. Public summary only aggregate event counts. Three tests and repeated deterministic evidence in strict CI. Candidate unverified; inspect CI, correct issues, archive results. E12 integrated review remains stop gate. No graphics.

@@ -3,7 +3,15 @@
 use crate::circulation::{HOUSEHOLDS, PRODUCER};
 use crate::diagnostics::{audit, AuditError};
 use crate::economy::{AccountId, Action, CommandId, CommodityId, Reject};
-use crate::regional::{Kind, Purpose, RegionalEconomy, LANDLORD, UTILITY};
+use crate::regional::{Input, Kind, Purpose, RegionalEconomy, LANDLORD, UTILITY};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum EvidenceLayer {
+    Observed,
+    Mechanistic,
+    Counterfactual,
+    Unresolved,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EvidenceRef {
@@ -64,6 +72,8 @@ pub enum MissingDependency {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Finding {
     pub day: u64,
+    pub outcome_layer: EvidenceLayer,
+    pub explanation_layer: EvidenceLayer,
     pub outcome: Outcome,
     pub explanation: Explanation,
     pub evidence: Vec<EvidenceRef>,
@@ -95,6 +105,32 @@ pub struct TraceReport {
 pub enum TraceError {
     InvalidWindow(AuditError),
     ReceiptMismatch,
+    CounterfactualMismatch,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct OutcomeMetrics {
+    pub food_servings: u64,
+    pub unmet_food: u64,
+    pub jobless_worker_days: u64,
+    pub producer_shifts: u64,
+    pub service_shifts: u64,
+    pub wage_paid: u128,
+    pub bill_arrears_delta: i128,
+    pub outstanding_wages_delta: i128,
+    pub producer_debt_principal: u64,
+    pub service_debt_principal: u64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CounterfactualComparison {
+    pub layer: EvidenceLayer,
+    /// Index within the post-opening input sequence.
+    pub changed_input_index: usize,
+    pub observed_input: Input,
+    pub counterfactual_input: Input,
+    pub observed: OutcomeMetrics,
+    pub counterfactual: OutcomeMetrics,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -139,7 +175,8 @@ fn summary(findings: &[Finding]) -> PublicSummary {
             Outcome::LoanDefault { .. } => out.loan_defaults += 1,
             Outcome::ProviderOrderShortfall { .. } => out.provider_shortfalls += 1,
         }
-        if !finding.missing.is_empty()
+        if finding.explanation_layer == EvidenceLayer::Unresolved
+            || !finding.missing.is_empty()
             || matches!(
                 finding.explanation,
                 Explanation::NoMatchingRetailEvidence
@@ -246,6 +283,17 @@ pub fn trace(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<TraceRep
                 evidence.extend(attempts.iter().map(|trade| trade.evidence));
                 findings.push(Finding {
                     day: event.day,
+                    outcome_layer: EvidenceLayer::Observed,
+                    explanation_layer: if matches!(
+                        explanation,
+                        Explanation::RetailInsufficientFundsObserved
+                            | Explanation::RetailInsufficientStockObserved
+                            | Explanation::RetailMixedRejectionsObserved
+                    ) {
+                        EvidenceLayer::Mechanistic
+                    } else {
+                        EvidenceLayer::Unresolved
+                    },
                     outcome: Outcome::FoodShortfall {
                         household,
                         preferred,
@@ -288,6 +336,12 @@ pub fn trace(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<TraceRep
                 }
                 findings.push(Finding {
                     day: event.day,
+                    outcome_layer: EvidenceLayer::Observed,
+                    explanation_layer: if explanation == Explanation::BillInsufficientFundsObserved {
+                        EvidenceLayer::Mechanistic
+                    } else {
+                        EvidenceLayer::Unresolved
+                    },
                     outcome: Outcome::UnpaidBill { household, biller },
                     explanation,
                     evidence,
@@ -307,6 +361,8 @@ pub fn trace(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<TraceRep
             } if available_cash < cost_per_slot => {
                 findings.push(Finding {
                     day: event.day,
+                    outcome_layer: EvidenceLayer::Observed,
+                    explanation_layer: EvidenceLayer::Mechanistic,
                     outcome: Outcome::BusinessOfferUnfunded { firm },
                     explanation: Explanation::OperatingCashBelowSlotCost,
                     evidence: vec![ref_for(event.id, event.day, None)],
@@ -372,6 +428,16 @@ pub fn trace(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<TraceRep
                 }
                 findings.push(Finding {
                     day: event.day,
+                    outcome_layer: EvidenceLayer::Observed,
+                    explanation_layer: if matches!(
+                        explanation,
+                        Explanation::ProviderInsufficientFundsObserved
+                            | Explanation::ProviderInsufficientStockObserved
+                    ) {
+                        EvidenceLayer::Mechanistic
+                    } else {
+                        EvidenceLayer::Unresolved
+                    },
                     outcome: Outcome::ProviderOrderShortfall {
                         provider,
                         commodity,
@@ -421,6 +487,8 @@ pub fn trace(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<TraceRep
                     .collect();
                 findings.push(Finding {
                     day: close.day(),
+                    outcome_layer: EvidenceLayer::Observed,
+                    explanation_layer: EvidenceLayer::Unresolved,
                     outcome: Outcome::UnpaidBill { household, biller },
                     explanation: Explanation::BillArrearsUnpaidPortionNotRecorded,
                     evidence,
@@ -442,6 +510,8 @@ pub fn trace(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<TraceRep
             if after.unmet_food > before.unmet_food {
                 findings.push(Finding {
                     day: close.day(),
+                    outcome_layer: EvidenceLayer::Observed,
+                    explanation_layer: EvidenceLayer::Unresolved,
                     outcome: Outcome::FoodShortfall {
                         household: HOUSEHOLDS[i],
                         preferred: crate::circulation::GOODS[0],
@@ -472,6 +542,95 @@ pub fn trace(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<TraceRep
         end_day: close.day(),
         findings,
         public_summary,
+    })
+}
+
+/// Compare two replays from the same opening checkpoint. Exactly one non-time
+/// input may differ; the result is a model counterfactual, not observed history.
+pub fn compare_counterfactual(
+    open: &RegionalEconomy,
+    observed: &RegionalEconomy,
+    counterfactual: &RegionalEconomy,
+) -> Result<CounterfactualComparison, TraceError> {
+    audit(open, observed).map_err(TraceError::InvalidWindow)?;
+    audit(open, counterfactual).map_err(TraceError::InvalidWindow)?;
+    if !observed.inputs().starts_with(open.inputs())
+        || !counterfactual.inputs().starts_with(open.inputs())
+        || observed.day() != counterfactual.day()
+    {
+        return Err(TraceError::CounterfactualMismatch);
+    }
+    let observed_inputs = &observed.inputs()[open.inputs().len()..];
+    let counterfactual_inputs = &counterfactual.inputs()[open.inputs().len()..];
+    if observed_inputs.len() != counterfactual_inputs.len() {
+        return Err(TraceError::CounterfactualMismatch);
+    }
+    let differences: Vec<_> = observed_inputs
+        .iter()
+        .zip(counterfactual_inputs)
+        .enumerate()
+        .filter(|(_, (a, b))| a != b)
+        .collect();
+    if differences.len() != 1 {
+        return Err(TraceError::CounterfactualMismatch);
+    }
+    let (changed_input_index, (observed_input, counterfactual_input)) = differences[0];
+    if matches!(observed_input, Input::Advance(_))
+        || matches!(counterfactual_input, Input::Advance(_))
+    {
+        return Err(TraceError::CounterfactualMismatch);
+    }
+    let metrics = |world: &RegionalEconomy| -> Result<OutcomeMetrics, TraceError> {
+        let before_households = open.household_stats();
+        let after_households = world.household_stats();
+        let food_before: u64 = before_households.iter().map(|h| h.food_servings).sum();
+        let food_after: u64 = after_households.iter().map(|h| h.food_servings).sum();
+        let unmet_before: u64 = before_households.iter().map(|h| h.unmet_food).sum();
+        let unmet_after: u64 = after_households.iter().map(|h| h.unmet_food).sum();
+        let bill_total = |bills: [[u64; 2]; 3]| -> i128 {
+            bills.iter().flatten().map(|&v| i128::from(v)).sum()
+        };
+        Ok(OutcomeMetrics {
+            food_servings: food_after
+                .checked_sub(food_before)
+                .ok_or(TraceError::CounterfactualMismatch)?,
+            unmet_food: unmet_after
+                .checked_sub(unmet_before)
+                .ok_or(TraceError::CounterfactualMismatch)?,
+            jobless_worker_days: world
+                .stats()
+                .jobless_days
+                .checked_sub(open.stats().jobless_days)
+                .ok_or(TraceError::CounterfactualMismatch)?,
+            producer_shifts: world
+                .stats()
+                .shifts[0]
+                .checked_sub(open.stats().shifts[0])
+                .ok_or(TraceError::CounterfactualMismatch)?,
+            service_shifts: world
+                .stats()
+                .shifts[1]
+                .checked_sub(open.stats().shifts[1])
+                .ok_or(TraceError::CounterfactualMismatch)?,
+            wage_paid: world
+                .stats()
+                .wage_paid
+                .checked_sub(open.stats().wage_paid)
+                .ok_or(TraceError::CounterfactualMismatch)?,
+            bill_arrears_delta: bill_total(world.bills()) - bill_total(open.bills()),
+            outstanding_wages_delta: world.outstanding_wages() as i128
+                - open.outstanding_wages() as i128,
+            producer_debt_principal: world.loan().principal,
+            service_debt_principal: world.service_debt().principal,
+        })
+    };
+    Ok(CounterfactualComparison {
+        layer: EvidenceLayer::Counterfactual,
+        changed_input_index,
+        observed_input: *observed_input,
+        counterfactual_input: *counterfactual_input,
+        observed: metrics(observed)?,
+        counterfactual: metrics(counterfactual)?,
     })
 }
 
@@ -549,6 +708,12 @@ fn push_default(
     evidence.push(ref_for(event_id, day, None));
     findings.push(Finding {
         day,
+        outcome_layer: EvidenceLayer::Observed,
+        explanation_layer: if enough {
+            EvidenceLayer::Mechanistic
+        } else {
+            EvidenceLayer::Unresolved
+        },
         outcome: Outcome::LoanDefault { borrower },
         explanation: if enough {
             Explanation::DefaultAfterTwoRecordedMisses
@@ -646,6 +811,37 @@ mod tests {
         let restored = RegionalEconomy::restore(&distressed.snapshot()).unwrap();
         assert_eq!(distressed, restored);
         println!("E11_TRACE distress={:?}", distress_trace.public_summary);
+    }
+
+    #[test]
+    fn counterfactual_requires_exactly_one_input_change() {
+        let opening = RegionalEconomy::with_observability(Config::default()).unwrap();
+        let mut observed = opening.clone();
+        let mut counterfactual = opening.clone();
+        observed.apply(Input::SupplyCapacity(0)).unwrap();
+        counterfactual.apply(Input::SupplyCapacity(3)).unwrap();
+        observed.apply(Input::Advance(30)).unwrap();
+        counterfactual.apply(Input::Advance(30)).unwrap();
+        let comparison =
+            compare_counterfactual(&opening, &observed, &counterfactual).unwrap();
+        assert_eq!(comparison.layer, EvidenceLayer::Counterfactual);
+        assert_eq!(comparison.changed_input_index, 0);
+        assert_eq!(comparison.observed_input, Input::SupplyCapacity(0));
+        assert_eq!(comparison.counterfactual_input, Input::SupplyCapacity(3));
+        assert_ne!(
+            comparison.observed.food_servings,
+            comparison.counterfactual.food_servings
+        );
+
+        let mut invalid = opening.clone();
+        invalid.apply(Input::SupplyCapacity(3)).unwrap();
+        invalid.apply(Input::CreditAccess(false)).unwrap();
+        invalid.apply(Input::Advance(30)).unwrap();
+        assert_eq!(
+            compare_counterfactual(&opening, &observed, &invalid),
+            Err(TraceError::CounterfactualMismatch)
+        );
+        println!("E11_TRACE counterfactual={comparison:?}");
     }
 
     #[test]
