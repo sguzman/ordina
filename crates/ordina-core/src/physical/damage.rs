@@ -197,7 +197,7 @@ impl ConditionRegister {
             return Err(DamageError::InvalidHistory);
         }
         let mut state = Self::fixture(buildings, roads);
-        for row in bytes[2..].chunks_exact(RECORD_BYTES) {
+        for row in bytes[2..].as_chunks::<RECORD_BYTES>().0 {
             let id = u64::from_le_bytes(row[..8].try_into().unwrap());
             let event_day = u64::from_le_bytes(row[8..16].try_into().unwrap());
             let target_id = u64::from_le_bytes(row[17..25].try_into().unwrap());
