@@ -514,7 +514,7 @@
         "name": "Knowledge, beliefs and gossip",
         "scope": "Firsthand observations, bounded attributed claims, testimony, source credibility and conflicting beliefs.",
         "gate": "No private-state leakage or omniscience; distinguish claims from truth; controlled rumor and correction experiments.",
-        "status": "Active — design, implementation pending"
+        "status": "Candidate implementation — strict CI pending"
       },
       {
         "id": "H06",

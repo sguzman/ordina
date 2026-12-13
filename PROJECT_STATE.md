@@ -1,5 +1,10 @@
 # Project state — 2026-12-13
 
+H01–H04 complete and verified. H05 candidate implemented: ORDSOC05, bounded dated beliefs (24 propositions per resident, max3 independent sources), firsthand economic observations, voluntary attributed testimony on accepted H04 encounters, source deduplication, confidence and correction, 30-day provenance traces. Scenario false claims test-only; no additional persistent input log. Prior social/economic behavior unchanged by design. 24 matched cases plus direct tests; strict CI pending. Verify, strengthen end-to-end rumor fixture if needed, archive before H06. H07 owner gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01–H04 complete. H04 strict CI 49122032399 at dbdd883281ec1179d8118dbea16191e9bdedf2ba passed host/Nix (70 core + 3 integration tests each), 24 exact repeated rows. Evidence docs/H04_EVIDENCE.json. Seed0 high-reserve annual accepted encounters363 normal/324 shock; low-reserve120/74. Bilateral time, exact prior states and replay verified; some ties saturate or decay to neutral (synthetic limitation).
 
 Active H05 design docs/H05_BELIEFS.md: ORDSOC05 bounded dated propositions, firsthand observations and attributed testimony via actual accepted H04 encounters, confidence/conflict/deduplication, finite memory and explicit rumor experiment. Preserve prior trajectories, no feedback or omniscience. Implement and verify before H06. H07 owner gate.
@@ -57,11 +62,4 @@ E07–E12 complete. Strict [CI #71](https://github.com/sguzman/ordina/actions/ru
 ## Historical record
 # Project state — 2026-12-13
 
-E07–E10 complete and archived. E11 complete at CI 49055732831 (host/Nix 56 core + 3 integration tests each, four deterministic trace rows); evidence docs/E11_EVIDENCE.json. ORDE0010 is diagnostic-only; ORDE0005–0009 unchanged. One-input counterfactual includes source event/receipt ranges.
-
-Active E12 final review: test-only matrix covers six snapshot versions ORDE0005–0010 × two reserve levels × 90/365 days × normal/combined 30-day supply/export/credit shock = 48 cases. Checks exact version magic, midpoint restore, continued replay equality, balanced state, 11-account ledger reconciliation, and food accounting. Strict CI repeats rows byte-for-byte and across host/Nix. No economic behavior changes. Inspect CI, correct any issues, archive evidence and integrated report. Then STOP for owner review; no graphics or further policy changes.
-
-## Historical record
-# Project state — 2026-12-13
-
-E07–E10 complete and archived. E11 complete: ORDE0010 private diagnostic-o
+E07–E10 complete and archived. E11 complete at CI 49055732831 (host/Nix 56 core + 3 integration tests each, four deterministic trace rows); evidence docs/E11_EVIDENCE.jso

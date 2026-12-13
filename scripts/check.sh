@@ -242,3 +242,13 @@ done
 cmp "$tmp/h04-1" "$tmp/h04-2"
 cat "$tmp/h04-1"
 echo 'H04 matched relationships passed'
+
+# H05: bounded belief provenance and unchanged prior trajectories.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core social::beliefs::tests::matched_belief_evidence -- --nocapture > "$tmp/h05-raw-$attempt"
+  grep '^H05_ROW ' "$tmp/h05-raw-$attempt" > "$tmp/h05-$attempt"
+  test "$(wc -l < "$tmp/h05-$attempt")" -eq 24
+done
+cmp "$tmp/h05-1" "$tmp/h05-2"
+cat "$tmp/h05-1"
+echo 'H05 matched beliefs passed'

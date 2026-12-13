@@ -6,13 +6,16 @@ use crate::regional::{Config, HouseholdStats, Input, RegionalEconomy};
 
 use std::collections::VecDeque;
 
+pub mod beliefs;
 pub mod relationships;
+use beliefs::BeliefLayer;
 use relationships::SocialNetwork;
 
 const MAGIC: &[u8; 8] = b"ORDSOC01";
 const EXPERIENCE_MAGIC: &[u8; 8] = b"ORDSOC02";
 const ROUTINE_MAGIC: &[u8; 8] = b"ORDSOC03";
 const RELATIONSHIP_MAGIC: &[u8; 8] = b"ORDSOC04";
+const BELIEF_MAGIC: &[u8; 8] = b"ORDSOC05";
 pub const MEMORY_DAYS: usize = 30;
 const PREFIX_LEN: usize = 16;
 
@@ -358,23 +361,29 @@ pub struct SocialWorld {
     routines: [RoutineHistory; 3],
     relationships_enabled: bool,
     network: SocialNetwork,
+    beliefs_enabled: bool,
+    beliefs: BeliefLayer,
 }
 
 impl SocialWorld {
     pub fn new(config: Config, seed: u64) -> Result<Self, Reject> {
-        Self::with_policy(config, seed, false, false, false)
+        Self::with_policy(config, seed, false, false, false, false)
     }
 
     pub fn with_experiences(config: Config, seed: u64) -> Result<Self, Reject> {
-        Self::with_policy(config, seed, true, false, false)
+        Self::with_policy(config, seed, true, false, false, false)
     }
 
     pub fn with_routines(config: Config, seed: u64) -> Result<Self, Reject> {
-        Self::with_policy(config, seed, true, true, false)
+        Self::with_policy(config, seed, true, true, false, false)
     }
 
     pub fn with_relationships(config: Config, seed: u64) -> Result<Self, Reject> {
-        Self::with_policy(config, seed, true, true, true)
+        Self::with_policy(config, seed, true, true, true, false)
+    }
+
+    pub fn with_beliefs(config: Config, seed: u64) -> Result<Self, Reject> {
+        Self::with_policy(config, seed, true, true, true, true)
     }
 
     fn with_policy(
@@ -383,6 +392,7 @@ impl SocialWorld {
         experiences_enabled: bool,
         routines_enabled: bool,
         relationships_enabled: bool,
+        beliefs_enabled: bool,
     ) -> Result<Self, Reject> {
         Ok(Self {
             seed,
@@ -394,12 +404,19 @@ impl SocialWorld {
             routines: std::array::from_fn(|_| RoutineHistory::default()),
             relationships_enabled,
             network: SocialNetwork::default(),
+            beliefs_enabled,
+            beliefs: BeliefLayer::default(),
         })
     }
 
     /// Private inspector; does not expose hidden state to simulated residents.
     pub fn network(&self) -> Option<&SocialNetwork> {
         self.relationships_enabled.then_some(&self.network)
+    }
+
+    /// Private belief inspector, not an agent-facing global truth source.
+    pub fn beliefs(&self) -> Option<&BeliefLayer> {
+        self.beliefs_enabled.then_some(&self.beliefs)
     }
 
     pub fn routines_enabled(&self) -> bool {
@@ -519,6 +536,18 @@ impl SocialWorld {
             self.network
                 .advance(self.seed, day, &self.residents, available);
         }
+        if self.beliefs_enabled {
+            let observations = self
+                .histories
+                .each_ref()
+                .map(|h| h.recent().back().unwrap().experience);
+            self.beliefs.advance(
+                self.seed,
+                &self.residents,
+                observations,
+                self.network.recent().back().unwrap(),
+            );
+        }
         Ok(())
     }
 
@@ -527,7 +556,9 @@ impl SocialWorld {
     pub fn snapshot(&self) -> Vec<u8> {
         let inner = self.economy.snapshot();
         let mut bytes = Vec::with_capacity(PREFIX_LEN + inner.len());
-        bytes.extend(if self.relationships_enabled {
+        bytes.extend(if self.beliefs_enabled {
+            BELIEF_MAGIC
+        } else if self.relationships_enabled {
             RELATIONSHIP_MAGIC
         } else if self.routines_enabled {
             ROUTINE_MAGIC
@@ -545,13 +576,15 @@ impl SocialWorld {
         if bytes.len() < PREFIX_LEN {
             return Err(Reject::InvalidSnapshot);
         }
-        let (experiences_enabled, routines_enabled, relationships_enabled) = match &bytes[..8] {
-            magic if magic == MAGIC => (false, false, false),
-            magic if magic == EXPERIENCE_MAGIC => (true, false, false),
-            magic if magic == ROUTINE_MAGIC => (true, true, false),
-            magic if magic == RELATIONSHIP_MAGIC => (true, true, true),
-            _ => return Err(Reject::InvalidSnapshot),
-        };
+        let (experiences_enabled, routines_enabled, relationships_enabled, beliefs_enabled) =
+            match &bytes[..8] {
+                magic if magic == MAGIC => (false, false, false, false),
+                magic if magic == EXPERIENCE_MAGIC => (true, false, false, false),
+                magic if magic == ROUTINE_MAGIC => (true, true, false, false),
+                magic if magic == RELATIONSHIP_MAGIC => (true, true, true, false),
+                magic if magic == BELIEF_MAGIC => (true, true, true, true),
+                _ => return Err(Reject::InvalidSnapshot),
+            };
         let seed = u64::from_le_bytes(bytes[8..PREFIX_LEN].try_into().unwrap());
         let economy = RegionalEconomy::restore(&bytes[PREFIX_LEN..])?;
         if !economy.observability_enabled() || economy.snapshot() != bytes[PREFIX_LEN..] {
@@ -564,6 +597,7 @@ impl SocialWorld {
                 true,
                 routines_enabled,
                 relationships_enabled,
+                beliefs_enabled,
             )?;
             for &input in economy.inputs() {
                 world.apply(input).map_err(|_| Reject::InvalidSnapshot)?;
@@ -583,6 +617,8 @@ impl SocialWorld {
                 routines: std::array::from_fn(|_| RoutineHistory::default()),
                 relationships_enabled,
                 network: SocialNetwork::default(),
+                beliefs_enabled,
+                beliefs: BeliefLayer::default(),
             })
         }
     }
