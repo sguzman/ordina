@@ -484,12 +484,33 @@ fn push_default(
     borrower: AccountId,
     recovery: bool,
 ) {
-    let misses: Vec<_> = world.events()[..index]
+    let is_missed = |event: &&crate::regional::Event| {
+        if recovery {
+            matches!(
+                event.kind,
+                Kind::RecoveryInstallment {
+                    borrower: id,
+                    paid: false,
+                    ..
+                } if id == borrower
+            )
+        } else {
+            matches!(event.kind, Kind::Installment { paid: false, .. })
+        }
+    };
+    let mut misses: Vec<_> = world.events()[..index]
         .iter()
-        .filter(|event| {
-            if recovery {
+        .filter(is_missed)
+        .rev()
+        .take(2)
+        .collect();
+    // The current installment event is emitted immediately after its default
+    // marker; include it when checking the two-miss rule.
+    if misses.len() < 2 {
+        if let Some(next) = world.events().get(index + 1) {
+            let current_miss = if recovery {
                 matches!(
-                    event.kind,
+                    next.kind,
                     Kind::RecoveryInstallment {
                         borrower: id,
                         paid: false,
@@ -497,12 +518,13 @@ fn push_default(
                     } if id == borrower
                 )
             } else {
-                matches!(event.kind, Kind::Installment { paid: false, .. })
+                matches!(next.kind, Kind::Installment { paid: false, .. })
+            };
+            if current_miss {
+                misses.push(next);
             }
-        })
-        .rev()
-        .take(2)
-        .collect();
+        }
+    }
     let opened = world.events()[..index].iter().rev().find(|event| {
         if recovery {
             matches!(
@@ -557,7 +579,22 @@ mod tests {
         let mut poor = opening.clone();
         poor.apply(Input::Advance(1)).unwrap();
         let poor_trace = trace(&opening, &poor).unwrap();
-        println!("E11_DEBUG poor_events={:?} findings={:?}", poor.events().iter().filter(|e| matches!(e.kind, Kind::FoodShortfall { .. } | Kind::RetailTurn { .. } | Kind::Trade { purpose: Purpose::Retail, .. })).collect::<Vec<_>>(), poor_trace.findings);
+        println!(
+            "E11_DEBUG poor_events={:?} findings={:?}",
+            poor.events()
+                .iter()
+                .filter(|e| matches!(
+                    e.kind,
+                    Kind::FoodShortfall { .. }
+                        | Kind::RetailTurn { .. }
+                        | Kind::Trade {
+                            purpose: Purpose::Retail,
+                            ..
+                        }
+                ))
+                .collect::<Vec<_>>(),
+            poor_trace.findings
+        );
         assert!(poor_trace.findings.iter().any(|finding| {
             matches!(
                 finding.outcome,
