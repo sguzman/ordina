@@ -185,8 +185,10 @@ echo 'E10 matched recovery evidence passed'
 
 # E11: deterministic event-linked causal traces.
 for attempt in 1 2; do
-  cargo test --locked -p ordina-core causality::tests -- --nocapture --test-threads=1 > "$tmp/e11-raw-$attempt"
-  grep '^E11_TRACE ' "$tmp/e11-raw-$attempt" > "$tmp/e11-$attempt"
+  cargo test --locked -p ordina-core causality::tests -- --nocapture > "$tmp/e11-raw-$attempt"
+  # Independent test threads may print complete rows in different order.
+  # Canonicalize only row order; preserve every byte within each trace.
+  grep '^E11_TRACE ' "$tmp/e11-raw-$attempt" | LC_ALL=C sort > "$tmp/e11-$attempt"
   test "$(wc -l < "$tmp/e11-$attempt")" -eq 4
 done
 cmp "$tmp/e11-1" "$tmp/e11-2"
