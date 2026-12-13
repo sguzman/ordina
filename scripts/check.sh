@@ -254,3 +254,13 @@ done
 cmp "$tmp/h05-1" "$tmp/h05-2"
 cat "$tmp/h05-1"
 echo 'H05 matched beliefs passed'
+
+# H06: voluntary support and exact prior-state equivalence.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core social::support::tests::matched_support_evidence -- --nocapture > "$tmp/h06-raw-$attempt"
+  grep '^H06_ROW ' "$tmp/h06-raw-$attempt" > "$tmp/h06-$attempt"
+  test "$(wc -l < "$tmp/h06-$attempt")" -eq 24
+done
+cmp "$tmp/h06-1" "$tmp/h06-2"
+cat "$tmp/h06-1"
+echo 'H06 matched support passed'

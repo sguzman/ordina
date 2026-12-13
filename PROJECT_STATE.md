@@ -1,5 +1,10 @@
 # Project state — 2026-12-13
 
+H01–H05 complete and verified. H06 candidate implemented: ORDSOC06, voluntary requests/offers/consent, one-hour nonmaterial companionship debited from both participants' unused H04 social time, one event per resident/day, separate bounded relief/belonging/fatigue with decay and effective psychology. Earlier policy state unchanged by design; 24 matched cases and controlled fixtures. Strict CI pending. Inspect/fix/archive before H07 integrated review and mandatory owner stop gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01–H05 complete. H05 strict CI 49129265143 at 3de8a6ff60a3ff8a91fb49d4a17debfa037db3fe passed host/Nix (74 core + 3 integration tests each); 24 exact repeated rows and 4 canonical E11 traces match. Evidence docs/H05_EVIDENCE.json. Actual accepted-contact rumor fixture passed; firsthand correction and independent-source deduplication verified. Seed0 annual testimony receipts high reserve623 normal/542 shock, low reserve187/97; low reserve year-end other-subject beliefs zero. Scenario falsehoods test-only. E11 raw row ordering repaired by canonical sorting; failed serialization superseded.
 
 Active H06 design docs/H06_SUPPORT.md: ORDSOC06 voluntary nonmaterial companionship using unused H04 social time, bilateral accounting, requests and consent, bounded support stress/belonging/fatigue adjustments as separate effective output; preserve base H02–H05 state and economy. No material transfers or feedback into earlier policies. Implement and verify before H07 owner gate.
@@ -55,11 +60,4 @@ H01 verified complete (CI 49062013587, 60 core + 3 integration tests, 12 exact r
 
 H01 complete: strict CI 49062013587 at 1c09e545a5bb67beccba3bb7a8dd18aa52979b7a passed host/Nix (60 core + 3 integration tests each); 12 repeated exact matched rows. Evidence docs/H01_EVIDENCE.json. Daily full economic equality, stable identity and immutable seeded psychology verified.
 
-Active H02 design docs/H02_EXPERIENCES.md: separate ORDSOC02 opt-in, own-household daily experience, bounded recent memory, decaying hardship and gradual bounded psychology; same economy, no social interactions or material feedback. Implement, verify and archive before H03. H07 stop gate. E01–E12 remain archived.
-
-## Prior checkpoint
-# Project state — 2026-12-13
-
-Owner authorized C13 — The Social Fabric, H01–H07, following E12 review. New roadmap docs/SOCIAL_TRANCHE.md; H07 owner stop gate. E07–E12 remain complete. No changes to economic behavior, no graphics or additional domains.
-
-Active H01 candidate: crates/ordina-core/src/social.rs, separate ORDSOC01 envelope over unchanged ORDE0010; 3 stable provisional resident identities, bounded deterministic dispositions and immutable initial psychology; administrative own-household projection. Tests for invalid snapshots, atomic input rejection and 12 daily matched economic/replay cases. H01 unverified: inspect strict CI, resolve any issues, archive exact host/Nix evidence; then H02. H02–H07 pendi
+Active H02 design docs/H02

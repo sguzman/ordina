@@ -16,3 +16,7 @@ Keep H02's existing psychology, hardship recurrence and experiences intact as an
 - Strict host/Nix, every prior E/H fixture, repeated exact rows and archived evidence before H07. H07 remains mandatory owner review stop gate.
 
 Status: active design; implementation pending.
+
+## Candidate implementation
+
+ORDSOC06 selects at most one support event per resident-day, from remaining H04 hours only. Request score = stress/2 + hardship/3 + sociability/4 + outgoing trust/4 - energy/5 + variation; threshold35. Offer = helper sociability/2 + energy/2 + own trust/4 - stress/2 + variation; threshold40. Consent = recipient trust/2 + sociability/3 - stress/5 + variation; threshold25. Response = recipient trust/3 + sociability/4 - stress/4 + variation; threshold15. Independent deterministic variation in [-20,20]. Offers see only own information and Boolean request; private traces are administrative. Accepted helpful response adds relief4/belonging3, capped20 each; accepted neutral response adds neither. Any accepted help costs helper fatigue3, capped12. Daily decay relief/belonging1, fatigue2; effective score clamp [0,100]. Unmodified base psychology drives earlier policies. No new material resources, H04/H05 feedback, or assumed clinical efficacy. Cumulative bilateral time and 30-day traces. Prior constructor policy selection consolidated into a private version integer to avoid excessive arguments; old save bytes unchanged by design. Controlled acceptance/refusal/neutral/decay fixtures and 24 matched H05/H06 scenarios added; strict CI pending.
