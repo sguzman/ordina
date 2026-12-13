@@ -271,7 +271,11 @@ impl SocialWorld {
             return self.economy.apply(input);
         }
         if let Input::Advance(days) = input {
-            if self.day().checked_add(days).is_none_or(|end| end > MAX_DAYS) {
+            if self
+                .day()
+                .checked_add(days)
+                .is_none_or(|end| end > MAX_DAYS)
+            {
                 return Err(Reject::Overflow);
             }
             for _ in 0..days {
@@ -585,10 +589,7 @@ mod experience_tests {
                                 let history = world.history(resident.id).unwrap();
                                 let last = history.recent().back().unwrap();
                                 assert_eq!(history.total_days(), day);
-                                assert_eq!(
-                                    history.recent().len(),
-                                    (day as usize).min(MEMORY_DAYS)
-                                );
+                                assert_eq!(history.recent().len(), (day as usize).min(MEMORY_DAYS));
                                 assert_eq!(last.experience.day, day);
                                 assert_eq!(last.experience.resident, resident.id);
                                 assert_eq!(
