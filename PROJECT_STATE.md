@@ -1,5 +1,10 @@
 # Project state — 2026-12-13
 
+H01–H06 verified. H07 candidate integrated review harness implemented: 144 versioned rows, full daily economic and earlier layer equality, bilateral and total time accounting, bounded knowledge, midpoint/final checkpoint compatibility, invalid-input atomicity, separate chunking across six versions. Strict CI pending. Archive cross-toolchain evidence and limitations, then STOP at mandatory owner gate. No further campaign authorized.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01–H06 complete. H06 strict CI 49131003117 at 07cc2ba5a9fc16649ded6c1f9a18cc62ecb06a0e passed host/Nix (78 core + 3 integration tests each); 24 exact repeated rows. Evidence docs/H06_EVIDENCE.json. Consent/helpful/neutral/refusal and finite adjustments verified. Seed0 annual low reserve normal requests743/offers28/accepted19/helpful13; shock285/31/20/12. High reserve normal2/2/2/1; shock16/9/9/7. All prior trajectories exact. Support output only, no material feedback.
 
 Active H07 final integrated review docs/H07_INTEGRATED_REVIEW.md: 144 versioned matched rows across ORDSOC01–06, 90/365d, 3 seeds, 2 reserves, normal/shock; compare authoritative economy, applicable prior social layers, compatibility/replay, time, privacy, limitations and controlled fixture evidence. Implement and verify, archive, then STOP at mandatory owner gate; no new scope.
@@ -53,11 +58,4 @@ H01–H02 complete, archived and verified. H03 candidate implemented: ORDSOC03 d
 ## Prior checkpoint
 # Project state — 2026-12-13
 
-H01–H02 complete. H02 strict CI 49063653003 at e91a278a56edc2e9e183a7748b06bda163b889df passed host/Nix (63 core + 3 integration tests), 24 exact repeated rows. Evidence docs/H02_EVIDENCE.json. Seed0 high-reserve resident1 stress day60 15 normal/99 shock; day90 15/24; day365 both15. Low-reserve annual stress saturates100 for seed0; explicitly synthetic limitation. Exact economic equality, memory bound and replay verified.
-
-Active H03 design docs/H03_DAILY_LIFE.md: ORDSOC03 finite 24h daily allocations with work reservation, rest, personal routines, solitude, leisure and social availability. No actual social encounters until H04; no modification to H02 psychological dynamics or economics. Implement and verify before H04. H07 stop gate.
-
-## Prior checkpoint
-# Project state — 2026-12-13
-
-H01 verified complete (CI 49062013587, 60 core + 3 integration tests, 12 exact rows), evidence docs/H01_EVIDENCE.json. H02 candidate implemented: ORDSOC02 opt-in, 30-day own-household memory, decaying hardship, bounded integer psychological updates with stress-sensitivity differences; belonging unchanged. Daily observation source event ranges, r
+H01–H02 complete. H02 strict CI 49063653003 at e91a278a56edc2e9e183a7748b06bda163b889df passed host/Nix (63 core + 3 integration tests), 24 exact repeated rows. Evidence docs/H02_EVIDENCE.json. Seed0 high-reserve resident1 stress day60

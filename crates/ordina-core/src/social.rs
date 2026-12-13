@@ -9,6 +9,9 @@ use std::collections::VecDeque;
 pub mod beliefs;
 pub mod relationships;
 pub mod support;
+
+#[cfg(test)]
+mod review;
 use beliefs::BeliefLayer;
 use relationships::SocialNetwork;
 use support::SupportLayer;

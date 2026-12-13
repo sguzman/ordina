@@ -264,3 +264,13 @@ done
 cmp "$tmp/h06-1" "$tmp/h06-2"
 cat "$tmp/h06-1"
 echo 'H06 matched support passed'
+
+# H07: integrated cross-version social review.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core social::review::integrated_social_matrix -- --nocapture > "$tmp/h07-raw-$attempt"
+  grep '^H07_ROW ' "$tmp/h07-raw-$attempt" > "$tmp/h07-$attempt"
+  test "$(wc -l < "$tmp/h07-$attempt")" -eq 144
+done
+cmp "$tmp/h07-1" "$tmp/h07-2"
+cat "$tmp/h07-1"
+echo 'H07 integrated social matrix passed'
