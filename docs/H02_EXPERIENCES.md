@@ -15,3 +15,9 @@ Reconstruct mutable state by replaying the exact canonical economic input stream
 - Strict host/Nix and existing H01/E01–E12 regressions; repeated exact rows, archive before H03.
 
 Status: active design; implementation pending.
+
+## Candidate equations and evidence
+
+Each completed day records own food, paid income, employment assignment, bill balances and inclusive source event-ID range. Hardship burden B = 12 × missed servings (max2) + 8 if no assignment + 4 if no paid income + 4 if either bill arrears balance rose. H' = clamp(H − ceil(H/8) + B, 0, 100). Stress target = 15 + H' × (50 + stress sensitivity)/100. Security target = 85 − 3H'/4; energy = 80 − H'/2 − 10 × missed servings; optimism = 80 − 3H'/5. Targets clamp to 0..100; each score moves by sign(target − score) × max(1, floor(abs(target − score)/8)), staying unchanged when equal. Belonging unchanged. All division is integer floor except hardship decay ceiling. This is a deliberately bounded heuristic, not a psychological theory or medical scale. Job assignment is not actual completed work, and payment is not wage accrual. Rising arrears are recorded, not treated as evidence of intent or as a diagnosis.
+
+Recent memory retains 30 days, including before/after psychology and hardship, with cumulative total and positive-burden days. ORDSOC02 replay reconstructs both economic and social state from canonical economic input stream, using daily advance. The ORDSOC01 envelope and behavior stay unchanged. No social or economic feedback. Candidate tests: identical experience/different sensitivity, 30-day hardship then 60-day recovery, memory eviction, chunked replay, atomic rejection, and 24 matched seed/reserve/horizon/shock rows with exact daily economic equality. CI pending.

@@ -1,5 +1,10 @@
 # Project state — 2026-12-13
 
+H01 verified complete (CI 49062013587, 60 core + 3 integration tests, 12 exact rows), evidence docs/H01_EVIDENCE.json. H02 candidate implemented: ORDSOC02 opt-in, 30-day own-household memory, decaying hardship, bounded integer psychological updates with stress-sensitivity differences; belonging unchanged. Daily observation source event ranges, replay, no economic feedback, 24 matched cases; strict CI pending. Preserve ORDSOC01 and all economic regressions. Verify and archive H02 before H03. H07 owner stop gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01 complete: strict CI 49062013587 at 1c09e545a5bb67beccba3bb7a8dd18aa52979b7a passed host/Nix (60 core + 3 integration tests each); 12 repeated exact matched rows. Evidence docs/H01_EVIDENCE.json. Daily full economic equality, stable identity and immutable seeded psychology verified.
 
 Active H02 design docs/H02_EXPERIENCES.md: separate ORDSOC02 opt-in, own-household daily experience, bounded recent memory, decaying hardship and gradual bounded psychology; same economy, no social interactions or material feedback. Implement, verify and archive before H03. H07 stop gate. E01–E12 remain archived.
@@ -56,23 +61,4 @@ Active E11 design: docs/E11_OBSERVABILITY.md. Read-only, evidence-linked causal 
 ## Historical record
 # Project state — 2026-12-12
 
-E10 candidate: ORDE0009, separate one-time service debt48 + interest5, weekly installment8, default retained; funded current-day prospective demand, wage priority, shared lender liquidity and principal cap, producer priority, no unconditional rescue. 32 matched cases and direct loan gates/repayment/default tests, audit policy check, repeated evidence in strict CI. Candidate unverified. Inspect CI, correct any issues, archive actual rows and compare late-window recovery before E11. Prior ORDE0005–8 remain default/legacy. No graphics, E12 stop gate.
-
-## Historical record
-# Project state — 2026-12-12
-
-E09 complete: strict CI 49048106940 at 32c03a7b8fadb6b9b6b910b7e88eaaef7f97d920 passed host and pinned Nix, 52 tests, all prior regressions and 24 repeated exact allocation rows. Evidence docs/E09_EVIDENCE.json. Annual normal active-player unmet [0,6,12] legacy, [6,6,6] phased/rotated; total food2172 all. Annual constrained active-player unmet [32,40,46], [39,39,40], [40,39,39], food2072 and jobless17 all. 90-day constrained active-player food422/422/425, player success6/6/5, annual all6. Main benefit from rounds/phase ordering; rotation marginal in tested cases. No general fairness claim.
-
-Active E10 design: docs/E10_RECOVERY.md, inspect existing credit and design finite borrower-specific service restart with documented viable demand, shared lender, separate debt accounting and no unconditional rescue. Implementation pending. Preserve all prior versions/evidence, matched recovery experiments and strict CI before E11. E12 stop gate, no graphics or interim manual QA.
-
-## Historical record
-# Project state — 2026-12-12
-
-E09 candidate implemented: legacy ORDE0005/6 preserved, phased fixed ORDE0007 and rotated ORDE0008 with recirculation, two food rounds, player atomic slot, fixed bill/service ordering after food. 24 matched cases, direct scarcity test, private allocation events and audit policy identity, replay and deterministic evidence in strict CI. Candidate not verified; inspect CI, resolve issues, archive actual distributional results and exact legacy evidence before E10. E12 stop gate, no graphics.
-
-## Historical record
-# Project state — 2026-12-12
-
-E08 complete: strict CI 49034280626 at 73d653fecd9ea10f66a9898358683feb6d0f8629 passed host and pinned Nix, 50 tests, previous regressions and eight repeated exact policy case
-
-Older project history is retained in Git commits and campaign evidence.
+E10 candidate: ORDE0009, separate one-time service debt48 + interest5, weekly installment8, default retained; funded current-day prospective demand, wage priority, shared lender liquidity and principal cap

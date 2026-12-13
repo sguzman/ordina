@@ -1,10 +1,14 @@
 //! H01: deterministic resident identity and bounded initial social state.
 //! No economic behavior changes and no clinical interpretation of scores.
-use crate::circulation::HOUSEHOLDS;
+use crate::circulation::{HOUSEHOLDS, MAX_DAYS};
 use crate::economy::{AccountId, Reject};
 use crate::regional::{Config, HouseholdStats, Input, RegionalEconomy};
 
+use std::collections::VecDeque;
+
 const MAGIC: &[u8; 8] = b"ORDSOC01";
+const EXPERIENCE_MAGIC: &[u8; 8] = b"ORDSOC02";
+pub const MEMORY_DAYS: usize = 30;
 const PREFIX_LEN: usize = 16;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -21,6 +25,15 @@ impl Score {
             .wrapping_mul(0x9e3779b97f4a7c15)
             .wrapping_add(field.wrapping_mul(0xd1b54a32d192ed03));
         Self((crate::mix(seed ^ domain) % 101) as u8)
+    }
+
+    fn bounded(value: i32) -> Self {
+        Self(value.clamp(0, 100) as u8)
+    }
+
+    fn toward(self, target: i32) -> Self {
+        let delta = target.clamp(0, 100) - i32::from(self.0);
+        Self::bounded(i32::from(self.0) + delta.signum() * (delta.abs() / 8).max(1))
     }
 
     pub fn get(self) -> u8 {
@@ -89,20 +102,138 @@ fn residents(seed: u64) -> [Resident; 3] {
     })
 }
 
+/// Private observation of one completed economic day. Income is cash received,
+/// not promised wages. Employment is the recorded assignment, not a claim
+/// that a shift was completed. Arrears are checkpoint balances, not diagnoses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct DailyExperience {
+    pub day: u64,
+    pub resident: ResidentId,
+    pub food_servings: u64,
+    pub missed_food: u64,
+    pub income_received: u128,
+    pub employer: Option<AccountId>,
+    pub arrears_before: [u64; 2],
+    pub arrears_after: [u64; 2],
+    pub first_event: u64,
+    pub last_event: u64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct MemoryRecord {
+    pub experience: DailyExperience,
+    pub before: Psychology,
+    pub after: Psychology,
+    pub hardship_before: Score,
+    pub hardship_after: Score,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ExperienceHistory {
+    hardship: u8,
+    total_days: u64,
+    hardship_days: u64,
+    recent: VecDeque<MemoryRecord>,
+}
+
+impl ExperienceHistory {
+    pub fn hardship(&self) -> u8 {
+        self.hardship
+    }
+
+    pub fn total_days(&self) -> u64 {
+        self.total_days
+    }
+
+    pub fn hardship_days(&self) -> u64 {
+        self.hardship_days
+    }
+
+    pub fn recent(&self) -> &VecDeque<MemoryRecord> {
+        &self.recent
+    }
+
+    fn observe(&mut self, resident: &mut Resident, experience: DailyExperience) {
+        let before = resident.psychology;
+        let hardship_before = Score(self.hardship);
+        let rising_arrears = experience
+            .arrears_before
+            .into_iter()
+            .zip(experience.arrears_after)
+            .any(|(a, b)| b > a);
+        let burden = 12 * experience.missed_food.min(2) as i32
+            + 8 * i32::from(experience.employer.is_none())
+            + 4 * i32::from(experience.income_received == 0)
+            + 4 * i32::from(rising_arrears);
+        let accumulated = i32::from(self.hardship);
+        self.hardship = (accumulated - ((accumulated + 7) / 8) + burden).clamp(0, 100) as u8;
+        let h = i32::from(self.hardship);
+        let sensitivity = i32::from(resident.dispositions.stress_sensitivity.get());
+        let stress_target = 15 + h * (50 + sensitivity) / 100;
+        let security_target = 85 - h * 3 / 4;
+        let energy_target = 80 - h / 2 - 10 * experience.missed_food.min(2) as i32;
+        let optimism_target = 80 - h * 3 / 5;
+        resident.psychology = Psychology {
+            stress: before.stress.toward(stress_target),
+            perceived_security: before.perceived_security.toward(security_target),
+            belonging: before.belonging,
+            energy: before.energy.toward(energy_target),
+            optimism: before.optimism.toward(optimism_target),
+        };
+        self.total_days += 1;
+        self.hardship_days += u64::from(burden > 0);
+        if self.recent.len() == MEMORY_DAYS {
+            self.recent.pop_front();
+        }
+        self.recent.push_back(MemoryRecord {
+            experience,
+            before,
+            after: resident.psychology,
+            hardship_before,
+            hardship_after: Score(self.hardship),
+        });
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SocialWorld {
     seed: u64,
     economy: RegionalEconomy,
     residents: [Resident; 3],
+    experiences_enabled: bool,
+    histories: [ExperienceHistory; 3],
 }
 
 impl SocialWorld {
     pub fn new(config: Config, seed: u64) -> Result<Self, Reject> {
+        Self::with_policy(config, seed, false)
+    }
+
+    pub fn with_experiences(config: Config, seed: u64) -> Result<Self, Reject> {
+        Self::with_policy(config, seed, true)
+    }
+
+    fn with_policy(config: Config, seed: u64, experiences_enabled: bool) -> Result<Self, Reject> {
         Ok(Self {
             seed,
             economy: RegionalEconomy::with_observability(config)?,
             residents: residents(seed),
+            experiences_enabled,
+            histories: std::array::from_fn(|_| ExperienceHistory::default()),
         })
+    }
+
+    pub fn experiences_enabled(&self) -> bool {
+        self.experiences_enabled
+    }
+
+    /// Private inspector, not an agent knowledge interface.
+    pub fn history(&self, id: ResidentId) -> Option<&ExperienceHistory> {
+        let index = self
+            .residents
+            .iter()
+            .position(|resident| resident.id == id)?;
+        self.experiences_enabled.then_some(&self.histories[index])
     }
 
     pub fn seed(&self) -> u64 {
@@ -136,33 +267,104 @@ impl SocialWorld {
     }
 
     pub fn apply(&mut self, input: Input) -> Result<(), Reject> {
-        self.economy.apply(input)
+        if !self.experiences_enabled {
+            return self.economy.apply(input);
+        }
+        if let Input::Advance(days) = input {
+            if self.day().checked_add(days).is_none_or(|end| end > MAX_DAYS) {
+                return Err(Reject::Overflow);
+            }
+            for _ in 0..days {
+                self.experience_day()?;
+            }
+            Ok(())
+        } else {
+            self.economy.apply(input)
+        }
     }
 
-    /// H01 state is immutable and reproduced from the persisted seed.
+    fn experience_day(&mut self) -> Result<(), Reject> {
+        let before = self.economy.household_stats();
+        let arrears_before = self.economy.bills();
+        let event_start = self.economy.events().len();
+        self.economy.apply(Input::Advance(1))?;
+        let after = self.economy.household_stats();
+        let arrears_after = self.economy.bills();
+        let jobs = self.economy.jobs();
+        let day = self.day();
+        let events = self.economy.events();
+        let first_event = events[event_start].id;
+        let last_event = events.last().expect("completed day has events").id;
+        for (i, (resident, history)) in self
+            .residents
+            .iter_mut()
+            .zip(self.histories.iter_mut())
+            .enumerate()
+        {
+            let experience = DailyExperience {
+                day,
+                resident: resident.id,
+                food_servings: after[i].food_servings - before[i].food_servings,
+                missed_food: after[i].unmet_food - before[i].unmet_food,
+                income_received: after[i].income - before[i].income,
+                employer: jobs[i],
+                arrears_before: arrears_before[i],
+                arrears_after: arrears_after[i],
+                first_event,
+                last_event,
+            };
+            history.observe(resident, experience);
+        }
+        Ok(())
+    }
+
+    /// Both policies reconstruct social state from the seed and canonical
+    /// economic input stream; H01 retains its original bytes and semantics.
     pub fn snapshot(&self) -> Vec<u8> {
         let inner = self.economy.snapshot();
         let mut bytes = Vec::with_capacity(PREFIX_LEN + inner.len());
-        bytes.extend(MAGIC);
+        bytes.extend(if self.experiences_enabled {
+            EXPERIENCE_MAGIC
+        } else {
+            MAGIC
+        });
         bytes.extend(self.seed.to_le_bytes());
         bytes.extend(inner);
         bytes
     }
 
     pub fn restore(bytes: &[u8]) -> Result<Self, Reject> {
-        if bytes.len() < PREFIX_LEN || &bytes[..8] != MAGIC {
+        if bytes.len() < PREFIX_LEN {
             return Err(Reject::InvalidSnapshot);
         }
+        let experiences_enabled = match &bytes[..8] {
+            magic if magic == MAGIC => false,
+            magic if magic == EXPERIENCE_MAGIC => true,
+            _ => return Err(Reject::InvalidSnapshot),
+        };
         let seed = u64::from_le_bytes(bytes[8..PREFIX_LEN].try_into().unwrap());
         let economy = RegionalEconomy::restore(&bytes[PREFIX_LEN..])?;
         if !economy.observability_enabled() || economy.snapshot() != bytes[PREFIX_LEN..] {
             return Err(Reject::InvalidSnapshot);
         }
-        Ok(Self {
-            seed,
-            economy,
-            residents: residents(seed),
-        })
+        if experiences_enabled {
+            let mut world = Self::with_experiences(economy.config(), seed)?;
+            for &input in economy.inputs() {
+                world.apply(input).map_err(|_| Reject::InvalidSnapshot)?;
+            }
+            if world.economy != economy {
+                return Err(Reject::InvalidSnapshot);
+            }
+            Ok(world)
+        } else {
+            Ok(Self {
+                seed,
+                economy,
+                residents: residents(seed),
+                experiences_enabled,
+                histories: std::array::from_fn(|_| ExperienceHistory::default()),
+            })
+        }
     }
 }
 
@@ -275,6 +477,155 @@ mod tests {
                         stats.map(|s| s.unmet_food),
                         world.economy().stats().jobless_days
                     );
+                }
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod experience_tests {
+    use super::*;
+
+    fn experience(day: u64, hard: bool) -> DailyExperience {
+        DailyExperience {
+            day,
+            resident: ResidentId(1),
+            food_servings: if hard { 0 } else { 2 },
+            missed_food: if hard { 2 } else { 0 },
+            income_received: if hard { 0 } else { 16 },
+            employer: if hard {
+                None
+            } else {
+                Some(crate::circulation::PRODUCER)
+            },
+            arrears_before: [0, 0],
+            arrears_after: [0, 0],
+            first_event: day,
+            last_event: day,
+        }
+    }
+
+    #[test]
+    fn identical_experience_different_sensitivity_and_gradual_recovery() {
+        let mut low = residents(42)[0];
+        low.dispositions.stress_sensitivity = Score(0);
+        let mut high = low;
+        high.dispositions.stress_sensitivity = Score(100);
+        let mut low_history = ExperienceHistory::default();
+        let mut high_history = ExperienceHistory::default();
+        for day in 1..=30 {
+            low_history.observe(&mut low, experience(day, true));
+            high_history.observe(&mut high, experience(day, true));
+        }
+        assert!(high.psychology.stress.get() > low.psychology.stress.get());
+        let stressed = high.psychology;
+        let burden = high_history.hardship();
+        high_history.observe(&mut high, experience(31, false));
+        assert!(high_history.hardship() < burden);
+        assert!(high.psychology.stress.get() > 50);
+        for day in 32..=90 {
+            high_history.observe(&mut high, experience(day, false));
+        }
+        assert!(high.psychology.stress.get() < stressed.stress.get());
+        assert!(high.psychology.perceived_security.get() > stressed.perceived_security.get());
+        assert_eq!(high.psychology.belonging, stressed.belonging);
+        assert_eq!(high_history.total_days(), 90);
+        assert_eq!(high_history.hardship_days(), 30);
+        assert_eq!(high_history.recent().len(), MEMORY_DAYS);
+        assert_eq!(high_history.recent().front().unwrap().experience.day, 61);
+    }
+
+    #[test]
+    fn chunked_advance_and_rejection_are_exact() {
+        let config = Config::default();
+        let mut chunked = SocialWorld::with_experiences(config, 42).unwrap();
+        let mut daily = chunked.clone();
+        chunked.apply(Input::Advance(60)).unwrap();
+        for _ in 0..60 {
+            daily.apply(Input::Advance(1)).unwrap();
+        }
+        assert_eq!(chunked, daily);
+        assert_eq!(&chunked.snapshot()[..8], EXPERIENCE_MAGIC);
+        let before = chunked.clone();
+        assert_eq!(chunked.apply(Input::Advance(306)), Err(Reject::Overflow));
+        assert!(chunked.apply(Input::SupplyCapacity(13)).is_err());
+        assert_eq!(chunked, before);
+        assert_eq!(SocialWorld::restore(&chunked.snapshot()).unwrap(), chunked);
+        let legacy = SocialWorld::new(config, 42).unwrap();
+        assert_eq!(&legacy.snapshot()[..8], MAGIC);
+        assert!(legacy.history(ResidentId(1)).is_none());
+        assert!(chunked.history(ResidentId(0)).is_none());
+    }
+
+    #[test]
+    fn matched_experience_evidence() {
+        for seed in [0, 1, 42] {
+            for reserve in [1500, 20_000] {
+                for days in [90, 365] {
+                    for shock in [false, true] {
+                        let config = Config {
+                            regional_cash: reserve,
+                            ..Config::default()
+                        };
+                        let mut world = SocialWorld::with_experiences(config, seed).unwrap();
+                        let initial = *world.residents();
+                        let mut baseline = RegionalEconomy::with_observability(config).unwrap();
+                        let mut stress_at_60 = [0; 3];
+                        for day in 1..=days {
+                            if shock && (day == 31 || day == 61) {
+                                let capacity = if day == 31 { 3 } else { 12 };
+                                world.apply(Input::SupplyCapacity(capacity)).unwrap();
+                                baseline.apply(Input::SupplyCapacity(capacity)).unwrap();
+                            }
+                            world.apply(Input::Advance(1)).unwrap();
+                            baseline.apply(Input::Advance(1)).unwrap();
+                            assert_eq!(world.economy(), &baseline);
+                            for (i, resident) in world.residents().iter().enumerate() {
+                                let history = world.history(resident.id).unwrap();
+                                let last = history.recent().back().unwrap();
+                                assert_eq!(history.total_days(), day);
+                                assert_eq!(
+                                    history.recent().len(),
+                                    (day as usize).min(MEMORY_DAYS)
+                                );
+                                assert_eq!(last.experience.day, day);
+                                assert_eq!(last.experience.resident, resident.id);
+                                assert_eq!(
+                                    last.experience.food_servings + last.experience.missed_food,
+                                    2
+                                );
+                                assert_eq!(last.after, resident.psychology);
+                                assert_eq!(resident.dispositions, initial[i].dispositions);
+                                assert_eq!(
+                                    resident.psychology.belonging,
+                                    initial[i].psychology.belonging
+                                );
+                                assert!(last.experience.first_event <= last.experience.last_event);
+                            }
+                            if day == 60 {
+                                stress_at_60 = world.residents().map(|r| r.psychology.stress.get());
+                            }
+                            if day == days / 2 {
+                                let restored = SocialWorld::restore(&world.snapshot()).unwrap();
+                                assert_eq!(world, restored);
+                                world = restored;
+                            }
+                        }
+                        assert!(world.economy().balanced());
+                        assert_eq!(SocialWorld::restore(&world.snapshot()).unwrap(), world);
+                        let stats = world.economy().household_stats();
+                        println!(
+                            "H02_ROW seed={seed} reserve={reserve} days={days} shock={shock} stress_day60={stress_at_60:?} psychology={:?} hardship={:?} hardship_days={:?} memory={:?} experience_days={:?} food={:?} unmet={:?} economic_equal=true replay_equal=true",
+                            world.residents().map(|r| r.psychology),
+                            world.histories.each_ref().map(|h| h.hardship()),
+                            world.histories.each_ref().map(|h| h.hardship_days()),
+                            world.histories.each_ref().map(|h| h.recent().len()),
+                            world.histories.each_ref().map(|h| h.total_days()),
+                            stats.map(|s| s.food_servings),
+                            stats.map(|s| s.unmet_food)
+                        );
+                    }
                 }
             }
         }

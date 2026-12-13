@@ -493,7 +493,7 @@
         "name": "Experiences and psychological dynamics",
         "scope": "Daily firsthand experiences from economic checkpoints; bounded memory and deterministic adaptation, stress, perceived security, energy, optimism and belonging.",
         "gate": "Matched shocks and recovery distinguish dispositions, retain provenance, avoid double-counting experiences, preserve bounded state and replay.",
-        "status": "Active — design, implementation pending"
+        "status": "Candidate implementation — strict CI pending"
       },
       {
         "id": "H03",

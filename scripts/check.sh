@@ -212,3 +212,13 @@ done
 cmp "$tmp/h01-1" "$tmp/h01-2"
 cat "$tmp/h01-1"
 echo 'H01 identity and economic transparency passed'
+
+# H02: deterministic experiences, memory and psychological trajectories.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core social::experience_tests::matched_experience_evidence -- --nocapture > "$tmp/h02-raw-$attempt"
+  grep '^H02_ROW ' "$tmp/h02-raw-$attempt" > "$tmp/h02-$attempt"
+  test "$(wc -l < "$tmp/h02-$attempt")" -eq 24
+done
+cmp "$tmp/h02-1" "$tmp/h02-2"
+cat "$tmp/h02-1"
+echo 'H02 matched psychological trajectories passed'
