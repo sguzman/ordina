@@ -397,8 +397,7 @@ pub fn trace(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<TraceRep
     let after_bills = close.bills();
     for household_index in 0..HOUSEHOLDS.len() {
         for bill_index in 0..2 {
-            if after_bills[household_index][bill_index]
-                > before_bills[household_index][bill_index]
+            if after_bills[household_index][bill_index] > before_bills[household_index][bill_index]
             {
                 let household = HOUSEHOLDS[household_index];
                 let biller = if bill_index == 0 { LANDLORD } else { UTILITY };
