@@ -559,7 +559,7 @@
       {
         "id": "P04",
         "name": "Roads and accessibility",
-        "status": "Active — bounded design, implementation pending"
+        "status": "Active — candidate implementation; strict CI pending"
       },
       {
         "id": "P05",

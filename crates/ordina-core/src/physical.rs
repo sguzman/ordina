@@ -5,13 +5,16 @@ use crate::regional::{Config, Input};
 use crate::social::SocialWorld;
 
 pub mod buildings;
+pub mod roads;
 pub mod zoning;
 use buildings::BuildingRegister;
+use roads::RoadGraph;
 use zoning::LandRegister;
 
 const MAGIC: &[u8; 8] = b"ORDPHY01";
 const ZONING_MAGIC: &[u8; 8] = b"ORDPHY02";
 const BUILDING_MAGIC: &[u8; 8] = b"ORDPHY03";
+const ROAD_MAGIC: &[u8; 8] = b"ORDPHY04";
 const LIMIT: usize = 256;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -282,6 +285,7 @@ pub struct PhysicalWorld {
     topology: Topology,
     land: Option<LandRegister>,
     buildings: Option<BuildingRegister>,
+    roads: Option<RoadGraph>,
 }
 
 impl PhysicalWorld {
@@ -291,6 +295,7 @@ impl PhysicalWorld {
             topology: Topology::fixture(),
             land: None,
             buildings: None,
+            roads: None,
         })
     }
 
@@ -307,6 +312,19 @@ impl PhysicalWorld {
             world.land.as_ref().unwrap(),
         ));
         Ok(world)
+    }
+
+    pub fn with_roads(config: Config, seed: u64) -> Result<Self, Reject> {
+        let mut world = Self::with_buildings(config, seed)?;
+        world.roads = Some(RoadGraph::fixture(
+            &world.topology,
+            world.buildings.as_ref().unwrap(),
+        ));
+        Ok(world)
+    }
+
+    pub fn roads(&self) -> Option<&RoadGraph> {
+        self.roads.as_ref()
     }
 
     /// Administrative building register, not real-time presence.
@@ -337,7 +355,9 @@ impl PhysicalWorld {
     }
 
     pub fn snapshot(&self) -> Vec<u8> {
-        let mut bytes = if self.buildings.is_some() {
+        let mut bytes = if self.roads.is_some() {
+            ROAD_MAGIC.to_vec()
+        } else if self.buildings.is_some() {
             BUILDING_MAGIC.to_vec()
         } else if self.land.is_some() {
             ZONING_MAGIC.to_vec()
@@ -354,15 +374,20 @@ impl PhysicalWorld {
         }
         let land = match &bytes[..8] {
             magic if magic == MAGIC => None,
-            magic if magic == ZONING_MAGIC || magic == BUILDING_MAGIC => {
+            magic if magic == ZONING_MAGIC || magic == BUILDING_MAGIC || magic == ROAD_MAGIC => {
                 Some(LandRegister::fixture())
             }
             _ => return Err(Reject::InvalidSnapshot),
         };
         let social = SocialWorld::restore(&bytes[8..])?;
         let topology = Topology::fixture();
-        let buildings = if &bytes[..8] == BUILDING_MAGIC {
+        let buildings = if &bytes[..8] == BUILDING_MAGIC || &bytes[..8] == ROAD_MAGIC {
             Some(BuildingRegister::fixture(&topology, land.as_ref().unwrap()))
+        } else {
+            None
+        };
+        let roads = if &bytes[..8] == ROAD_MAGIC {
+            Some(RoadGraph::fixture(&topology, buildings.as_ref().unwrap()))
         } else {
             None
         };
@@ -371,6 +396,7 @@ impl PhysicalWorld {
             topology,
             land,
             buildings,
+            roads,
         };
         if world.snapshot() != bytes {
             return Err(Reject::InvalidSnapshot);

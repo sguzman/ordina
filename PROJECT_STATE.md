@@ -1,5 +1,10 @@
 # Project state — 2026-12-13
 
+P01–P03 verified. P04 candidate implemented: ORDPHY04 immutable road graph, typed nodes/edges, entrance/gateway binding, orthogonal geometry checks, deterministic Dijkstra, walking/service durations, closure masks, budget queries and 24 matched replay cases. Strict host/Nix verification pending; formatting may require correction. No physical movement, schedule/economic feedback, utilities or police. P07 owner stop gate. Next verify P04 and archive evidence before P05.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 Physical Fabric P01–P03 COMPLETE. P03 strict CI 49147212315 at 13d84e816af4842553b331466ccc84757bb44ee4 passed host/Nix 93 core + 3 integration each; 24 exact repeated rows. Evidence docs/P03_EVIDENCE.json. ORDPHY03 preserves prior states. Five buildings, three assigned residents, fifteen inert ports, 2880 m² footprint, nominal capacity 40. No active utility services or new residents.
 
 Active P04 docs/P04_ROADS.md: ORDPHY04 finite orthogonal transport graph, stable nodes/edges, existing building entrances, external delivery gateway, walking/service vehicle integer costs, deterministic shortest paths and read-only closure/time-budget feasibility. No actual movement, new accounts, economic or schedule feedback, utility, police or final map. Implement and verify before P05. P07 owner gate.

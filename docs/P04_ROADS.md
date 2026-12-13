@@ -27,4 +27,4 @@ PhysicalWorld::with_roads selects ORDPHY04; prior constructors still select 01â€
 - 24 repeated exact matched seed/reserve/90â€“365d normal/shock cases compare ORDPHY03 and ORDPHY04: exact social/economic state, earlier physical layers, immutable road register, midpoint/final replay, old/new canonical envelope and invalid economic input atomicity. Include stable road counts, representative route lengths/durations, gateway reachability and closure counterfactual in evidence.
 - Strict host and pinned Nix; preserve E/H/P regression checks; archive evidence before P05. No graphics or new economy. P07 owner stop gate.
 
-Status: active design; implementation pending.
+Implementation candidate: node IDs ordered by (y,x), edge IDs assigned horizontal corridors, vertical corridors, then building approaches. Dijkstra settles by (duration,node ID), scans ascending edge IDs, retains first predecessor on equal cost. Query masks are not serialized. Strict CI pending; no runtime claims until verified.

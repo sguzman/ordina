@@ -304,3 +304,13 @@ done
 cmp "$tmp/p03-1" "$tmp/p03-2"
 cat "$tmp/p03-1"
 echo 'P03 matched buildings passed'
+
+# P04: deterministic road geometry, travel times and exact prior-state preservation.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core physical::roads::tests::matched_road_evidence -- --nocapture > "$tmp/p04-raw-$attempt"
+  grep '^P04_ROW ' "$tmp/p04-raw-$attempt" > "$tmp/p04-$attempt"
+  test "$(wc -l < "$tmp/p04-$attempt")" -eq 24
+done
+cmp "$tmp/p04-1" "$tmp/p04-2"
+cat "$tmp/p04-1"
+echo 'P04 matched roads passed'
