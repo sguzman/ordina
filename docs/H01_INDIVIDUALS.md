@@ -16,3 +16,7 @@ SocialWorld delegates validated economic inputs to the unchanged engine; the adm
 - Strict CI repeats deterministic H01 rows; compare exact host and pinned Nix rows before H02. Existing E01–E12 gates remain enabled.
 
 Status: candidate, runtime verification pending.
+
+## Verified result
+
+[Strict CI #73](https://github.com/sguzman/ordina/actions/runs/49062013587) at 1c09e545a5bb67beccba3bb7a8dd18aa52979b7a passed host and pinned Nix (60 core and 3 integration tests each). All 12 rows repeated byte-identically and matched across toolchains. Exact daily economic equality, fixed identities, bounded attributes, invalid input rejection and midpoint/final restore verified. [Evidence](H01_EVIDENCE.json). H01 complete; psychology intentionally static.

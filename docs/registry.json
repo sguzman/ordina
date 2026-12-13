@@ -486,14 +486,14 @@
         "name": "Persistent individuals",
         "scope": "Stable resident IDs and household binding; seed-derived dispositions and bounded initial psychological state; independent social save envelope around the authoritative economy.",
         "gate": "Same seed and inputs produce identical residents and trajectories; valid IDs and scores; economic transparency; malformed saves and rejected inputs do not mutate state.",
-        "status": "Candidate implementation — strict CI pending"
+        "status": "Complete — strict CI 49062013587"
       },
       {
         "id": "H02",
         "name": "Experiences and psychological dynamics",
         "scope": "Daily firsthand experiences from economic checkpoints; bounded memory and deterministic adaptation, stress, perceived security, energy, optimism and belonging.",
         "gate": "Matched shocks and recovery distinguish dispositions, retain provenance, avoid double-counting experiences, preserve bounded state and replay.",
-        "status": "Pending"
+        "status": "Active — design, implementation pending"
       },
       {
         "id": "H03",

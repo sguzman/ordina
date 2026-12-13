@@ -27,3 +27,5 @@ Prolonged unemployment, collapse, recovery, unequal prosperity, isolation, false
 ## Current state
 
 H01 candidate implementation; H02–H07 pending. See [H01 specification](H01_INDIVIDUALS.md).
+
+H01 complete — strict CI 49062013587. H02 active; see [bounded design](H02_EXPERIENCES.md).
