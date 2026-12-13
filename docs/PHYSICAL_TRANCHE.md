@@ -30,3 +30,5 @@ P01 complete — strict CI 49139426695; P02 active, [bounded design](P02_ZONING.
 P02 complete — strict CI 49140790933; P03 active, [bounded design](P03_BUILDINGS.md).
 
 P03 complete — strict CI 49147212315; P04 active, [bounded design](P04_ROADS.md).
+
+P04 complete — strict CI 49150079340; P05 active, [bounded design](P05_DAMAGE.md).

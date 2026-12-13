@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+Physical Fabric P01–P04 COMPLETE. P04 strict CI 49150079340 at 64047d27103b0a8bbbef359faa788baf23d009c1 passed host/Nix 96 core + 3 integration each; 24 exact repeated rows identical across toolchains. Evidence docs/P04_EVIDENCE.json. ORDPHY04 30 nodes, 41 edges, 5 approaches, gateway; deterministic walking/service routing, closure detour and isolation verified. No active movement or earlier-state change.
+
+Active P05 docs/P05_DAMAGE.md: ORDPHY05 bounded condition register on buildings and road edges, daily wear, typed synthetic damage and incident provenance, derived failed-road closure and building feasibility, canonical replay and prior-state preservation. No repair, economic feedback, actual utility services, crime or new accounts. Implement and verify before P06. P07 owner gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 P01–P03 verified. P04 candidate implemented: ORDPHY04 immutable road graph, typed nodes/edges, entrance/gateway binding, orthogonal geometry checks, deterministic Dijkstra, walking/service durations, closure masks, budget queries and 24 matched replay cases. Strict host/Nix verification pending; formatting may require correction. No physical movement, schedule/economic feedback, utilities or police. P07 owner stop gate. Next verify P04 and archive evidence before P05.
 
 ## Prior checkpoint

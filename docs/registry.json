@@ -559,12 +559,12 @@
       {
         "id": "P04",
         "name": "Roads and accessibility",
-        "status": "Active — candidate implementation; strict CI pending"
+        "status": "Complete — strict CI 49150079340"
       },
       {
         "id": "P05",
         "name": "Asset condition and damage",
-        "status": "Pending"
+        "status": "Active — bounded design, implementation pending"
       },
       {
         "id": "P06",

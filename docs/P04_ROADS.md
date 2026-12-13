@@ -28,3 +28,5 @@ PhysicalWorld::with_roads selects ORDPHY04; prior constructors still select 01â€
 - Strict host and pinned Nix; preserve E/H/P regression checks; archive evidence before P05. No graphics or new economy. P07 owner stop gate.
 
 Implementation candidate: node IDs ordered by (y,x), edge IDs assigned horizontal corridors, vertical corridors, then building approaches. Dijkstra settles by (duration,node ID), scans ascending edge IDs, retains first predecessor on equal cost. Query masks are not serialized. Strict CI pending; no runtime claims until verified.
+
+Verified: strict CI 49150079340, 96 core + 3 integration tests per toolchain, 24 identical repeated rows across host and Nix. See P04_EVIDENCE.json. Fixture 30 nodes / 41 edges; homeâ€“shop 380 m, 380 s walking, 100 s service vehicle, closure detour 680 s. No active mobility or economic effects.
