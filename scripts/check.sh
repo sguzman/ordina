@@ -182,3 +182,13 @@ done
 cmp "$tmp/e10-1" "$tmp/e10-2"
 cat "$tmp/e10-1"
 echo 'E10 matched recovery evidence passed'
+
+# E11: deterministic event-linked causal traces.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core causality::tests -- --nocapture > "$tmp/e11-raw-$attempt"
+  grep '^E11_TRACE ' "$tmp/e11-raw-$attempt" > "$tmp/e11-$attempt"
+  test "$(wc -l < "$tmp/e11-$attempt")" -eq 3
+done
+cmp "$tmp/e11-1" "$tmp/e11-2"
+cat "$tmp/e11-1"
+echo 'E11 deterministic causal trace evidence passed'

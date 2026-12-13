@@ -22,4 +22,4 @@ Add a deterministic, read-only causal trace over an observed event/receipt windo
 - Re-run the E07–E10 evidence fixtures and strict host/Nix CI; repeated trace outputs must be byte-identical. Public summaries must exclude private household identifiers and account-level sensitive details; only aggregate, consent-safe metrics.
 - No new UI, graphics, calibrated policy recommendation or claim that correlation proves causation. E12 remains the owner-review stop gate.
 
-Status: active design; implementation pending.
+Status: candidate implementation added as ORDE0010; strict CI pending. ORDE0010 adds only per-meal FoodShortfall diagnostic events to the ORDE0009 economic policy. All prior snapshot formats and event trajectories remain unchanged. Causal findings cite event IDs and committed receipt IDs. Old policies can report aggregate household shortfall but explicitly mark meal-level provenance unavailable. Provider shortfall cause remains unresolved when pre-order cash and stock are not recorded.

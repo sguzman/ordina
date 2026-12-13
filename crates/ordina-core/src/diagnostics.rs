@@ -57,6 +57,7 @@ pub fn audit(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<Audit, A
         || open.recirculation_enabled() != close.recirculation_enabled()
         || open.allocation() != close.allocation()
         || open.recovery_enabled() != close.recovery_enabled()
+        || open.observability_enabled() != close.observability_enabled()
         || open.day() > close.day()
         || !open.balanced()
         || !close.balanced()

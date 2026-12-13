@@ -22,6 +22,7 @@ const RECIRCULATION_MAGIC: &[u8; 8] = b"ORDE0006";
 const PHASED_MAGIC: &[u8; 8] = b"ORDE0007";
 const ROTATED_MAGIC: &[u8; 8] = b"ORDE0008";
 const RECOVERY_MAGIC: &[u8; 8] = b"ORDE0009";
+const OBSERVABILITY_MAGIC: &[u8; 8] = b"ORDE0010";
 const RESTART_LOAN: u64 = 48;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -147,6 +148,10 @@ pub enum Kind {
         borrower: AccountId,
         principal: u64,
         interest: u64,
+    },
+    FoodShortfall {
+        household: AccountId,
+        preferred: CommodityId,
     },
     RetailTurn {
         buyer: AccountId,
@@ -343,6 +348,7 @@ pub enum Allocation {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RegionalEconomy {
+    observability: bool,
     recovery: bool,
     service_debt: Loan,
     service_credit: CreditStats,
@@ -384,13 +390,18 @@ impl RegionalEconomy {
         Self::with_policy(config, true, allocation, false)
     }
     pub fn with_recovery(config: Config) -> Result<Self, Reject> {
-        Self::with_policy(config, true, Allocation::Rotated, true)
+        Self::with_policy(config, true, Allocation::Rotated, true, false)
+    }
+    /// E11 successor: identical E10 economics plus private, event-level diagnostics.
+    pub fn with_observability(config: Config) -> Result<Self, Reject> {
+        Self::with_policy(config, true, Allocation::Rotated, true, true)
     }
     fn with_policy(
         config: Config,
         recirculation: bool,
         allocation: Allocation,
         recovery: bool,
+        observability: bool,
     ) -> Result<Self, Reject> {
         if config.credit_limit > MAX_LOAN {
             return Err(Reject::InvalidSnapshot);
@@ -409,6 +420,7 @@ impl RegionalEconomy {
         let economy = Economy::multi_genesis(&accounts, &[MILK, BREAD, INPUT, SERVICE])?;
         let initial_cash = economy.total_cash();
         Ok(Self {
+            observability,
             recovery,
             service_debt: Loan::default(),
             service_credit: CreditStats::default(),
@@ -439,6 +451,9 @@ impl RegionalEconomy {
             events: Vec::new(),
             inputs: Vec::new(),
         })
+    }
+    pub fn observability_enabled(&self) -> bool {
+        self.observability
     }
     pub fn recovery_enabled(&self) -> bool {
         self.recovery
@@ -1002,6 +1017,12 @@ impl RegionalEconomy {
         } else {
             self.stats.unmet[preferred] += 1;
             self.household_stats[worker].unmet_food += 1;
+            if self.observability {
+                self.emit(Kind::FoodShortfall {
+                    household,
+                    preferred: GOODS[preferred],
+                });
+            }
         }
     }
     fn household_other_needs(&mut self, worker: usize) {
@@ -1396,6 +1417,7 @@ impl RegionalEconomy {
     }
     pub fn snapshot(&self) -> Vec<u8> {
         let mut bytes = match self.allocation {
+            Allocation::Rotated if self.observability => OBSERVABILITY_MAGIC,
             Allocation::Rotated if self.recovery => RECOVERY_MAGIC,
             Allocation::PhasedFixed => PHASED_MAGIC,
             Allocation::Rotated => ROTATED_MAGIC,
@@ -1439,12 +1461,13 @@ impl RegionalEconomy {
         if bytes.len() < 88 {
             return Err(Reject::InvalidSnapshot);
         }
-        let (recirculation, allocation, recovery) = match &bytes[..8] {
-            magic if magic == MAGIC => (false, Allocation::Legacy, false),
-            magic if magic == RECIRCULATION_MAGIC => (true, Allocation::Legacy, false),
-            magic if magic == PHASED_MAGIC => (true, Allocation::PhasedFixed, false),
-            magic if magic == ROTATED_MAGIC => (true, Allocation::Rotated, false),
-            magic if magic == RECOVERY_MAGIC => (true, Allocation::Rotated, true),
+        let (recirculation, allocation, recovery, observability) = match &bytes[..8] {
+            magic if magic == MAGIC => (false, Allocation::Legacy, false, false),
+            magic if magic == RECIRCULATION_MAGIC => (true, Allocation::Legacy, false, false),
+            magic if magic == PHASED_MAGIC => (true, Allocation::PhasedFixed, false, false),
+            magic if magic == ROTATED_MAGIC => (true, Allocation::Rotated, false, false),
+            magic if magic == RECOVERY_MAGIC => (true, Allocation::Rotated, true, false),
+            magic if magic == OBSERVABILITY_MAGIC => (true, Allocation::Rotated, true, true),
             _ => return Err(Reject::InvalidSnapshot),
         };
         let mut header = [0u64; 10];
@@ -1470,6 +1493,7 @@ impl RegionalEconomy {
             recirculation,
             allocation,
             recovery,
+            observability,
         )?;
         for record in records {
             let [tag, value, extra] = record.as_chunks::<8>().0 else {

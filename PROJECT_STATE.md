@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+E10 complete and verified at CI 49054285491 (host/Nix, 52 core + 3 integration tests each, 32 identical matched rows). Evidence docs/E10_EVIDENCE.json. Service credit can restart funded businesses; some scenarios repay, low-reserve scenarios can default.
+
+E11 candidate implemented in causality.rs with ORDE0010. Adds private per-meal shortfall events only in observability policy; previous ORDE0005–0009 event/snapshot formats unchanged. Trace findings cite event IDs and matching successful receipt IDs; separates observed retail rejection types, unpaid bills, unfunded offers, missed-loan defaults and unresolved provider shortfalls. Public summary only aggregate event counts. Three tests and repeated deterministic evidence in strict CI. Candidate unverified; inspect CI, correct issues, archive results. E12 integrated review remains stop gate. No graphics.
+
+## Historical record
+# Project state — 2026-12-13
+
 E10 complete: strict CI 49054285491 at 73f8ff7c4bf82dcc5d4c48585f43ada27476b2c1 passed host and pinned Nix (52 core tests + 3 integration tests each), all 32 rows repeated identically and exact cross-toolchain match. Evidence docs/E10_EVIDENCE.json. Conditional service-business recovery works when demand signal exists and lender funds are available; 365d normal reserves after temporary export/credit closure: service shifts48→355, food1196→2114, unmet994→76, jobless510→51, loan repaid. Zero initial service cash normal reserves: shifts0→365, food1152→2190, jobless536→0, repaid. Low reserves improvements smaller; 365d normal low-reserve default leaves40 principal after38 missed payments; supply shock default leaves48+5. No universal or durable recovery claim.
 
 Active E11 design: docs/E11_OBSERVABILITY.md. Read-only, evidence-linked causal traces; separate observed/mechanistic/counterfactual/unresolved; preserve ORDE0005–0009 and all E07–E10 evidence. E12 owner review stop gate. Implement E11 and strict CI; no graphics.

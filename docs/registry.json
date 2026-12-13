@@ -455,7 +455,7 @@
         "name": "Causal economic observability",
         "scope": "Evidence-linked economic explanations, explicit uncertainty and public/private projections.",
         "gate": "Trace actual dependencies and distinguish counterfactual results from causal claims; no private financial leaks in public reports.",
-        "status": "Active — design, implementation pending"
+        "status": "Candidate implementation — strict CI pending"
       },
       {
         "id": "E12",
