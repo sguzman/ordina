@@ -120,7 +120,9 @@ impl RoadGraph {
             if !boundary.valid()
                 || n.id.0 == 0
                 || !closed_contains(boundary, n.point)
-                || nodes[..i].iter().any(|p| p.id == n.id || p.point == n.point)
+                || nodes[..i]
+                    .iter()
+                    .any(|p| p.id == n.id || p.point == n.point)
             {
                 return Err(RoadError::InvalidNode);
             }
@@ -152,23 +154,19 @@ impl RoadGraph {
             }
             let s = segment(a, b);
             // Any interior node must split the centreline.
-            if graph.nodes.iter().any(|n| {
-                n.id != edge.a && n.id != edge.b && closed_contains(s, n.point)
-            }) {
+            if graph
+                .nodes
+                .iter()
+                .any(|n| n.id != edge.a && n.id != edge.b && closed_contains(s, n.point))
+            {
                 return Err(RoadError::Intersection);
             }
             for building in buildings {
                 let r = building.footprint;
                 let intrusion = if a.x == b.x {
-                    a.x > r.min.x
-                        && a.x < r.max.x
-                        && s.min.y < r.max.y
-                        && s.max.y > r.min.y
+                    a.x > r.min.x && a.x < r.max.x && s.min.y < r.max.y && s.max.y > r.min.y
                 } else {
-                    a.y > r.min.y
-                        && a.y < r.max.y
-                        && s.min.x < r.max.x
-                        && s.max.x > r.min.x
+                    a.y > r.min.y && a.y < r.max.y && s.min.x < r.max.x && s.max.x > r.min.x
                 };
                 if intrusion {
                     return Err(RoadError::BuildingIntrusion);
@@ -291,8 +289,15 @@ impl RoadGraph {
             entrances.push((b.id, entrance));
         }
         let gateway = id(Point { x: 0, y: 0 });
-        Self::new(topology.boundary(), buildings, nodes, edges, entrances, gateway)
-            .expect("valid P04 fixture")
+        Self::new(
+            topology.boundary(),
+            buildings,
+            nodes,
+            edges,
+            entrances,
+            gateway,
+        )
+        .expect("valid P04 fixture")
     }
 
     pub fn nodes(&self) -> &[RoadNode] {
@@ -413,7 +418,12 @@ mod tests {
     }
 
     // Independent repeated-relaxation oracle, rather than Dijkstra.
-    fn oracle(g: &RoadGraph, from: RoadNodeId, mode: TravelMode, closed: &BTreeSet<RoadEdgeId>) -> Vec<u64> {
+    fn oracle(
+        g: &RoadGraph,
+        from: RoadNodeId,
+        mode: TravelMode,
+        closed: &BTreeSet<RoadEdgeId>,
+    ) -> Vec<u64> {
         let mut costs = vec![u64::MAX; g.nodes.len()];
         costs[g.index(from).unwrap()] = 0;
         for _ in 1..g.nodes.len() {
@@ -450,7 +460,10 @@ mod tests {
                     let mut seconds = 0;
                     for (pair, id) in r.nodes.windows(2).zip(&r.edges) {
                         let e = g.edges.iter().find(|e| e.id == *id).unwrap();
-                        assert!((e.a == pair[0] && e.b == pair[1]) || (e.b == pair[0] && e.a == pair[1]));
+                        assert!(
+                            (e.a == pair[0] && e.b == pair[1])
+                                || (e.b == pair[0] && e.a == pair[1])
+                        );
                         assert!(!closures.contains(id));
                         let d = length(g.point(pair[0]).unwrap(), g.point(pair[1]).unwrap());
                         metres += d;
@@ -468,17 +481,35 @@ mod tests {
         }
         let home = terminals[1];
         let shop = terminals[4];
-        let direct = g.route(home, shop, TravelMode::Walking, &closures).unwrap().unwrap();
+        let direct = g
+            .route(home, shop, TravelMode::Walking, &closures)
+            .unwrap()
+            .unwrap();
         assert_eq!(direct.metres, 380);
         closures.insert(direct.edges[1]);
-        let detour = g.route(home, shop, TravelMode::Walking, &closures).unwrap().unwrap();
+        let detour = g
+            .route(home, shop, TravelMode::Walking, &closures)
+            .unwrap()
+            .unwrap();
         assert!(detour.seconds > direct.seconds);
-        assert_eq!(detour.seconds, oracle(&g, home, TravelMode::Walking, &closures)[g.index(shop).unwrap()]);
+        assert_eq!(
+            detour.seconds,
+            oracle(&g, home, TravelMode::Walking, &closures)[g.index(shop).unwrap()]
+        );
         closures.insert(direct.edges[0]);
-        assert_eq!(g.route(home, shop, TravelMode::Walking, &closures), Ok(None));
-        assert_eq!(g.route(RoadNodeId(0), shop, TravelMode::Walking, &closures), Err(RoadError::UnknownNode));
+        assert_eq!(
+            g.route(home, shop, TravelMode::Walking, &closures),
+            Ok(None)
+        );
+        assert_eq!(
+            g.route(RoadNodeId(0), shop, TravelMode::Walking, &closures),
+            Err(RoadError::UnknownNode)
+        );
         closures.insert(RoadEdgeId(0));
-        assert_eq!(g.route(home, home, TravelMode::Walking, &closures), Err(RoadError::UnknownEdge));
+        assert_eq!(
+            g.route(home, home, TravelMode::Walking, &closures),
+            Err(RoadError::UnknownEdge)
+        );
     }
 
     #[test]
@@ -492,24 +523,55 @@ mod tests {
         };
         let mut nodes = g.nodes.clone();
         nodes[1].point = nodes[0].point;
-        assert_eq!(build(nodes, g.edges.clone(), g.entrances.clone(), g.gateway), Err(RoadError::InvalidNode));
+        assert_eq!(
+            build(nodes, g.edges.clone(), g.entrances.clone(), g.gateway),
+            Err(RoadError::InvalidNode)
+        );
         let mut edges = g.edges.clone();
         edges[0].b = edges[0].a;
-        assert_eq!(build(g.nodes.clone(), edges, g.entrances.clone(), g.gateway), Err(RoadError::InvalidEdge));
+        assert_eq!(
+            build(g.nodes.clone(), edges, g.entrances.clone(), g.gateway),
+            Err(RoadError::InvalidEdge)
+        );
         let mut edges = g.edges.clone();
         let mut duplicate = edges[0];
         duplicate.id = RoadEdgeId(999);
         edges.push(duplicate);
-        assert_eq!(build(g.nodes.clone(), edges, g.entrances.clone(), g.gateway), Err(RoadError::Intersection));
+        assert_eq!(
+            build(g.nodes.clone(), edges, g.entrances.clone(), g.gateway),
+            Err(RoadError::Intersection)
+        );
         let mut entrances = g.entrances.clone();
         entrances[0].1 = g.gateway;
-        assert_eq!(build(g.nodes.clone(), g.edges.clone(), entrances, g.gateway), Err(RoadError::InvalidEntrance));
-        assert_eq!(build(g.nodes.clone(), g.edges.clone(), g.entrances.clone(), RoadNodeId(0)), Err(RoadError::InvalidGateway));
+        assert_eq!(
+            build(g.nodes.clone(), g.edges.clone(), entrances, g.gateway),
+            Err(RoadError::InvalidEntrance)
+        );
+        assert_eq!(
+            build(
+                g.nodes.clone(),
+                g.edges.clone(),
+                g.entrances.clone(),
+                RoadNodeId(0)
+            ),
+            Err(RoadError::InvalidGateway)
+        );
         let mut nodes = g.nodes.clone();
-        nodes.push(RoadNode { id: RoadNodeId(999), point: Point { x: 50, y: 60 } });
+        nodes.push(RoadNode {
+            id: RoadNodeId(999),
+            point: Point { x: 50, y: 60 },
+        });
         let mut edges = g.edges.clone();
-        edges.push(RoadEdge { id: RoadEdgeId(999), a: g.entrance(BuildingId(1)).unwrap(), b: RoadNodeId(999), kind: EdgeKind::Corridor });
-        assert_eq!(build(nodes, edges, g.entrances.clone(), g.gateway), Err(RoadError::BuildingIntrusion));
+        edges.push(RoadEdge {
+            id: RoadEdgeId(999),
+            a: g.entrance(BuildingId(1)).unwrap(),
+            b: RoadNodeId(999),
+            kind: EdgeKind::Corridor,
+        });
+        assert_eq!(
+            build(nodes, edges, g.entrances.clone(), g.gateway),
+            Err(RoadError::BuildingIntrusion)
+        );
     }
 
     #[test]
@@ -549,23 +611,31 @@ mod tests {
                         assert_eq!(&snapshot[..8], b"ORDPHY04");
                         assert_eq!(&snapshot[8..], &baseline.snapshot()[8..]);
                         assert_eq!(PhysicalWorld::restore(&snapshot).unwrap(), world);
-                        assert_eq!(PhysicalWorld::restore(&baseline.snapshot()).unwrap(), baseline);
+                        assert_eq!(
+                            PhysicalWorld::restore(&baseline.snapshot()).unwrap(),
+                            baseline
+                        );
                         assert!(world.apply(Input::SupplyCapacity(13)).is_err());
                         assert_eq!(world.snapshot(), snapshot);
                         let home = graph.entrance(BuildingId(1)).unwrap();
                         let shop = graph.entrance(BuildingId(4)).unwrap();
                         let producer = graph.entrance(BuildingId(5)).unwrap();
-                        let journey = |a,b,mode| graph.route(a,b,mode,&closed).unwrap().unwrap();
-                        let walk = journey(home,shop,TravelMode::Walking);
-                        let vehicle = journey(home,shop,TravelMode::ServiceVehicle);
-                        let work = journey(home,producer,TravelMode::Walking);
-                        let work_vehicle = journey(home,producer,TravelMode::ServiceVehicle);
-                        let supply = journey(graph.gateway(),shop,TravelMode::ServiceVehicle);
-                        let supply_walk = journey(graph.gateway(),shop,TravelMode::Walking);
-                        let freight = journey(graph.gateway(),producer,TravelMode::ServiceVehicle);
-                        let freight_walk = journey(graph.gateway(),producer,TravelMode::Walking);
+                        let journey =
+                            |a, b, mode| graph.route(a, b, mode, &closed).unwrap().unwrap();
+                        let walk = journey(home, shop, TravelMode::Walking);
+                        let vehicle = journey(home, shop, TravelMode::ServiceVehicle);
+                        let work = journey(home, producer, TravelMode::Walking);
+                        let work_vehicle = journey(home, producer, TravelMode::ServiceVehicle);
+                        let supply = journey(graph.gateway(), shop, TravelMode::ServiceVehicle);
+                        let supply_walk = journey(graph.gateway(), shop, TravelMode::Walking);
+                        let freight =
+                            journey(graph.gateway(), producer, TravelMode::ServiceVehicle);
+                        let freight_walk = journey(graph.gateway(), producer, TravelMode::Walking);
                         let mask = BTreeSet::from([walk.edges[1]]);
-                        let detour = graph.route(home,shop,TravelMode::Walking,&mask).unwrap().unwrap();
+                        let detour = graph
+                            .route(home, shop, TravelMode::Walking, &mask)
+                            .unwrap()
+                            .unwrap();
                         println!("P04_ROW seed={seed} reserve={reserve} days={days} shock={shock} nodes=30 edges=41 home_shop_m={} walk_s={} vehicle_s={} home_producer_walk_s={} home_producer_vehicle_s={} gateway_shop_walk_s={} gateway_shop_vehicle_s={} gateway_producer_walk_s={} gateway_producer_vehicle_s={} detour_s={} snapshot_bytes={} prior_equal=true roads_equal=true replay_equal=true", walk.metres, walk.seconds, vehicle.seconds, work.seconds, work_vehicle.seconds, supply_walk.seconds, supply.seconds, freight_walk.seconds, freight.seconds, detour.seconds, snapshot.len());
                     }
                 }
