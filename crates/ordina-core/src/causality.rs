@@ -572,33 +572,21 @@ mod tests {
     #[test]
     fn affordability_and_stockout_are_separate_observations() {
         let opening = RegionalEconomy::with_observability(Config {
-            household_cash: [0, 100, 100],
+            producer_cash: 22,
+            service_cash: 0,
+            lender_cash: 0,
+            household_cash: [100, 0, 100],
             ..Config::default()
         })
         .unwrap();
         let mut poor = opening.clone();
+        poor.apply(Input::CreditAccess(false)).unwrap();
         poor.apply(Input::Advance(1)).unwrap();
         let poor_trace = trace(&opening, &poor).unwrap();
-        println!(
-            "E11_DEBUG poor_events={:?} findings={:?}",
-            poor.events()
-                .iter()
-                .filter(|e| matches!(
-                    e.kind,
-                    Kind::FoodShortfall { .. }
-                        | Kind::RetailTurn { .. }
-                        | Kind::Trade {
-                            purpose: Purpose::Retail,
-                            ..
-                        }
-                ))
-                .collect::<Vec<_>>(),
-            poor_trace.findings
-        );
         assert!(poor_trace.findings.iter().any(|finding| {
             matches!(
                 finding.outcome,
-                Outcome::FoodShortfall { household, .. } if household == HOUSEHOLDS[0]
+                Outcome::FoodShortfall { household, .. } if household == HOUSEHOLDS[1]
             ) && finding.explanation == Explanation::RetailInsufficientFundsObserved
         }));
 
@@ -641,7 +629,7 @@ mod tests {
         let mut distressed = opening.clone();
         distressed.apply(Input::Advance(365)).unwrap();
         let distress_trace = trace(&opening, &distressed).unwrap();
-        println!("E11_DEBUG distress_debt={:?} service_credit={:?} default_events={:?} misses={:?} findings={:?}", distressed.service_debt(), distressed.service_credit(), distressed.events().iter().filter(|e| matches!(e.kind, Kind::RecoveryDefault { .. })).collect::<Vec<_>>(), distressed.events().iter().filter(|e| matches!(e.kind, Kind::RecoveryInstallment { paid: false, .. })).take(3).collect::<Vec<_>>(), distress_trace.findings);
+
         assert!(distress_trace.findings.iter().any(|finding| {
             matches!(finding.outcome, Outcome::LoanDefault { borrower } if borrower == SERVICES)
                 && finding.explanation == Explanation::DefaultAfterTwoRecordedMisses
