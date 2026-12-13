@@ -107,8 +107,12 @@ impl BuildingRegister {
             if building.id.0 == 0 || building.capacity == 0 {
                 return Err(BuildingError::InvalidBuilding);
             }
-            let parcel = topology.parcel(building.parcel).ok_or(BuildingError::UnknownParcel)?;
-            let site = topology.asset(building.site).ok_or(BuildingError::UnknownSite)?;
+            let parcel = topology
+                .parcel(building.parcel)
+                .ok_or(BuildingError::UnknownParcel)?;
+            let site = topology
+                .asset(building.site)
+                .ok_or(BuildingError::UnknownSite)?;
             if site.parcel != building.parcel {
                 return Err(BuildingError::SiteMismatch);
             }
@@ -126,7 +130,9 @@ impl BuildingRegister {
                 Site::Production(a) => (Use::Production, a),
                 _ => return Err(BuildingError::InvalidUse),
             };
-            let record = land.record(building.parcel).ok_or(BuildingError::UnknownParcel)?;
+            let record = land
+                .record(building.parcel)
+                .ok_or(BuildingError::UnknownParcel)?;
             if building.use_kind != use_kind
                 || record.actual != use_kind
                 || !record.zone.allowed().contains(&use_kind)
@@ -149,12 +155,19 @@ impl BuildingRegister {
             }
         }
         for (i, home) in homes.iter().enumerate() {
-            let index = home.resident.0.checked_sub(1).and_then(|n| usize::try_from(n).ok())
-                .filter(|&n| n < HOUSEHOLDS.len()).ok_or(BuildingError::UnknownResident)?;
+            let index = home
+                .resident
+                .0
+                .checked_sub(1)
+                .and_then(|n| usize::try_from(n).ok())
+                .filter(|&n| n < HOUSEHOLDS.len())
+                .ok_or(BuildingError::UnknownResident)?;
             if i > 0 && homes[i - 1].resident == home.resident {
                 return Err(BuildingError::DuplicateResident);
             }
-            let building = buildings.iter().find(|b| b.id == home.building)
+            let building = buildings
+                .iter()
+                .find(|b| b.id == home.building)
                 .ok_or(BuildingError::UnknownBuilding)?;
             if building.use_kind != Use::Residential {
                 return Err(BuildingError::InvalidUse);
@@ -162,7 +175,10 @@ impl BuildingRegister {
             if home.household != HOUSEHOLDS[index] || building.operator != home.household {
                 return Err(BuildingError::HouseholdMismatch);
             }
-            let count = homes[..=i].iter().filter(|h| h.building == building.id).count();
+            let count = homes[..=i]
+                .iter()
+                .filter(|h| h.building == building.id)
+                .count();
             if count > usize::from(building.capacity) {
                 return Err(BuildingError::OccupancyExceeded);
             }
@@ -174,7 +190,9 @@ impl BuildingRegister {
             if port.id.0 == 0 {
                 return Err(BuildingError::InvalidPort);
             }
-            let building = buildings.iter().find(|b| b.id == port.building)
+            let building = buildings
+                .iter()
+                .find(|b| b.id == port.building)
                 .ok_or(BuildingError::UnknownBuilding)?;
             if !included_edge(building.footprint, port.point) {
                 return Err(BuildingError::InvalidPortPoint);
@@ -190,22 +208,37 @@ impl BuildingRegister {
         }
         for building in &buildings {
             for utility in Utility::ALL {
-                if !ports.iter().any(|p| p.building == building.id && p.utility == utility) {
+                if !ports
+                    .iter()
+                    .any(|p| p.building == building.id && p.utility == utility)
+                {
                     return Err(BuildingError::MissingUtility);
                 }
             }
         }
-        Ok(Self { buildings, homes, ports })
+        Ok(Self {
+            buildings,
+            homes,
+            ports,
+        })
     }
 
     pub fn fixture(topology: &Topology, land: &LandRegister) -> Self {
         // Deliberately small footprints, not final town architecture.
-        let dimensions = [(20, 16, 4), (20, 16, 4), (20, 16, 4), (30, 24, 12), (40, 30, 16)];
+        let dimensions = [
+            (20, 16, 4),
+            (20, 16, 4),
+            (20, 16, 4),
+            (30, 24, 12),
+            (40, 30, 16),
+        ];
         let mut buildings = Vec::new();
         let mut ports = Vec::new();
         let mut homes = Vec::new();
         for (i, (width, depth, capacity)) in dimensions.into_iter().enumerate() {
-            let site = topology.asset(AssetId(i as u64 + 1)).expect("P03 fixture site");
+            let site = topology
+                .asset(AssetId(i as u64 + 1))
+                .expect("P03 fixture site");
             let (use_kind, operator) = match site.site {
                 Site::Household(a) => (Use::Residential, a),
                 Site::Retail(a) => (Use::Commercial, a),
@@ -214,28 +247,44 @@ impl BuildingRegister {
             };
             let id = BuildingId(i as u64 + 1);
             let footprint = Rect {
-                min: Point { x: site.anchor.x - width / 2, y: site.anchor.y - depth / 2 },
-                max: Point { x: site.anchor.x + width / 2, y: site.anchor.y + depth / 2 },
+                min: Point {
+                    x: site.anchor.x - width / 2,
+                    y: site.anchor.y - depth / 2,
+                },
+                max: Point {
+                    x: site.anchor.x + width / 2,
+                    y: site.anchor.y + depth / 2,
+                },
             };
             buildings.push(Building {
                 id,
                 site: site.id,
                 parcel: site.parcel,
                 footprint,
-                access: Point { x: site.anchor.x, y: footprint.min.y },
+                access: Point {
+                    x: site.anchor.x,
+                    y: footprint.min.y,
+                },
                 use_kind,
                 operator,
                 capacity,
             });
             if i < HOUSEHOLDS.len() {
-                homes.push(HomeAssignment { resident: ResidentId(i as u64 + 1), household: operator, building: id });
+                homes.push(HomeAssignment {
+                    resident: ResidentId(i as u64 + 1),
+                    household: operator,
+                    building: id,
+                });
             }
             for (j, utility) in Utility::ALL.into_iter().enumerate() {
                 ports.push(Port {
                     id: PortId((i * 3 + j + 1) as u64),
                     building: id,
                     utility,
-                    point: Point { x: footprint.min.x, y: footprint.min.y + 2 + j as u32 * 3 },
+                    point: Point {
+                        x: footprint.min.x,
+                        y: footprint.min.y + 2 + j as u32 * 3,
+                    },
                 });
             }
         }
@@ -268,7 +317,9 @@ impl BuildingRegister {
     }
 
     pub fn port(&self, building: BuildingId, utility: Utility) -> Option<&Port> {
-        self.ports.iter().find(|p| p.building == building && p.utility == utility)
+        self.ports
+            .iter()
+            .find(|p| p.building == building && p.utility == utility)
     }
 
     pub fn access(&self, building: BuildingId) -> Option<Point> {
@@ -290,15 +341,30 @@ mod tests {
         assert_eq!(r.buildings().len(), 5);
         assert_eq!(r.homes().len(), 3);
         assert_eq!(r.ports().len(), 15);
-        assert_eq!(r.buildings().iter().map(|b| b.footprint.area().unwrap()).sum::<u64>(), 2880);
-        assert_eq!(r.buildings().iter().map(|b| u64::from(b.capacity)).sum::<u64>(), 40);
+        assert_eq!(
+            r.buildings()
+                .iter()
+                .map(|b| b.footprint.area().unwrap())
+                .sum::<u64>(),
+            2880
+        );
+        assert_eq!(
+            r.buildings()
+                .iter()
+                .map(|b| u64::from(b.capacity))
+                .sum::<u64>(),
+            40
+        );
         for b in r.buildings() {
             assert_eq!(r.access(b.id), Some(b.access));
             assert!(included_edge(b.footprint, b.access));
             assert_ne!(land.record(b.parcel).unwrap().actual, Use::Vacant);
             assert!(r.occupants(b.id).unwrap() <= usize::from(b.capacity));
             for utility in Utility::ALL {
-                assert!(included_edge(b.footprint, r.port(b.id, utility).unwrap().point));
+                assert!(included_edge(
+                    b.footprint,
+                    r.port(b.id, utility).unwrap().point
+                ));
             }
         }
         for (i, h) in r.homes().iter().enumerate() {
@@ -385,7 +451,8 @@ mod tests {
         let t = Topology::fixture();
         let land = LandRegister::fixture();
         let r = BuildingRegister::fixture(&t, &land);
-        let check = |p| BuildingRegister::new(&t, &land, r.buildings().to_vec(), r.homes().to_vec(), p);
+        let check =
+            |p| BuildingRegister::new(&t, &land, r.buildings().to_vec(), r.homes().to_vec(), p);
         let mut bad = r.ports().to_vec();
         bad[0].id = PortId(0);
         assert_eq!(check(bad), Err(BuildingError::InvalidPort));
@@ -425,7 +492,10 @@ mod tests {
         let mut trailing = bytes.clone();
         trailing.push(0);
         assert!(PhysicalWorld::restore(&trailing).is_err());
-        for mut old in [PhysicalWorld::new(config, 42).unwrap(), PhysicalWorld::with_zoning(config, 42).unwrap()] {
+        for mut old in [
+            PhysicalWorld::new(config, 42).unwrap(),
+            PhysicalWorld::with_zoning(config, 42).unwrap(),
+        ] {
             old.apply(Input::Advance(30)).unwrap();
             assert!(old.buildings().is_none());
             assert_eq!(&old.snapshot()[8..], &bytes[8..]);
@@ -460,7 +530,10 @@ mod tests {
                             assert_eq!(world.buildings(), Some(&register));
                             assert_eq!(world.day(), day);
                             for resident in world.social().residents() {
-                                assert_eq!(register.home(resident.id).unwrap().household, resident.household);
+                                assert_eq!(
+                                    register.home(resident.id).unwrap().household,
+                                    resident.household
+                                );
                             }
                             if day == days / 2 {
                                 let restored = PhysicalWorld::restore(&world.snapshot()).unwrap();

@@ -302,7 +302,10 @@ impl PhysicalWorld {
 
     pub fn with_buildings(config: Config, seed: u64) -> Result<Self, Reject> {
         let mut world = Self::with_zoning(config, seed)?;
-        world.buildings = Some(BuildingRegister::fixture(&world.topology, world.land.as_ref().unwrap()));
+        world.buildings = Some(BuildingRegister::fixture(
+            &world.topology,
+            world.land.as_ref().unwrap(),
+        ));
         Ok(world)
     }
 
@@ -351,7 +354,9 @@ impl PhysicalWorld {
         }
         let land = match &bytes[..8] {
             magic if magic == MAGIC => None,
-            magic if magic == ZONING_MAGIC || magic == BUILDING_MAGIC => Some(LandRegister::fixture()),
+            magic if magic == ZONING_MAGIC || magic == BUILDING_MAGIC => {
+                Some(LandRegister::fixture())
+            }
             _ => return Err(Reject::InvalidSnapshot),
         };
         let social = SocialWorld::restore(&bytes[8..])?;
