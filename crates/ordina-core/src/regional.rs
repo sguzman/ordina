@@ -900,8 +900,8 @@ impl RegionalEconomy {
     fn allocate_retail(&mut self) {
         if self.allocation == Allocation::Legacy {
             self.player_retail_turn();
-            for worker in 0..HOUSEHOLDS.len() {
-                for preferred in FOOD_ORDER[worker] {
+            for (worker, order) in FOOD_ORDER.into_iter().enumerate() {
+                for preferred in order {
                     self.household_food_turn(worker, preferred);
                 }
                 self.household_other_needs(worker);
@@ -1643,7 +1643,7 @@ mod allocation_tests {
                         }
                         assert_eq!(
                             player_success + player_failure,
-                            if player { (days + 6) / 7 } else { 0 }
+                            if player { days.div_ceil(7) } else { 0 }
                         );
                         assert_eq!(
                             turns,
