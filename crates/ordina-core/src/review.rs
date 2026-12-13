@@ -27,7 +27,11 @@ mod tests {
 
     #[test]
     fn integrated_policy_matrix() {
-        let policies: [(&str, &[u8; 8], fn(Config) -> Result<RegionalEconomy, Reject>); 6] = [
+        let policies: [(
+            &str,
+            &[u8; 8],
+            fn(Config) -> Result<RegionalEconomy, Reject>,
+        ); 6] = [
             ("ORDE0005", b"ORDE0005", legacy),
             ("ORDE0006", b"ORDE0006", recirculation),
             ("ORDE0007", b"ORDE0007", phased),
