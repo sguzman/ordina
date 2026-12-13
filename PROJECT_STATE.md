@@ -1,5 +1,12 @@
 # Project state — 2026-12-13
 
+Physical Fabric P01–P02 COMPLETE. P02 strict CI 49140790933 at 9f848012f9a9f055ddfbc4304fdbe70505126f0a passed host/Nix 88 core + 3 integration each; 24 exact repeated rows. Evidence docs/P02_EVIDENCE.json. All 12 parcels conform; 784 exhaustive eligibility combinations, 14 eligible; exact prior physical/social/economic states preserved. ORDPHY02 immutable title/use/zone register, no actual permit issuance or construction.
+
+Active P03 docs/P03_BUILDINGS.md: ORDPHY03, five existing occupied-use buildings, stable building/port IDs, contained footprints and access points, three household resident allocations, finite capacities, existing account bindings, fifteen inert utility ports. Reserve sites remain vacant. No actual network/service, extra residents, monetary or schedule changes. Implement and verify before P04. P07 owner gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 P01 verified. P02 candidate implemented: immutable ORDPHY02 land register with typed municipality/account title, seven land uses and seven zones, four ordinance identifiers, total read-only eligibility evaluation and conformity. 784 fixture decisions per matrix, 24 matched cases, prior-state equality and versioned replay. Strict CI pending. No title transfer, permits issued, buildings, taxes, police or utility operations. P07 stop gate.
 
 ## Prior checkpoint
@@ -51,9 +58,4 @@ H01–H04 verified. H05 host CI #84 passed; Nix failed old E11 raw output orderi
 ## Prior checkpoint
 # Project state — 2026-12-13
 
-H01–H04 complete and verified. H05 candidate implemented: ORDSOC05, bounded dated beliefs (24 propositions per resident, max3 independent sources), firsthand economic observations, voluntary attributed testimony on accepted H04 encounters, source deduplication, confidence and correction, 30-day provenance traces. Scenario false claims test-only; no additional persistent input log. Prior social/economic behavior unchanged by design. 24 matched cases plus direct tests; strict CI pending. Verify, strengthen end-to-end rumor fixture if needed, archive before H06. H07 owner gate.
-
-## Prior checkpoint
-# Project state — 2026-12-13
-
-H01–H04 complete. H04 strict CI 49122032399 at dbdd883281ec1179d8118dbea16191e9bdedf2ba passed host/Nix (70 core + 3 integration tests each), 24 exact repeated rows. Evidence docs/H04_EVIDENCE.json. Seed0 high-reserve annual accepted encounters363 normal/324 shock; low-reserve120/74. Bilateral time, exact prior states and replay veri
+H01–H04 complete and verified. H05 candidate implemented: ORDSOC05, bounded dated beliefs (24 propositions per resident, max3 independent sources), firsthand economic observations, voluntary attributed testimony on accepted H04 encounters, source deduplication, confidence and correction, 30-day provenance traces. Scenario false claims test-only; no additional persistent input log. Prior social/economic behavior unchanged by design. 24 matched cases plus direct tests; stri

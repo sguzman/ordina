@@ -26,3 +26,5 @@ PhysicalWorld wraps ORDSOC06 (which wraps ORDE0010), with new explicit physical 
 Status: P01 active; P02–P07 pending.
 
 P01 complete — strict CI 49139426695; P02 active, [bounded design](P02_ZONING.md).
+
+P02 complete — strict CI 49140790933; P03 active, [bounded design](P03_BUILDINGS.md).

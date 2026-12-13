@@ -549,12 +549,12 @@
       {
         "id": "P02",
         "name": "Ownership, zoning and ordinances",
-        "status": "Candidate implementation — strict CI pending"
+        "status": "Complete — strict CI 49140790933"
       },
       {
         "id": "P03",
         "name": "Buildings, occupancy and utility ports",
-        "status": "Pending"
+        "status": "Active — bounded design, implementation pending"
       },
       {
         "id": "P04",

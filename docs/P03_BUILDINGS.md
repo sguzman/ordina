@@ -1,0 +1,22 @@
+# P03 — Buildings, occupancy and utility connection points
+
+## Bounded design
+
+ORDPHY03 extends immutable P01 topology and P02 legal land register with a deterministic physical building and connection-point register. Preserve both older physical versions and all prior social/economic trajectories. Use five existing occupied-use parcels (three homes, shop, producer) for the initial buildings. The civic, jail, electricity, water and logistics reserves remain vacant and unbuilt; reserve site anchors are not functioning institutions. Do not create extra residents, workers, public funds, production capacity or utility services.
+
+Each building has a distinct stable BuildingId, references exactly one existing site AssetId and ParcelId, integer-metre rectangular footprint within that parcel, explicit use, finite occupant capacity and a designated access point on the footprint boundary. Adopt an explicit half-open coordinate convention; choose a valid accessible point on an included boundary edge, not a coordinate outside the footprint. Footprint and access are physical geometry, not a road or right-of-way guarantee. All initial footprints are synthetic fixed engineering fixtures, not final architecture. No graphic assets. Validate positive IDs, unique building/site bindings, existing parcel/site references, contained anchors/footprints, nonoverlap, nonzero capacity, consistency with actual use and zoning, and reject invalid access points.
+
+Occupancy is a fixed administrative allocation, not real-time presence. Each of the three existing ResidentIds has one residential home assignment corresponding to the existing household account; household occupancy must fit finite capacity and legal residential use. Shop and producer have administrative operating account bindings and declared occupant capacities, not inferred employee presence. Distinguish title holder, household binding, operator and occupant; occupancy does not confer title. No spontaneous relocation or schedule changes. Validate unknown resident/account, duplicate residential assignment, mismatched household, overcapacity, unknown building, incompatible use, and invalid operator. No fabricated residents or capacity consumption by fictitious workers.
+
+Introduce typed PortId and utility kinds Electricity, PotableWater, Wastewater. Each initial building has exactly one inert service connection point of each kind at an explicitly valid footprint boundary coordinate; distinct typed IDs even if coordinates coincide. Ports are unconnected and provide no service, voltage, power, water, flow, pressure or pipe. Reject duplicate port IDs, duplicate building/kind, invalid building references and off-boundary positions. No network edges, operational machinery, utility bills or network solver; later dedicated electrical/water campaigns provide these. Include a read-only administrative query by building and utility kind, plus access and occupant lookup. No omniscient agent information.
+
+The physical register is immutable and version-derived. Existing PhysicalWorld::new remains ORDPHY01; with_zoning remains ORDPHY02; explicit with_buildings constructor selects ORDPHY03. Reconstruct exact topology, legal and building registers from the envelope version; no arbitrary custom layouts persisted yet. Restore rejects unknown versions, wrong inner version and malformed/trailing bytes. P04 roads will consume the access points, not invent alternate geography.
+
+## Acceptance
+
+- Validate the fixture and independent controlled invalid-register cases: identity/reference/footprint overlap and containment, access boundary, zoning/actual use, occupant uniqueness, known household mapping, finite occupancy, operator bindings, port identity/kind and geometry.
+- Verify all five building/site/parcel bindings, three home assignments, five operator/household account bindings, fifteen inert ports, and absence of structures on vacant reserves. All permit and land-register behavior remains unchanged.
+- 24 matched cases (3 seeds × 2 reserves × 90/365 days × normal/shock) compare ORDPHY02 versus ORDPHY03 for exact social/economic, topology and land equality, stable building state, midpoint/final replay and atomic rejected inputs. Canonical older and new envelopes and repeated exact evidence.
+- Strict host/pinned Nix; preserve prior E/H/P checks; archive evidence before P04. No extra mechanics beyond this slice.
+
+Status: active design; implementation pending.

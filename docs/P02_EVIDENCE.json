@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "commit": "9f848012f9a9f055ddfbc4304fdbe70505126f0a",
+  "ci_run": 49140790933,
+  "host_job": 151165011146,
+  "nix_job": 151165010854,
+  "tests_per_toolchain": {
+    "core": 88,
+    "integration": 3
+  },
+  "exact_cross_toolchain": true,
+  "repeated_byte_identical": true,
+  "permit_matrix": {
+    "combinations": 784,
+    "unknown_parcel": 112,
+    "unknown_applicant": 168,
+    "not_title_holder": 420,
+    "prohibited_use": 58,
+    "already_existing": 12,
+    "eligible": 14
+  },
+  "rows": [
+    "P02_ROW seed=0 reserve=1500 days=90 shock=false parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=2272 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=0 reserve=1500 days=90 shock=true parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=2320 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=0 reserve=1500 days=365 shock=false parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=8872 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=0 reserve=1500 days=365 shock=true parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=8920 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=0 reserve=20000 days=90 shock=false parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=2272 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=0 reserve=20000 days=90 shock=true parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=2320 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=0 reserve=20000 days=365 shock=false parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=8872 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=0 reserve=20000 days=365 shock=true parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=8920 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=1 reserve=1500 days=90 shock=false parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=2272 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=1 reserve=1500 days=90 shock=true parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=2320 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=1 reserve=1500 days=365 shock=false parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=8872 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=1 reserve=1500 days=365 shock=true parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=8920 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=1 reserve=20000 days=90 shock=false parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=2272 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=1 reserve=20000 days=90 shock=true parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=2320 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=1 reserve=20000 days=365 shock=false parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=8872 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=1 reserve=20000 days=365 shock=true parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=8920 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=42 reserve=1500 days=90 shock=false parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=2272 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=42 reserve=1500 days=90 shock=true parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=2320 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=42 reserve=1500 days=365 shock=false parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=8872 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=42 reserve=1500 days=365 shock=true parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=8920 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=42 reserve=20000 days=90 shock=false parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=2272 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=42 reserve=20000 days=90 shock=true parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=2320 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=42 reserve=20000 days=365 shock=false parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=8872 prior_equal=true land_equal=true replay_equal=true",
+    "P02_ROW seed=42 reserve=20000 days=365 shock=true parcels=12 conformity=12 decisions=[112, 168, 420, 58, 12, 14] snapshot_bytes=8920 prior_equal=true land_equal=true replay_equal=true"
+  ]
+}
