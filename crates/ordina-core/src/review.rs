@@ -25,9 +25,12 @@ mod tests {
         RegionalEconomy::with_observability(config)
     }
 
+    type PolicyConstructor = fn(Config) -> Result<RegionalEconomy, Reject>;
+    type PolicyCase = (&'static str, &'static [u8; 8], PolicyConstructor);
+
     #[test]
     fn integrated_policy_matrix() {
-        let policies: [(
+        let policies: [PolicyCase; 6] = [
             &str,
             &[u8; 8],
             fn(Config) -> Result<RegionalEconomy, Reject>,
