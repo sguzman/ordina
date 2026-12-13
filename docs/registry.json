@@ -507,7 +507,7 @@
         "name": "Social relationships",
         "scope": "Directional ties, trust, familiarity, affinity/tension, reciprocity, interaction history and decay.",
         "gate": "Only actual encounters update ties; asymmetry and repair demonstrable; no self-ties or invalid IDs; deterministic replay.",
-        "status": "Active — design, implementation pending"
+        "status": "Candidate implementation — strict CI pending"
       },
       {
         "id": "H05",

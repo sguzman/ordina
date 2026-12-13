@@ -232,3 +232,13 @@ done
 cmp "$tmp/h03-1" "$tmp/h03-2"
 cat "$tmp/h03-1"
 echo 'H03 matched daily routines passed'
+
+# H04: directed ties and bilateral time conservation.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core social::relationships::tests::matched_relationship_evidence -- --nocapture > "$tmp/h04-raw-$attempt"
+  grep '^H04_ROW ' "$tmp/h04-raw-$attempt" > "$tmp/h04-$attempt"
+  test "$(wc -l < "$tmp/h04-$attempt")" -eq 24
+done
+cmp "$tmp/h04-1" "$tmp/h04-2"
+cat "$tmp/h04-1"
+echo 'H04 matched relationships passed'

@@ -1,5 +1,10 @@
 # Project state — 2026-12-13
 
+H01–H03 complete and verified. H04 candidate implemented: ORDSOC04 directed six-tie network, rotating bilateral invitations, own-state decision inputs, accepted/refused encounters, one-hour debit per participant, bounded asymmetric trust/familiarity/affinity and explicit no-contact decay. 30-day traces and cumulative accounting, no economic/psychological feedback. 24 matched H03/H04 cases plus direct tests; strict CI pending. Inspect/fix/archive before H05. H07 owner gate.
+
+## Prior checkpoint
+# Project state — 2026-12-13
+
 H01–H03 complete. H03 strict CI 49065273037 at f4036f719a23842edbb1a39c0a9b98d72460d2e0 passed host/Nix (66 core + 3 integration tests each), 24 exact repeated matched rows. Evidence docs/H03_EVIDENCE.json. Daily 24h conservation, exact H02 psychology/history and economic equality, snapshot replay verified. Seed0 normal high-reserve annual social availability [365,0,1087]h vs shock [345,2,720]h; not actual contact.
 
 Active H04 design docs/H04_RELATIONSHIPS.md: ORDSOC04 directed ties, bounded trust/familiarity/affinity, voluntary bilateral one-hour encounters debited from H03 availability, explicit acceptance/refusal and tie updates, decay, no hidden-state access or economic/psychological feedback. Implement and verify before H05. H07 owner gate.
@@ -52,13 +57,4 @@ Active E12 final review: test-only matrix covers six snapshot versions ORDE0005�
 ## Historical record
 # Project state — 2026-12-13
 
-E07–E10 complete and archived. E11 complete: ORDE0010 private diagnostic-only successor, legacy ORDE0005–0009 preserved. Strict [CI 49055732831](https://github.com/sguzman/ordina/actions/runs/49055732831) passed host and pinned Nix (56 core + 3 integration tests each), four trace outputs repeated identically and matched across toolchains. Evidence docs/E11_EVIDENCE.json. Observed/mechanistic/unresolved classes and one-input deterministic counterfactual comparisons include event/receipt source ranges. 30d supply-capacity counterfactual 0 vs3: food0→78, unmet180→102, jobless30→17, producer shifts0→13, wages840→1048, bill arrears32→7. Model counterfactual only. Provider shortfall and per-due bill provenance remain explicitly unresolved.
-
-Active E12 final integrated review and owner stop gate: docs/E12_INTEGRATED_REVIEW.md. Consolidate and rerun archived E07–E11 evidence, compatibility and accounting matrix, policy interactions, private distributional data and aggregate public outputs; strict host/Nix and byte-identical repeated evidence. No graphics, parameter tuning, or new economic behavior. Stop for owner review after E12.
-
-## Historical record
-# Project state — 2026-12-13
-
-E10 complete and verified at CI 49054285491 (host/Nix, 52 core + 3 integration tests each, 32 identical matched rows). Evidence docs/E10_EVIDENCE.json.
-
-E11 ORDE0010 candidate: private event-level FoodShortfall instru
+E07–E10 complete and archived. E11 complete: ORDE0010 private diagnostic-only successor, legacy ORDE0005–0009 preserved. Strict [CI 49055732831](https://github.com/sguzman/ordina/actions/runs/49055732831) passed host and pinned Nix (56 core + 3 integration tests each), four trace outputs repeated identically and matched across toolchains. Evidence docs/E11_EVIDENCE.json. Observed/mechanistic/unresolved classes and one-input deterministic counterfactual comparisons include event/receipt source ranges. 30d supply-capacity counterfactual 0 vs3: food0→78, unmet180→102, jobless30→17, producer shifts0→

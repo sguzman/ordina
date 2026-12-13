@@ -6,9 +6,13 @@ use crate::regional::{Config, HouseholdStats, Input, RegionalEconomy};
 
 use std::collections::VecDeque;
 
+pub mod relationships;
+use relationships::SocialNetwork;
+
 const MAGIC: &[u8; 8] = b"ORDSOC01";
 const EXPERIENCE_MAGIC: &[u8; 8] = b"ORDSOC02";
 const ROUTINE_MAGIC: &[u8; 8] = b"ORDSOC03";
+const RELATIONSHIP_MAGIC: &[u8; 8] = b"ORDSOC04";
 pub const MEMORY_DAYS: usize = 30;
 const PREFIX_LEN: usize = 16;
 
@@ -352,19 +356,25 @@ pub struct SocialWorld {
     histories: [ExperienceHistory; 3],
     routines_enabled: bool,
     routines: [RoutineHistory; 3],
+    relationships_enabled: bool,
+    network: SocialNetwork,
 }
 
 impl SocialWorld {
     pub fn new(config: Config, seed: u64) -> Result<Self, Reject> {
-        Self::with_policy(config, seed, false, false)
+        Self::with_policy(config, seed, false, false, false)
     }
 
     pub fn with_experiences(config: Config, seed: u64) -> Result<Self, Reject> {
-        Self::with_policy(config, seed, true, false)
+        Self::with_policy(config, seed, true, false, false)
     }
 
     pub fn with_routines(config: Config, seed: u64) -> Result<Self, Reject> {
-        Self::with_policy(config, seed, true, true)
+        Self::with_policy(config, seed, true, true, false)
+    }
+
+    pub fn with_relationships(config: Config, seed: u64) -> Result<Self, Reject> {
+        Self::with_policy(config, seed, true, true, true)
     }
 
     fn with_policy(
@@ -372,6 +382,7 @@ impl SocialWorld {
         seed: u64,
         experiences_enabled: bool,
         routines_enabled: bool,
+        relationships_enabled: bool,
     ) -> Result<Self, Reject> {
         Ok(Self {
             seed,
@@ -381,7 +392,14 @@ impl SocialWorld {
             histories: std::array::from_fn(|_| ExperienceHistory::default()),
             routines_enabled,
             routines: std::array::from_fn(|_| RoutineHistory::default()),
+            relationships_enabled,
+            network: SocialNetwork::default(),
         })
+    }
+
+    /// Private inspector; does not expose hidden state to simulated residents.
+    pub fn network(&self) -> Option<&SocialNetwork> {
+        self.relationships_enabled.then_some(&self.network)
     }
 
     pub fn routines_enabled(&self) -> bool {
@@ -493,6 +511,13 @@ impl SocialWorld {
                 self.routines[i].plan(resident, history.hardship(), day, jobs[i]);
             }
         }
+        if self.relationships_enabled {
+            let available = self
+                .routines
+                .each_ref()
+                .map(|r| r.recent().back().unwrap().hours.social);
+            self.network.advance(self.seed, day, &self.residents, available);
+        }
         Ok(())
     }
 
@@ -501,7 +526,9 @@ impl SocialWorld {
     pub fn snapshot(&self) -> Vec<u8> {
         let inner = self.economy.snapshot();
         let mut bytes = Vec::with_capacity(PREFIX_LEN + inner.len());
-        bytes.extend(if self.routines_enabled {
+        bytes.extend(if self.relationships_enabled {
+            RELATIONSHIP_MAGIC
+        } else if self.routines_enabled {
             ROUTINE_MAGIC
         } else if self.experiences_enabled {
             EXPERIENCE_MAGIC
@@ -517,10 +544,11 @@ impl SocialWorld {
         if bytes.len() < PREFIX_LEN {
             return Err(Reject::InvalidSnapshot);
         }
-        let (experiences_enabled, routines_enabled) = match &bytes[..8] {
-            magic if magic == MAGIC => (false, false),
-            magic if magic == EXPERIENCE_MAGIC => (true, false),
-            magic if magic == ROUTINE_MAGIC => (true, true),
+        let (experiences_enabled, routines_enabled, relationships_enabled) = match &bytes[..8] {
+            magic if magic == MAGIC => (false, false, false),
+            magic if magic == EXPERIENCE_MAGIC => (true, false, false),
+            magic if magic == ROUTINE_MAGIC => (true, true, false),
+            magic if magic == RELATIONSHIP_MAGIC => (true, true, true),
             _ => return Err(Reject::InvalidSnapshot),
         };
         let seed = u64::from_le_bytes(bytes[8..PREFIX_LEN].try_into().unwrap());
@@ -529,7 +557,13 @@ impl SocialWorld {
             return Err(Reject::InvalidSnapshot);
         }
         if experiences_enabled {
-            let mut world = Self::with_policy(economy.config(), seed, true, routines_enabled)?;
+            let mut world = Self::with_policy(
+                economy.config(),
+                seed,
+                true,
+                routines_enabled,
+                relationships_enabled,
+            )?;
             for &input in economy.inputs() {
                 world.apply(input).map_err(|_| Reject::InvalidSnapshot)?;
             }
@@ -546,6 +580,8 @@ impl SocialWorld {
                 histories: std::array::from_fn(|_| ExperienceHistory::default()),
                 routines_enabled,
                 routines: std::array::from_fn(|_| RoutineHistory::default()),
+                relationships_enabled,
+                network: SocialNetwork::default(),
             })
         }
     }

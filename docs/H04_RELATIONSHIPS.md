@@ -15,3 +15,9 @@ After the daily H03 allocations, use a deterministic matching stage: one-hour bi
 - Strict host/Nix, prior E01–E12/H01–H03 fixtures and repeated exact rows. Archive evidence before H05.
 
 Status: active design; implementation pending.
+
+## Candidate implementation
+
+ORDSOC04 adds SocialNetwork and six directed ties (ordered 1→2, 1→3, 2→1, 2→3, 3→1, 3→2), initially trust50, familiarity0, affinity0, no contact history. Rotate pair priority daily and reverse invitation direction every other day. Only pairs with remaining advertised hours are considered. Each invitation and acceptance evaluates own sociability/2 + energy/4 + trust/3 + affinity/5 − stress/3 + deterministic variation in [-15,15]; threshold40. Separate independent response scores use sociability/4 + energy/4 − stress/3 + trust/5 + variation in [-30,30] −25. Response ≥8 changes trust/affinity +2, ≤−8 changes −3, otherwise neutral; familiarity +3 per accepted contact. Scores bounded. Each accepted encounter costs one available hour from both participants. Refusal records counts but no direct trust penalty and no time cost. No-contact decay moves trust and affinity one step toward neutral, familiarity −1, separately recorded. Daily before/after directed ties, decision traces, bilateral time and decay retained 30 days; cumulative contacts, refusals, used/unused hours and last-contact day persist through replay. No physical timestamps, psychological feedback, material transactions or empirical calibration. Pair direction is deterministic, not a claim that no alternative invitation was possible.
+
+Candidate tests cover saturation, positive/negative response, asymmetric effects, decay/reconnection, acceptance/refusal, unavailable hours, replay and 24 matched daily equality cases. Strict CI pending.
