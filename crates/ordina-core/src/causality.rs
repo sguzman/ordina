@@ -123,6 +123,16 @@ pub struct OutcomeMetrics {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ReplayEvidence {
+    pub start_day: u64,
+    pub end_day: u64,
+    pub first_event_id: Option<u64>,
+    pub last_event_id: Option<u64>,
+    pub first_receipt_id: Option<u64>,
+    pub last_receipt_id: Option<u64>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct CounterfactualComparison {
     pub layer: EvidenceLayer,
     /// Index within the post-opening input sequence.
@@ -131,6 +141,8 @@ pub struct CounterfactualComparison {
     pub counterfactual_input: Input,
     pub observed: OutcomeMetrics,
     pub counterfactual: OutcomeMetrics,
+    pub observed_source: ReplayEvidence,
+    pub counterfactual_source: ReplayEvidence,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -546,6 +558,19 @@ pub fn trace(open: &RegionalEconomy, close: &RegionalEconomy) -> Result<TraceRep
     })
 }
 
+fn replay_evidence(open: &RegionalEconomy, close: &RegionalEconomy) -> ReplayEvidence {
+    let events = &close.events()[open.events().len()..];
+    let receipts = &close.economy().journal()[open.economy().journal().len()..];
+    ReplayEvidence {
+        start_day: open.day(),
+        end_day: close.day(),
+        first_event_id: events.first().map(|event| event.id),
+        last_event_id: events.last().map(|event| event.id),
+        first_receipt_id: receipts.first().map(|receipt| receipt.command.id.0),
+        last_receipt_id: receipts.last().map(|receipt| receipt.command.id.0),
+    }
+}
+
 /// Compare two replays from the same opening checkpoint. Exactly one non-time
 /// input may differ; the result is a model counterfactual, not observed history.
 pub fn compare_counterfactual(
@@ -627,6 +652,8 @@ pub fn compare_counterfactual(
         counterfactual_input: *counterfactual_input,
         observed: metrics(observed)?,
         counterfactual: metrics(counterfactual)?,
+        observed_source: replay_evidence(open, observed),
+        counterfactual_source: replay_evidence(open, counterfactual),
     })
 }
 
@@ -820,6 +847,10 @@ mod tests {
         counterfactual.apply(Input::Advance(30)).unwrap();
         let comparison = compare_counterfactual(&opening, &observed, &counterfactual).unwrap();
         assert_eq!(comparison.layer, EvidenceLayer::Counterfactual);
+        assert_eq!(comparison.observed_source.start_day, 0);
+        assert_eq!(comparison.observed_source.end_day, 30);
+        assert!(comparison.observed_source.first_event_id.is_some());
+        assert!(comparison.observed_source.first_receipt_id.is_some());
         assert_eq!(comparison.changed_input_index, 0);
         assert_eq!(comparison.observed_input, Input::SupplyCapacity(0));
         assert_eq!(comparison.counterfactual_input, Input::SupplyCapacity(3));
