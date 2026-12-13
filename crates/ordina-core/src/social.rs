@@ -516,7 +516,8 @@ impl SocialWorld {
                 .routines
                 .each_ref()
                 .map(|r| r.recent().back().unwrap().hours.social);
-            self.network.advance(self.seed, day, &self.residents, available);
+            self.network
+                .advance(self.seed, day, &self.residents, available);
         }
         Ok(())
     }

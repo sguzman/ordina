@@ -1,5 +1,5 @@
 //! H04: voluntary bilateral encounters and directed relationship histories.
-use super::{MEMORY_DAYS, Resident, ResidentId};
+use super::{Resident, ResidentId, MEMORY_DAYS};
 use std::collections::VecDeque;
 
 const PAIRS: [(usize, usize); 3] = [(0, 1), (1, 2), (2, 0)];
@@ -90,8 +90,7 @@ impl Decision {
 
     fn response(own: &Resident, tie: Tie, variation: i32) -> Self {
         let mut result = Self::willingness(own, tie, variation);
-        result.score = i32::from(result.sociability) / 4
-            + i32::from(result.energy) / 4
+        result.score = i32::from(result.sociability) / 4 + i32::from(result.energy) / 4
             - i32::from(result.stress) / 3
             + i32::from(tie.trust) / 5
             + variation
@@ -270,7 +269,7 @@ impl SocialNetwork {
 mod tests {
     use super::*;
     use crate::regional::{Config, Input};
-    use crate::social::{Psychology, Score, SocialWorld, residents};
+    use crate::social::{residents, Psychology, Score, SocialWorld};
 
     fn sociable() -> [Resident; 3] {
         let mut people = residents(42);
@@ -349,12 +348,10 @@ mod tests {
         assert!(world.apply(Input::SupplyCapacity(13)).is_err());
         assert_eq!(world, before);
         assert_eq!(SocialWorld::restore(&world.snapshot()).unwrap(), world);
-        assert!(
-            SocialWorld::with_routines(config, 42)
-                .unwrap()
-                .network()
-                .is_none()
-        );
+        assert!(SocialWorld::with_routines(config, 42)
+            .unwrap()
+            .network()
+            .is_none());
     }
 
     #[test]
