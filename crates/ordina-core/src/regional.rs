@@ -21,6 +21,8 @@ const MAGIC: &[u8; 8] = b"ORDE0005";
 const RECIRCULATION_MAGIC: &[u8; 8] = b"ORDE0006";
 const PHASED_MAGIC: &[u8; 8] = b"ORDE0007";
 const ROTATED_MAGIC: &[u8; 8] = b"ORDE0008";
+const RECOVERY_MAGIC: &[u8; 8] = b"ORDE0009";
+const RESTART_LOAN: u64 = 48;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Config {
@@ -73,6 +75,8 @@ pub enum Purpose {
     LoanRepayment,
     ProviderMaintenance,
     ProviderSupplies,
+    RecoveryDraw,
+    RecoveryRepayment,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
@@ -121,6 +125,29 @@ pub enum Kind {
         quantity: u64,
     },
     ExpiredService(u64),
+    RecoveryDecision {
+        borrower: AccountId,
+        requested: u64,
+        prospective_revenue: u64,
+        approved: bool,
+    },
+    RecoveryOpened {
+        borrower: AccountId,
+        principal: u64,
+        interest: u64,
+        due_day: u64,
+    },
+    RecoveryInstallment {
+        borrower: AccountId,
+        principal: u64,
+        interest: u64,
+        paid: bool,
+    },
+    RecoveryDefault {
+        borrower: AccountId,
+        principal: u64,
+        interest: u64,
+    },
     RetailTurn {
         buyer: AccountId,
         round: u8,
@@ -316,6 +343,9 @@ pub enum Allocation {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RegionalEconomy {
+    recovery: bool,
+    service_debt: Loan,
+    service_credit: CreditStats,
     allocation: Allocation,
     recirculation: bool,
     providers: ProviderStats,
@@ -348,15 +378,19 @@ impl RegionalEconomy {
         Self::with_recirculation(config, false)
     }
     pub fn with_recirculation(config: Config, recirculation: bool) -> Result<Self, Reject> {
-        Self::with_policy(config, recirculation, Allocation::Legacy)
+        Self::with_policy(config, recirculation, Allocation::Legacy, false)
     }
     pub fn with_allocation(config: Config, allocation: Allocation) -> Result<Self, Reject> {
-        Self::with_policy(config, true, allocation)
+        Self::with_policy(config, true, allocation, false)
+    }
+    pub fn with_recovery(config: Config) -> Result<Self, Reject> {
+        Self::with_policy(config, true, Allocation::Rotated, true)
     }
     fn with_policy(
         config: Config,
         recirculation: bool,
         allocation: Allocation,
+        recovery: bool,
     ) -> Result<Self, Reject> {
         if config.credit_limit > MAX_LOAN {
             return Err(Reject::InvalidSnapshot);
@@ -375,6 +409,9 @@ impl RegionalEconomy {
         let economy = Economy::multi_genesis(&accounts, &[MILK, BREAD, INPUT, SERVICE])?;
         let initial_cash = economy.total_cash();
         Ok(Self {
+            recovery,
+            service_debt: Loan::default(),
+            service_credit: CreditStats::default(),
             allocation,
             recirculation,
             providers: ProviderStats::default(),
@@ -402,6 +439,15 @@ impl RegionalEconomy {
             events: Vec::new(),
             inputs: Vec::new(),
         })
+    }
+    pub fn recovery_enabled(&self) -> bool {
+        self.recovery
+    }
+    pub fn service_debt(&self) -> Loan {
+        self.service_debt
+    }
+    pub fn service_credit(&self) -> CreditStats {
+        self.service_credit
     }
     pub fn allocation(&self) -> Allocation {
         self.allocation
@@ -489,10 +535,20 @@ impl RegionalEconomy {
             })
             && self.credit.originated == self.credit.principal_paid + self.loan.principal
             && self.credit.interest_accrued == self.credit.interest_paid + self.loan.interest
+            && self.service_credit.originated
+                == self.service_credit.principal_paid + self.service_debt.principal
+            && self.service_credit.interest_accrued
+                == self.service_credit.interest_paid + self.service_debt.interest
+            && (!self.recovery
+                || self.loan.principal + self.service_debt.principal <= self.config.credit_limit)
             && u128::from(self.config.lender_cash)
                 + u128::from(self.credit.principal_paid)
                 + u128::from(self.credit.interest_paid)
-                == u128::from(self.cash(LENDER)) + u128::from(self.credit.originated)
+                + u128::from(self.service_credit.principal_paid)
+                + u128::from(self.service_credit.interest_paid)
+                == u128::from(self.cash(LENDER))
+                    + u128::from(self.credit.originated)
+                    + u128::from(self.service_credit.originated)
             && self.stats.wage_paid + self.outstanding_wages() == self.stats.wage_due
             && self.household_stats.iter().map(|s| s.income).sum::<u128>() == self.stats.wage_paid
             && self.household_stats.iter().enumerate().all(|(i, s)| {
@@ -689,7 +745,7 @@ impl RegionalEconomy {
         }
         let requested = MAX_LOAN;
         let approved = self.credit_access
-            && self.config.credit_limit >= requested
+            && self.config.credit_limit >= requested + self.service_debt.principal
             && self.cash(LENDER) >= requested
             && self.trade(
                 Purpose::LoanDraw,
@@ -723,6 +779,115 @@ impl RegionalEconomy {
             due_day: self.loan.next_due,
         });
     }
+    // Only a funded current-day buyer signal, not a promise of future revenue.
+    fn restart_revenue_signal(&self) -> u64 {
+        let maintenance = if self.day.is_multiple_of(7) {
+            (self.cash(LANDLORD).saturating_sub(10) / 3).min(6)
+        } else {
+            0
+        };
+        let exports = self
+            .export_demand[1]
+            .min(6 - maintenance)
+            .min(self.cash(REGION) / 5);
+        maintenance * 3 + exports * 5
+    }
+
+    fn consider_service_restart(&mut self, shift_cost: u64) {
+        if !self.recovery
+            || self.cash(SERVICES) >= shift_cost
+            || self.service_credit.originated != 0
+            || self.arrears[1].iter().any(|&v| v != 0)
+        {
+            return;
+        }
+        let prospective_revenue = self.restart_revenue_signal();
+        let approved = prospective_revenue >= shift_cost
+            && self.credit_access
+            && self.config.credit_limit >= RESTART_LOAN + self.loan.principal
+            && self.cash(LENDER) >= RESTART_LOAN
+            && self.trade(
+                Purpose::RecoveryDraw,
+                Action::Transfer {
+                    from: LENDER,
+                    to: SERVICES,
+                    amount: RESTART_LOAN,
+                },
+            );
+        self.emit(Kind::RecoveryDecision {
+            borrower: SERVICES,
+            requested: RESTART_LOAN,
+            prospective_revenue,
+            approved,
+        });
+        if !approved {
+            self.service_credit.denied += 1;
+            return;
+        }
+        let interest = RESTART_LOAN.div_ceil(10);
+        self.service_debt = Loan {
+            principal: RESTART_LOAN,
+            interest,
+            next_due: self.day + 7,
+            missed_consecutive: 0,
+            defaulted: false,
+        };
+        self.service_credit.originated = RESTART_LOAN;
+        self.service_credit.interest_accrued = interest;
+        self.emit(Kind::RecoveryOpened {
+            borrower: SERVICES,
+            principal: RESTART_LOAN,
+            interest,
+            due_day: self.service_debt.next_due,
+        });
+    }
+
+    fn settle_service_debt(&mut self) {
+        if self.service_debt.principal == 0 || self.day < self.service_debt.next_due {
+            return;
+        }
+        let principal = self.service_debt.principal.min(8);
+        let interest = self.service_debt.interest;
+        let paid = self.trade(
+            Purpose::RecoveryRepayment,
+            Action::Transfer {
+                from: SERVICES,
+                to: LENDER,
+                amount: principal + interest,
+            },
+        );
+        if paid {
+            self.service_debt.principal -= principal;
+            self.service_debt.interest -= interest;
+            self.service_credit.principal_paid += principal;
+            self.service_credit.interest_paid += interest;
+            self.service_debt.missed_consecutive = 0;
+        } else {
+            self.service_credit.missed += 1;
+            self.service_debt.missed_consecutive += 1;
+            if self.service_debt.missed_consecutive >= 2 && !self.service_debt.defaulted {
+                self.service_debt.defaulted = true;
+                self.service_credit.defaults += 1;
+                self.emit(Kind::RecoveryDefault {
+                    borrower: SERVICES,
+                    principal: self.service_debt.principal,
+                    interest: self.service_debt.interest,
+                });
+            }
+        }
+        self.service_debt.next_due = if self.service_debt.principal == 0 {
+            0
+        } else {
+            self.day + 7
+        };
+        self.emit(Kind::RecoveryInstallment {
+            borrower: SERVICES,
+            principal,
+            interest,
+            paid,
+        });
+    }
+
     fn retail_food(&mut self, buyer: AccountId, index: usize, quantity: u64) -> bool {
         let good = GOODS[index];
         if self.stock(SHOP, good) < quantity && self.cash(buyer) >= quantity * self.prices[index] {
@@ -963,6 +1128,7 @@ impl RegionalEconomy {
             }
         }
         self.service_loan();
+        self.settle_service_debt();
         let imported = self.supply_capacity.min(12 - self.stock(REGION, INPUT));
         if imported > 0 {
             self.economy
@@ -981,6 +1147,7 @@ impl RegionalEconomy {
             2,
         ];
         self.consider_credit(capacity[0] * costs[0]);
+        self.consider_service_restart(costs[1]);
         let mut slots = [0u64; 2];
         for (firm, &id) in FIRMS.iter().enumerate() {
             let cash = self.cash(id);
@@ -1230,6 +1397,7 @@ impl RegionalEconomy {
     }
     pub fn snapshot(&self) -> Vec<u8> {
         let mut bytes = match self.allocation {
+            Allocation::Rotated if self.recovery => RECOVERY_MAGIC,
             Allocation::PhasedFixed => PHASED_MAGIC,
             Allocation::Rotated => ROTATED_MAGIC,
             Allocation::Legacy if self.recirculation => RECIRCULATION_MAGIC,
@@ -1272,11 +1440,12 @@ impl RegionalEconomy {
         if bytes.len() < 88 {
             return Err(Reject::InvalidSnapshot);
         }
-        let (recirculation, allocation) = match &bytes[..8] {
-            magic if magic == MAGIC => (false, Allocation::Legacy),
-            magic if magic == RECIRCULATION_MAGIC => (true, Allocation::Legacy),
-            magic if magic == PHASED_MAGIC => (true, Allocation::PhasedFixed),
-            magic if magic == ROTATED_MAGIC => (true, Allocation::Rotated),
+        let (recirculation, allocation, recovery) = match &bytes[..8] {
+            magic if magic == MAGIC => (false, Allocation::Legacy, false),
+            magic if magic == RECIRCULATION_MAGIC => (true, Allocation::Legacy, false),
+            magic if magic == PHASED_MAGIC => (true, Allocation::PhasedFixed, false),
+            magic if magic == ROTATED_MAGIC => (true, Allocation::Rotated, false),
+            magic if magic == RECOVERY_MAGIC => (true, Allocation::Rotated, true),
             _ => return Err(Reject::InvalidSnapshot),
         };
         let mut header = [0u64; 10];
@@ -1301,6 +1470,7 @@ impl RegionalEconomy {
             },
             recirculation,
             allocation,
+            recovery,
         )?;
         for record in records {
             let [tag, value, extra] = record.as_chunks::<8>().0 else {
@@ -1656,6 +1826,152 @@ mod allocation_tests {
                         println!(
                             "E09_ROW days={days} constrained={constrained} player={player} allocation={allocation:?} player_success={player_success} player_failure={player_failure} prices={:?} bills={:?} households={households:?} audit={report:?}",
                             world.prices(),
+                            world.bills()
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod recovery_tests {
+    use super::*;
+    use crate::diagnostics::audit;
+
+    #[test]
+    fn restart_gates_and_shared_lender() {
+        for (regional_cash, lender_cash, producer_cash, access, expected) in [
+            (20_000, 300, 100, true, 48),
+            (0, 300, 100, true, 0),
+            (20_000, 40, 100, true, 0),
+            (20_000, 300, 100, false, 0),
+            (20_000, 260, 0, true, 0),
+        ] {
+            let mut world = RegionalEconomy::with_recovery(Config {
+                regional_cash,
+                lender_cash,
+                producer_cash,
+                service_cash: 0,
+                ..Config::default()
+            })
+            .unwrap();
+            world.apply(Input::CreditAccess(access)).unwrap();
+            world.apply(Input::Advance(1)).unwrap();
+            assert_eq!(world.service_credit().originated, expected);
+            if expected > 0 {
+                assert!(world.stats().shifts[1] > 0);
+            }
+            if producer_cash == 0 {
+                assert_eq!(world.credit_stats().originated, 240);
+            }
+            assert!(world.balanced());
+        }
+    }
+
+    #[test]
+    fn funded_restart_repayment_and_default() {
+        let config = Config {
+            service_cash: 0,
+            ..Config::default()
+        };
+        let mut healthy = RegionalEconomy::with_recovery(config).unwrap();
+        healthy.apply(Input::Advance(90)).unwrap();
+        assert_eq!(healthy.service_credit().originated, RESTART_LOAN);
+        assert_eq!(healthy.service_credit().principal_paid, RESTART_LOAN);
+        assert_eq!(healthy.service_debt().principal, 0);
+        assert!(healthy.balanced());
+
+        let mut distressed = RegionalEconomy::with_recovery(config).unwrap();
+        distressed.apply(Input::Advance(1)).unwrap();
+        assert_eq!(distressed.service_credit().originated, RESTART_LOAN);
+        // Explicitly drain operating liquidity for a controlled debt test.
+        // The transfer has a real counterparty and is not a hidden write-off.
+        let cash = distressed.cash(SERVICES);
+        assert!(distressed.trade(
+            Purpose::OperatingCost,
+            Action::Transfer {
+                from: SERVICES,
+                to: REGION,
+                amount: cash,
+            },
+        ));
+        distressed.day = distressed.service_debt.next_due;
+        distressed.settle_service_debt();
+        distressed.day = distressed.service_debt.next_due;
+        distressed.settle_service_debt();
+        assert!(distressed.service_debt().defaulted);
+        assert_eq!(distressed.service_debt().principal, RESTART_LOAN);
+        assert_eq!(distressed.service_credit().defaults, 1);
+        assert_eq!(distressed.service_credit().principal_paid, 0);
+    }
+
+    #[test]
+    fn matched_recovery_evidence() {
+        for reserves in [1500, 20_000] {
+            for days in [90, 365] {
+                for mode in 0..4 {
+                    for recovery in [false, true] {
+                        let config = Config {
+                            regional_cash: reserves,
+                            service_cash: if mode == 3 { 0 } else { 100 },
+                            ..Config::default()
+                        };
+                        let opening = if recovery {
+                            RegionalEconomy::with_recovery(config)
+                        } else {
+                            RegionalEconomy::with_allocation(config, Allocation::Rotated)
+                        }
+                        .unwrap();
+                        let mut world = opening.clone();
+                        let mut late_shifts = 0;
+                        for day in 1..=days {
+                            if day == 31 && mode == 1 {
+                                world.apply(Input::SupplyCapacity(3)).unwrap();
+                            }
+                            if day == 61 && mode == 1 {
+                                world.apply(Input::SupplyCapacity(12)).unwrap();
+                            }
+                            if day == 31 && mode == 2 {
+                                world.apply(Input::CreditAccess(false)).unwrap();
+                                world
+                                    .apply(Input::ExportDemand {
+                                        goods: 0,
+                                        services: 0,
+                                    })
+                                    .unwrap();
+                            }
+                            if day == 61 && mode == 2 {
+                                world.apply(Input::CreditAccess(true)).unwrap();
+                                world
+                                    .apply(Input::ExportDemand {
+                                        goods: 3,
+                                        services: 6,
+                                    })
+                                    .unwrap();
+                            }
+                            let previous = world.stats().shifts[1];
+                            world.apply(Input::Advance(1)).unwrap();
+                            if day > days - 30 {
+                                late_shifts += world.stats().shifts[1] - previous;
+                            }
+                            if day == days / 2 {
+                                let restored = RegionalEconomy::restore(&world.snapshot()).unwrap();
+                                assert_eq!(world, restored);
+                                world = restored;
+                            }
+                        }
+                        assert!(world.balanced());
+                        assert_eq!(RegionalEconomy::restore(&world.snapshot()).unwrap(), world);
+                        let report = audit(&opening, &world).unwrap();
+                        println!(
+                            "E10_ROW reserves={reserves} days={days} mode={mode} recovery={recovery} late_shifts={late_shifts} shifts={:?} service_debt={:?} service_credit={:?} producer_debt={:?} producer_credit={:?} bills={:?} audit={report:?}",
+                            world.stats().shifts,
+                            world.service_debt(),
+                            world.service_credit(),
+                            world.loan(),
+                            world.credit_stats(),
                             world.bills()
                         );
                     }

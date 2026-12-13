@@ -448,7 +448,7 @@
         "name": "Business distress and recovery",
         "scope": "Finite operating finance, contractual restructuring, restart decisions and competing claims.",
         "gate": "Distinguish liquidity and solvency; no automatic rescue; observe recoverable and unrecoverable distress with reconciled liabilities.",
-        "status": "Active — design, implementation pending"
+        "status": "Candidate implementation — strict CI pending"
       },
       {
         "id": "E11",

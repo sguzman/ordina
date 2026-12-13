@@ -172,3 +172,13 @@ done
 cmp "$tmp/e09-1" "$tmp/e09-2"
 cat "$tmp/e09-1"
 echo 'E09 matched market allocation evidence passed'
+
+# E10: controlled recovery financing evidence.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core recovery_tests::matched_recovery_evidence -- --nocapture > "$tmp/e10-raw-$attempt"
+  grep '^E10_ROW ' "$tmp/e10-raw-$attempt" > "$tmp/e10-$attempt"
+  test "$(wc -l < "$tmp/e10-$attempt")" -eq 32
+done
+cmp "$tmp/e10-1" "$tmp/e10-2"
+cat "$tmp/e10-1"
+echo 'E10 matched recovery evidence passed'
