@@ -455,14 +455,14 @@
         "name": "Causal economic observability",
         "scope": "Evidence-linked economic explanations, explicit uncertainty and public/private projections.",
         "gate": "Trace actual dependencies and distinguish counterfactual results from causal claims; no private financial leaks in public reports.",
-        "status": "Candidate implementation — strict CI pending"
+        "status": "Complete — strict CI 49055732831"
       },
       {
         "id": "E12",
         "name": "Integrated resilience review",
         "scope": "Matched legacy/successor normal, scarcity, demand, credit and player experiments, 90/365/730-day horizons where bounded.",
         "gate": "Strict host/Nix and legacy replay; archive full measurements and failures; no empirical calibration claim; stop for owner review.",
-        "status": "Pending"
+        "status": "Active — integrated review and owner stop gate"
       }
     ]
   }

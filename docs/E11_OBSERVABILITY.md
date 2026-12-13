@@ -23,3 +23,11 @@ Add a deterministic, read-only causal trace over an observed event/receipt windo
 - No new UI, graphics, calibrated policy recommendation or claim that correlation proves causation. E12 remains the owner-review stop gate.
 
 Status: candidate implementation added as ORDE0010; strict CI pending. ORDE0010 adds only per-meal FoodShortfall diagnostic events to the ORDE0009 economic policy. All prior snapshot formats and event trajectories remain unchanged. Findings separately label observed outcomes and mechanistic or unresolved explanations. The paired counterfactual API requires identical opening checkpoints, equal horizons, and exactly one differing non-time input; results are explicitly labelled Counterfactual and never mixed into observed findings. Old policies can report aggregate household shortfall but explicitly mark meal-level provenance unavailable. Provider shortfall cause and exact unpaid bill portions remain unresolved when required pre-event state is not recorded.
+
+## Verified implementation and evidence
+
+Strict [CI 49055732831](https://github.com/sguzman/ordina/actions/runs/49055732831) at 99569eccb4938e24b1eee34a2991dcae8fdb4e5a passed host and pinned Nix, 56 core tests + 3 integration tests on each toolchain. Four E11 trace outputs reproduced byte-for-byte across repeated runs and matched across toolchains. [Structured evidence](E11_EVIDENCE.json).
+
+ORDE0010 adds only private per-meal shortfall instrumentation; ORDE0005–0009 retain their prior snapshot formats and trajectories. Findings label outcome as Observed and explanations as Mechanistic or Unresolved. Paired counterfactuals require the same opening checkpoint, equal horizon, and exactly one differing non-time input; the result is labelled Counterfactual and includes event/receipt source ranges. The 30-day controlled example (supply capacity 0 vs 3) changes food servings 0→78, unmet 180→102, jobless days 30→17, producer shifts 0→13, wages840→1048 and bill arrears delta32→7. This is a synthetic model counterfactual, not a historical claim.
+
+Known unresolved gaps remain: provider pre-order cash/stock snapshots and per-due unpaid bill amounts. These are surfaced as unresolved; no inferred causal labels. E11 complete.

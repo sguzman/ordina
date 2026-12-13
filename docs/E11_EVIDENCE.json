@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "commit": "99569eccb4938e24b1eee34a2991dcae8fdb4e5a",
+  "ci_run": 49055732831,
+  "host_job": 150895234379,
+  "nix_job": 150895234174,
+  "host_tests": {
+    "core": 56,
+    "integration": 3
+  },
+  "nix_tests": {
+    "core": 56,
+    "integration": 3
+  },
+  "exact_cross_toolchain": true,
+  "repeated_identical_trace_rows": true,
+  "trace_case_count": 4,
+  "trace_summaries": {
+    "food_affordability": {
+      "food_shortfall_findings": 2,
+      "retail_insufficient_funds_rejections": 2,
+      "retail_insufficient_stock_rejections": 0,
+      "unfunded_business_offers": 1,
+      "unresolved": 0
+    },
+    "food_stockout": {
+      "food_shortfall_findings": 6,
+      "retail_insufficient_funds_rejections": 0,
+      "retail_insufficient_stock_rejections": 6,
+      "unfunded_business_offers": 0,
+      "unresolved": 0
+    },
+    "empty": {
+      "food_shortfall_findings": 0,
+      "unpaid_bill_findings": 0,
+      "unfunded_business_offers": 0,
+      "loan_defaults": 0,
+      "provider_shortfalls": 0,
+      "unresolved": 0
+    },
+    "low_reserve_distress_365d": {
+      "food_shortfall_findings": 1547,
+      "retail_insufficient_funds_rejections": 1547,
+      "unpaid_bill_findings": 6,
+      "unfunded_business_offers": 278,
+      "loan_defaults": 1,
+      "provider_shortfalls": 66,
+      "unresolved": 72
+    }
+  },
+  "counterfactual": {
+    "layer": "Counterfactual",
+    "changed_input_index": 0,
+    "observed_input": {
+      "SupplyCapacity": 0
+    },
+    "counterfactual_input": {
+      "SupplyCapacity": 3
+    },
+    "horizon_days": 30,
+    "observed": {
+      "food_servings": 0,
+      "unmet_food": 180,
+      "jobless_worker_days": 30,
+      "producer_shifts": 0,
+      "service_shifts": 60,
+      "wage_paid": 840,
+      "bill_arrears_delta": 32,
+      "outstanding_wages_delta": 0,
+      "producer_debt_principal": 0,
+      "service_debt_principal": 0,
+      "source": {
+        "start_day": 0,
+        "end_day": 30,
+        "first_event_id": 1,
+        "last_event_id": 1605,
+        "first_receipt_id": 1,
+        "last_receipt_id": 219
+      }
+    },
+    "counterfactual": {
+      "food_servings": 78,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "producer_shifts": 13,
+      "service_shifts": 60,
+      "wage_paid": 1048,
+      "bill_arrears_delta": 7,
+      "outstanding_wages_delta": 0,
+      "producer_debt_principal": 0,
+      "service_debt_principal": 0,
+      "source": {
+        "start_day": 0,
+        "end_day": 30,
+        "first_event_id": 1,
+        "last_event_id": 1688,
+        "first_receipt_id": 1,
+        "last_receipt_id": 358
+      }
+    },
+    "delta": {
+      "food_servings": 78,
+      "unmet_food": -78,
+      "jobless_worker_days": -13,
+      "producer_shifts": 13,
+      "wage_paid": 208,
+      "bill_arrears_delta": -25
+    },
+    "constraint": "Exactly one differing non-time input; same opening checkpoint and horizon. Model counterfactual only, not observed history."
+  },
+  "limitations": [
+    "Provider-order shortfalls often lack explicit pre-order cash and seller-stock snapshots; their causes remain unresolved rather than guessed.",
+    "Bill arrears are observed as checkpoint balance changes, but exact unpaid portions per due event are not emitted; classified unresolved.",
+    "Legacy ORDE0005–0009 snapshots do not include per-meal shortfall events; aggregate household deltas are retained as unresolved, without invented event IDs.",
+    "PublicSummary exposes aggregate finding counts only; counts are findings/events, not unique people."
+  ],
+  "raw_trace_rows": [
+    "E11_TRACE food_affordability=PublicSummary { food_shortfall_events: 2, retail_funds_rejections: 2, retail_stock_rejections: 0, unpaid_bill_events: 0, unfunded_business_offers: 1, loan_defaults: 0, provider_shortfalls: 0, unresolved_findings: 0 } food_stockout=PublicSummary { food_shortfall_events: 6, retail_funds_rejections: 0, retail_stock_rejections: 6, unpaid_bill_events: 0, unfunded_business_offers: 0, loan_defaults: 0, provider_shortfalls: 0, unresolved_findings: 0 }",
+    "E11_TRACE empty=PublicSummary { food_shortfall_events: 0, retail_funds_rejections: 0, retail_stock_rejections: 0, unpaid_bill_events: 0, unfunded_business_offers: 0, loan_defaults: 0, provider_shortfalls: 0, unresolved_findings: 0 }",
+    "E11_TRACE counterfactual=CounterfactualComparison { layer: Counterfactual, changed_input_index: 0, observed_input: SupplyCapacity(0), counterfactual_input: SupplyCapacity(3), observed: OutcomeMetrics { food_servings: 0, unmet_food: 180, jobless_worker_days: 30, producer_shifts: 0, service_shifts: 60, wage_paid: 840, bill_arrears_delta: 32, outstanding_wages_delta: 0, producer_debt_principal: 0, service_debt_principal: 0 }, counterfactual: OutcomeMetrics { food_servings: 78, unmet_food: 102, jobless_worker_days: 17, producer_shifts: 13, service_shifts: 60, wage_paid: 1048, bill_arrears_delta: 7, outstanding_wages_delta: 0, producer_debt_principal: 0, service_debt_principal: 0 }, observed_source: ReplayEvidence { start_day: 0, end_day: 30, first_event_id: Some(1), last_event_id: Some(1605), first_receipt_id: Some(1), last_receipt_id: Some(219) }, counterfactual_source: ReplayEvidence { start_day: 0, end_day: 30, first_event_id: Some(1), last_event_id: Some(1688), first_receipt_id: Some(1), last_receipt_id: Some(358) } }",
+    "E11_TRACE distress=PublicSummary { food_shortfall_events: 1547, retail_funds_rejections: 1547, retail_stock_rejections: 0, unpaid_bill_events: 6, unfunded_business_offers: 278, loan_defaults: 1, provider_shortfalls: 66, unresolved_findings: 72 }"
+  ]
+}
