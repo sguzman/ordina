@@ -290,7 +290,9 @@ impl BeliefLayer {
             }
             let a = (encounter.initiator.0 - 1) as usize;
             let b = (encounter.recipient.0 - 1) as usize;
-            let acceptance = encounter.acceptance.expect("accepted encounter has decision");
+            let acceptance = encounter
+                .acceptance
+                .expect("accepted encounter has decision");
             for (from, to, outgoing, credibility) in [
                 (a, b, encounter.invitation.tie.trust, acceptance.tie.trust),
                 (b, a, acceptance.tie.trust, encounter.invitation.tie.trust),
@@ -334,8 +336,8 @@ impl BeliefLayer {
 mod tests {
     use super::*;
     use crate::regional::{Config, Input};
-    use crate::social::{residents, Score, SocialWorld};
     use crate::social::relationships::{SocialNetwork, Tie};
+    use crate::social::{residents, Score, SocialWorld};
 
     fn observation(day: u64, id: ResidentId) -> DailyExperience {
         DailyExperience {
@@ -431,7 +433,10 @@ mod tests {
         assert!(beliefs.stores[1].judgment(ResidentId(2), key).is_none());
         assert_eq!(beliefs.stores[1].counts().relays, 0);
         assert_eq!(
-            beliefs.stores[2].judgment(ResidentId(3), key).unwrap().value,
+            beliefs.stores[2]
+                .judgment(ResidentId(3), key)
+                .unwrap()
+                .value,
             Some(false)
         );
         // Hold a single candidate in the speaker's store for a controlled relay.
@@ -451,7 +456,10 @@ mod tests {
         assert_eq!(encounter.outcome, Outcome::Accepted);
         beliefs.stores[1].insert(ResidentId(2), relayed);
         assert_eq!(
-            beliefs.stores[1].judgment(ResidentId(2), key).unwrap().value,
+            beliefs.stores[1]
+                .judgment(ResidentId(2), key)
+                .unwrap()
+                .value,
             Some(true)
         );
         assert_eq!(
@@ -469,7 +477,10 @@ mod tests {
         correction.weight = 100;
         beliefs.stores[1].insert(ResidentId(2), correction);
         assert_eq!(
-            beliefs.stores[1].judgment(ResidentId(2), key).unwrap().value,
+            beliefs.stores[1]
+                .judgment(ResidentId(2), key)
+                .unwrap()
+                .value,
             Some(false)
         );
     }
@@ -565,7 +576,10 @@ mod tests {
                                         assert_eq!(*source, e.claim.source);
                                         assert_eq!(*key, e.claim.proposition);
                                         assert!(e.weight <= 100);
-                                        assert!(matches!(e.claim.origin, Origin::Observation { .. }));
+                                        assert!(matches!(
+                                            e.claim.origin,
+                                            Origin::Observation { .. }
+                                        ));
                                     }
                                 }
                             }
