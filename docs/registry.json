@@ -448,14 +448,14 @@
         "name": "Business distress and recovery",
         "scope": "Finite operating finance, contractual restructuring, restart decisions and competing claims.",
         "gate": "Distinguish liquidity and solvency; no automatic rescue; observe recoverable and unrecoverable distress with reconciled liabilities.",
-        "status": "Candidate implementation — strict CI pending"
+        "status": "Complete — strict CI 49054285491"
       },
       {
         "id": "E11",
         "name": "Causal economic observability",
         "scope": "Evidence-linked economic explanations, explicit uncertainty and public/private projections.",
         "gate": "Trace actual dependencies and distinguish counterfactual results from causal claims; no private financial leaks in public reports.",
-        "status": "Pending"
+        "status": "Active — design, implementation pending"
       },
       {
         "id": "E12",

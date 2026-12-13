@@ -1,3 +1,10 @@
+# Project state — 2026-12-13
+
+E10 complete: strict CI 49054285491 at 73f8ff7c4bf82dcc5d4c48585f43ada27476b2c1 passed host and pinned Nix (52 core tests + 3 integration tests each), all 32 rows repeated identically and exact cross-toolchain match. Evidence docs/E10_EVIDENCE.json. Conditional service-business recovery works when demand signal exists and lender funds are available; 365d normal reserves after temporary export/credit closure: service shifts48→355, food1196→2114, unmet994→76, jobless510→51, loan repaid. Zero initial service cash normal reserves: shifts0→365, food1152→2190, jobless536→0, repaid. Low reserves improvements smaller; 365d normal low-reserve default leaves40 principal after38 missed payments; supply shock default leaves48+5. No universal or durable recovery claim.
+
+Active E11 design: docs/E11_OBSERVABILITY.md. Read-only, evidence-linked causal traces; separate observed/mechanistic/counterfactual/unresolved; preserve ORDE0005–0009 and all E07–E10 evidence. E12 owner review stop gate. Implement E11 and strict CI; no graphics.
+
+## Historical record
 # Project state — 2026-12-12
 
 E10 candidate: ORDE0009, separate one-time service debt48 + interest5, weekly installment8, default retained; funded current-day prospective demand, wage priority, shared lender liquidity and principal cap, producer priority, no unconditional rescue. 32 matched cases and direct loan gates/repayment/default tests, audit policy check, repeated evidence in strict CI. Candidate unverified. Inspect CI, correct any issues, archive actual rows and compare late-window recovery before E11. Prior ORDE0005–8 remain default/legacy. No graphics, E12 stop gate.

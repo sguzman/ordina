@@ -1,0 +1,25 @@
+# E11 — Causal economic observability
+
+E07–E10 have added private accounting and policy experiments. E11 must turn those records into explanations that distinguish what happened from why it happened, and observed trajectories from counterfactuals.
+
+## Scope
+
+Add a deterministic, read-only causal trace over an observed event/receipt window. It should explain a small set of bounded outcomes (household food shortfall, unpaid bills, business shift cessation, provider liquidity distress and loan default) by tracing only explicit prerequisites and ledger-backed events: available cash, posted price, inventory, purchase rejection, input capacity, operating costs, wages, funded demand, credit approval, installment failure and debt balance. Include chronology and account/commodity identity; retain a direct link to the source event/receipt sequence. Do not claim a causal relationship when the model has only a correlation or when a necessary cause is not recorded; return "insufficient evidence" with missing dependencies.
+
+## Required separation
+
+- **Observed:** direct journal entries, state transitions and stock-flow balances.
+- **Mechanistic explanation:** a documented rule path actually executed by the simulation.
+- **Counterfactual:** a separate deterministic replay that changes exactly one policy/input, explicitly labeled as a model counterfactual, never a fact about the observed world.
+- **Unresolved:** missing provenance, competing explanations, hidden initial conditions or non-identifiable effects.
+
+## Gates
+
+- Preserve ORDE0005–0009 byte formats, behavior and prior evidence; introduce no changes to economic behavior.
+- Trace every displayed amount to account/receipt/event IDs and day; reject mismatched or incomplete checkpoints.
+- Include positive and negative examples: food stockout vs affordability failure; business operating-cash failure vs no demand; loan default vs no qualifying credit; provider cash concentration vs an unspent account stock. Never infer intent or welfare from balances alone.
+- Add invariant checks for cash, inventories, loans, wages, bills, provider flows and household outcomes. Do not conflate event counts with unique people.
+- Re-run the E07–E10 evidence fixtures and strict host/Nix CI; repeated trace outputs must be byte-identical. Public summaries must exclude private household identifiers and account-level sensitive details; only aggregate, consent-safe metrics.
+- No new UI, graphics, calibrated policy recommendation or claim that correlation proves causation. E12 remains the owner-review stop gate.
+
+Status: active design; implementation pending.

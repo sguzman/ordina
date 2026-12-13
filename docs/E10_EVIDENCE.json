@@ -1,0 +1,5007 @@
+{
+  "schema_version": 1,
+  "commit": "73f8ff7c4bf82dcc5d4c48585f43ada27476b2c1",
+  "ci_run": 49054285491,
+  "host_job": 150890408332,
+  "nix_job": 150890408660,
+  "host_tests": {
+    "core": 52,
+    "integration": 3
+  },
+  "nix_tests": {
+    "core": 52,
+    "integration": 3
+  },
+  "exact_cross_toolchain": true,
+  "repeated_identical_rows": true,
+  "case_count": 32,
+  "scenarios": [
+    "normal",
+    "temporary_supply_shortage",
+    "temporary_export_and_credit_closure",
+    "service_business_starts_without_cash"
+  ],
+  "reserves": [
+    1500,
+    20000
+  ],
+  "horizons_days": [
+    90,
+    365
+  ],
+  "rows": [
+    {
+      "opening_regional_cash": 1500,
+      "days": 90,
+      "scenario": "normal",
+      "recovery": false,
+      "late_window_service_shifts": 36,
+      "cumulative_shifts": [
+        165,
+        96
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          14
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 355,
+          "received": 2915,
+          "spent": 2660
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 926,
+          "received": 4456,
+          "spent": 3630
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 0,
+          "received": 1186,
+          "spent": 2686
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 4,
+          "received": 1440,
+          "spent": 1536
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 351,
+          "received": 489,
+          "spent": 138
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 126,
+          "received": 130,
+          "spent": 4
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 168,
+          "received": 1440,
+          "spent": 1280
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 18,
+          "received": 1354,
+          "spent": 1376
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1190,
+          "spent": 1290
+        }
+      ],
+      "purposes": {
+        "Input": 990,
+        "OperatingCost": 192,
+        "Wholesale": 2660,
+        "Export": 2686,
+        "Payroll": 3984,
+        "Retail": 3327,
+        "Bill": 619,
+        "ProviderMaintenance": 138,
+        "ProviderSupplies": 4
+      },
+      "rejections": {
+        "InsufficientFunds": 20,
+        "InsufficientStock": 10
+      },
+      "committed": 1669,
+      "food_servings": 530,
+      "unmet_food": 10,
+      "jobless_worker_days": 9,
+      "raw": "E10_ROW reserves=1500 days=90 mode=0 recovery=false late_shifts=36 shifts=[165, 96] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [15, 14]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 355, received: 2915, spent: 2660 }, AccountFlow { account: AccountId(3), opening: 100, closing: 926, received: 4456, spent: 3630 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 0, received: 1186, spent: 2686 }, AccountFlow { account: AccountId(5), opening: 100, closing: 4, received: 1440, spent: 1536 }, AccountFlow { account: AccountId(6), opening: 0, closing: 351, received: 489, spent: 138 }, AccountFlow { account: AccountId(7), opening: 0, closing: 126, received: 130, spent: 4 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 168, received: 1440, spent: 1280 }, AccountFlow { account: AccountId(11), opening: 40, closing: 18, received: 1354, spent: 1376 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 1190, spent: 1290 }], purposes: [(Input, 990), (OperatingCost, 192), (Wholesale, 2660), (Export, 2686), (Payroll, 3984), (Retail, 3327), (Bill, 619), (ProviderMaintenance, 138), (ProviderSupplies, 4)], rejections: [(InsufficientFunds, 20), (InsufficientStock, 10)], committed: 1669, food_servings: 530, unmet_food: 10, jobless_worker_days: 9 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 90,
+      "scenario": "normal",
+      "recovery": true,
+      "late_window_service_shifts": 36,
+      "cumulative_shifts": [
+        165,
+        96
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 5
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          14
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 355,
+          "received": 2915,
+          "spent": 2660
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 926,
+          "received": 4456,
+          "spent": 3630
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 0,
+          "received": 1186,
+          "spent": 2686
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 4,
+          "received": 1440,
+          "spent": 1536
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 351,
+          "received": 489,
+          "spent": 138
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 126,
+          "received": 130,
+          "spent": 4
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 168,
+          "received": 1440,
+          "spent": 1280
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 18,
+          "received": 1354,
+          "spent": 1376
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1190,
+          "spent": 1290
+        }
+      ],
+      "purposes": {
+        "Input": 990,
+        "OperatingCost": 192,
+        "Wholesale": 2660,
+        "Export": 2686,
+        "Payroll": 3984,
+        "Retail": 3327,
+        "Bill": 619,
+        "ProviderMaintenance": 138,
+        "ProviderSupplies": 4
+      },
+      "rejections": {
+        "InsufficientFunds": 20,
+        "InsufficientStock": 10
+      },
+      "committed": 1669,
+      "food_servings": 530,
+      "unmet_food": 10,
+      "jobless_worker_days": 9,
+      "raw": "E10_ROW reserves=1500 days=90 mode=0 recovery=true late_shifts=36 shifts=[165, 96] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 5 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [15, 14]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 355, received: 2915, spent: 2660 }, AccountFlow { account: AccountId(3), opening: 100, closing: 926, received: 4456, spent: 3630 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 0, received: 1186, spent: 2686 }, AccountFlow { account: AccountId(5), opening: 100, closing: 4, received: 1440, spent: 1536 }, AccountFlow { account: AccountId(6), opening: 0, closing: 351, received: 489, spent: 138 }, AccountFlow { account: AccountId(7), opening: 0, closing: 126, received: 130, spent: 4 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 168, received: 1440, spent: 1280 }, AccountFlow { account: AccountId(11), opening: 40, closing: 18, received: 1354, spent: 1376 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 1190, spent: 1290 }], purposes: [(Input, 990), (OperatingCost, 192), (Wholesale, 2660), (Export, 2686), (Payroll, 3984), (Retail, 3327), (Bill, 619), (ProviderMaintenance, 138), (ProviderSupplies, 4)], rejections: [(InsufficientFunds, 20), (InsufficientStock, 10)], committed: 1669, food_servings: 530, unmet_food: 10, jobless_worker_days: 9 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 90,
+      "scenario": "temporary_supply_shortage",
+      "recovery": false,
+      "late_window_service_shifts": 40,
+      "cumulative_shifts": [
+        123,
+        130
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 397,
+          "received": 2487,
+          "spent": 2190
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 768,
+          "received": 3374,
+          "spent": 2706
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 0,
+          "received": 1014,
+          "spent": 2514
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 43,
+          "received": 2023,
+          "spent": 2080
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 351,
+          "received": 504,
+          "spent": 153
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 128,
+          "received": 144,
+          "spent": 16
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 61,
+          "received": 1182,
+          "spent": 1129
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 161,
+          "received": 1346,
+          "spent": 1225
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 39,
+          "received": 1260,
+          "spent": 1321
+        }
+      ],
+      "purposes": {
+        "Input": 738,
+        "OperatingCost": 260,
+        "Wholesale": 2190,
+        "Export": 2514,
+        "Payroll": 3788,
+        "Retail": 3027,
+        "Bill": 648,
+        "ProviderMaintenance": 153,
+        "ProviderSupplies": 16
+      },
+      "rejections": {
+        "InsufficientStock": 204
+      },
+      "committed": 1522,
+      "food_servings": 438,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "raw": "E10_ROW reserves=1500 days=90 mode=1 recovery=false late_shifts=40 shifts=[123, 130] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [0, 0]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 397, received: 2487, spent: 2190 }, AccountFlow { account: AccountId(3), opening: 100, closing: 768, received: 3374, spent: 2706 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 0, received: 1014, spent: 2514 }, AccountFlow { account: AccountId(5), opening: 100, closing: 43, received: 2023, spent: 2080 }, AccountFlow { account: AccountId(6), opening: 0, closing: 351, received: 504, spent: 153 }, AccountFlow { account: AccountId(7), opening: 0, closing: 128, received: 144, spent: 16 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 61, received: 1182, spent: 1129 }, AccountFlow { account: AccountId(11), opening: 40, closing: 161, received: 1346, spent: 1225 }, AccountFlow { account: AccountId(12), opening: 100, closing: 39, received: 1260, spent: 1321 }], purposes: [(Input, 738), (OperatingCost, 260), (Wholesale, 2190), (Export, 2514), (Payroll, 3788), (Retail, 3027), (Bill, 648), (ProviderMaintenance, 153), (ProviderSupplies, 16)], rejections: [(InsufficientStock, 204)], committed: 1522, food_servings: 438, unmet_food: 102, jobless_worker_days: 17 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 90,
+      "scenario": "temporary_supply_shortage",
+      "recovery": true,
+      "late_window_service_shifts": 40,
+      "cumulative_shifts": [
+        123,
+        130
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 397,
+          "received": 2487,
+          "spent": 2190
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 768,
+          "received": 3374,
+          "spent": 2706
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 0,
+          "received": 1014,
+          "spent": 2514
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 43,
+          "received": 2023,
+          "spent": 2080
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 351,
+          "received": 504,
+          "spent": 153
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 128,
+          "received": 144,
+          "spent": 16
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 61,
+          "received": 1182,
+          "spent": 1129
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 161,
+          "received": 1346,
+          "spent": 1225
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 39,
+          "received": 1260,
+          "spent": 1321
+        }
+      ],
+      "purposes": {
+        "Input": 738,
+        "OperatingCost": 260,
+        "Wholesale": 2190,
+        "Export": 2514,
+        "Payroll": 3788,
+        "Retail": 3027,
+        "Bill": 648,
+        "ProviderMaintenance": 153,
+        "ProviderSupplies": 16
+      },
+      "rejections": {
+        "InsufficientStock": 204
+      },
+      "committed": 1522,
+      "food_servings": 438,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "raw": "E10_ROW reserves=1500 days=90 mode=1 recovery=true late_shifts=40 shifts=[123, 130] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [0, 0]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 397, received: 2487, spent: 2190 }, AccountFlow { account: AccountId(3), opening: 100, closing: 768, received: 3374, spent: 2706 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 0, received: 1014, spent: 2514 }, AccountFlow { account: AccountId(5), opening: 100, closing: 43, received: 2023, spent: 2080 }, AccountFlow { account: AccountId(6), opening: 0, closing: 351, received: 504, spent: 153 }, AccountFlow { account: AccountId(7), opening: 0, closing: 128, received: 144, spent: 16 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 61, received: 1182, spent: 1129 }, AccountFlow { account: AccountId(11), opening: 40, closing: 161, received: 1346, spent: 1225 }, AccountFlow { account: AccountId(12), opening: 100, closing: 39, received: 1260, spent: 1321 }], purposes: [(Input, 738), (OperatingCost, 260), (Wholesale, 2190), (Export, 2514), (Payroll, 3788), (Retail, 3027), (Bill, 648), (ProviderMaintenance, 153), (ProviderSupplies, 16)], rejections: [(InsufficientStock, 204)], committed: 1522, food_servings: 438, unmet_food: 102, jobless_worker_days: 17 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 90,
+      "scenario": "temporary_export_and_credit_closure",
+      "recovery": false,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        125,
+        48
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          144,
+          35
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 276,
+          "received": 2046,
+          "spent": 1870
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 660,
+          "received": 3310,
+          "spent": 2750
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 540,
+          "received": 870,
+          "spent": 1830
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 10,
+          "received": 678,
+          "spent": 768
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 293,
+          "received": 347,
+          "spent": 54
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 61,
+          "received": 85,
+          "spent": 24
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 108,
+          "received": 1248,
+          "spent": 1148
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 864,
+          "spent": 904
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 560,
+          "spent": 660
+        }
+      ],
+      "purposes": {
+        "Input": 750,
+        "OperatingCost": 96,
+        "Wholesale": 1870,
+        "Export": 1830,
+        "Payroll": 2672,
+        "Retail": 2280,
+        "Bill": 432,
+        "ProviderMaintenance": 54,
+        "ProviderSupplies": 24
+      },
+      "rejections": {
+        "InsufficientFunds": 336,
+        "InsufficientStock": 50
+      },
+      "committed": 1173,
+      "food_servings": 372,
+      "unmet_food": 168,
+      "jobless_worker_days": 97,
+      "raw": "E10_ROW reserves=1500 days=90 mode=2 recovery=false late_shifts=0 shifts=[125, 48] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [13, 24], [144, 35]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 276, received: 2046, spent: 1870 }, AccountFlow { account: AccountId(3), opening: 100, closing: 660, received: 3310, spent: 2750 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 540, received: 870, spent: 1830 }, AccountFlow { account: AccountId(5), opening: 100, closing: 10, received: 678, spent: 768 }, AccountFlow { account: AccountId(6), opening: 0, closing: 293, received: 347, spent: 54 }, AccountFlow { account: AccountId(7), opening: 0, closing: 61, received: 85, spent: 24 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 108, received: 1248, spent: 1148 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 864, spent: 904 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 560, spent: 660 }], purposes: [(Input, 750), (OperatingCost, 96), (Wholesale, 1870), (Export, 1830), (Payroll, 2672), (Retail, 2280), (Bill, 432), (ProviderMaintenance, 54), (ProviderSupplies, 24)], rejections: [(InsufficientFunds, 336), (InsufficientStock, 50)], committed: 1173, food_servings: 372, unmet_food: 168, jobless_worker_days: 97 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 90,
+      "scenario": "temporary_export_and_credit_closure",
+      "recovery": true,
+      "late_window_service_shifts": 32,
+      "cumulative_shifts": [
+        139,
+        80
+      ],
+      "service_debt": {
+        "principal": 16,
+        "interest": 0,
+        "next_due": 96,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 48,
+        "principal_paid": 32,
+        "interest_accrued": 5,
+        "interest_paid": 5,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 19
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          57,
+          35
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 332,
+          "received": 2552,
+          "spent": 2320
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 802,
+          "received": 3760,
+          "spent": 3058
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 65,
+          "received": 1010,
+          "spent": 2445
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 262,
+          "received": 1479,
+          "spent": 1317
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 333,
+          "received": 447,
+          "spent": 114
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 93,
+          "received": 109,
+          "spent": 16
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 289,
+          "received": 37,
+          "spent": 48
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 51,
+          "received": 1262,
+          "spent": 1219
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 21,
+          "received": 1116,
+          "spent": 1135
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 966,
+          "spent": 1066
+        }
+      ],
+      "purposes": {
+        "Input": 834,
+        "OperatingCost": 160,
+        "Wholesale": 2320,
+        "Export": 2445,
+        "Payroll": 3344,
+        "Retail": 2864,
+        "Bill": 556,
+        "ProviderMaintenance": 114,
+        "ProviderSupplies": 16,
+        "RecoveryDraw": 48,
+        "RecoveryRepayment": 37
+      },
+      "rejections": {
+        "InsufficientFunds": 152,
+        "InsufficientStock": 20
+      },
+      "committed": 1452,
+      "food_servings": 464,
+      "unmet_food": 76,
+      "jobless_worker_days": 51,
+      "raw": "E10_ROW reserves=1500 days=90 mode=2 recovery=true late_shifts=32 shifts=[139, 80] service_debt=Loan { principal: 16, interest: 0, next_due: 96, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 48, principal_paid: 32, interest_accrued: 5, interest_paid: 5, missed: 0, defaults: 0, denied: 19 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [57, 35]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 332, received: 2552, spent: 2320 }, AccountFlow { account: AccountId(3), opening: 100, closing: 802, received: 3760, spent: 3058 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 65, received: 1010, spent: 2445 }, AccountFlow { account: AccountId(5), opening: 100, closing: 262, received: 1479, spent: 1317 }, AccountFlow { account: AccountId(6), opening: 0, closing: 333, received: 447, spent: 114 }, AccountFlow { account: AccountId(7), opening: 0, closing: 93, received: 109, spent: 16 }, AccountFlow { account: AccountId(8), opening: 300, closing: 289, received: 37, spent: 48 }, AccountFlow { account: AccountId(10), opening: 8, closing: 51, received: 1262, spent: 1219 }, AccountFlow { account: AccountId(11), opening: 40, closing: 21, received: 1116, spent: 1135 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 966, spent: 1066 }], purposes: [(Input, 834), (OperatingCost, 160), (Wholesale, 2320), (Export, 2445), (Payroll, 3344), (Retail, 2864), (Bill, 556), (ProviderMaintenance, 114), (ProviderSupplies, 16), (RecoveryDraw, 48), (RecoveryRepayment, 37)], rejections: [(InsufficientFunds, 152), (InsufficientStock, 20)], committed: 1452, food_servings: 464, unmet_food: 76, jobless_worker_days: 51 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 90,
+      "scenario": "service_business_starts_without_cash",
+      "recovery": false,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        147,
+        0
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          231,
+          58
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 253,
+          "received": 1803,
+          "spent": 1650
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 676,
+          "received": 3810,
+          "spent": 3234
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 238,
+          "received": 898,
+          "spent": 2160
+        },
+        {
+          "id": 5,
+          "opening": 0,
+          "closing": 0,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 273,
+          "received": 273,
+          "spent": 0
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 70,
+          "received": 86,
+          "spent": 16
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 338,
+          "received": 1440,
+          "spent": 1110
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 912,
+          "spent": 952
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 0,
+          "spent": 100
+        }
+      ],
+      "purposes": {
+        "Input": 882,
+        "Wholesale": 1650,
+        "Export": 2160,
+        "Payroll": 2352,
+        "Retail": 1803,
+        "Bill": 359,
+        "ProviderSupplies": 16
+      },
+      "rejections": {
+        "InsufficientStock": 138,
+        "InsufficientFunds": 424
+      },
+      "committed": 998,
+      "food_servings": 328,
+      "unmet_food": 212,
+      "jobless_worker_days": 123,
+      "raw": "E10_ROW reserves=1500 days=90 mode=3 recovery=false late_shifts=0 shifts=[147, 0] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [231, 58]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 253, received: 1803, spent: 1650 }, AccountFlow { account: AccountId(3), opening: 100, closing: 676, received: 3810, spent: 3234 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 238, received: 898, spent: 2160 }, AccountFlow { account: AccountId(5), opening: 0, closing: 0, received: 0, spent: 0 }, AccountFlow { account: AccountId(6), opening: 0, closing: 273, received: 273, spent: 0 }, AccountFlow { account: AccountId(7), opening: 0, closing: 70, received: 86, spent: 16 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 338, received: 1440, spent: 1110 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 912, spent: 952 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 0, spent: 100 }], purposes: [(Input, 882), (Wholesale, 1650), (Export, 2160), (Payroll, 2352), (Retail, 1803), (Bill, 359), (ProviderSupplies, 16)], rejections: [(InsufficientStock, 138), (InsufficientFunds, 424)], committed: 998, food_servings: 328, unmet_food: 212, jobless_worker_days: 123 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 90,
+      "scenario": "service_business_starts_without_cash",
+      "recovery": true,
+      "late_window_service_shifts": 27,
+      "cumulative_shifts": [
+        159,
+        87
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 48,
+        "principal_paid": 48,
+        "interest_accrued": 5,
+        "interest_paid": 5,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          33,
+          14
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 346,
+          "received": 2791,
+          "spent": 2545
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 891,
+          "received": 4289,
+          "spent": 3498
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 2,
+          "received": 1136,
+          "spent": 2634
+        },
+        {
+          "id": 5,
+          "opening": 0,
+          "closing": 7,
+          "received": 1452,
+          "spent": 1445
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 345,
+          "received": 471,
+          "spent": 126
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 122,
+          "received": 130,
+          "spent": 8
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 305,
+          "received": 53,
+          "spent": 48
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 129,
+          "received": 1392,
+          "spent": 1271
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 1,
+          "received": 1264,
+          "spent": 1303
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1106,
+          "spent": 1206
+        }
+      ],
+      "purposes": {
+        "RecoveryDraw": 48,
+        "Input": 954,
+        "OperatingCost": 174,
+        "Wholesale": 2545,
+        "Export": 2634,
+        "Payroll": 3762,
+        "Retail": 3179,
+        "Bill": 601,
+        "ProviderMaintenance": 126,
+        "RecoveryRepayment": 53,
+        "ProviderSupplies": 8
+      },
+      "rejections": {
+        "InsufficientFunds": 66,
+        "InsufficientStock": 15
+      },
+      "committed": 1606,
+      "food_servings": 507,
+      "unmet_food": 33,
+      "jobless_worker_days": 24,
+      "raw": "E10_ROW reserves=1500 days=90 mode=3 recovery=true late_shifts=27 shifts=[159, 87] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 48, principal_paid: 48, interest_accrued: 5, interest_paid: 5, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [33, 14]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 346, received: 2791, spent: 2545 }, AccountFlow { account: AccountId(3), opening: 100, closing: 891, received: 4289, spent: 3498 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 2, received: 1136, spent: 2634 }, AccountFlow { account: AccountId(5), opening: 0, closing: 7, received: 1452, spent: 1445 }, AccountFlow { account: AccountId(6), opening: 0, closing: 345, received: 471, spent: 126 }, AccountFlow { account: AccountId(7), opening: 0, closing: 122, received: 130, spent: 8 }, AccountFlow { account: AccountId(8), opening: 300, closing: 305, received: 53, spent: 48 }, AccountFlow { account: AccountId(10), opening: 8, closing: 129, received: 1392, spent: 1271 }, AccountFlow { account: AccountId(11), opening: 40, closing: 1, received: 1264, spent: 1303 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 1106, spent: 1206 }], purposes: [(RecoveryDraw, 48), (Input, 954), (OperatingCost, 174), (Wholesale, 2545), (Export, 2634), (Payroll, 3762), (Retail, 3179), (Bill, 601), (ProviderMaintenance, 126), (RecoveryRepayment, 53), (ProviderSupplies, 8)], rejections: [(InsufficientFunds, 66), (InsufficientStock, 15)], committed: 1606, food_servings: 507, unmet_food: 33, jobless_worker_days: 24 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 365,
+      "scenario": "normal",
+      "recovery": false,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        195,
+        96
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          181,
+          102
+        ],
+        [
+          553,
+          160
+        ],
+        [
+          855,
+          214
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 397,
+          "received": 3457,
+          "spent": 3160
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1078,
+          "received": 5268,
+          "spent": 4290
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 2,
+          "received": 1500,
+          "spent": 2998
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 4,
+          "received": 1440,
+          "spent": 1536
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 457,
+          "received": 595,
+          "spent": 138
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 10,
+          "received": 148,
+          "spent": 138
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 0,
+          "received": 1920,
+          "spent": 1928
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 1354,
+          "spent": 1394
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1190,
+          "spent": 1290
+        }
+      ],
+      "purposes": {
+        "Input": 1170,
+        "OperatingCost": 192,
+        "Wholesale": 3160,
+        "Export": 2998,
+        "Payroll": 4464,
+        "Retail": 3869,
+        "Bill": 743,
+        "ProviderMaintenance": 138,
+        "ProviderSupplies": 138
+      },
+      "rejections": {
+        "InsufficientFunds": 3128,
+        "InsufficientStock": 50
+      },
+      "committed": 2032,
+      "food_servings": 626,
+      "unmet_food": 1564,
+      "jobless_worker_days": 804,
+      "raw": "E10_ROW reserves=1500 days=365 mode=0 recovery=false late_shifts=0 shifts=[195, 96] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[181, 102], [553, 160], [855, 214]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 397, received: 3457, spent: 3160 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1078, received: 5268, spent: 4290 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 2, received: 1500, spent: 2998 }, AccountFlow { account: AccountId(5), opening: 100, closing: 4, received: 1440, spent: 1536 }, AccountFlow { account: AccountId(6), opening: 0, closing: 457, received: 595, spent: 138 }, AccountFlow { account: AccountId(7), opening: 0, closing: 10, received: 148, spent: 138 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 0, received: 1920, spent: 1928 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 1354, spent: 1394 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 1190, spent: 1290 }], purposes: [(Input, 1170), (OperatingCost, 192), (Wholesale, 3160), (Export, 2998), (Payroll, 4464), (Retail, 3869), (Bill, 743), (ProviderMaintenance, 138), (ProviderSupplies, 138)], rejections: [(InsufficientFunds, 3128), (InsufficientStock, 50)], committed: 2032, food_servings: 626, unmet_food: 1564, jobless_worker_days: 804 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 365,
+      "scenario": "normal",
+      "recovery": true,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        199,
+        100
+      ],
+      "service_debt": {
+        "principal": 40,
+        "interest": 0,
+        "next_due": 371,
+        "missed_consecutive": 38,
+        "defaulted": true
+      },
+      "service_credit": {
+        "originated": 48,
+        "principal_paid": 8,
+        "interest_accrued": 5,
+        "interest_paid": 5,
+        "missed": 38,
+        "defaults": 1,
+        "denied": 5
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          176,
+          100
+        ],
+        [
+          545,
+          156
+        ],
+        [
+          849,
+          214
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 403,
+          "received": 3548,
+          "spent": 3245
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1107,
+          "received": 5385,
+          "spent": 4378
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 3,
+          "received": 1538,
+          "spent": 3035
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2,
+          "received": 1515,
+          "spent": 1613
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 458,
+          "received": 614,
+          "spent": 156
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 10,
+          "received": 154,
+          "spent": 144
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 265,
+          "received": 13,
+          "spent": 48
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 0,
+          "received": 1968,
+          "spent": 1976
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 1398,
+          "spent": 1438
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1218,
+          "spent": 1318
+        }
+      ],
+      "purposes": {
+        "Input": 1194,
+        "OperatingCost": 200,
+        "Wholesale": 3245,
+        "Export": 3035,
+        "Payroll": 4584,
+        "Retail": 3964,
+        "Bill": 768,
+        "ProviderMaintenance": 156,
+        "ProviderSupplies": 144,
+        "RecoveryDraw": 48,
+        "RecoveryRepayment": 13
+      },
+      "rejections": {
+        "InsufficientFunds": 3132,
+        "InsufficientStock": 49
+      },
+      "committed": 2086,
+      "food_servings": 643,
+      "unmet_food": 1547,
+      "jobless_worker_days": 796,
+      "raw": "E10_ROW reserves=1500 days=365 mode=0 recovery=true late_shifts=0 shifts=[199, 100] service_debt=Loan { principal: 40, interest: 0, next_due: 371, missed_consecutive: 38, defaulted: true } service_credit=CreditStats { originated: 48, principal_paid: 8, interest_accrued: 5, interest_paid: 5, missed: 38, defaults: 1, denied: 5 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[176, 100], [545, 156], [849, 214]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 403, received: 3548, spent: 3245 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1107, received: 5385, spent: 4378 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 3, received: 1538, spent: 3035 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2, received: 1515, spent: 1613 }, AccountFlow { account: AccountId(6), opening: 0, closing: 458, received: 614, spent: 156 }, AccountFlow { account: AccountId(7), opening: 0, closing: 10, received: 154, spent: 144 }, AccountFlow { account: AccountId(8), opening: 300, closing: 265, received: 13, spent: 48 }, AccountFlow { account: AccountId(10), opening: 8, closing: 0, received: 1968, spent: 1976 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 1398, spent: 1438 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 1218, spent: 1318 }], purposes: [(Input, 1194), (OperatingCost, 200), (Wholesale, 3245), (Export, 3035), (Payroll, 4584), (Retail, 3964), (Bill, 768), (ProviderMaintenance, 156), (ProviderSupplies, 144), (RecoveryDraw, 48), (RecoveryRepayment, 13)], rejections: [(InsufficientFunds, 3132), (InsufficientStock, 49)], committed: 2086, food_servings: 643, unmet_food: 1547, jobless_worker_days: 796 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 365,
+      "scenario": "temporary_supply_shortage",
+      "recovery": false,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        163,
+        133
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          173,
+          104
+        ],
+        [
+          514,
+          148
+        ],
+        [
+          817,
+          195
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 443,
+          "received": 3213,
+          "spent": 2870
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 964,
+          "received": 4450,
+          "spent": 3586
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 1,
+          "received": 1411,
+          "spent": 2910
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 15,
+          "received": 2043,
+          "spent": 2128
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 515,
+          "received": 680,
+          "spent": 165
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 10,
+          "received": 177,
+          "spent": 167
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 0,
+          "received": 1742,
+          "spent": 1750
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 1440,
+          "spent": 1480
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1288,
+          "spent": 1388
+        }
+      ],
+      "purposes": {
+        "Input": 978,
+        "OperatingCost": 266,
+        "Wholesale": 2870,
+        "Export": 2910,
+        "Payroll": 4470,
+        "Retail": 3761,
+        "Bill": 857,
+        "ProviderMaintenance": 165,
+        "ProviderSupplies": 167
+      },
+      "rejections": {
+        "InsufficientStock": 252,
+        "InsufficientFunds": 3040
+      },
+      "committed": 1969,
+      "food_servings": 568,
+      "unmet_food": 1622,
+      "jobless_worker_days": 799,
+      "raw": "E10_ROW reserves=1500 days=365 mode=1 recovery=false late_shifts=0 shifts=[163, 133] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[173, 104], [514, 148], [817, 195]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 443, received: 3213, spent: 2870 }, AccountFlow { account: AccountId(3), opening: 100, closing: 964, received: 4450, spent: 3586 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 1, received: 1411, spent: 2910 }, AccountFlow { account: AccountId(5), opening: 100, closing: 15, received: 2043, spent: 2128 }, AccountFlow { account: AccountId(6), opening: 0, closing: 515, received: 680, spent: 165 }, AccountFlow { account: AccountId(7), opening: 0, closing: 10, received: 177, spent: 167 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 0, received: 1742, spent: 1750 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 1440, spent: 1480 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 1288, spent: 1388 }], purposes: [(Input, 978), (OperatingCost, 266), (Wholesale, 2870), (Export, 2910), (Payroll, 4470), (Retail, 3761), (Bill, 857), (ProviderMaintenance, 165), (ProviderSupplies, 167)], rejections: [(InsufficientStock, 252), (InsufficientFunds, 3040)], committed: 1969, food_servings: 568, unmet_food: 1622, jobless_worker_days: 799 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 365,
+      "scenario": "temporary_supply_shortage",
+      "recovery": true,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        169,
+        138
+      ],
+      "service_debt": {
+        "principal": 48,
+        "interest": 5,
+        "next_due": 371,
+        "missed_consecutive": 38,
+        "defaulted": true
+      },
+      "service_credit": {
+        "originated": 48,
+        "principal_paid": 0,
+        "interest_accrued": 5,
+        "interest_paid": 0,
+        "missed": 38,
+        "defaults": 1,
+        "denied": 5
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          172,
+          102
+        ],
+        [
+          514,
+          148
+        ],
+        [
+          808,
+          195
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 461,
+          "received": 3351,
+          "spent": 2990
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1000,
+          "received": 4618,
+          "spent": 3718
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 0,
+          "received": 1458,
+          "spent": 2958
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 11,
+          "received": 2119,
+          "spent": 2208
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 513,
+          "received": 690,
+          "spent": 177
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 11,
+          "received": 179,
+          "spent": 168
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 252,
+          "received": 0,
+          "spent": 48
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 0,
+          "received": 1820,
+          "spent": 1828
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 1472,
+          "spent": 1512
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1344,
+          "spent": 1444
+        }
+      ],
+      "purposes": {
+        "Input": 1014,
+        "OperatingCost": 276,
+        "Wholesale": 2990,
+        "Export": 2958,
+        "Payroll": 4636,
+        "Retail": 3915,
+        "Bill": 869,
+        "ProviderMaintenance": 177,
+        "ProviderSupplies": 168,
+        "RecoveryDraw": 48
+      },
+      "rejections": {
+        "InsufficientStock": 253,
+        "InsufficientFunds": 3027
+      },
+      "committed": 2044,
+      "food_servings": 592,
+      "unmet_food": 1598,
+      "jobless_worker_days": 788,
+      "raw": "E10_ROW reserves=1500 days=365 mode=1 recovery=true late_shifts=0 shifts=[169, 138] service_debt=Loan { principal: 48, interest: 5, next_due: 371, missed_consecutive: 38, defaulted: true } service_credit=CreditStats { originated: 48, principal_paid: 0, interest_accrued: 5, interest_paid: 0, missed: 38, defaults: 1, denied: 5 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[172, 102], [514, 148], [808, 195]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 461, received: 3351, spent: 2990 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1000, received: 4618, spent: 3718 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 0, received: 1458, spent: 2958 }, AccountFlow { account: AccountId(5), opening: 100, closing: 11, received: 2119, spent: 2208 }, AccountFlow { account: AccountId(6), opening: 0, closing: 513, received: 690, spent: 177 }, AccountFlow { account: AccountId(7), opening: 0, closing: 11, received: 179, spent: 168 }, AccountFlow { account: AccountId(8), opening: 300, closing: 252, received: 0, spent: 48 }, AccountFlow { account: AccountId(10), opening: 8, closing: 0, received: 1820, spent: 1828 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 1472, spent: 1512 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 1344, spent: 1444 }], purposes: [(Input, 1014), (OperatingCost, 276), (Wholesale, 2990), (Export, 2958), (Payroll, 4636), (Retail, 3915), (Bill, 869), (ProviderMaintenance, 177), (ProviderSupplies, 168), (RecoveryDraw, 48)], rejections: [(InsufficientStock, 253), (InsufficientFunds, 3027)], committed: 2044, food_servings: 592, unmet_food: 1598, jobless_worker_days: 788 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 365,
+      "scenario": "temporary_export_and_credit_closure",
+      "recovery": false,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        206,
+        48
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          166,
+          84
+        ],
+        [
+          485,
+          182
+        ],
+        [
+          984,
+          235
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 375,
+          "received": 3210,
+          "spent": 2935
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1055,
+          "received": 5487,
+          "spent": 4532
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 3,
+          "received": 1445,
+          "spent": 2942
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 10,
+          "received": 678,
+          "spent": 768
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 495,
+          "received": 549,
+          "spent": 54
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 10,
+          "received": 123,
+          "spent": 113
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 0,
+          "received": 2256,
+          "spent": 2264
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 1152,
+          "spent": 1192
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 560,
+          "spent": 660
+        }
+      ],
+      "purposes": {
+        "Input": 1236,
+        "OperatingCost": 96,
+        "Wholesale": 2935,
+        "Export": 2942,
+        "Payroll": 3968,
+        "Retail": 3444,
+        "Bill": 672,
+        "ProviderMaintenance": 54,
+        "ProviderSupplies": 113
+      },
+      "rejections": {
+        "InsufficientFunds": 3218,
+        "InsufficientStock": 128
+      },
+      "committed": 1881,
+      "food_servings": 581,
+      "unmet_food": 1609,
+      "jobless_worker_days": 841,
+      "raw": "E10_ROW reserves=1500 days=365 mode=2 recovery=false late_shifts=0 shifts=[206, 48] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[166, 84], [485, 182], [984, 235]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 375, received: 3210, spent: 2935 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1055, received: 5487, spent: 4532 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 3, received: 1445, spent: 2942 }, AccountFlow { account: AccountId(5), opening: 100, closing: 10, received: 678, spent: 768 }, AccountFlow { account: AccountId(6), opening: 0, closing: 495, received: 549, spent: 54 }, AccountFlow { account: AccountId(7), opening: 0, closing: 10, received: 123, spent: 113 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 0, received: 2256, spent: 2264 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 1152, spent: 1192 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 560, spent: 660 }], purposes: [(Input, 1236), (OperatingCost, 96), (Wholesale, 2935), (Export, 2942), (Payroll, 3968), (Retail, 3444), (Bill, 672), (ProviderMaintenance, 54), (ProviderSupplies, 113)], rejections: [(InsufficientFunds, 3218), (InsufficientStock, 128)], committed: 1881, food_servings: 581, unmet_food: 1609, jobless_worker_days: 841 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 365,
+      "scenario": "temporary_export_and_credit_closure",
+      "recovery": true,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        187,
+        104
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 48,
+        "principal_paid": 48,
+        "interest_accrued": 5,
+        "interest_paid": 5,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 19
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          188,
+          105
+        ],
+        [
+          518,
+          148
+        ],
+        [
+          846,
+          235
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 389,
+          "received": 3454,
+          "spent": 3165
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1067,
+          "received": 5081,
+          "spent": 4114
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 0,
+          "received": 1456,
+          "spent": 2956
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 4,
+          "received": 1621,
+          "spent": 1717
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 473,
+          "received": 632,
+          "spent": 159
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 10,
+          "received": 136,
+          "spent": 126
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 305,
+          "received": 53,
+          "spent": 48
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 0,
+          "received": 1870,
+          "spent": 1878
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 1374,
+          "spent": 1414
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1204,
+          "spent": 1304
+        }
+      ],
+      "purposes": {
+        "Input": 1122,
+        "OperatingCost": 208,
+        "Wholesale": 3165,
+        "Export": 2956,
+        "Payroll": 4448,
+        "Retail": 3828,
+        "Bill": 768,
+        "ProviderMaintenance": 159,
+        "ProviderSupplies": 126,
+        "RecoveryDraw": 48,
+        "RecoveryRepayment": 53
+      },
+      "rejections": {
+        "InsufficientFunds": 3126,
+        "InsufficientStock": 38
+      },
+      "committed": 2013,
+      "food_servings": 627,
+      "unmet_food": 1563,
+      "jobless_worker_days": 804,
+      "raw": "E10_ROW reserves=1500 days=365 mode=2 recovery=true late_shifts=0 shifts=[187, 104] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 48, principal_paid: 48, interest_accrued: 5, interest_paid: 5, missed: 0, defaults: 0, denied: 19 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[188, 105], [518, 148], [846, 235]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 389, received: 3454, spent: 3165 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1067, received: 5081, spent: 4114 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 0, received: 1456, spent: 2956 }, AccountFlow { account: AccountId(5), opening: 100, closing: 4, received: 1621, spent: 1717 }, AccountFlow { account: AccountId(6), opening: 0, closing: 473, received: 632, spent: 159 }, AccountFlow { account: AccountId(7), opening: 0, closing: 10, received: 136, spent: 126 }, AccountFlow { account: AccountId(8), opening: 300, closing: 305, received: 53, spent: 48 }, AccountFlow { account: AccountId(10), opening: 8, closing: 0, received: 1870, spent: 1878 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 1374, spent: 1414 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 1204, spent: 1304 }], purposes: [(Input, 1122), (OperatingCost, 208), (Wholesale, 3165), (Export, 2956), (Payroll, 4448), (Retail, 3828), (Bill, 768), (ProviderMaintenance, 159), (ProviderSupplies, 126), (RecoveryDraw, 48), (RecoveryRepayment, 53)], rejections: [(InsufficientFunds, 3126), (InsufficientStock, 38)], committed: 2013, food_servings: 627, unmet_food: 1563, jobless_worker_days: 804 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 365,
+      "scenario": "service_business_starts_without_cash",
+      "recovery": false,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        214,
+        0
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          153,
+          81
+        ],
+        [
+          522,
+          153
+        ],
+        [
+          1071,
+          258
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 367,
+          "received": 3002,
+          "spent": 2735
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1031,
+          "received": 5639,
+          "spent": 4708
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 2,
+          "received": 1406,
+          "spent": 2904
+        },
+        {
+          "id": 5,
+          "opening": 0,
+          "closing": 0,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 438,
+          "received": 438,
+          "spent": 0
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 10,
+          "received": 132,
+          "spent": 122
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 0,
+          "received": 2368,
+          "spent": 2376
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 1056,
+          "spent": 1096
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 0,
+          "spent": 100
+        }
+      ],
+      "purposes": {
+        "Input": 1284,
+        "Wholesale": 2735,
+        "Export": 2904,
+        "Payroll": 3424,
+        "Retail": 3002,
+        "Bill": 570,
+        "ProviderSupplies": 122
+      },
+      "rejections": {
+        "InsufficientStock": 228,
+        "InsufficientFunds": 3298
+      },
+      "committed": 1683,
+      "food_servings": 541,
+      "unmet_food": 1649,
+      "jobless_worker_days": 881,
+      "raw": "E10_ROW reserves=1500 days=365 mode=3 recovery=false late_shifts=0 shifts=[214, 0] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[153, 81], [522, 153], [1071, 258]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 367, received: 3002, spent: 2735 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1031, received: 5639, spent: 4708 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 2, received: 1406, spent: 2904 }, AccountFlow { account: AccountId(5), opening: 0, closing: 0, received: 0, spent: 0 }, AccountFlow { account: AccountId(6), opening: 0, closing: 438, received: 438, spent: 0 }, AccountFlow { account: AccountId(7), opening: 0, closing: 10, received: 132, spent: 122 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 0, received: 2368, spent: 2376 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 1056, spent: 1096 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 0, spent: 100 }], purposes: [(Input, 1284), (Wholesale, 2735), (Export, 2904), (Payroll, 3424), (Retail, 3002), (Bill, 570), (ProviderSupplies, 122)], rejections: [(InsufficientStock, 228), (InsufficientFunds, 3298)], committed: 1683, food_servings: 541, unmet_food: 1649, jobless_worker_days: 881 }"
+    },
+    {
+      "opening_regional_cash": 1500,
+      "days": 365,
+      "scenario": "service_business_starts_without_cash",
+      "recovery": true,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        185,
+        87
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 48,
+        "principal_paid": 48,
+        "interest_accrued": 5,
+        "interest_paid": 5,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          192,
+          108
+        ],
+        [
+          559,
+          160
+        ],
+        [
+          873,
+          214
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 376,
+          "received": 3236,
+          "spent": 2960
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1014,
+          "received": 4984,
+          "spent": 4070
+        },
+        {
+          "id": 4,
+          "opening": 1500,
+          "closing": 2,
+          "received": 1416,
+          "spent": 2914
+        },
+        {
+          "id": 5,
+          "opening": 0,
+          "closing": 7,
+          "received": 1452,
+          "spent": 1445
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 434,
+          "received": 560,
+          "spent": 126
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 10,
+          "received": 142,
+          "spent": 132
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 305,
+          "received": 53,
+          "spent": 48
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 0,
+          "received": 1808,
+          "spent": 1816
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 1264,
+          "spent": 1304
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1106,
+          "spent": 1206
+        }
+      ],
+      "purposes": {
+        "RecoveryDraw": 48,
+        "Input": 1110,
+        "OperatingCost": 174,
+        "Wholesale": 2960,
+        "Export": 2914,
+        "Payroll": 4178,
+        "Retail": 3624,
+        "Bill": 702,
+        "ProviderMaintenance": 126,
+        "RecoveryRepayment": 53,
+        "ProviderSupplies": 132
+      },
+      "rejections": {
+        "InsufficientFunds": 3210,
+        "InsufficientStock": 41
+      },
+      "committed": 1916,
+      "food_servings": 586,
+      "unmet_food": 1604,
+      "jobless_worker_days": 823,
+      "raw": "E10_ROW reserves=1500 days=365 mode=3 recovery=true late_shifts=0 shifts=[185, 87] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 48, principal_paid: 48, interest_accrued: 5, interest_paid: 5, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[192, 108], [559, 160], [873, 214]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 376, received: 3236, spent: 2960 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1014, received: 4984, spent: 4070 }, AccountFlow { account: AccountId(4), opening: 1500, closing: 2, received: 1416, spent: 2914 }, AccountFlow { account: AccountId(5), opening: 0, closing: 7, received: 1452, spent: 1445 }, AccountFlow { account: AccountId(6), opening: 0, closing: 434, received: 560, spent: 126 }, AccountFlow { account: AccountId(7), opening: 0, closing: 10, received: 142, spent: 132 }, AccountFlow { account: AccountId(8), opening: 300, closing: 305, received: 53, spent: 48 }, AccountFlow { account: AccountId(10), opening: 8, closing: 0, received: 1808, spent: 1816 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 1264, spent: 1304 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 1106, spent: 1206 }], purposes: [(RecoveryDraw, 48), (Input, 1110), (OperatingCost, 174), (Wholesale, 2960), (Export, 2914), (Payroll, 4178), (Retail, 3624), (Bill, 702), (ProviderMaintenance, 126), (RecoveryRepayment, 53), (ProviderSupplies, 132)], rejections: [(InsufficientFunds, 3210), (InsufficientStock, 41)], committed: 1916, food_servings: 586, unmet_food: 1604, jobless_worker_days: 823 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 90,
+      "scenario": "normal",
+      "recovery": false,
+      "late_window_service_shifts": 30,
+      "cumulative_shifts": [
+        180,
+        90
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 370,
+          "received": 2970,
+          "spent": 2700
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1000,
+          "received": 4860,
+          "spent": 3960
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17700,
+          "received": 1260,
+          "spent": 3560
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 624,
+          "received": 1964,
+          "spent": 1440
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 372,
+          "received": 504,
+          "spent": 132
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 130,
+          "received": 130,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 158,
+          "received": 1440,
+          "spent": 1290
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 94,
+          "received": 1440,
+          "spent": 1386
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1260,
+          "spent": 1360
+        }
+      ],
+      "purposes": {
+        "Input": 1080,
+        "OperatingCost": 180,
+        "Wholesale": 2700,
+        "Export": 3560,
+        "Payroll": 4140,
+        "Retail": 3402,
+        "Bill": 634,
+        "ProviderMaintenance": 132
+      },
+      "rejections": {},
+      "committed": 1757,
+      "food_servings": 540,
+      "unmet_food": 0,
+      "jobless_worker_days": 0,
+      "raw": "E10_ROW reserves=20000 days=90 mode=0 recovery=false late_shifts=30 shifts=[180, 90] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [0, 14]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 370, received: 2970, spent: 2700 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1000, received: 4860, spent: 3960 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17700, received: 1260, spent: 3560 }, AccountFlow { account: AccountId(5), opening: 100, closing: 624, received: 1964, spent: 1440 }, AccountFlow { account: AccountId(6), opening: 0, closing: 372, received: 504, spent: 132 }, AccountFlow { account: AccountId(7), opening: 0, closing: 130, received: 130, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 158, received: 1440, spent: 1290 }, AccountFlow { account: AccountId(11), opening: 40, closing: 94, received: 1440, spent: 1386 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 1260, spent: 1360 }], purposes: [(Input, 1080), (OperatingCost, 180), (Wholesale, 2700), (Export, 3560), (Payroll, 4140), (Retail, 3402), (Bill, 634), (ProviderMaintenance, 132)], rejections: [], committed: 1757, food_servings: 540, unmet_food: 0, jobless_worker_days: 0 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 90,
+      "scenario": "normal",
+      "recovery": true,
+      "late_window_service_shifts": 30,
+      "cumulative_shifts": [
+        180,
+        90
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 370,
+          "received": 2970,
+          "spent": 2700
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1000,
+          "received": 4860,
+          "spent": 3960
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17700,
+          "received": 1260,
+          "spent": 3560
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 624,
+          "received": 1964,
+          "spent": 1440
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 372,
+          "received": 504,
+          "spent": 132
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 130,
+          "received": 130,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 158,
+          "received": 1440,
+          "spent": 1290
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 94,
+          "received": 1440,
+          "spent": 1386
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1260,
+          "spent": 1360
+        }
+      ],
+      "purposes": {
+        "Input": 1080,
+        "OperatingCost": 180,
+        "Wholesale": 2700,
+        "Export": 3560,
+        "Payroll": 4140,
+        "Retail": 3402,
+        "Bill": 634,
+        "ProviderMaintenance": 132
+      },
+      "rejections": {},
+      "committed": 1757,
+      "food_servings": 540,
+      "unmet_food": 0,
+      "jobless_worker_days": 0,
+      "raw": "E10_ROW reserves=20000 days=90 mode=0 recovery=true late_shifts=30 shifts=[180, 90] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [0, 14]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 370, received: 2970, spent: 2700 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1000, received: 4860, spent: 3960 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17700, received: 1260, spent: 3560 }, AccountFlow { account: AccountId(5), opening: 100, closing: 624, received: 1964, spent: 1440 }, AccountFlow { account: AccountId(6), opening: 0, closing: 372, received: 504, spent: 132 }, AccountFlow { account: AccountId(7), opening: 0, closing: 130, received: 130, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 158, received: 1440, spent: 1290 }, AccountFlow { account: AccountId(11), opening: 40, closing: 94, received: 1440, spent: 1386 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 1260, spent: 1360 }], purposes: [(Input, 1080), (OperatingCost, 180), (Wholesale, 2700), (Export, 3560), (Payroll, 4140), (Retail, 3402), (Bill, 634), (ProviderMaintenance, 132)], rejections: [], committed: 1757, food_servings: 540, unmet_food: 0, jobless_worker_days: 0 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 90,
+      "scenario": "temporary_supply_shortage",
+      "recovery": false,
+      "late_window_service_shifts": 30,
+      "cumulative_shifts": [
+        133,
+        120
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 397,
+          "received": 2487,
+          "spent": 2190
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 804,
+          "received": 3630,
+          "spent": 2926
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17990,
+          "received": 1050,
+          "spent": 3060
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 484,
+          "received": 2304,
+          "spent": 1920
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 360,
+          "received": 504,
+          "spent": 144
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 132,
+          "received": 144,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 61,
+          "received": 1182,
+          "spent": 1129
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 181,
+          "received": 1366,
+          "spent": 1225
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 39,
+          "received": 1260,
+          "spent": 1321
+        }
+      ],
+      "purposes": {
+        "Input": 798,
+        "OperatingCost": 240,
+        "Wholesale": 2190,
+        "Export": 3060,
+        "Payroll": 3808,
+        "Retail": 3027,
+        "Bill": 648,
+        "ProviderMaintenance": 144,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 204
+      },
+      "committed": 1560,
+      "food_servings": 438,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "raw": "E10_ROW reserves=20000 days=90 mode=1 recovery=false late_shifts=30 shifts=[133, 120] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [0, 0]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 397, received: 2487, spent: 2190 }, AccountFlow { account: AccountId(3), opening: 100, closing: 804, received: 3630, spent: 2926 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17990, received: 1050, spent: 3060 }, AccountFlow { account: AccountId(5), opening: 100, closing: 484, received: 2304, spent: 1920 }, AccountFlow { account: AccountId(6), opening: 0, closing: 360, received: 504, spent: 144 }, AccountFlow { account: AccountId(7), opening: 0, closing: 132, received: 144, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 61, received: 1182, spent: 1129 }, AccountFlow { account: AccountId(11), opening: 40, closing: 181, received: 1366, spent: 1225 }, AccountFlow { account: AccountId(12), opening: 100, closing: 39, received: 1260, spent: 1321 }], purposes: [(Input, 798), (OperatingCost, 240), (Wholesale, 2190), (Export, 3060), (Payroll, 3808), (Retail, 3027), (Bill, 648), (ProviderMaintenance, 144), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 204)], committed: 1560, food_servings: 438, unmet_food: 102, jobless_worker_days: 17 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 90,
+      "scenario": "temporary_supply_shortage",
+      "recovery": true,
+      "late_window_service_shifts": 30,
+      "cumulative_shifts": [
+        133,
+        120
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 397,
+          "received": 2487,
+          "spent": 2190
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 804,
+          "received": 3630,
+          "spent": 2926
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17990,
+          "received": 1050,
+          "spent": 3060
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 484,
+          "received": 2304,
+          "spent": 1920
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 360,
+          "received": 504,
+          "spent": 144
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 132,
+          "received": 144,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 61,
+          "received": 1182,
+          "spent": 1129
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 181,
+          "received": 1366,
+          "spent": 1225
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 39,
+          "received": 1260,
+          "spent": 1321
+        }
+      ],
+      "purposes": {
+        "Input": 798,
+        "OperatingCost": 240,
+        "Wholesale": 2190,
+        "Export": 3060,
+        "Payroll": 3808,
+        "Retail": 3027,
+        "Bill": 648,
+        "ProviderMaintenance": 144,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 204
+      },
+      "committed": 1560,
+      "food_servings": 438,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "raw": "E10_ROW reserves=20000 days=90 mode=1 recovery=true late_shifts=30 shifts=[133, 120] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [0, 0]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 397, received: 2487, spent: 2190 }, AccountFlow { account: AccountId(3), opening: 100, closing: 804, received: 3630, spent: 2926 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17990, received: 1050, spent: 3060 }, AccountFlow { account: AccountId(5), opening: 100, closing: 484, received: 2304, spent: 1920 }, AccountFlow { account: AccountId(6), opening: 0, closing: 360, received: 504, spent: 144 }, AccountFlow { account: AccountId(7), opening: 0, closing: 132, received: 144, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 61, received: 1182, spent: 1129 }, AccountFlow { account: AccountId(11), opening: 40, closing: 181, received: 1366, spent: 1225 }, AccountFlow { account: AccountId(12), opening: 100, closing: 39, received: 1260, spent: 1321 }], purposes: [(Input, 798), (OperatingCost, 240), (Wholesale, 2190), (Export, 3060), (Payroll, 3808), (Retail, 3027), (Bill, 648), (ProviderMaintenance, 144), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 204)], committed: 1560, food_servings: 438, unmet_food: 102, jobless_worker_days: 17 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 90,
+      "scenario": "temporary_export_and_credit_closure",
+      "recovery": false,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        125,
+        48
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          144,
+          35
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 276,
+          "received": 2046,
+          "spent": 1870
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 660,
+          "received": 3310,
+          "spent": 2750
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 19040,
+          "received": 870,
+          "spent": 1830
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 10,
+          "received": 678,
+          "spent": 768
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 293,
+          "received": 347,
+          "spent": 54
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 61,
+          "received": 85,
+          "spent": 24
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 108,
+          "received": 1248,
+          "spent": 1148
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 864,
+          "spent": 904
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 560,
+          "spent": 660
+        }
+      ],
+      "purposes": {
+        "Input": 750,
+        "OperatingCost": 96,
+        "Wholesale": 1870,
+        "Export": 1830,
+        "Payroll": 2672,
+        "Retail": 2280,
+        "Bill": 432,
+        "ProviderMaintenance": 54,
+        "ProviderSupplies": 24
+      },
+      "rejections": {
+        "InsufficientFunds": 336,
+        "InsufficientStock": 50
+      },
+      "committed": 1173,
+      "food_servings": 372,
+      "unmet_food": 168,
+      "jobless_worker_days": 97,
+      "raw": "E10_ROW reserves=20000 days=90 mode=2 recovery=false late_shifts=0 shifts=[125, 48] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [13, 24], [144, 35]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 276, received: 2046, spent: 1870 }, AccountFlow { account: AccountId(3), opening: 100, closing: 660, received: 3310, spent: 2750 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 19040, received: 870, spent: 1830 }, AccountFlow { account: AccountId(5), opening: 100, closing: 10, received: 678, spent: 768 }, AccountFlow { account: AccountId(6), opening: 0, closing: 293, received: 347, spent: 54 }, AccountFlow { account: AccountId(7), opening: 0, closing: 61, received: 85, spent: 24 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 108, received: 1248, spent: 1148 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 864, spent: 904 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 560, spent: 660 }], purposes: [(Input, 750), (OperatingCost, 96), (Wholesale, 1870), (Export, 1830), (Payroll, 2672), (Retail, 2280), (Bill, 432), (ProviderMaintenance, 54), (ProviderSupplies, 24)], rejections: [(InsufficientFunds, 336), (InsufficientStock, 50)], committed: 1173, food_servings: 372, unmet_food: 168, jobless_worker_days: 97 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 90,
+      "scenario": "temporary_export_and_credit_closure",
+      "recovery": true,
+      "late_window_service_shifts": 32,
+      "cumulative_shifts": [
+        139,
+        80
+      ],
+      "service_debt": {
+        "principal": 16,
+        "interest": 0,
+        "next_due": 96,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 48,
+        "principal_paid": 32,
+        "interest_accrued": 5,
+        "interest_paid": 5,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 19
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          57,
+          35
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 332,
+          "received": 2552,
+          "spent": 2320
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 802,
+          "received": 3760,
+          "spent": 3058
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 18565,
+          "received": 1010,
+          "spent": 2445
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 262,
+          "received": 1479,
+          "spent": 1317
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 333,
+          "received": 447,
+          "spent": 114
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 93,
+          "received": 109,
+          "spent": 16
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 289,
+          "received": 37,
+          "spent": 48
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 51,
+          "received": 1262,
+          "spent": 1219
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 21,
+          "received": 1116,
+          "spent": 1135
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 966,
+          "spent": 1066
+        }
+      ],
+      "purposes": {
+        "Input": 834,
+        "OperatingCost": 160,
+        "Wholesale": 2320,
+        "Export": 2445,
+        "Payroll": 3344,
+        "Retail": 2864,
+        "Bill": 556,
+        "ProviderMaintenance": 114,
+        "ProviderSupplies": 16,
+        "RecoveryDraw": 48,
+        "RecoveryRepayment": 37
+      },
+      "rejections": {
+        "InsufficientFunds": 152,
+        "InsufficientStock": 20
+      },
+      "committed": 1452,
+      "food_servings": 464,
+      "unmet_food": 76,
+      "jobless_worker_days": 51,
+      "raw": "E10_ROW reserves=20000 days=90 mode=2 recovery=true late_shifts=32 shifts=[139, 80] service_debt=Loan { principal: 16, interest: 0, next_due: 96, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 48, principal_paid: 32, interest_accrued: 5, interest_paid: 5, missed: 0, defaults: 0, denied: 19 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [57, 35]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 332, received: 2552, spent: 2320 }, AccountFlow { account: AccountId(3), opening: 100, closing: 802, received: 3760, spent: 3058 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 18565, received: 1010, spent: 2445 }, AccountFlow { account: AccountId(5), opening: 100, closing: 262, received: 1479, spent: 1317 }, AccountFlow { account: AccountId(6), opening: 0, closing: 333, received: 447, spent: 114 }, AccountFlow { account: AccountId(7), opening: 0, closing: 93, received: 109, spent: 16 }, AccountFlow { account: AccountId(8), opening: 300, closing: 289, received: 37, spent: 48 }, AccountFlow { account: AccountId(10), opening: 8, closing: 51, received: 1262, spent: 1219 }, AccountFlow { account: AccountId(11), opening: 40, closing: 21, received: 1116, spent: 1135 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 966, spent: 1066 }], purposes: [(Input, 834), (OperatingCost, 160), (Wholesale, 2320), (Export, 2445), (Payroll, 3344), (Retail, 2864), (Bill, 556), (ProviderMaintenance, 114), (ProviderSupplies, 16), (RecoveryDraw, 48), (RecoveryRepayment, 37)], rejections: [(InsufficientFunds, 152), (InsufficientStock, 20)], committed: 1452, food_servings: 464, unmet_food: 76, jobless_worker_days: 51 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 90,
+      "scenario": "service_business_starts_without_cash",
+      "recovery": false,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        147,
+        0
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          231,
+          58
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 253,
+          "received": 1803,
+          "spent": 1650
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 676,
+          "received": 3810,
+          "spent": 3234
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 18738,
+          "received": 898,
+          "spent": 2160
+        },
+        {
+          "id": 5,
+          "opening": 0,
+          "closing": 0,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 273,
+          "received": 273,
+          "spent": 0
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 70,
+          "received": 86,
+          "spent": 16
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 338,
+          "received": 1440,
+          "spent": 1110
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 912,
+          "spent": 952
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 0,
+          "spent": 100
+        }
+      ],
+      "purposes": {
+        "Input": 882,
+        "Wholesale": 1650,
+        "Export": 2160,
+        "Payroll": 2352,
+        "Retail": 1803,
+        "Bill": 359,
+        "ProviderSupplies": 16
+      },
+      "rejections": {
+        "InsufficientStock": 138,
+        "InsufficientFunds": 424
+      },
+      "committed": 998,
+      "food_servings": 328,
+      "unmet_food": 212,
+      "jobless_worker_days": 123,
+      "raw": "E10_ROW reserves=20000 days=90 mode=3 recovery=false late_shifts=0 shifts=[147, 0] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [231, 58]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 253, received: 1803, spent: 1650 }, AccountFlow { account: AccountId(3), opening: 100, closing: 676, received: 3810, spent: 3234 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 18738, received: 898, spent: 2160 }, AccountFlow { account: AccountId(5), opening: 0, closing: 0, received: 0, spent: 0 }, AccountFlow { account: AccountId(6), opening: 0, closing: 273, received: 273, spent: 0 }, AccountFlow { account: AccountId(7), opening: 0, closing: 70, received: 86, spent: 16 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 338, received: 1440, spent: 1110 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 912, spent: 952 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 0, spent: 100 }], purposes: [(Input, 882), (Wholesale, 1650), (Export, 2160), (Payroll, 2352), (Retail, 1803), (Bill, 359), (ProviderSupplies, 16)], rejections: [(InsufficientStock, 138), (InsufficientFunds, 424)], committed: 998, food_servings: 328, unmet_food: 212, jobless_worker_days: 123 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 90,
+      "scenario": "service_business_starts_without_cash",
+      "recovery": true,
+      "late_window_service_shifts": 30,
+      "cumulative_shifts": [
+        180,
+        90
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 48,
+        "principal_paid": 48,
+        "interest_accrued": 5,
+        "interest_paid": 5,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 370,
+          "received": 2970,
+          "spent": 2700
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 1000,
+          "received": 4860,
+          "spent": 3960
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 17700,
+          "received": 1260,
+          "spent": 3560
+        },
+        {
+          "id": 5,
+          "opening": 0,
+          "closing": 519,
+          "received": 2012,
+          "spent": 1493
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 372,
+          "received": 504,
+          "spent": 132
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 130,
+          "received": 130,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 305,
+          "received": 53,
+          "spent": 48
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 158,
+          "received": 1440,
+          "spent": 1290
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 94,
+          "received": 1440,
+          "spent": 1386
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 1260,
+          "spent": 1360
+        }
+      ],
+      "purposes": {
+        "RecoveryDraw": 48,
+        "Input": 1080,
+        "OperatingCost": 180,
+        "Wholesale": 2700,
+        "Export": 3560,
+        "Payroll": 4140,
+        "Retail": 3402,
+        "Bill": 634,
+        "ProviderMaintenance": 132,
+        "RecoveryRepayment": 53
+      },
+      "rejections": {},
+      "committed": 1764,
+      "food_servings": 540,
+      "unmet_food": 0,
+      "jobless_worker_days": 0,
+      "raw": "E10_ROW reserves=20000 days=90 mode=3 recovery=true late_shifts=30 shifts=[180, 90] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 48, principal_paid: 48, interest_accrued: 5, interest_paid: 5, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [0, 14]] audit=Audit { start_day: 0, end_day: 90, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 370, received: 2970, spent: 2700 }, AccountFlow { account: AccountId(3), opening: 100, closing: 1000, received: 4860, spent: 3960 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 17700, received: 1260, spent: 3560 }, AccountFlow { account: AccountId(5), opening: 0, closing: 519, received: 2012, spent: 1493 }, AccountFlow { account: AccountId(6), opening: 0, closing: 372, received: 504, spent: 132 }, AccountFlow { account: AccountId(7), opening: 0, closing: 130, received: 130, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 305, received: 53, spent: 48 }, AccountFlow { account: AccountId(10), opening: 8, closing: 158, received: 1440, spent: 1290 }, AccountFlow { account: AccountId(11), opening: 40, closing: 94, received: 1440, spent: 1386 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 1260, spent: 1360 }], purposes: [(RecoveryDraw, 48), (Input, 1080), (OperatingCost, 180), (Wholesale, 2700), (Export, 3560), (Payroll, 4140), (Retail, 3402), (Bill, 634), (ProviderMaintenance, 132), (RecoveryRepayment, 53)], rejections: [], committed: 1764, food_servings: 540, unmet_food: 0, jobless_worker_days: 0 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 365,
+      "scenario": "normal",
+      "recovery": false,
+      "late_window_service_shifts": 30,
+      "cumulative_shifts": [
+        730,
+        365
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          214
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1195,
+          "received": 12045,
+          "spent": 10950
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3750,
+          "received": 19710,
+          "spent": 16060
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10250,
+          "received": 5110,
+          "spent": 14860
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2504,
+          "received": 8244,
+          "spent": 5840
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1557,
+          "received": 2169,
+          "spent": 612
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 410,
+          "received": 410,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 583,
+          "received": 5840,
+          "spent": 5265
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 199,
+          "received": 5840,
+          "spent": 5681
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5210
+        }
+      ],
+      "purposes": {
+        "Input": 4380,
+        "OperatingCost": 730,
+        "Wholesale": 10950,
+        "Export": 14860,
+        "Payroll": 16790,
+        "Retail": 13577,
+        "Bill": 2579,
+        "ProviderMaintenance": 612
+      },
+      "rejections": {},
+      "committed": 7142,
+      "food_servings": 2190,
+      "unmet_food": 0,
+      "jobless_worker_days": 0,
+      "raw": "E10_ROW reserves=20000 days=365 mode=0 recovery=false late_shifts=30 shifts=[730, 365] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [15, 214]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1195, received: 12045, spent: 10950 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3750, received: 19710, spent: 16060 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10250, received: 5110, spent: 14860 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2504, received: 8244, spent: 5840 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1557, received: 2169, spent: 612 }, AccountFlow { account: AccountId(7), opening: 0, closing: 410, received: 410, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 583, received: 5840, spent: 5265 }, AccountFlow { account: AccountId(11), opening: 40, closing: 199, received: 5840, spent: 5681 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 5110, spent: 5210 }], purposes: [(Input, 4380), (OperatingCost, 730), (Wholesale, 10950), (Export, 14860), (Payroll, 16790), (Retail, 13577), (Bill, 2579), (ProviderMaintenance, 612)], rejections: [], committed: 7142, food_servings: 2190, unmet_food: 0, jobless_worker_days: 0 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 365,
+      "scenario": "normal",
+      "recovery": true,
+      "late_window_service_shifts": 30,
+      "cumulative_shifts": [
+        730,
+        365
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          214
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1195,
+          "received": 12045,
+          "spent": 10950
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3750,
+          "received": 19710,
+          "spent": 16060
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10250,
+          "received": 5110,
+          "spent": 14860
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2504,
+          "received": 8244,
+          "spent": 5840
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1557,
+          "received": 2169,
+          "spent": 612
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 410,
+          "received": 410,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 583,
+          "received": 5840,
+          "spent": 5265
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 199,
+          "received": 5840,
+          "spent": 5681
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5210
+        }
+      ],
+      "purposes": {
+        "Input": 4380,
+        "OperatingCost": 730,
+        "Wholesale": 10950,
+        "Export": 14860,
+        "Payroll": 16790,
+        "Retail": 13577,
+        "Bill": 2579,
+        "ProviderMaintenance": 612
+      },
+      "rejections": {},
+      "committed": 7142,
+      "food_servings": 2190,
+      "unmet_food": 0,
+      "jobless_worker_days": 0,
+      "raw": "E10_ROW reserves=20000 days=365 mode=0 recovery=true late_shifts=30 shifts=[730, 365] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [15, 214]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1195, received: 12045, spent: 10950 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3750, received: 19710, spent: 16060 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10250, received: 5110, spent: 14860 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2504, received: 8244, spent: 5840 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1557, received: 2169, spent: 612 }, AccountFlow { account: AccountId(7), opening: 0, closing: 410, received: 410, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 583, received: 5840, spent: 5265 }, AccountFlow { account: AccountId(11), opening: 40, closing: 199, received: 5840, spent: 5681 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 5110, spent: 5210 }], purposes: [(Input, 4380), (OperatingCost, 730), (Wholesale, 10950), (Export, 14860), (Payroll, 16790), (Retail, 13577), (Bill, 2579), (ProviderMaintenance, 612)], rejections: [], committed: 7142, food_servings: 2190, unmet_food: 0, jobless_worker_days: 0 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 365,
+      "scenario": "temporary_supply_shortage",
+      "recovery": false,
+      "late_window_service_shifts": 30,
+      "cumulative_shifts": [
+        683,
+        395
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          171
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1222,
+          "received": 11562,
+          "spent": 10440
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3554,
+          "received": 18480,
+          "spent": 15026
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10565,
+          "received": 4900,
+          "spent": 14335
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2349,
+          "received": 8569,
+          "spent": 6320
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1545,
+          "received": 2169,
+          "spent": 624
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 441,
+          "received": 453,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 486,
+          "received": 5582,
+          "spent": 5104
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 286,
+          "received": 5766,
+          "spent": 5520
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5210
+        }
+      ],
+      "purposes": {
+        "Input": 4098,
+        "OperatingCost": 790,
+        "Wholesale": 10440,
+        "Export": 14335,
+        "Payroll": 16458,
+        "Retail": 13212,
+        "Bill": 2622,
+        "ProviderMaintenance": 624,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 204
+      },
+      "committed": 6935,
+      "food_servings": 2088,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "raw": "E10_ROW reserves=20000 days=365 mode=1 recovery=false late_shifts=30 shifts=[683, 395] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [15, 171]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1222, received: 11562, spent: 10440 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3554, received: 18480, spent: 15026 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10565, received: 4900, spent: 14335 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2349, received: 8569, spent: 6320 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1545, received: 2169, spent: 624 }, AccountFlow { account: AccountId(7), opening: 0, closing: 441, received: 453, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 486, received: 5582, spent: 5104 }, AccountFlow { account: AccountId(11), opening: 40, closing: 286, received: 5766, spent: 5520 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 5110, spent: 5210 }], purposes: [(Input, 4098), (OperatingCost, 790), (Wholesale, 10440), (Export, 14335), (Payroll, 16458), (Retail, 13212), (Bill, 2622), (ProviderMaintenance, 624), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 204)], committed: 6935, food_servings: 2088, unmet_food: 102, jobless_worker_days: 17 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 365,
+      "scenario": "temporary_supply_shortage",
+      "recovery": true,
+      "late_window_service_shifts": 30,
+      "cumulative_shifts": [
+        683,
+        395
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          171
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1222,
+          "received": 11562,
+          "spent": 10440
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3554,
+          "received": 18480,
+          "spent": 15026
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10565,
+          "received": 4900,
+          "spent": 14335
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2349,
+          "received": 8569,
+          "spent": 6320
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1545,
+          "received": 2169,
+          "spent": 624
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 441,
+          "received": 453,
+          "spent": 12
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 486,
+          "received": 5582,
+          "spent": 5104
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 286,
+          "received": 5766,
+          "spent": 5520
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5210
+        }
+      ],
+      "purposes": {
+        "Input": 4098,
+        "OperatingCost": 790,
+        "Wholesale": 10440,
+        "Export": 14335,
+        "Payroll": 16458,
+        "Retail": 13212,
+        "Bill": 2622,
+        "ProviderMaintenance": 624,
+        "ProviderSupplies": 12
+      },
+      "rejections": {
+        "InsufficientStock": 204
+      },
+      "committed": 6935,
+      "food_servings": 2088,
+      "unmet_food": 102,
+      "jobless_worker_days": 17,
+      "raw": "E10_ROW reserves=20000 days=365 mode=1 recovery=true late_shifts=30 shifts=[683, 395] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [15, 171]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1222, received: 11562, spent: 10440 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3554, received: 18480, spent: 15026 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10565, received: 4900, spent: 14335 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2349, received: 8569, spent: 6320 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1545, received: 2169, spent: 624 }, AccountFlow { account: AccountId(7), opening: 0, closing: 441, received: 453, spent: 12 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 486, received: 5582, spent: 5104 }, AccountFlow { account: AccountId(11), opening: 40, closing: 286, received: 5766, spent: 5520 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 5110, spent: 5210 }], purposes: [(Input, 4098), (OperatingCost, 790), (Wholesale, 10440), (Export, 14335), (Payroll, 16458), (Retail, 13212), (Bill, 2622), (ProviderMaintenance, 624), (ProviderSupplies, 12)], rejections: [(InsufficientStock, 204)], committed: 6935, food_servings: 2088, unmet_food: 102, jobless_worker_days: 17 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 365,
+      "scenario": "temporary_export_and_credit_closure",
+      "recovery": false,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        537,
+        48
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          63
+        ],
+        [
+          984,
+          235
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 678,
+          "received": 6578,
+          "spent": 6000
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 2326,
+          "received": 14040,
+          "spent": 11814
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 14992,
+          "received": 3422,
+          "spent": 8430
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 10,
+          "received": 678,
+          "spent": 768
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1137,
+          "received": 1191,
+          "spent": 54
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 222,
+          "received": 326,
+          "spent": 104
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 1083,
+          "received": 5648,
+          "spent": 4573
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 3056,
+          "spent": 3096
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 560,
+          "spent": 660
+        }
+      ],
+      "purposes": {
+        "Input": 3222,
+        "OperatingCost": 96,
+        "Wholesale": 6000,
+        "Export": 8430,
+        "Payroll": 9264,
+        "Retail": 6812,
+        "Bill": 1517,
+        "ProviderMaintenance": 54,
+        "ProviderSupplies": 104
+      },
+      "rejections": {
+        "InsufficientFunds": 1988,
+        "InsufficientStock": 325
+      },
+      "committed": 4057,
+      "food_servings": 1196,
+      "unmet_food": 994,
+      "jobless_worker_days": 510,
+      "raw": "E10_ROW reserves=20000 days=365 mode=2 recovery=false late_shifts=0 shifts=[537, 48] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [9, 63], [984, 235]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 678, received: 6578, spent: 6000 }, AccountFlow { account: AccountId(3), opening: 100, closing: 2326, received: 14040, spent: 11814 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 14992, received: 3422, spent: 8430 }, AccountFlow { account: AccountId(5), opening: 100, closing: 10, received: 678, spent: 768 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1137, received: 1191, spent: 54 }, AccountFlow { account: AccountId(7), opening: 0, closing: 222, received: 326, spent: 104 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 1083, received: 5648, spent: 4573 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 3056, spent: 3096 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 560, spent: 660 }], purposes: [(Input, 3222), (OperatingCost, 96), (Wholesale, 6000), (Export, 8430), (Payroll, 9264), (Retail, 6812), (Bill, 1517), (ProviderMaintenance, 54), (ProviderSupplies, 104)], rejections: [(InsufficientFunds, 1988), (InsufficientStock, 325)], committed: 4057, food_servings: 1196, unmet_food: 994, jobless_worker_days: 510 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 365,
+      "scenario": "temporary_export_and_credit_closure",
+      "recovery": true,
+      "late_window_service_shifts": 30,
+      "cumulative_shifts": [
+        689,
+        355
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 48,
+        "principal_paid": 48,
+        "interest_accrued": 5,
+        "interest_paid": 5,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 19
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          72,
+          235
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1157,
+          "received": 11627,
+          "spent": 10570
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3552,
+          "received": 18610,
+          "spent": 15158
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 11115,
+          "received": 4860,
+          "spent": 13745
+        },
+        {
+          "id": 5,
+          "opening": 100,
+          "closing": 2126,
+          "received": 7759,
+          "spent": 5733
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1518,
+          "received": 2112,
+          "spent": 594
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 373,
+          "received": 389,
+          "spent": 16
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 305,
+          "received": 53,
+          "spent": 48
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 476,
+          "received": 5662,
+          "spent": 5194
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 126,
+          "received": 5516,
+          "spent": 5430
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 4816,
+          "spent": 4916
+        }
+      ],
+      "purposes": {
+        "Input": 4134,
+        "OperatingCost": 710,
+        "Wholesale": 10570,
+        "Export": 13745,
+        "Payroll": 15994,
+        "Retail": 13039,
+        "Bill": 2501,
+        "ProviderMaintenance": 594,
+        "ProviderSupplies": 16,
+        "RecoveryDraw": 48,
+        "RecoveryRepayment": 53
+      },
+      "rejections": {
+        "InsufficientFunds": 152,
+        "InsufficientStock": 20
+      },
+      "committed": 6839,
+      "food_servings": 2114,
+      "unmet_food": 76,
+      "jobless_worker_days": 51,
+      "raw": "E10_ROW reserves=20000 days=365 mode=2 recovery=true late_shifts=30 shifts=[689, 355] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 48, principal_paid: 48, interest_accrued: 5, interest_paid: 5, missed: 0, defaults: 0, denied: 19 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [72, 235]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1157, received: 11627, spent: 10570 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3552, received: 18610, spent: 15158 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 11115, received: 4860, spent: 13745 }, AccountFlow { account: AccountId(5), opening: 100, closing: 2126, received: 7759, spent: 5733 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1518, received: 2112, spent: 594 }, AccountFlow { account: AccountId(7), opening: 0, closing: 373, received: 389, spent: 16 }, AccountFlow { account: AccountId(8), opening: 300, closing: 305, received: 53, spent: 48 }, AccountFlow { account: AccountId(10), opening: 8, closing: 476, received: 5662, spent: 5194 }, AccountFlow { account: AccountId(11), opening: 40, closing: 126, received: 5516, spent: 5430 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 4816, spent: 4916 }], purposes: [(Input, 4134), (OperatingCost, 710), (Wholesale, 10570), (Export, 13745), (Payroll, 15994), (Retail, 13039), (Bill, 2501), (ProviderMaintenance, 594), (ProviderSupplies, 16), (RecoveryDraw, 48), (RecoveryRepayment, 53)], rejections: [(InsufficientFunds, 152), (InsufficientStock, 20)], committed: 6839, food_servings: 2114, unmet_food: 76, jobless_worker_days: 51 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 365,
+      "scenario": "service_business_starts_without_cash",
+      "recovery": false,
+      "late_window_service_shifts": 0,
+      "cumulative_shifts": [
+        559,
+        0
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          26
+        ],
+        [
+          1071,
+          258
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 655,
+          "received": 6335,
+          "spent": 5780
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 2342,
+          "received": 14540,
+          "spent": 12298
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 14690,
+          "received": 3450,
+          "spent": 8760
+        },
+        {
+          "id": 5,
+          "opening": 0,
+          "closing": 0,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1104,
+          "received": 1104,
+          "spent": 0
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 244,
+          "received": 340,
+          "spent": 96
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 300,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 1313,
+          "received": 5840,
+          "spent": 4535
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 0,
+          "received": 3104,
+          "spent": 3144
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 0,
+          "spent": 100
+        }
+      ],
+      "purposes": {
+        "Input": 3354,
+        "Wholesale": 5780,
+        "Export": 8760,
+        "Payroll": 8944,
+        "Retail": 6335,
+        "Bill": 1444,
+        "ProviderSupplies": 96
+      },
+      "rejections": {
+        "InsufficientStock": 413,
+        "InsufficientFunds": 2076
+      },
+      "committed": 3885,
+      "food_servings": 1152,
+      "unmet_food": 1038,
+      "jobless_worker_days": 536,
+      "raw": "E10_ROW reserves=20000 days=365 mode=3 recovery=false late_shifts=0 shifts=[559, 0] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [9, 26], [1071, 258]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 655, received: 6335, spent: 5780 }, AccountFlow { account: AccountId(3), opening: 100, closing: 2342, received: 14540, spent: 12298 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 14690, received: 3450, spent: 8760 }, AccountFlow { account: AccountId(5), opening: 0, closing: 0, received: 0, spent: 0 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1104, received: 1104, spent: 0 }, AccountFlow { account: AccountId(7), opening: 0, closing: 244, received: 340, spent: 96 }, AccountFlow { account: AccountId(8), opening: 300, closing: 300, received: 0, spent: 0 }, AccountFlow { account: AccountId(10), opening: 8, closing: 1313, received: 5840, spent: 4535 }, AccountFlow { account: AccountId(11), opening: 40, closing: 0, received: 3104, spent: 3144 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 0, spent: 100 }], purposes: [(Input, 3354), (Wholesale, 5780), (Export, 8760), (Payroll, 8944), (Retail, 6335), (Bill, 1444), (ProviderSupplies, 96)], rejections: [(InsufficientStock, 413), (InsufficientFunds, 2076)], committed: 3885, food_servings: 1152, unmet_food: 1038, jobless_worker_days: 536 }"
+    },
+    {
+      "opening_regional_cash": 20000,
+      "days": 365,
+      "scenario": "service_business_starts_without_cash",
+      "recovery": true,
+      "late_window_service_shifts": 30,
+      "cumulative_shifts": [
+        730,
+        365
+      ],
+      "service_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "service_credit": {
+        "originated": 48,
+        "principal_paid": 48,
+        "interest_accrued": 5,
+        "interest_paid": 5,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "producer_debt": {
+        "principal": 0,
+        "interest": 0,
+        "next_due": 0,
+        "missed_consecutive": 0,
+        "defaulted": false
+      },
+      "producer_credit": {
+        "originated": 0,
+        "principal_paid": 0,
+        "interest_accrued": 0,
+        "interest_paid": 0,
+        "missed": 0,
+        "defaults": 0,
+        "denied": 0
+      },
+      "bill_arrears": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          214
+        ]
+      ],
+      "accounts": [
+        {
+          "id": 1,
+          "opening": 100,
+          "closing": 100,
+          "received": 0,
+          "spent": 0
+        },
+        {
+          "id": 2,
+          "opening": 100,
+          "closing": 1195,
+          "received": 12045,
+          "spent": 10950
+        },
+        {
+          "id": 3,
+          "opening": 100,
+          "closing": 3750,
+          "received": 19710,
+          "spent": 16060
+        },
+        {
+          "id": 4,
+          "opening": 20000,
+          "closing": 10250,
+          "received": 5110,
+          "spent": 14860
+        },
+        {
+          "id": 5,
+          "opening": 0,
+          "closing": 2399,
+          "received": 8292,
+          "spent": 5893
+        },
+        {
+          "id": 6,
+          "opening": 0,
+          "closing": 1557,
+          "received": 2169,
+          "spent": 612
+        },
+        {
+          "id": 7,
+          "opening": 0,
+          "closing": 410,
+          "received": 410,
+          "spent": 0
+        },
+        {
+          "id": 8,
+          "opening": 300,
+          "closing": 305,
+          "received": 53,
+          "spent": 48
+        },
+        {
+          "id": 10,
+          "opening": 8,
+          "closing": 583,
+          "received": 5840,
+          "spent": 5265
+        },
+        {
+          "id": 11,
+          "opening": 40,
+          "closing": 199,
+          "received": 5840,
+          "spent": 5681
+        },
+        {
+          "id": 12,
+          "opening": 100,
+          "closing": 0,
+          "received": 5110,
+          "spent": 5210
+        }
+      ],
+      "purposes": {
+        "RecoveryDraw": 48,
+        "Input": 4380,
+        "OperatingCost": 730,
+        "Wholesale": 10950,
+        "Export": 14860,
+        "Payroll": 16790,
+        "Retail": 13577,
+        "Bill": 2579,
+        "ProviderMaintenance": 612,
+        "RecoveryRepayment": 53
+      },
+      "rejections": {},
+      "committed": 7149,
+      "food_servings": 2190,
+      "unmet_food": 0,
+      "jobless_worker_days": 0,
+      "raw": "E10_ROW reserves=20000 days=365 mode=3 recovery=true late_shifts=30 shifts=[730, 365] service_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } service_credit=CreditStats { originated: 48, principal_paid: 48, interest_accrued: 5, interest_paid: 5, missed: 0, defaults: 0, denied: 0 } producer_debt=Loan { principal: 0, interest: 0, next_due: 0, missed_consecutive: 0, defaulted: false } producer_credit=CreditStats { originated: 0, principal_paid: 0, interest_accrued: 0, interest_paid: 0, missed: 0, defaults: 0, denied: 0 } bills=[[0, 0], [0, 0], [15, 214]] audit=Audit { start_day: 0, end_day: 365, accounts: [AccountFlow { account: AccountId(1), opening: 100, closing: 100, received: 0, spent: 0 }, AccountFlow { account: AccountId(2), opening: 100, closing: 1195, received: 12045, spent: 10950 }, AccountFlow { account: AccountId(3), opening: 100, closing: 3750, received: 19710, spent: 16060 }, AccountFlow { account: AccountId(4), opening: 20000, closing: 10250, received: 5110, spent: 14860 }, AccountFlow { account: AccountId(5), opening: 0, closing: 2399, received: 8292, spent: 5893 }, AccountFlow { account: AccountId(6), opening: 0, closing: 1557, received: 2169, spent: 612 }, AccountFlow { account: AccountId(7), opening: 0, closing: 410, received: 410, spent: 0 }, AccountFlow { account: AccountId(8), opening: 300, closing: 305, received: 53, spent: 48 }, AccountFlow { account: AccountId(10), opening: 8, closing: 583, received: 5840, spent: 5265 }, AccountFlow { account: AccountId(11), opening: 40, closing: 199, received: 5840, spent: 5681 }, AccountFlow { account: AccountId(12), opening: 100, closing: 0, received: 5110, spent: 5210 }], purposes: [(RecoveryDraw, 48), (Input, 4380), (OperatingCost, 730), (Wholesale, 10950), (Export, 14860), (Payroll, 16790), (Retail, 13577), (Bill, 2579), (ProviderMaintenance, 612), (RecoveryRepayment, 53)], rejections: [], committed: 7149, food_servings: 2190, unmet_food: 0, jobless_worker_days: 0 }"
+    }
+  ]
+}

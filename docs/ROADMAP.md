@@ -42,3 +42,5 @@ E07 complete — strict CI 49033001337; E08 active, design recorded in [E08](E08
 E08 complete — strict CI 49034280626; E09 active, design recorded in [E09](E09_ALLOCATION.md).
 
 E09 complete — strict CI 49048106940; E10 active, design recorded in [E10](E10_RECOVERY.md).
+
+E10 complete — strict CI 49054285491; E11 active, design recorded in [E11](E11_OBSERVABILITY.md).
