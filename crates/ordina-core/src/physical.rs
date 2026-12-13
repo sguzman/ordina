@@ -40,9 +40,8 @@ impl Rect {
     }
 
     pub fn area(self) -> Option<u64> {
-        self.valid().then(|| {
-            u64::from(self.max.x - self.min.x) * u64::from(self.max.y - self.min.y)
-        })
+        self.valid()
+            .then(|| u64::from(self.max.x - self.min.x) * u64::from(self.max.y - self.min.y))
     }
 
     fn contains_rect(self, other: Self) -> bool {
@@ -65,10 +64,18 @@ impl Rect {
             return 0;
         }
         if self.max.x == other.min.x || other.max.x == self.min.x {
-            return self.max.y.min(other.max.y).saturating_sub(self.min.y.max(other.min.y));
+            return self
+                .max
+                .y
+                .min(other.max.y)
+                .saturating_sub(self.min.y.max(other.min.y));
         }
         if self.max.y == other.min.y || other.max.y == self.min.y {
-            return self.max.x.min(other.max.x).saturating_sub(self.min.x.max(other.min.x));
+            return self
+                .max
+                .x
+                .min(other.max.x)
+                .saturating_sub(self.min.x.max(other.min.x));
         }
         0
     }
@@ -244,7 +251,10 @@ impl Topology {
     }
 
     pub fn parcel_at(&self, point: Point) -> Option<ParcelId> {
-        self.parcels.iter().find(|p| p.bounds.contains(point)).map(|p| p.id)
+        self.parcels
+            .iter()
+            .find(|p| p.bounds.contains(point))
+            .map(|p| p.id)
     }
 
     pub fn neighbors(&self, id: ParcelId) -> Option<Vec<ParcelId>> {
@@ -328,15 +338,27 @@ mod tests {
         assert_eq!(t.parcel_at(Point { x: 100, y: 0 }), Some(ParcelId(2)));
         assert_eq!(t.parcel_at(Point { x: 400, y: 0 }), None);
         assert_eq!(t.parcel_at(Point { x: 399, y: 299 }), Some(ParcelId(12)));
-        assert_eq!(t.neighbors(ParcelId(1)), Some(vec![ParcelId(2), ParcelId(5)]));
-        assert_eq!(t.neighbors(ParcelId(6)), Some(vec![ParcelId(2), ParcelId(5), ParcelId(7), ParcelId(10)]));
+        assert_eq!(
+            t.neighbors(ParcelId(1)),
+            Some(vec![ParcelId(2), ParcelId(5)])
+        );
+        assert_eq!(
+            t.neighbors(ParcelId(6)),
+            Some(vec![ParcelId(2), ParcelId(5), ParcelId(7), ParcelId(10)])
+        );
         assert_eq!(t.neighbors(ParcelId(0)), None);
         assert!(t.asset(AssetId(0)).is_none());
         for (i, account) in HOUSEHOLDS.into_iter().enumerate() {
-            assert_eq!(t.asset(AssetId(i as u64 + 1)).unwrap().site, Site::Household(account));
+            assert_eq!(
+                t.asset(AssetId(i as u64 + 1)).unwrap().site,
+                Site::Household(account)
+            );
         }
         assert_eq!(t.asset(AssetId(4)).unwrap().site, Site::Retail(SHOP));
-        assert_eq!(t.asset(AssetId(5)).unwrap().site, Site::Production(PRODUCER));
+        assert_eq!(
+            t.asset(AssetId(5)).unwrap().site,
+            Site::Production(PRODUCER)
+        );
         for asset in t.assets() {
             assert_eq!(t.parcel_at(asset.anchor), Some(asset.parcel));
         }
@@ -353,31 +375,68 @@ mod tests {
         let boundary = t.boundary();
         let mut parcels = t.parcels().to_vec();
         let mut assets = t.assets().to_vec();
-        assert_eq!(Topology::new(boundary, vec![parcels[0]; LIMIT + 1], vec![]), Err(SpatialError::Capacity));
-        assert_eq!(Topology::new(Rect { min: boundary.max, max: boundary.min }, vec![], vec![]), Err(SpatialError::InvalidBoundary));
+        assert_eq!(
+            Topology::new(boundary, vec![parcels[0]; LIMIT + 1], vec![]),
+            Err(SpatialError::Capacity)
+        );
+        assert_eq!(
+            Topology::new(
+                Rect {
+                    min: boundary.max,
+                    max: boundary.min
+                },
+                vec![],
+                vec![]
+            ),
+            Err(SpatialError::InvalidBoundary)
+        );
         parcels[0].id = ParcelId(0);
-        assert_eq!(Topology::new(boundary, parcels.clone(), assets.clone()), Err(SpatialError::InvalidParcel));
+        assert_eq!(
+            Topology::new(boundary, parcels.clone(), assets.clone()),
+            Err(SpatialError::InvalidParcel)
+        );
         parcels = t.parcels().to_vec();
         parcels[1].id = parcels[0].id;
-        assert_eq!(Topology::new(boundary, parcels.clone(), assets.clone()), Err(SpatialError::DuplicateParcel));
+        assert_eq!(
+            Topology::new(boundary, parcels.clone(), assets.clone()),
+            Err(SpatialError::DuplicateParcel)
+        );
         parcels = t.parcels().to_vec();
         parcels[1].bounds.min.x -= 1;
-        assert_eq!(Topology::new(boundary, parcels.clone(), assets.clone()), Err(SpatialError::Overlap));
+        assert_eq!(
+            Topology::new(boundary, parcels.clone(), assets.clone()),
+            Err(SpatialError::Overlap)
+        );
         parcels = t.parcels().to_vec();
         parcels[0].bounds.max.x = 401;
-        assert_eq!(Topology::new(boundary, parcels.clone(), assets.clone()), Err(SpatialError::InvalidParcel));
+        assert_eq!(
+            Topology::new(boundary, parcels.clone(), assets.clone()),
+            Err(SpatialError::InvalidParcel)
+        );
         parcels = t.parcels().to_vec();
         assets[0].parcel = ParcelId(99);
-        assert_eq!(Topology::new(boundary, parcels.clone(), assets.clone()), Err(SpatialError::UnknownParcel));
+        assert_eq!(
+            Topology::new(boundary, parcels.clone(), assets.clone()),
+            Err(SpatialError::UnknownParcel)
+        );
         assets = t.assets().to_vec();
         assets[0].anchor.x = 100;
-        assert_eq!(Topology::new(boundary, parcels.clone(), assets.clone()), Err(SpatialError::AnchorOutsideParcel));
+        assert_eq!(
+            Topology::new(boundary, parcels.clone(), assets.clone()),
+            Err(SpatialError::AnchorOutsideParcel)
+        );
         assets = t.assets().to_vec();
         assets[1].id = assets[0].id;
-        assert_eq!(Topology::new(boundary, parcels.clone(), assets), Err(SpatialError::DuplicateAsset));
+        assert_eq!(
+            Topology::new(boundary, parcels.clone(), assets),
+            Err(SpatialError::DuplicateAsset)
+        );
         assets = t.assets().to_vec();
         assets[0].id = AssetId(0);
-        assert_eq!(Topology::new(boundary, parcels, assets), Err(SpatialError::InvalidAsset));
+        assert_eq!(
+            Topology::new(boundary, parcels, assets),
+            Err(SpatialError::InvalidAsset)
+        );
     }
 
     #[test]
@@ -437,7 +496,12 @@ mod tests {
                         assert_eq!(&snapshot[..8], MAGIC);
                         assert_eq!(&snapshot[8..], baseline.snapshot());
                         assert_eq!(PhysicalWorld::restore(&snapshot).unwrap(), world);
-                        let edges: usize = topology.parcels().iter().map(|p| topology.neighbors(p.id).unwrap().len()).sum::<usize>() / 2;
+                        let edges: usize = topology
+                            .parcels()
+                            .iter()
+                            .map(|p| topology.neighbors(p.id).unwrap().len())
+                            .sum::<usize>()
+                            / 2;
                         assert_eq!(edges, 17);
                         println!(
                             "P01_ROW seed={seed} reserve={reserve} days={days} shock={shock} parcels=12 assets=10 edges={edges} area=120000 snapshot_bytes={} social_equal=true replay_equal=true topology_equal=true",
