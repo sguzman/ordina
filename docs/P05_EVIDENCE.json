@@ -1,0 +1,50 @@
+{
+  "campaign": "P05",
+  "verified_commit": "573cb737863012ecb7b772bebc180bfbdfc81407",
+  "run_id": 51199765155,
+  "run_number": 110,
+  "host_nix_rows_identical": true,
+  "repeat_comparison": "scripts/check.sh passed on both toolchains",
+  "tests_per_toolchain": {
+    "core": 100,
+    "integration": 3
+  },
+  "jobs": [
+    {
+      "name": "kernel",
+      "id": 158139551367,
+      "conclusion": "success"
+    },
+    {
+      "name": "nix",
+      "id": 158139551822,
+      "conclusion": "success"
+    }
+  ],
+  "rows": [
+    "P05_ROW seed=0 reserve=1500 days=90 shock=false assets=46 incidents=0 failed_roads=0 shop_available=true home_condition=910 road_condition=820 walk_m=380 snapshot_bytes=2282 prior_equal=true replay_equal=true",
+    "P05_ROW seed=0 reserve=1500 days=90 shock=true assets=46 incidents=2 failed_roads=1 shop_available=false home_condition=910 road_condition=0 walk_m=680 snapshot_bytes=2384 prior_equal=true replay_equal=true",
+    "P05_ROW seed=0 reserve=1500 days=365 shock=false assets=46 incidents=0 failed_roads=0 shop_available=true home_condition=635 road_condition=270 walk_m=380 snapshot_bytes=8882 prior_equal=true replay_equal=true",
+    "P05_ROW seed=0 reserve=1500 days=365 shock=true assets=46 incidents=2 failed_roads=1 shop_available=false home_condition=635 road_condition=0 walk_m=680 snapshot_bytes=8984 prior_equal=true replay_equal=true",
+    "P05_ROW seed=0 reserve=20000 days=90 shock=false assets=46 incidents=0 failed_roads=0 shop_available=true home_condition=910 road_condition=820 walk_m=380 snapshot_bytes=2282 prior_equal=true replay_equal=true",
+    "P05_ROW seed=0 reserve=20000 days=90 shock=true assets=46 incidents=2 failed_roads=1 shop_available=false home_condition=910 road_condition=0 walk_m=680 snapshot_bytes=2384 prior_equal=true replay_equal=true",
+    "P05_ROW seed=0 reserve=20000 days=365 shock=false assets=46 incidents=0 failed_roads=0 shop_available=true home_condition=635 road_condition=270 walk_m=380 snapshot_bytes=8882 prior_equal=true replay_equal=true",
+    "P05_ROW seed=0 reserve=20000 days=365 shock=true assets=46 incidents=2 failed_roads=1 shop_available=false home_condition=635 road_condition=0 walk_m=680 snapshot_bytes=8984 prior_equal=true replay_equal=true",
+    "P05_ROW seed=1 reserve=1500 days=90 shock=false assets=46 incidents=0 failed_roads=0 shop_available=true home_condition=910 road_condition=820 walk_m=380 snapshot_bytes=2282 prior_equal=true replay_equal=true",
+    "P05_ROW seed=1 reserve=1500 days=90 shock=true assets=46 incidents=2 failed_roads=1 shop_available=false home_condition=910 road_condition=0 walk_m=680 snapshot_bytes=2384 prior_equal=true replay_equal=true",
+    "P05_ROW seed=1 reserve=1500 days=365 shock=false assets=46 incidents=0 failed_roads=0 shop_available=true home_condition=635 road_condition=270 walk_m=380 snapshot_bytes=8882 prior_equal=true replay_equal=true",
+    "P05_ROW seed=1 reserve=1500 days=365 shock=true assets=46 incidents=2 failed_roads=1 shop_available=false home_condition=635 road_condition=0 walk_m=680 snapshot_bytes=8984 prior_equal=true replay_equal=true",
+    "P05_ROW seed=1 reserve=20000 days=90 shock=false assets=46 incidents=0 failed_roads=0 shop_available=true home_condition=910 road_condition=820 walk_m=380 snapshot_bytes=2282 prior_equal=true replay_equal=true",
+    "P05_ROW seed=1 reserve=20000 days=90 shock=true assets=46 incidents=2 failed_roads=1 shop_available=false home_condition=910 road_condition=0 walk_m=680 snapshot_bytes=2384 prior_equal=true replay_equal=true",
+    "P05_ROW seed=1 reserve=20000 days=365 shock=false assets=46 incidents=0 failed_roads=0 shop_available=true home_condition=635 road_condition=270 walk_m=380 snapshot_bytes=8882 prior_equal=true replay_equal=true",
+    "P05_ROW seed=1 reserve=20000 days=365 shock=true assets=46 incidents=2 failed_roads=1 shop_available=false home_condition=635 road_condition=0 walk_m=680 snapshot_bytes=8984 prior_equal=true replay_equal=true",
+    "P05_ROW seed=42 reserve=1500 days=90 shock=false assets=46 incidents=0 failed_roads=0 shop_available=true home_condition=910 road_condition=820 walk_m=380 snapshot_bytes=2282 prior_equal=true replay_equal=true",
+    "P05_ROW seed=42 reserve=1500 days=90 shock=true assets=46 incidents=2 failed_roads=1 shop_available=false home_condition=910 road_condition=0 walk_m=680 snapshot_bytes=2384 prior_equal=true replay_equal=true",
+    "P05_ROW seed=42 reserve=1500 days=365 shock=false assets=46 incidents=0 failed_roads=0 shop_available=true home_condition=635 road_condition=270 walk_m=380 snapshot_bytes=8882 prior_equal=true replay_equal=true",
+    "P05_ROW seed=42 reserve=1500 days=365 shock=true assets=46 incidents=2 failed_roads=1 shop_available=false home_condition=635 road_condition=0 walk_m=680 snapshot_bytes=8984 prior_equal=true replay_equal=true",
+    "P05_ROW seed=42 reserve=20000 days=90 shock=false assets=46 incidents=0 failed_roads=0 shop_available=true home_condition=910 road_condition=820 walk_m=380 snapshot_bytes=2282 prior_equal=true replay_equal=true",
+    "P05_ROW seed=42 reserve=20000 days=90 shock=true assets=46 incidents=2 failed_roads=1 shop_available=false home_condition=910 road_condition=0 walk_m=680 snapshot_bytes=2384 prior_equal=true replay_equal=true",
+    "P05_ROW seed=42 reserve=20000 days=365 shock=false assets=46 incidents=0 failed_roads=0 shop_available=true home_condition=635 road_condition=270 walk_m=380 snapshot_bytes=8882 prior_equal=true replay_equal=true",
+    "P05_ROW seed=42 reserve=20000 days=365 shock=true assets=46 incidents=2 failed_roads=1 shop_available=false home_condition=635 road_condition=0 walk_m=680 snapshot_bytes=8984 prior_equal=true replay_equal=true"
+  ]
+}
