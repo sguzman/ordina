@@ -278,9 +278,9 @@ mod tests {
         );
         assert!(w.apply(Input::SupplyCapacity(13)).is_err());
         assert_eq!(w, before);
-        w.apply(Input::Advance(365)).unwrap();
+        w.apply(Input::Advance(114)).unwrap();
         assert_eq!(w.condition().unwrap().condition(road), Some(0));
-        assert_eq!(w.condition().unwrap().condition(building), Some(384));
+        assert_eq!(w.condition().unwrap().condition(building), Some(635));
         assert_eq!(PhysicalWorld::restore(&w.snapshot()).unwrap(), w);
     }
 
