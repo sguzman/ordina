@@ -168,6 +168,14 @@ impl ConditionRegister {
         Ok(incident)
     }
 
+    /// Apply a completed, explicitly funded physical repair.
+    pub(super) fn repair(&mut self, target: Target, scope: u16) -> u16 {
+        let condition = self.conditions.get_mut(&target).expect("known repair target");
+        let before = *condition;
+        *condition = condition.saturating_add(scope).min(MAX_CONDITION);
+        *condition - before
+    }
+
     /// Canonical journal: u16 count, then id/day/tag/target/loss, little endian.
     /// Conditions and actual losses are reconstructed, not trusted serialized values.
     pub(super) fn encode(&self, bytes: &mut Vec<u8>) {
@@ -278,9 +286,9 @@ mod tests {
         );
         assert!(w.apply(Input::SupplyCapacity(13)).is_err());
         assert_eq!(w, before);
-        w.apply(Input::Advance(114)).unwrap();
+        w.apply(Input::Advance(365)).unwrap();
         assert_eq!(w.condition().unwrap().condition(road), Some(0));
-        assert_eq!(w.condition().unwrap().condition(building), Some(635));
+        assert_eq!(w.condition().unwrap().condition(building), Some(384));
         assert_eq!(PhysicalWorld::restore(&w.snapshot()).unwrap(), w);
     }
 

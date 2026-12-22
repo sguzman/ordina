@@ -7,6 +7,7 @@ use crate::social::SocialWorld;
 pub mod buildings;
 pub mod damage;
 pub mod roads;
+pub mod repairs;
 pub mod zoning;
 use buildings::BuildingRegister;
 use damage::{ConditionRegister, Damage, DamageError, Incident};

@@ -324,3 +324,13 @@ done
 cmp "$tmp/p05-1" "$tmp/p05-2"
 cat "$tmp/p05-1"
 echo 'P05 matched condition passed'
+
+# P06: finite repair labor, travel and material conservation.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core physical::repairs::tests::matched_repair_evidence -- --nocapture > "$tmp/p06-raw-$attempt"
+  grep '^P06_ROW ' "$tmp/p06-raw-$attempt" > "$tmp/p06-$attempt"
+  test "$(wc -l < "$tmp/p06-$attempt")" -eq 24
+done
+cmp "$tmp/p06-1" "$tmp/p06-2"
+cat "$tmp/p06-1"
+echo 'P06 matched repair passed'
