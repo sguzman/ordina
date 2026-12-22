@@ -170,7 +170,10 @@ impl ConditionRegister {
 
     /// Apply a completed, explicitly funded physical repair.
     pub(super) fn repair(&mut self, target: Target, scope: u16) -> u16 {
-        let condition = self.conditions.get_mut(&target).expect("known repair target");
+        let condition = self
+            .conditions
+            .get_mut(&target)
+            .expect("known repair target");
         let before = *condition;
         *condition = condition.saturating_add(scope).min(MAX_CONDITION);
         *condition - before
