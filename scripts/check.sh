@@ -354,3 +354,13 @@ done
 cmp "$tmp/el01-1" "$tmp/el01-2"
 cat "$tmp/el01-1"
 echo 'EL01 matched electrical topology passed'
+
+# EL02: finite generation, imports and storage energy balance.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core electrical::dispatch::tests::matched_dispatch_evidence -- --nocapture > "$tmp/el02-raw-$attempt"
+  grep '^EL02_ROW ' "$tmp/el02-raw-$attempt" > "$tmp/el02-$attempt"
+  test "$(wc -l < "$tmp/el02-$attempt")" -eq 24
+done
+cmp "$tmp/el02-1" "$tmp/el02-2"
+cat "$tmp/el02-1"
+echo 'EL02 matched energy dispatch passed'

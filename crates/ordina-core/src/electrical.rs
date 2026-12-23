@@ -3,6 +3,8 @@ use crate::physical::buildings::{BuildingRegister, PortId, Utility};
 use crate::physical::{AssetId, Topology};
 use std::collections::{BTreeSet, VecDeque};
 
+pub mod dispatch;
+
 const LIMIT: usize = 256;
 
 macro_rules! id_type {
