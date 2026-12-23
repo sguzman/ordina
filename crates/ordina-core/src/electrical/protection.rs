@@ -42,19 +42,34 @@ pub struct ProtectionWorld {
 
 impl ProtectionWorld {
     pub fn new(topology: &ElectricalTopology) -> Self {
-        let devices = topology.inventory().protection.iter()
-            .map(|p| (p.id, (p.target, p.trip_watts, DeviceState::default()))).collect();
-        Self { topology: topology.clone(), devices, hours: 0, journal: Vec::new() }
+        let devices = topology
+            .inventory()
+            .protection
+            .iter()
+            .map(|p| (p.id, (p.target, p.trip_watts, DeviceState::default())))
+            .collect();
+        Self {
+            topology: topology.clone(),
+            devices,
+            hours: 0,
+            journal: Vec::new(),
+        }
     }
 
     pub fn state(&self, id: ProtectionId) -> Option<DeviceState> {
         self.devices.get(&id).map(|v| v.2)
     }
 
-    pub fn hours(&self) -> u64 { self.hours }
+    pub fn hours(&self) -> u64 {
+        self.hours
+    }
 
     pub fn open_targets(&self) -> BTreeSet<Protected> {
-        self.devices.values().filter(|v| v.2.open).map(|v| v.0).collect()
+        self.devices
+            .values()
+            .filter(|v| v.2.open)
+            .map(|v| v.0)
+            .collect()
     }
 
     pub fn fault(&mut self, id: ProtectionId) -> Result<(), ProtectionError> {
@@ -70,14 +85,20 @@ impl ProtectionWorld {
     }
 
     /// Observe interval energy on protected devices. Trips affect the next interval.
-    pub fn observe(&mut self, hours: u8, measured: BTreeMap<ProtectionId, u64>) -> Result<(), ProtectionError> {
+    pub fn observe(
+        &mut self,
+        hours: u8,
+        measured: BTreeMap<ProtectionId, u64>,
+    ) -> Result<(), ProtectionError> {
         self.apply(Command::Observe(hours, measured))
     }
 
     pub fn observe_flow(&mut self, hours: u8, flow: &Flow) -> Result<(), ProtectionError> {
-        let measured = self.devices.iter().filter_map(|(&id, &(target, _, _))| {
-            flow.edges.get(&target).map(|f| (id, f.sent_wh))
-        }).collect();
+        let measured = self
+            .devices
+            .iter()
+            .filter_map(|(&id, &(target, _, _))| flow.edges.get(&target).map(|f| (id, f.sent_wh)))
+            .collect();
         self.observe(hours, measured)
     }
 
@@ -86,19 +107,28 @@ impl ProtectionWorld {
     }
 
     fn apply(&mut self, command: Command) -> Result<(), ProtectionError> {
-        if self.journal.len() >= LIMIT { return Err(ProtectionError::Capacity); }
+        if self.journal.len() >= LIMIT {
+            return Err(ProtectionError::Capacity);
+        }
         match &command {
             Command::Fault(id) | Command::Clear(id) | Command::Reset(id) => {
-                let (_, _, state) = self.devices.get_mut(id).ok_or(ProtectionError::UnknownDevice)?;
+                let (_, _, state) = self
+                    .devices
+                    .get_mut(id)
+                    .ok_or(ProtectionError::UnknownDevice)?;
                 match command {
                     Command::Fault(_) => {
-                        if state.fault_present { return Err(ProtectionError::InvalidState); }
+                        if state.fault_present {
+                            return Err(ProtectionError::InvalidState);
+                        }
                         state.open = true;
                         state.fault_present = true;
                         state.cooldown_hours = COOLDOWN_HOURS;
                     }
                     Command::Clear(_) => {
-                        if !state.fault_present { return Err(ProtectionError::InvalidState); }
+                        if !state.fault_present {
+                            return Err(ProtectionError::InvalidState);
+                        }
                         state.fault_present = false;
                     }
                     Command::Reset(_) => {
@@ -111,11 +141,19 @@ impl ProtectionWorld {
                 }
             }
             Command::Observe(hours, measured) => {
-                if !(1..=24).contains(hours) { return Err(ProtectionError::InvalidHours); }
-                let elapsed = self.hours.checked_add(u64::from(*hours)).ok_or(ProtectionError::Overflow)?;
+                if !(1..=24).contains(hours) {
+                    return Err(ProtectionError::InvalidHours);
+                }
+                let elapsed = self
+                    .hours
+                    .checked_add(u64::from(*hours))
+                    .ok_or(ProtectionError::Overflow)?;
                 for id in measured.keys() {
-                    let (_, _, state) = self.devices.get(id).ok_or(ProtectionError::UnknownDevice)?;
-                    if state.open && measured[id] != 0 { return Err(ProtectionError::InvalidState); }
+                    let (_, _, state) =
+                        self.devices.get(id).ok_or(ProtectionError::UnknownDevice)?;
+                    if state.open && measured[id] != 0 {
+                        return Err(ProtectionError::InvalidState);
+                    }
                 }
                 for (id, (_, watts, state)) in &mut self.devices {
                     state.cooldown_hours = state.cooldown_hours.saturating_sub(*hours);
@@ -133,7 +171,9 @@ impl ProtectionWorld {
     }
 
     pub fn snapshot(&self) -> Vec<u8> {
-        fn put(out: &mut Vec<u8>, n: u64) { out.extend(n.to_le_bytes()); }
+        fn put(out: &mut Vec<u8>, n: u64) {
+            out.extend(n.to_le_bytes());
+        }
         let topology = self.topology.canonical_bytes();
         let mut out = MAGIC.to_vec();
         put(&mut out, topology.len() as u64);
@@ -142,14 +182,21 @@ impl ProtectionWorld {
         for command in &self.journal {
             match command {
                 Command::Fault(id) | Command::Clear(id) | Command::Reset(id) => {
-                    out.push(match command { Command::Fault(_) => 0, Command::Clear(_) => 1, _ => 2 });
+                    out.push(match command {
+                        Command::Fault(_) => 0,
+                        Command::Clear(_) => 1,
+                        _ => 2,
+                    });
                     put(&mut out, id.0);
                 }
                 Command::Observe(hours, measured) => {
                     out.push(3);
                     out.push(*hours);
                     put(&mut out, measured.len() as u64);
-                    for (id, wh) in measured { put(&mut out, id.0); put(&mut out, *wh); }
+                    for (id, wh) in measured {
+                        put(&mut out, id.0);
+                        put(&mut out, *wh);
+                    }
                 }
             }
         }
@@ -158,7 +205,9 @@ impl ProtectionWorld {
 
     pub fn restore(topology: &ElectricalTopology, bytes: &[u8]) -> Result<Self, ProtectionError> {
         let invalid = ProtectionError::Snapshot;
-        if !bytes.starts_with(MAGIC) { return Err(invalid); }
+        if !bytes.starts_with(MAGIC) {
+            return Err(invalid);
+        }
         let mut rest = &bytes[8..];
         fn word(rest: &mut &[u8]) -> Result<u64, ProtectionError> {
             let data = rest.get(..8).ok_or(ProtectionError::Snapshot)?;
@@ -173,10 +222,14 @@ impl ProtectionWorld {
         }
         let len = usize::try_from(word(&mut rest)?).map_err(|_| invalid)?;
         let canonical = topology.canonical_bytes();
-        if rest.get(..len) != Some(canonical.as_slice()) { return Err(invalid); }
+        if rest.get(..len) != Some(canonical.as_slice()) {
+            return Err(invalid);
+        }
         rest = &rest[len..];
         let count = word(&mut rest)?;
-        if count > LIMIT as u64 { return Err(invalid); }
+        if count > LIMIT as u64 {
+            return Err(invalid);
+        }
         let mut world = Self::new(topology);
         for _ in 0..count {
             let command = match byte(&mut rest)? {
@@ -186,12 +239,16 @@ impl ProtectionWorld {
                 3 => {
                     let hours = byte(&mut rest)?;
                     let n = word(&mut rest)?;
-                    if n > world.devices.len() as u64 { return Err(invalid); }
+                    if n > world.devices.len() as u64 {
+                        return Err(invalid);
+                    }
                     let mut measured = BTreeMap::new();
                     for _ in 0..n {
                         let id = ProtectionId(word(&mut rest)?);
                         let wh = word(&mut rest)?;
-                        if measured.insert(id, wh).is_some() { return Err(invalid); }
+                        if measured.insert(id, wh).is_some() {
+                            return Err(invalid);
+                        }
                     }
                     Command::Observe(hours, measured)
                 }
@@ -199,7 +256,9 @@ impl ProtectionWorld {
             };
             world.apply(command).map_err(|_| invalid)?;
         }
-        if !rest.is_empty() || world.snapshot() != bytes { return Err(invalid); }
+        if !rest.is_empty() || world.snapshot() != bytes {
+            return Err(invalid);
+        }
         Ok(world)
     }
 }
@@ -238,7 +297,10 @@ mod tests {
         assert_eq!(p.reset(id), Err(ProtectionError::InvalidState));
         p.observe(2, BTreeMap::new()).unwrap();
         p.reset(id).unwrap();
-        assert_eq!(p.network().unwrap().allocate(1, &supply, &demand).unwrap(), before);
+        assert_eq!(
+            p.network().unwrap().allocate(1, &supply, &demand).unwrap(),
+            before
+        );
         assert_eq!(ProtectionWorld::restore(&grid, &p.snapshot()).unwrap(), p);
     }
 
@@ -247,16 +309,24 @@ mod tests {
         let grid = fixture();
         let mut p = ProtectionWorld::new(&grid);
         let device = grid.inventory().protection[0];
-        p.observe(1, BTreeMap::from([(device.id, device.trip_watts - 1)])).unwrap();
+        p.observe(1, BTreeMap::from([(device.id, device.trip_watts - 1)]))
+            .unwrap();
         assert!(!p.state(device.id).unwrap().open);
-        p.observe(1, BTreeMap::from([(device.id, device.trip_watts)])).unwrap();
+        p.observe(1, BTreeMap::from([(device.id, device.trip_watts)]))
+            .unwrap();
         assert!(p.state(device.id).unwrap().open);
         let before = p.clone();
-        assert_eq!(p.observe(1, BTreeMap::from([(device.id, 1)])), Err(ProtectionError::InvalidState));
+        assert_eq!(
+            p.observe(1, BTreeMap::from([(device.id, 1)])),
+            Err(ProtectionError::InvalidState)
+        );
         assert_eq!(p, before);
         let mut bytes = p.snapshot();
         bytes.push(0);
-        assert_eq!(ProtectionWorld::restore(&grid, &bytes), Err(ProtectionError::Snapshot));
+        assert_eq!(
+            ProtectionWorld::restore(&grid, &bytes),
+            Err(ProtectionError::Snapshot)
+        );
     }
 
     #[test]
@@ -270,13 +340,23 @@ mod tests {
                     let port = grid.inventory().connections[0].port;
                     let supply = BTreeMap::from([(BusId(1), 60_000 * u64::from(hours))]);
                     let demand = BTreeMap::from([(port, 4000 * u64::from(hours))]);
-                    if fault { p.fault(device).unwrap(); }
-                    let flow = p.network().unwrap().allocate(hours, &supply, &demand).unwrap();
+                    if fault {
+                        p.fault(device).unwrap();
+                    }
+                    let flow = p
+                        .network()
+                        .unwrap()
+                        .allocate(hours, &supply, &demand)
+                        .unwrap();
                     assert!(flow.balanced());
                     p.observe_flow(hours, &flow).unwrap();
-                    if fault { p.clear_fault(device).unwrap(); }
+                    if fault {
+                        p.clear_fault(device).unwrap();
+                    }
                     p.observe(2, BTreeMap::new()).unwrap();
-                    if fault { p.reset(device).unwrap(); }
+                    if fault {
+                        p.reset(device).unwrap();
+                    }
                     assert_eq!(ProtectionWorld::restore(&grid, &p.snapshot()).unwrap(), p);
                     println!("EL04_ROW hours={hours} device={id} fault={fault} delivered_wh={} open={} replay_equal=true",
                         flow.loads[&port].delivered_wh, p.open_targets().len());
