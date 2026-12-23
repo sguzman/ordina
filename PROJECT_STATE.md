@@ -1,5 +1,11 @@
 # Project state — 2026-12-22
 
+EL06 COMPLETE. Strict CI 51232261250 passed host/Nix at 1ae3663e42dbf653cf0eb3135ac8882dbb6ce49d, 119 core + 3 integration tests per toolchain, 24 matching rows. Evidence docs/EL06_EVIDENCE.json. Qualified crews, round-trip travel, finite spare reservations and explicit fault clearance/reset verified.
+
+Active EL07: tariffs and service policies. EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL07 before EL08.
+
+## Prior checkpoint
+
 EL05 COMPLETE. Strict CI 51227182922 passed host/Nix at 10fc7d3bd2316c828078a3e7c99d18bed596d0e6, 117 core + 3 integration tests per toolchain, 24 matching rows. Evidence docs/EL05_EVIDENCE.json. Building appliance, motor and pump loads allocate through protected distribution with finite service and explicit unmet demand. Supply offers remain independent of fuel dispatch.
 
 Active EL06: maintenance and logistics. EL07–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL06 before EL07.

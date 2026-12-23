@@ -1,0 +1,50 @@
+{
+  "campaign": "EL06",
+  "verified_commit": "1ae3663e42dbf653cf0eb3135ac8882dbb6ce49d",
+  "run_id": 51232261250,
+  "run_number": 138,
+  "host_nix_rows_identical": true,
+  "repeat_comparison": "scripts/check.sh passed on both toolchains",
+  "tests_per_toolchain": {
+    "core": 119,
+    "integration": 3
+  },
+  "jobs": [
+    {
+      "name": "kernel",
+      "id": 158248277173,
+      "conclusion": "success"
+    },
+    {
+      "name": "nix",
+      "id": 158248276681,
+      "conclusion": "success"
+    }
+  ],
+  "rows": [
+    "EL06_ROW hours=1 device=1 assigned=false travel_left=280 labor_left=7200 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=1 device=1 assigned=true travel_left=0 labor_left=5680 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=1 device=2 assigned=false travel_left=78 labor_left=7200 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=1 device=2 assigned=true travel_left=0 labor_left=5478 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=1 device=3 assigned=false travel_left=118 labor_left=7200 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=1 device=3 assigned=true travel_left=0 labor_left=5518 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=1 device=100 assigned=false travel_left=280 labor_left=14400 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=1 device=100 assigned=true travel_left=0 labor_left=12880 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=6 device=1 assigned=false travel_left=280 labor_left=7200 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=6 device=1 assigned=true travel_left=0 labor_left=0 complete=true fault=false balanced=true replay_equal=true",
+    "EL06_ROW hours=6 device=2 assigned=false travel_left=78 labor_left=7200 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=6 device=2 assigned=true travel_left=0 labor_left=0 complete=true fault=false balanced=true replay_equal=true",
+    "EL06_ROW hours=6 device=3 assigned=false travel_left=118 labor_left=7200 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=6 device=3 assigned=true travel_left=0 labor_left=0 complete=true fault=false balanced=true replay_equal=true",
+    "EL06_ROW hours=6 device=100 assigned=false travel_left=280 labor_left=14400 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=6 device=100 assigned=true travel_left=0 labor_left=3880 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=24 device=1 assigned=false travel_left=280 labor_left=7200 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=24 device=1 assigned=true travel_left=0 labor_left=0 complete=true fault=false balanced=true replay_equal=true",
+    "EL06_ROW hours=24 device=2 assigned=false travel_left=78 labor_left=7200 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=24 device=2 assigned=true travel_left=0 labor_left=0 complete=true fault=false balanced=true replay_equal=true",
+    "EL06_ROW hours=24 device=3 assigned=false travel_left=118 labor_left=7200 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=24 device=3 assigned=true travel_left=0 labor_left=0 complete=true fault=false balanced=true replay_equal=true",
+    "EL06_ROW hours=24 device=100 assigned=false travel_left=280 labor_left=14400 complete=false fault=true balanced=true replay_equal=true",
+    "EL06_ROW hours=24 device=100 assigned=true travel_left=0 labor_left=0 complete=true fault=false balanced=true replay_equal=true"
+  ]
+}
