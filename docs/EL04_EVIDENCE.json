@@ -1,0 +1,50 @@
+{
+  "campaign": "EL04",
+  "verified_commit": "f7ce6ef0a5dbc4a68c972b6bd07572e1549e7607",
+  "run_id": 51222912675,
+  "run_number": 131,
+  "host_nix_rows_identical": true,
+  "repeat_comparison": "scripts/check.sh passed on both toolchains",
+  "tests_per_toolchain": {
+    "core": 115,
+    "integration": 3
+  },
+  "jobs": [
+    {
+      "name": "kernel",
+      "id": 158217091996,
+      "conclusion": "success"
+    },
+    {
+      "name": "nix",
+      "id": 158217091446,
+      "conclusion": "success"
+    }
+  ],
+  "rows": [
+    "EL04_ROW hours=1 device=1 fault=false delivered_wh=4000 open=0 replay_equal=true",
+    "EL04_ROW hours=1 device=1 fault=true delivered_wh=0 open=0 replay_equal=true",
+    "EL04_ROW hours=1 device=2 fault=false delivered_wh=4000 open=0 replay_equal=true",
+    "EL04_ROW hours=1 device=2 fault=true delivered_wh=0 open=0 replay_equal=true",
+    "EL04_ROW hours=1 device=3 fault=false delivered_wh=4000 open=0 replay_equal=true",
+    "EL04_ROW hours=1 device=3 fault=true delivered_wh=4000 open=0 replay_equal=true",
+    "EL04_ROW hours=1 device=4 fault=false delivered_wh=4000 open=0 replay_equal=true",
+    "EL04_ROW hours=1 device=4 fault=true delivered_wh=4000 open=0 replay_equal=true",
+    "EL04_ROW hours=6 device=1 fault=false delivered_wh=24000 open=0 replay_equal=true",
+    "EL04_ROW hours=6 device=1 fault=true delivered_wh=0 open=0 replay_equal=true",
+    "EL04_ROW hours=6 device=2 fault=false delivered_wh=24000 open=0 replay_equal=true",
+    "EL04_ROW hours=6 device=2 fault=true delivered_wh=0 open=0 replay_equal=true",
+    "EL04_ROW hours=6 device=3 fault=false delivered_wh=24000 open=0 replay_equal=true",
+    "EL04_ROW hours=6 device=3 fault=true delivered_wh=24000 open=0 replay_equal=true",
+    "EL04_ROW hours=6 device=4 fault=false delivered_wh=24000 open=0 replay_equal=true",
+    "EL04_ROW hours=6 device=4 fault=true delivered_wh=24000 open=0 replay_equal=true",
+    "EL04_ROW hours=24 device=1 fault=false delivered_wh=96000 open=0 replay_equal=true",
+    "EL04_ROW hours=24 device=1 fault=true delivered_wh=0 open=0 replay_equal=true",
+    "EL04_ROW hours=24 device=2 fault=false delivered_wh=96000 open=0 replay_equal=true",
+    "EL04_ROW hours=24 device=2 fault=true delivered_wh=0 open=0 replay_equal=true",
+    "EL04_ROW hours=24 device=3 fault=false delivered_wh=96000 open=0 replay_equal=true",
+    "EL04_ROW hours=24 device=3 fault=true delivered_wh=96000 open=0 replay_equal=true",
+    "EL04_ROW hours=24 device=4 fault=false delivered_wh=96000 open=0 replay_equal=true",
+    "EL04_ROW hours=24 device=4 fault=true delivered_wh=96000 open=0 replay_equal=true"
+  ]
+}

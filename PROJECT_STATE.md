@@ -1,5 +1,11 @@
 # Project state — 2026-12-22
 
+EL04 COMPLETE. Strict CI 51222912675 passed host/Nix at f7ce6ef0a5dbc4a68c972b6bd07572e1549e7607, 115 core + 3 integration tests per toolchain, 24 matching rows. Evidence docs/EL04_EVIDENCE.json. Abstract faults, threshold trips, cooldown and explicit reset isolate network edges; replay verified.
+
+Active EL05: building loads and service. EL06–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL05 before EL06.
+
+## Prior checkpoint
+
 EL03 COMPLETE. Strict CI 51216753965 passed host/Nix at c3f62f54983f4b9e119b3e56c2034f00b9ba5f32, 112 core + 3 integration tests per toolchain, 24 matching rows. Evidence docs/EL03_EVIDENCE.json. Radial distribution enforces capacity, islanding and approximate I²R losses. Source offers remain independent of EL02 dispatch; no voltage-drop solution.
 
 Active EL04: protection and outages. EL05–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL04 before EL05.
