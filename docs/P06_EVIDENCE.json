@@ -1,0 +1,50 @@
+{
+  "campaign": "P06",
+  "verified_commit": "1c82165c75c5a9ac59ea125da7e9853547b7ee46",
+  "run_id": 51203045478,
+  "run_number": 115,
+  "host_nix_rows_identical": true,
+  "repeat_comparison": "scripts/check.sh passed on both toolchains",
+  "tests_per_toolchain": {
+    "core": 104,
+    "integration": 3
+  },
+  "jobs": [
+    {
+      "name": "kernel",
+      "id": 158150633511,
+      "conclusion": "success"
+    },
+    {
+      "name": "nix",
+      "id": 158150633903,
+      "conclusion": "success"
+    }
+  ],
+  "rows": [
+    "P06_ROW seed=0 reserve=1500 days=90 shock=false orders=0 completed=0 pending=0 building_used=0 road_used=0 labor_s=0 travel_s=0 snapshot_bytes=2282 prior_equal=true replay_equal=true",
+    "P06_ROW seed=0 reserve=1500 days=90 shock=true orders=3 completed=2 pending=1 building_used=10 road_used=10 labor_s=120000 travel_s=204 snapshot_bytes=2546 prior_equal=true replay_equal=true",
+    "P06_ROW seed=0 reserve=1500 days=365 shock=false orders=0 completed=0 pending=0 building_used=0 road_used=0 labor_s=0 travel_s=0 snapshot_bytes=8882 prior_equal=true replay_equal=true",
+    "P06_ROW seed=0 reserve=1500 days=365 shock=true orders=3 completed=2 pending=1 building_used=10 road_used=10 labor_s=120000 travel_s=204 snapshot_bytes=9146 prior_equal=true replay_equal=true",
+    "P06_ROW seed=0 reserve=20000 days=90 shock=false orders=0 completed=0 pending=0 building_used=0 road_used=0 labor_s=0 travel_s=0 snapshot_bytes=2282 prior_equal=true replay_equal=true",
+    "P06_ROW seed=0 reserve=20000 days=90 shock=true orders=3 completed=2 pending=1 building_used=10 road_used=10 labor_s=120000 travel_s=204 snapshot_bytes=2546 prior_equal=true replay_equal=true",
+    "P06_ROW seed=0 reserve=20000 days=365 shock=false orders=0 completed=0 pending=0 building_used=0 road_used=0 labor_s=0 travel_s=0 snapshot_bytes=8882 prior_equal=true replay_equal=true",
+    "P06_ROW seed=0 reserve=20000 days=365 shock=true orders=3 completed=2 pending=1 building_used=10 road_used=10 labor_s=120000 travel_s=204 snapshot_bytes=9146 prior_equal=true replay_equal=true",
+    "P06_ROW seed=1 reserve=1500 days=90 shock=false orders=0 completed=0 pending=0 building_used=0 road_used=0 labor_s=0 travel_s=0 snapshot_bytes=2282 prior_equal=true replay_equal=true",
+    "P06_ROW seed=1 reserve=1500 days=90 shock=true orders=3 completed=2 pending=1 building_used=10 road_used=10 labor_s=120000 travel_s=204 snapshot_bytes=2546 prior_equal=true replay_equal=true",
+    "P06_ROW seed=1 reserve=1500 days=365 shock=false orders=0 completed=0 pending=0 building_used=0 road_used=0 labor_s=0 travel_s=0 snapshot_bytes=8882 prior_equal=true replay_equal=true",
+    "P06_ROW seed=1 reserve=1500 days=365 shock=true orders=3 completed=2 pending=1 building_used=10 road_used=10 labor_s=120000 travel_s=204 snapshot_bytes=9146 prior_equal=true replay_equal=true",
+    "P06_ROW seed=1 reserve=20000 days=90 shock=false orders=0 completed=0 pending=0 building_used=0 road_used=0 labor_s=0 travel_s=0 snapshot_bytes=2282 prior_equal=true replay_equal=true",
+    "P06_ROW seed=1 reserve=20000 days=90 shock=true orders=3 completed=2 pending=1 building_used=10 road_used=10 labor_s=120000 travel_s=204 snapshot_bytes=2546 prior_equal=true replay_equal=true",
+    "P06_ROW seed=1 reserve=20000 days=365 shock=false orders=0 completed=0 pending=0 building_used=0 road_used=0 labor_s=0 travel_s=0 snapshot_bytes=8882 prior_equal=true replay_equal=true",
+    "P06_ROW seed=1 reserve=20000 days=365 shock=true orders=3 completed=2 pending=1 building_used=10 road_used=10 labor_s=120000 travel_s=204 snapshot_bytes=9146 prior_equal=true replay_equal=true",
+    "P06_ROW seed=42 reserve=1500 days=90 shock=false orders=0 completed=0 pending=0 building_used=0 road_used=0 labor_s=0 travel_s=0 snapshot_bytes=2282 prior_equal=true replay_equal=true",
+    "P06_ROW seed=42 reserve=1500 days=90 shock=true orders=3 completed=2 pending=1 building_used=10 road_used=10 labor_s=120000 travel_s=204 snapshot_bytes=2546 prior_equal=true replay_equal=true",
+    "P06_ROW seed=42 reserve=1500 days=365 shock=false orders=0 completed=0 pending=0 building_used=0 road_used=0 labor_s=0 travel_s=0 snapshot_bytes=8882 prior_equal=true replay_equal=true",
+    "P06_ROW seed=42 reserve=1500 days=365 shock=true orders=3 completed=2 pending=1 building_used=10 road_used=10 labor_s=120000 travel_s=204 snapshot_bytes=9146 prior_equal=true replay_equal=true",
+    "P06_ROW seed=42 reserve=20000 days=90 shock=false orders=0 completed=0 pending=0 building_used=0 road_used=0 labor_s=0 travel_s=0 snapshot_bytes=2282 prior_equal=true replay_equal=true",
+    "P06_ROW seed=42 reserve=20000 days=90 shock=true orders=3 completed=2 pending=1 building_used=10 road_used=10 labor_s=120000 travel_s=204 snapshot_bytes=2546 prior_equal=true replay_equal=true",
+    "P06_ROW seed=42 reserve=20000 days=365 shock=false orders=0 completed=0 pending=0 building_used=0 road_used=0 labor_s=0 travel_s=0 snapshot_bytes=8882 prior_equal=true replay_equal=true",
+    "P06_ROW seed=42 reserve=20000 days=365 shock=true orders=3 completed=2 pending=1 building_used=10 road_used=10 labor_s=120000 travel_s=204 snapshot_bytes=9146 prior_equal=true replay_equal=true"
+  ]
+}

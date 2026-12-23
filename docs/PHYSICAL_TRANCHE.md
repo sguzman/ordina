@@ -23,7 +23,7 @@ Owner approved the proposed simulation-only roadmap on 2026-12-13 after completi
 
 PhysicalWorld wraps ORDSOC06 (which wraps ORDE0010), with new explicit physical version envelopes. Existing versions stay valid and unchanged. P01 is a fixed, small, versioned fixture independent of seed, not final geography. The administrative topology is not automatically agent knowledge. No economic policy, social policy, population, generated media or physical feedback is changed in P01. Future physical changes must be validated and versioned; preserve earlier envelope semantics.
 
-Status: P01–P05 complete; P06 active; P07 pending.
+Status: P01–P06 complete; P07 active.
 
 P01 complete — strict CI 49139426695; P02 active, [bounded design](P02_ZONING.md).
 
@@ -34,3 +34,5 @@ P03 complete — strict CI 49147212315; P04 active, [bounded design](P04_ROADS.m
 P04 complete — strict CI 49150079340; P05 active, [bounded design](P05_DAMAGE.md).
 
 P05 complete — strict CI 51199765155; [evidence](P05_EVIDENCE.json). P06 active.
+
+P06 complete — strict CI 51203045478; [evidence](P06_EVIDENCE.json). P07 active, mandatory owner stop gate.
