@@ -10,15 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Format and verify WA01
-        run: |
-          cargo fmt --all
-          echo WA01_FORMAT_BEGIN
-          base64 -w 76 crates/ordina-core/src/water.rs
-          echo WA01_FORMAT_END
-          bash scripts/check.sh
+      - run: bash scripts/check.sh
   nix:
-    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
