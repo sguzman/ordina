@@ -6,6 +6,7 @@ use std::collections::{BTreeSet, VecDeque};
 pub mod dispatch;
 pub mod flow;
 pub mod protection;
+pub mod service;
 
 const LIMIT: usize = 256;
 

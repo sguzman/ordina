@@ -56,6 +56,10 @@ impl ProtectionWorld {
         }
     }
 
+    pub fn matches_topology(&self, topology: &ElectricalTopology) -> bool {
+        &self.topology == topology
+    }
+
     pub fn state(&self, id: ProtectionId) -> Option<DeviceState> {
         self.devices.get(&id).map(|v| v.2)
     }

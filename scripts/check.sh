@@ -384,3 +384,13 @@ done
 cmp "$tmp/el04-1" "$tmp/el04-2"
 cat "$tmp/el04-1"
 echo 'EL04 protection passed'
+
+# EL05: building service and finite load allocation.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core electrical::service::tests::matched_service_evidence -- --nocapture > "$tmp/el05-raw-$attempt"
+  grep '^EL05_ROW ' "$tmp/el05-raw-$attempt" > "$tmp/el05-$attempt"
+  test "$(wc -l < "$tmp/el05-$attempt")" -eq 24
+done
+cmp "$tmp/el05-1" "$tmp/el05-2"
+cat "$tmp/el05-1"
+echo 'EL05 building service passed'
