@@ -76,7 +76,7 @@ impl BuildingService {
             let rating = ratings.get(&device.port).ok_or(ServiceError::UnknownPort)?;
             let total = installed.entry(device.port).or_default();
             *total = total.checked_add(device.watts).ok_or(ServiceError::PortCapacity)?;
-            if total > rating { return Err(ServiceError::PortCapacity); }
+            if *total > *rating { return Err(ServiceError::PortCapacity); }
             if register.insert(device.id, device).is_some() { return Err(ServiceError::DuplicateDevice); }
         }
         Ok(Self { topology: topology.clone(), ratings, devices: register })
