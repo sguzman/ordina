@@ -1,5 +1,11 @@
 # Project state — 2026-12-22
 
+EL05 COMPLETE. Strict CI 51227182922 passed host/Nix at 10fc7d3bd2316c828078a3e7c99d18bed596d0e6, 117 core + 3 integration tests per toolchain, 24 matching rows. Evidence docs/EL05_EVIDENCE.json. Building appliance, motor and pump loads allocate through protected distribution with finite service and explicit unmet demand. Supply offers remain independent of fuel dispatch.
+
+Active EL06: maintenance and logistics. EL07–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL06 before EL07.
+
+## Prior checkpoint
+
 EL04 COMPLETE. Strict CI 51222912675 passed host/Nix at f7ce6ef0a5dbc4a68c972b6bd07572e1549e7607, 115 core + 3 integration tests per toolchain, 24 matching rows. Evidence docs/EL04_EVIDENCE.json. Abstract faults, threshold trips, cooldown and explicit reset isolate network edges; replay verified.
 
 Active EL05: building loads and service. EL06–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL05 before EL06.
