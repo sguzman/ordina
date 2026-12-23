@@ -1,6 +1,7 @@
 //! CJ01: synthetic nonfatal incident candidates and property authorization.
 pub mod evidence;
 pub mod reporting;
+pub mod workload;
 
 use crate::economy::AccountId;
 use crate::physical::buildings::{BuildingId, BuildingRegister};
