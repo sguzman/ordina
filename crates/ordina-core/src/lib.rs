@@ -7,6 +7,7 @@ pub mod economy;
 pub mod electrical;
 pub mod hamlet;
 pub mod household;
+pub mod justice;
 pub mod labor;
 pub mod media;
 pub mod physical;
