@@ -1,0 +1,50 @@
+{
+  "campaign": "EL01",
+  "verified_commit": "4f80bcc64eaff075b0530555dbfe458de2042277",
+  "run_id": 51209616284,
+  "run_number": 122,
+  "host_nix_rows_identical": true,
+  "repeat_comparison": "scripts/check.sh passed on both toolchains",
+  "tests_per_toolchain": {
+    "core": 108,
+    "integration": 3
+  },
+  "jobs": [
+    {
+      "name": "kernel",
+      "id": 158172691052,
+      "conclusion": "success"
+    },
+    {
+      "name": "nix",
+      "id": 158172691575,
+      "conclusion": "success"
+    }
+  ],
+  "rows": [
+    "EL01_ROW seed=0 reserve=1500 days=90 shock=false buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=0 reserve=1500 days=90 shock=true buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=0 reserve=1500 days=365 shock=false buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=0 reserve=1500 days=365 shock=true buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=0 reserve=20000 days=90 shock=false buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=0 reserve=20000 days=90 shock=true buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=0 reserve=20000 days=365 shock=false buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=0 reserve=20000 days=365 shock=true buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=1 reserve=1500 days=90 shock=false buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=1 reserve=1500 days=90 shock=true buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=1 reserve=1500 days=365 shock=false buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=1 reserve=1500 days=365 shock=true buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=1 reserve=20000 days=90 shock=false buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=1 reserve=20000 days=90 shock=true buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=1 reserve=20000 days=365 shock=false buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=1 reserve=20000 days=365 shock=true buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=42 reserve=1500 days=90 shock=false buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=42 reserve=1500 days=90 shock=true buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=42 reserve=1500 days=365 shock=false buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=42 reserve=1500 days=365 shock=true buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=42 reserve=20000 days=90 shock=false buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=42 reserve=20000 days=90 shock=true buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=42 reserve=20000 days=365 shock=false buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true",
+    "EL01_ROW seed=42 reserve=20000 days=365 shock=true buses=8 lines=6 transformers=1 ports=5 bytes=944 replay_equal=true"
+  ]
+}

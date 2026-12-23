@@ -4,4 +4,4 @@ Candidate inventory binds typed buses, generation/import sources, lines, transfo
 
 Validate stable positive IDs, bounded collections, physical site and bus references, line voltage compatibility, transformer voltage change, equipment capacities, protection targets and exactly one binding per electricity port. Non-electric ports are rejected. Disconnected networks are valid and connectivity queries report islands. Canonical inventory bytes are sorted by ID. This slice supplies no energy and changes no prior world snapshots.
 
-Acceptance includes invalid and reordered inventories, island tests, 24 matched seed/reserve/horizon/shock cases and prior physical save/replay. Strict host/Nix verification and evidence are pending. EL02 adds energy dispatch and storage accounting.
+Acceptance includes invalid and reordered inventories, island tests, 24 matched seed/reserve/horizon/shock cases and prior physical save/replay. Strict CI 51209616284 passed on host/Nix; see EL01_EVIDENCE.json. EL02 adds energy dispatch and storage accounting.

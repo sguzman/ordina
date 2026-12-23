@@ -1,8 +1,14 @@
 # Project state — 2026-12-22
 
+EL01 COMPLETE. Strict CI 51209616284 passed host/Nix at 4f80bcc64eaff075b0530555dbfe458de2042277, 108 core + 3 integration tests per toolchain, 24 matching rows. Evidence docs/EL01_EVIDENCE.json. Electrical inventory has 8 buses, 6 lines, 1 transformer and 5 building ports. No energy dispatch yet.
+
+Active EL02: generation, imports, fuel and storage with interval energy balance. EL03–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL02 before EL03.
+
+## Prior checkpoint
+
 Physical Fabric P01–P07 complete. Strict CI 51204729632 passed host/Nix at 9913569f2c9b13bf3473a9b5eff3dfb9f4172896, 105 core + 3 integration tests each, 48 matching P07 rows. Evidence docs/P07_EVIDENCE.json. Archive commit 17553e247afde2726669c5d68d8cd94f9bae94fe.
 
-Owner authorized Electrical Fabric → Water Fabric → Civic Justice → Municipal Finance and Logistics. Durable plan docs/INFRASTRUCTURE_ROADMAP.md. Active EL01 electrical topology and asset inventory. EL02–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Implement and verify sequentially. Preserve prior envelopes, record evidence and update this checkpoint after each slice. No new final setting, release or graphics decisions.
+Owner authorized Electrical Fabric → Water Fabric → Civic Justice → Municipal Finance and Logistics. Durable plan docs/INFRASTRUCTURE_ROADMAP.md. EL01 electrical topology and asset inventory now verified. EL02–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Implement and verify sequentially. Preserve prior envelopes, record evidence and update this checkpoint after each slice. No new final setting, release or graphics decisions.
 
 ## Prior checkpoint
 
