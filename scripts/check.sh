@@ -508,3 +508,13 @@ done
 cmp "$tmp/cj01-1" "$tmp/cj01-2"
 cat "$tmp/cj01-1"
 echo 'CJ01 incident register passed'
+
+# CJ02: explicit witness sources and reviewed documents.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core justice::evidence::tests::matched_evidence -- --nocapture > "$tmp/cj02-raw-$attempt"
+  sed -n 's/.*\(CJ02_ROW .*\)/\1/p' "$tmp/cj02-raw-$attempt" > "$tmp/cj02-$attempt"
+  test "$(wc -l < "$tmp/cj02-$attempt")" -eq 18
+done
+cmp "$tmp/cj02-1" "$tmp/cj02-2"
+cat "$tmp/cj02-1"
+echo 'CJ02 evidence passed'
