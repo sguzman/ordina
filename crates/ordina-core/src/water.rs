@@ -2,6 +2,7 @@
 
 pub mod coupling;
 pub mod distribution;
+pub mod plumbing;
 pub mod supply;
 use crate::physical::buildings::{BuildingId, BuildingRegister, PortId, Utility};
 use crate::physical::{AssetId, Site, Topology};
