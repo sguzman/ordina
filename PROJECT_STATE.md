@@ -1,5 +1,7 @@
 # Project state — 2026-12-23
 
+CJ01 COMPLETE. Strict [CI 51433218455](https://github.com/sguzman/ordina/actions/runs/51433218455) passed host/Nix at b51704fd93f44809836d801f5e812e2b5c3131ae, 142 core + 3 integration tests per toolchain and 30 matching rows. Evidence docs/CJ01_EVIDENCE.json. Synthetic nonfatal incident records and property authorization verified. See docs/CJ01_INCIDENTS.md.
+
 WA08 COMPLETE. Strict [CI 51429020511](https://github.com/sguzman/ordina/actions/runs/51429020511) passed host/Nix at 66b8f0d82ca82057318024b5cb2ba92fd7855495, 140 core + 3 integration tests per toolchain and 60 matching rows. Evidence docs/WA08_EVIDENCE.json. Water Fabric WA01–WA08 archived. See docs/WA08_REVIEW.md for limits.
 
 WA07 COMPLETE. Strict [CI 51423464295](https://github.com/sguzman/ordina/actions/runs/51423464295) passed host/Nix at 8408b10c56840710d711c5636f6da2cf5d11600c, 139 core + 3 integration tests per toolchain and 6 matching rows. Evidence docs/WA07_EVIDENCE.json. Qualified crews, finite parts, repair priority, service allocation and metered cash settlement verified. See docs/WA07_OPERATIONS.md.

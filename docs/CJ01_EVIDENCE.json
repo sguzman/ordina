@@ -1,0 +1,62 @@
+{
+  "slice": "CJ01",
+  "commit": "b51704fd93f44809836d801f5e812e2b5c3131ae",
+  "run": "https://github.com/sguzman/ordina/actions/runs/51433218455",
+  "result": "success",
+  "jobs": {
+    "nix": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51433218455/job/158931281554",
+      "conclusion": "success",
+      "core_tests": 142,
+      "integration_tests": 3
+    },
+    "kernel": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51433218455/job/158931282105",
+      "conclusion": "success",
+      "core_tests": 142,
+      "integration_tests": 3
+    }
+  },
+  "verification": {
+    "strict_check": true,
+    "repeated_rows_per_job": 30,
+    "host_nix_rows_equal": true
+  },
+  "rows": [
+    "CJ01_ROW kind=Mischief resident=1 tick=10 authorization=Owner replay_equal=true",
+    "CJ01_ROW kind=Mischief resident=1 tick=20 authorization=Owner replay_equal=true",
+    "CJ01_ROW kind=Mischief resident=2 tick=10 authorization=Grant(GrantId(1)) replay_equal=true",
+    "CJ01_ROW kind=Mischief resident=2 tick=20 authorization=NoGrant replay_equal=true",
+    "CJ01_ROW kind=Mischief resident=3 tick=10 authorization=NoGrant replay_equal=true",
+    "CJ01_ROW kind=Mischief resident=3 tick=20 authorization=NoGrant replay_equal=true",
+    "CJ01_ROW kind=Damage resident=1 tick=10 authorization=Owner replay_equal=true",
+    "CJ01_ROW kind=Damage resident=1 tick=20 authorization=Owner replay_equal=true",
+    "CJ01_ROW kind=Damage resident=2 tick=10 authorization=Grant(GrantId(1)) replay_equal=true",
+    "CJ01_ROW kind=Damage resident=2 tick=20 authorization=NoGrant replay_equal=true",
+    "CJ01_ROW kind=Damage resident=3 tick=10 authorization=NoGrant replay_equal=true",
+    "CJ01_ROW kind=Damage resident=3 tick=20 authorization=NoGrant replay_equal=true",
+    "CJ01_ROW kind=Theft resident=1 tick=10 authorization=Owner replay_equal=true",
+    "CJ01_ROW kind=Theft resident=1 tick=20 authorization=Owner replay_equal=true",
+    "CJ01_ROW kind=Theft resident=2 tick=10 authorization=Grant(GrantId(3)) replay_equal=true",
+    "CJ01_ROW kind=Theft resident=2 tick=20 authorization=NoGrant replay_equal=true",
+    "CJ01_ROW kind=Theft resident=3 tick=10 authorization=NoGrant replay_equal=true",
+    "CJ01_ROW kind=Theft resident=3 tick=20 authorization=NoGrant replay_equal=true",
+    "CJ01_ROW kind=Trespass resident=1 tick=10 authorization=Owner replay_equal=true",
+    "CJ01_ROW kind=Trespass resident=1 tick=20 authorization=Owner replay_equal=true",
+    "CJ01_ROW kind=Trespass resident=2 tick=10 authorization=Grant(GrantId(2)) replay_equal=true",
+    "CJ01_ROW kind=Trespass resident=2 tick=20 authorization=NoGrant replay_equal=true",
+    "CJ01_ROW kind=Trespass resident=3 tick=10 authorization=NoGrant replay_equal=true",
+    "CJ01_ROW kind=Trespass resident=3 tick=20 authorization=NoGrant replay_equal=true",
+    "CJ01_ROW kind=Fighting resident=1 tick=10 authorization=NotApplicable replay_equal=true",
+    "CJ01_ROW kind=Fighting resident=1 tick=20 authorization=NotApplicable replay_equal=true",
+    "CJ01_ROW kind=Fighting resident=2 tick=10 authorization=NotApplicable replay_equal=true",
+    "CJ01_ROW kind=Fighting resident=2 tick=20 authorization=NotApplicable replay_equal=true",
+    "CJ01_ROW kind=Fighting resident=3 tick=10 authorization=NotApplicable replay_equal=true",
+    "CJ01_ROW kind=Fighting resident=3 tick=20 authorization=NotApplicable replay_equal=true"
+  ],
+  "limitations": [
+    "Synthetic nonfatal candidates only",
+    "Property authorization is not a finding of guilt",
+    "Witness and case records pending"
+  ]
+}
