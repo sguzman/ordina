@@ -431,3 +431,13 @@ done
 cmp "$tmp/wa01-1" "$tmp/wa01-2"
 cat "$tmp/wa01-1"
 echo 'WA01 water topology passed'
+
+# WA02: finite water supply, treatment and storage.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core water::supply::tests::matched_supply_evidence -- --nocapture > "$tmp/wa02-raw-$attempt"
+  sed -n 's/.*\(WA02_ROW .*\)/\1/p' "$tmp/wa02-raw-$attempt" > "$tmp/wa02-$attempt"
+  test "$(wc -l < "$tmp/wa02-$attempt")" -eq 24
+done
+cmp "$tmp/wa02-1" "$tmp/wa02-2"
+cat "$tmp/wa02-1"
+echo 'WA02 water supply passed'

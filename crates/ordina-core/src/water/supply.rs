@@ -101,16 +101,29 @@ impl Supply {
         tanks: BTreeMap<NodeId, u64>,
     ) -> Result<Self, Error> {
         let nodes = &topology.inventory().nodes;
-        let source_ids: Vec<_> = nodes.iter().filter(|n| matches!(n.kind, Kind::Source { .. })).map(|n| n.id).collect();
-        let treatment_ids: Vec<_> = nodes.iter().filter(|n| matches!(n.kind, Kind::Treatment { .. })).map(|n| n.id).collect();
-        let tank_caps: BTreeMap<_, _> = nodes.iter().filter_map(|n| match n.kind {
-            Kind::Tank { capacity_liters } => Some((n.id, capacity_liters)),
-            _ => None,
-        }).collect();
+        let source_ids: Vec<_> = nodes
+            .iter()
+            .filter(|n| matches!(n.kind, Kind::Source { .. }))
+            .map(|n| n.id)
+            .collect();
+        let treatment_ids: Vec<_> = nodes
+            .iter()
+            .filter(|n| matches!(n.kind, Kind::Treatment { .. }))
+            .map(|n| n.id)
+            .collect();
+        let tank_caps: BTreeMap<_, _> = nodes
+            .iter()
+            .filter_map(|n| match n.kind {
+                Kind::Tank { capacity_liters } => Some((n.id, capacity_liters)),
+                _ => None,
+            })
+            .collect();
         if source_ids.iter().copied().ne(sources.keys().copied())
             || treatment_ids.iter().copied().ne(policies.keys().copied())
             || tank_caps.keys().ne(tanks.keys())
-            || policies.values().any(|p| !(1..=1000).contains(&p.recovery_permille))
+            || policies
+                .values()
+                .any(|p| !(1..=1000).contains(&p.recovery_permille))
             || tanks.iter().any(|(id, liters)| *liters > tank_caps[id])
         {
             return Err(Error::Config);
@@ -137,7 +150,13 @@ impl Supply {
     }
 
     fn node(&self, id: NodeId) -> Result<Kind, Error> {
-        self.topology.inventory().nodes.iter().find(|n| n.id == id).map(|n| n.kind).ok_or(Error::Node)
+        self.topology
+            .inventory()
+            .nodes
+            .iter()
+            .find(|n| n.id == id)
+            .map(|n| n.kind)
+            .ok_or(Error::Node)
     }
 
     fn path(&self, from: NodeId, to: NodeId) -> Result<(), Error> {
@@ -150,40 +169,80 @@ impl Supply {
     /// One process and one release per interval, in that order. No pipe capacity
     /// or pump energy is consumed here. Those constraints belong to WA03/WA04.
     pub fn step(&mut self, request: Request) -> Result<Receipt, Error> {
-        if self.history.len() >= LIMIT { return Err(Error::JournalFull); }
-        if !(1..=24).contains(&request.hours) { return Err(Error::Hours); }
+        if self.history.len() >= LIMIT {
+            return Err(Error::JournalFull);
+        }
+        if !(1..=24).contains(&request.hours) {
+            return Err(Error::Hours);
+        }
         let hours = u64::from(request.hours);
         let mut sources = self.sources.clone();
         let mut tanks = self.tanks.clone();
-        let mut receipt = Receipt { request, extracted: 0, potable: 0, loss: 0, released: 0 };
+        let mut receipt = Receipt {
+            request,
+            extracted: 0,
+            potable: 0,
+            loss: 0,
+            released: 0,
+        };
         if let Some(p) = request.process {
-            let Kind::Source { liters_per_hour: yield_rate } = self.node(p.source)? else { return Err(Error::Node); };
-            let Kind::Treatment { liters_per_hour: rate } = self.node(p.treatment)? else { return Err(Error::Node); };
-            let Kind::Tank { capacity_liters } = self.node(p.tank)? else { return Err(Error::Node); };
+            let Kind::Source {
+                liters_per_hour: yield_rate,
+            } = self.node(p.source)?
+            else {
+                return Err(Error::Node);
+            };
+            let Kind::Treatment {
+                liters_per_hour: rate,
+            } = self.node(p.treatment)?
+            else {
+                return Err(Error::Node);
+            };
+            let Kind::Tank { capacity_liters } = self.node(p.tank)? else {
+                return Err(Error::Node);
+            };
             self.path(p.source, p.treatment)?;
             self.path(p.treatment, p.tank)?;
             let policy = self.policies[&p.treatment];
             let source = sources.get_mut(&p.source).ok_or(Error::Node)?;
-            if source.quality.rank() > policy.accepts.rank() { return Err(Error::Quality); }
-            if p.liters == 0 || u128::from(p.liters) > u128::from(yield_rate.min(rate)) * u128::from(hours) {
+            if source.quality.rank() > policy.accepts.rank() {
+                return Err(Error::Quality);
+            }
+            if p.liters == 0
+                || u128::from(p.liters) > u128::from(yield_rate.min(rate)) * u128::from(hours)
+            {
                 return Err(Error::Capacity);
             }
             source.liters = source.liters.checked_sub(p.liters).ok_or(Error::Stock)?;
-            let potable = (u128::from(p.liters) * u128::from(policy.recovery_permille) / 1000) as u64;
+            let potable =
+                (u128::from(p.liters) * u128::from(policy.recovery_permille) / 1000) as u64;
             let tank = tanks.get_mut(&p.tank).ok_or(Error::Node)?;
             *tank = tank.checked_add(potable).ok_or(Error::Overflow)?;
-            if *tank > capacity_liters { return Err(Error::Capacity); }
+            if *tank > capacity_liters {
+                return Err(Error::Capacity);
+            }
             receipt.extracted = p.liters;
             receipt.potable = potable;
             receipt.loss = p.liters - potable;
         }
         if let Some(r) = request.release {
-            let Kind::Tank { .. } = self.node(r.tank)? else { return Err(Error::Node); };
+            let Kind::Tank { .. } = self.node(r.tank)? else {
+                return Err(Error::Node);
+            };
             if !matches!(self.node(r.outlet)?, Kind::Pump { .. } | Kind::Junction)
-                || !self.topology.inventory().nodes.iter().any(|n| n.id == r.outlet && n.medium == Medium::Potable)
-            { return Err(Error::Node); }
+                || !self
+                    .topology
+                    .inventory()
+                    .nodes
+                    .iter()
+                    .any(|n| n.id == r.outlet && n.medium == Medium::Potable)
+            {
+                return Err(Error::Node);
+            }
             self.path(r.tank, r.outlet)?;
-            if r.liters == 0 { return Err(Error::Capacity); }
+            if r.liters == 0 {
+                return Err(Error::Capacity);
+            }
             let tank = tanks.get_mut(&r.tank).ok_or(Error::Node)?;
             *tank = tank.checked_sub(r.liters).ok_or(Error::Stock)?;
             receipt.released = r.liters;
@@ -196,11 +255,27 @@ impl Supply {
     }
 
     pub fn balanced(&self) -> bool {
-        let initial: u128 = self.initial_sources.values().map(|s| u128::from(s.liters)).sum::<u128>()
-            + self.initial_tanks.values().map(|&v| u128::from(v)).sum::<u128>();
-        let remaining: u128 = self.sources.values().map(|s| u128::from(s.liters)).sum::<u128>()
+        let initial: u128 = self
+            .initial_sources
+            .values()
+            .map(|s| u128::from(s.liters))
+            .sum::<u128>()
+            + self
+                .initial_tanks
+                .values()
+                .map(|&v| u128::from(v))
+                .sum::<u128>();
+        let remaining: u128 = self
+            .sources
+            .values()
+            .map(|s| u128::from(s.liters))
+            .sum::<u128>()
             + self.tanks.values().map(|&v| u128::from(v)).sum::<u128>();
-        let exits: u128 = self.history.iter().map(|r| u128::from(r.loss) + u128::from(r.released)).sum();
+        let exits: u128 = self
+            .history
+            .iter()
+            .map(|r| u128::from(r.loss) + u128::from(r.released))
+            .sum();
         initial == remaining + exits
     }
 
@@ -234,41 +309,72 @@ impl Supply {
             let p = r.process;
             let v = r.release;
             let words = [
-                u64::from(r.hours), u64::from(p.is_some()),
-                p.map_or(0, |p| p.source.0), p.map_or(0, |p| p.treatment.0),
-                p.map_or(0, |p| p.tank.0), p.map_or(0, |p| p.liters),
-                u64::from(v.is_some()), v.map_or(0, |v| v.tank.0),
-                v.map_or(0, |v| v.outlet.0), v.map_or(0, |v| v.liters),
+                u64::from(r.hours),
+                u64::from(p.is_some()),
+                p.map_or(0, |p| p.source.0),
+                p.map_or(0, |p| p.treatment.0),
+                p.map_or(0, |p| p.tank.0),
+                p.map_or(0, |p| p.liters),
+                u64::from(v.is_some()),
+                v.map_or(0, |v| v.tank.0),
+                v.map_or(0, |v| v.outlet.0),
+                v.map_or(0, |v| v.liters),
             ];
-            for w in words { bytes.extend(w.to_le_bytes()); }
+            for w in words {
+                bytes.extend(w.to_le_bytes());
+            }
         }
         bytes
     }
 
     pub fn restore(mut genesis: Self, bytes: &[u8]) -> Result<Self, Error> {
-        if !genesis.history.is_empty() { return Err(Error::Snapshot); }
+        if !genesis.history.is_empty() {
+            return Err(Error::Snapshot);
+        }
         let header = genesis.header();
-        let body = bytes.strip_prefix(header.as_slice()).ok_or(Error::Snapshot)?;
-        if body.len() / 80 > LIMIT { return Err(Error::Snapshot); }
+        let body = bytes
+            .strip_prefix(header.as_slice())
+            .ok_or(Error::Snapshot)?;
+        if body.len() / 80 > LIMIT {
+            return Err(Error::Snapshot);
+        }
         let (records, remainder) = body.as_chunks::<80>();
-        if !remainder.is_empty() { return Err(Error::Snapshot); }
+        if !remainder.is_empty() {
+            return Err(Error::Snapshot);
+        }
         for record in records {
             let (chunks, _) = record.as_chunks::<8>();
             let w: Vec<_> = chunks.iter().map(|c| u64::from_le_bytes(*c)).collect();
             let process = match w[1] {
                 0 => None,
-                1 => Some(Process { source: NodeId(w[2]), treatment: NodeId(w[3]), tank: NodeId(w[4]), liters: w[5] }),
+                1 => Some(Process {
+                    source: NodeId(w[2]),
+                    treatment: NodeId(w[3]),
+                    tank: NodeId(w[4]),
+                    liters: w[5],
+                }),
                 _ => return Err(Error::Snapshot),
             };
             let release = match w[6] {
                 0 => None,
-                1 => Some(Release { tank: NodeId(w[7]), outlet: NodeId(w[8]), liters: w[9] }),
+                1 => Some(Release {
+                    tank: NodeId(w[7]),
+                    outlet: NodeId(w[8]),
+                    liters: w[9],
+                }),
                 _ => return Err(Error::Snapshot),
             };
-            genesis.step(Request { hours: u8::try_from(w[0]).map_err(|_| Error::Snapshot)?, process, release })
+            genesis
+                .step(Request {
+                    hours: u8::try_from(w[0]).map_err(|_| Error::Snapshot)?,
+                    process,
+                    release,
+                })
                 .map_err(|_| Error::Snapshot)?;
         }
-        if genesis.snapshot() != bytes { return Err(Error::Snapshot); }
+        if genesis.snapshot() != bytes {
+            return Err(Error::Snapshot);
+        }
         Ok(genesis)
     }
 }
@@ -284,28 +390,63 @@ mod tests {
         let sites = Topology::fixture();
         let buildings = BuildingRegister::fixture(&sites, &LandRegister::fixture());
         let topology = WaterTopology::fixture(&sites, &buildings).unwrap();
-        Supply::new(&topology,
-            BTreeMap::from([(NodeId(1), SourceStock { liters: stock, quality })]),
-            BTreeMap::from([(NodeId(2), TreatmentPolicy { accepts: Quality::Turbid, recovery_permille: recovery })]),
+        Supply::new(
+            &topology,
+            BTreeMap::from([(
+                NodeId(1),
+                SourceStock {
+                    liters: stock,
+                    quality,
+                },
+            )]),
+            BTreeMap::from([(
+                NodeId(2),
+                TreatmentPolicy {
+                    accepts: Quality::Turbid,
+                    recovery_permille: recovery,
+                },
+            )]),
             BTreeMap::from([(NodeId(3), 1000)]),
-        ).unwrap()
+        )
+        .unwrap()
     }
 
     fn process(liters: u64) -> Process {
-        Process { source: NodeId(1), treatment: NodeId(2), tank: NodeId(3), liters }
+        Process {
+            source: NodeId(1),
+            treatment: NodeId(2),
+            tank: NodeId(3),
+            liters,
+        }
     }
 
     #[test]
     fn rejects_atomically_and_replays() {
         let genesis = fixture(Quality::Clear, 900, 10_000);
         let mut supply = genesis.clone();
-        let request = Request { hours: 1, process: Some(process(1000)),
-            release: Some(Release { tank: NodeId(3), outlet: NodeId(4), liters: 500 }) };
+        let request = Request {
+            hours: 1,
+            process: Some(process(1000)),
+            release: Some(Release {
+                tank: NodeId(3),
+                outlet: NodeId(4),
+                liters: 500,
+            }),
+        };
         supply.step(request).unwrap();
         let before = supply.clone();
-        assert_eq!(supply.step(Request { process: Some(process(20_000)), ..request }), Err(Error::Stock));
+        assert_eq!(
+            supply.step(Request {
+                process: Some(process(20_000)),
+                ..request
+            }),
+            Err(Error::Stock)
+        );
         assert_eq!(supply, before);
-        assert_eq!(Supply::restore(genesis.clone(), &supply.snapshot()).unwrap(), supply);
+        assert_eq!(
+            Supply::restore(genesis.clone(), &supply.snapshot()).unwrap(),
+            supply
+        );
         let mut broken = supply.snapshot();
         broken.push(0);
         assert_eq!(Supply::restore(genesis, &broken), Err(Error::Snapshot));
@@ -318,8 +459,15 @@ mod tests {
                 for hours in [1, 24] {
                     let genesis = fixture(quality, recovery, 50_000);
                     let mut supply = genesis.clone();
-                    let result = supply.step(Request { hours, process: Some(process(1000)),
-                        release: Some(Release { tank: NodeId(3), outlet: NodeId(4), liters: 500 }) });
+                    let result = supply.step(Request {
+                        hours,
+                        process: Some(process(1000)),
+                        release: Some(Release {
+                            tank: NodeId(3),
+                            outlet: NodeId(4),
+                            liters: 500,
+                        }),
+                    });
                     if quality == Quality::Contaminated {
                         assert_eq!(result, Err(Error::Quality));
                         assert_eq!(supply, genesis);
@@ -329,7 +477,10 @@ mod tests {
                         assert_eq!(receipt.potable, u64::from(recovery));
                     }
                     assert!(supply.balanced());
-                    assert_eq!(Supply::restore(genesis, &supply.snapshot()).unwrap(), supply);
+                    assert_eq!(
+                        Supply::restore(genesis, &supply.snapshot()).unwrap(),
+                        supply
+                    );
                     println!("WA02_ROW quality={} recovery={recovery} hours={hours} accepted={} tank={} balanced=true replay_equal=true",
                         quality.rank(), result.is_ok(), supply.tanks()[&NodeId(3)]);
                 }
