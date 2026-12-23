@@ -1,5 +1,7 @@
 # Project state — 2026-12-23
 
+WA02 COMPLETE. Strict [CI 51382110208](https://github.com/sguzman/ordina/actions/runs/51382110208) passed host/Nix at 5354789191c986ea9475233275df6a77ce4a4b8b, 127 core + 3 integration tests per toolchain and 24 matching rows. Evidence docs/WA02_EVIDENCE.json. Finite source stocks, treatment quality and recovery, potable storage and release balances verified. See docs/WA02_SUPPLY.md.
+
 WA01 COMPLETE. Strict [CI 51372418357](https://github.com/sguzman/ordina/actions/runs/51372418357) passed host/Nix at 70eaab997e9d68903791e071eccf09b85ce24f1d, 125 core + 3 integration tests per toolchain and 20 matching rows. Evidence docs/WA01_EVIDENCE.json. Water inventory binds sources, treatment, tanks, pumps, pipes, valves, fixtures and sewer ports. See docs/WA01_TOPOLOGY.md for limits.
 
 EL08 COMPLETE. Strict [CI 51364248986](https://github.com/sguzman/ordina/actions/runs/51364248986) passed host/Nix at 5281732613274fddd5c34327a3da3d66ca8e3699, 122 core + 3 integration tests per toolchain and 60 matching rows. Evidence docs/EL08_EVIDENCE.json. Electrical Fabric EL01–EL08 is archived. See docs/EL08_REVIEW.md for coupling limits.

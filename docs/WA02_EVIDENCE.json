@@ -1,0 +1,55 @@
+{
+  "slice": "WA02",
+  "commit": "5354789191c986ea9475233275df6a77ce4a4b8b",
+  "run": "https://github.com/sguzman/ordina/actions/runs/51382110208",
+  "result": "success",
+  "jobs": {
+    "kernel": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51382110208/job/158754334231",
+      "conclusion": "success",
+      "core_tests": 127,
+      "integration_tests": 3
+    },
+    "nix": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51382110208/job/158754334818",
+      "conclusion": "success",
+      "core_tests": 127,
+      "integration_tests": 3
+    }
+  },
+  "verification": {
+    "strict_check": true,
+    "repeated_rows_per_job": 24,
+    "host_nix_rows_equal": true
+  },
+  "rows": [
+    "WA02_ROW quality=0 recovery=500 hours=1 accepted=true tank=1000 balanced=true replay_equal=true",
+    "WA02_ROW quality=0 recovery=500 hours=24 accepted=true tank=1000 balanced=true replay_equal=true",
+    "WA02_ROW quality=0 recovery=750 hours=1 accepted=true tank=1250 balanced=true replay_equal=true",
+    "WA02_ROW quality=0 recovery=750 hours=24 accepted=true tank=1250 balanced=true replay_equal=true",
+    "WA02_ROW quality=0 recovery=900 hours=1 accepted=true tank=1400 balanced=true replay_equal=true",
+    "WA02_ROW quality=0 recovery=900 hours=24 accepted=true tank=1400 balanced=true replay_equal=true",
+    "WA02_ROW quality=0 recovery=1000 hours=1 accepted=true tank=1500 balanced=true replay_equal=true",
+    "WA02_ROW quality=0 recovery=1000 hours=24 accepted=true tank=1500 balanced=true replay_equal=true",
+    "WA02_ROW quality=1 recovery=500 hours=1 accepted=true tank=1000 balanced=true replay_equal=true",
+    "WA02_ROW quality=1 recovery=500 hours=24 accepted=true tank=1000 balanced=true replay_equal=true",
+    "WA02_ROW quality=1 recovery=750 hours=1 accepted=true tank=1250 balanced=true replay_equal=true",
+    "WA02_ROW quality=1 recovery=750 hours=24 accepted=true tank=1250 balanced=true replay_equal=true",
+    "WA02_ROW quality=1 recovery=900 hours=1 accepted=true tank=1400 balanced=true replay_equal=true",
+    "WA02_ROW quality=1 recovery=900 hours=24 accepted=true tank=1400 balanced=true replay_equal=true",
+    "WA02_ROW quality=1 recovery=1000 hours=1 accepted=true tank=1500 balanced=true replay_equal=true",
+    "WA02_ROW quality=1 recovery=1000 hours=24 accepted=true tank=1500 balanced=true replay_equal=true",
+    "WA02_ROW quality=2 recovery=500 hours=1 accepted=false tank=1000 balanced=true replay_equal=true",
+    "WA02_ROW quality=2 recovery=500 hours=24 accepted=false tank=1000 balanced=true replay_equal=true",
+    "WA02_ROW quality=2 recovery=750 hours=1 accepted=false tank=1000 balanced=true replay_equal=true",
+    "WA02_ROW quality=2 recovery=750 hours=24 accepted=false tank=1000 balanced=true replay_equal=true",
+    "WA02_ROW quality=2 recovery=900 hours=1 accepted=false tank=1000 balanced=true replay_equal=true",
+    "WA02_ROW quality=2 recovery=900 hours=24 accepted=false tank=1000 balanced=true replay_equal=true",
+    "WA02_ROW quality=2 recovery=1000 hours=1 accepted=false tank=1000 balanced=true replay_equal=true",
+    "WA02_ROW quality=2 recovery=1000 hours=24 accepted=false tank=1000 balanced=true replay_equal=true"
+  ],
+  "limitations": [
+    "Single process and release per interval",
+    "Abstract quality and recovery; distribution and pump energy pending"
+  ]
+}
