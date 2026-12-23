@@ -10,17 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Format and check CJ03
-        run: |
-          cargo fmt --all
-          echo CJ03_FORMAT_BEGIN
-          base64 -w 76 crates/ordina-core/src/justice/reporting.rs
-          echo CJ03_FORMAT_END
-          git diff -- crates/ordina-core/src/justice.rs crates/ordina-core/src/justice/evidence.rs
-          cargo clippy --locked --workspace --all-targets -- -D warnings
-          cargo test --locked -p ordina-core justice::reporting::tests -- --nocapture
+      - run: bash scripts/check.sh
   nix:
-    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

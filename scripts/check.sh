@@ -518,3 +518,13 @@ done
 cmp "$tmp/cj02-1" "$tmp/cj02-2"
 cat "$tmp/cj02-1"
 echo 'CJ02 evidence passed'
+
+# CJ03: voluntary reports, duplicate attachment and case lifecycle.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core justice::reporting::tests::matched_cases -- --nocapture > "$tmp/cj03-raw-$attempt"
+  sed -n 's/.*\(CJ03_ROW .*\)/\1/p' "$tmp/cj03-raw-$attempt" > "$tmp/cj03-$attempt"
+  test "$(wc -l < "$tmp/cj03-$attempt")" -eq 12
+done
+cmp "$tmp/cj03-1" "$tmp/cj03-2"
+cat "$tmp/cj03-1"
+echo 'CJ03 reporting passed'
