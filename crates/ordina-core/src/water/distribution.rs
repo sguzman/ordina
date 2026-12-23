@@ -119,7 +119,11 @@ impl Distribution {
 
     // Breadth first search, with pipe ID breaking ties. Only one route per source
     // and fixture is considered, so this is not a maximum-flow solver.
-    fn route(&self, from: NodeId, to: NodeId, blocked: &BTreeSet<PipeId>) -> Option<Vec<PipeId>> {
+    pub(super) fn topology(&self) -> &WaterTopology {
+        &self.topology
+    }
+
+    pub(super) fn route(&self, from: NodeId, to: NodeId, blocked: &BTreeSet<PipeId>) -> Option<Vec<PipeId>> {
         let mut previous = BTreeMap::new();
         let mut seen = BTreeSet::from([from]);
         let mut queue = VecDeque::from([from]);

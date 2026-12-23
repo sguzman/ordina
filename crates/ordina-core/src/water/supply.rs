@@ -139,6 +139,10 @@ impl Supply {
         })
     }
 
+    pub(super) fn topology(&self) -> &WaterTopology {
+        &self.topology
+    }
+
     pub fn sources(&self) -> &BTreeMap<NodeId, SourceStock> {
         &self.sources
     }

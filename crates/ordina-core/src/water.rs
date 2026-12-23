@@ -1,5 +1,6 @@
 //! WA01: static water and wastewater inventory. Connectivity conveys no flow.
 
+pub mod coupling;
 pub mod distribution;
 pub mod supply;
 use crate::physical::buildings::{BuildingId, BuildingRegister, PortId, Utility};
