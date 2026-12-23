@@ -461,3 +461,13 @@ done
 cmp "$tmp/wa04-1" "$tmp/wa04-2"
 cat "$tmp/wa04-1"
 echo 'WA04 pump coupling passed'
+
+# WA05: indoor storage, fixture use and wastewater return.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core water::plumbing::tests::matched_plumbing_evidence -- --nocapture > "$tmp/wa05-raw-$attempt"
+  sed -n 's/.*\(WA05_ROW .*\)/\1/p' "$tmp/wa05-raw-$attempt" > "$tmp/wa05-$attempt"
+  test "$(wc -l < "$tmp/wa05-$attempt")" -eq 36
+done
+cmp "$tmp/wa05-1" "$tmp/wa05-2"
+cat "$tmp/wa05-1"
+echo 'WA05 building plumbing passed'
