@@ -1,6 +1,6 @@
 //! WA08 integrated water review. Scenario assumptions are provisional.
 use super::{billing, coupling, distribution, maintenance, plumbing, sewer, supply};
-use super::{NodeId, PipeId};
+use super::{NodeId, PipeId, WaterTopology};
 use crate::economy::{AccountId, CommandId};
 use crate::electrical::protection::ProtectionWorld;
 use crate::electrical::service::{BuildingService, LoadKind};
