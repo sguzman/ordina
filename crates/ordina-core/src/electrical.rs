@@ -5,6 +5,7 @@ use std::collections::{BTreeSet, VecDeque};
 
 pub mod dispatch;
 pub mod flow;
+pub mod maintenance;
 pub mod protection;
 pub mod service;
 

@@ -394,3 +394,13 @@ done
 cmp "$tmp/el05-1" "$tmp/el05-2"
 cat "$tmp/el05-1"
 echo 'EL05 building service passed'
+
+# EL06: finite qualified electrical maintenance.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core electrical::maintenance::tests::matched_maintenance_evidence -- --nocapture > "$tmp/el06-raw-$attempt"
+  grep '^EL06_ROW ' "$tmp/el06-raw-$attempt" > "$tmp/el06-$attempt"
+  test "$(wc -l < "$tmp/el06-$attempt")" -eq 24
+done
+cmp "$tmp/el06-1" "$tmp/el06-2"
+cat "$tmp/el06-1"
+echo 'EL06 maintenance passed'
