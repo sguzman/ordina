@@ -1,5 +1,7 @@
 # Project state — 2026-12-23
 
+WA03 COMPLETE. Strict [CI 51384928188](https://github.com/sguzman/ordina/actions/runs/51384928188) passed host/Nix at 5b459c9d4d8eacc055b7720cc291b57231afaa1e, 129 core + 3 integration tests per toolchain and 24 matching rows. Evidence docs/WA03_EVIDENCE.json. Distribution capacity, conservative pressure, leakage, isolation and mass balance verified. See docs/WA03_DISTRIBUTION.md.
+
 WA02 COMPLETE. Strict [CI 51382110208](https://github.com/sguzman/ordina/actions/runs/51382110208) passed host/Nix at 5354789191c986ea9475233275df6a77ce4a4b8b, 127 core + 3 integration tests per toolchain and 24 matching rows. Evidence docs/WA02_EVIDENCE.json. Finite source stocks, treatment quality and recovery, potable storage and release balances verified. See docs/WA02_SUPPLY.md.
 
 WA01 COMPLETE. Strict [CI 51372418357](https://github.com/sguzman/ordina/actions/runs/51372418357) passed host/Nix at 70eaab997e9d68903791e071eccf09b85ce24f1d, 125 core + 3 integration tests per toolchain and 20 matching rows. Evidence docs/WA01_EVIDENCE.json. Water inventory binds sources, treatment, tanks, pumps, pipes, valves, fixtures and sewer ports. See docs/WA01_TOPOLOGY.md for limits.

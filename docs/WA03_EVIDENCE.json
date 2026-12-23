@@ -1,0 +1,56 @@
+{
+  "slice": "WA03",
+  "commit": "5b459c9d4d8eacc055b7720cc291b57231afaa1e",
+  "run": "https://github.com/sguzman/ordina/actions/runs/51384928188",
+  "result": "success",
+  "jobs": {
+    "nix": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51384928188/job/158764093011",
+      "conclusion": "success",
+      "core_tests": 129,
+      "integration_tests": 3
+    },
+    "kernel": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51384928188/job/158764093855",
+      "conclusion": "success",
+      "core_tests": 129,
+      "integration_tests": 3
+    }
+  },
+  "verification": {
+    "strict_check": true,
+    "repeated_rows_per_job": 24,
+    "host_nix_rows_equal": true
+  },
+  "rows": [
+    "WA03_ROW leak=0 elevation=0 head=2000 hours=1 delivered=10000 lost=0 balanced=true repeat_equal=true",
+    "WA03_ROW leak=0 elevation=0 head=2000 hours=6 delivered=50000 lost=0 balanced=true repeat_equal=true",
+    "WA03_ROW leak=0 elevation=0 head=10000 hours=1 delivered=10000 lost=0 balanced=true repeat_equal=true",
+    "WA03_ROW leak=0 elevation=0 head=10000 hours=6 delivered=50000 lost=0 balanced=true repeat_equal=true",
+    "WA03_ROW leak=0 elevation=5000 head=2000 hours=1 delivered=0 lost=0 balanced=true repeat_equal=true",
+    "WA03_ROW leak=0 elevation=5000 head=2000 hours=6 delivered=0 lost=0 balanced=true repeat_equal=true",
+    "WA03_ROW leak=0 elevation=5000 head=10000 hours=1 delivered=10000 lost=0 balanced=true repeat_equal=true",
+    "WA03_ROW leak=0 elevation=5000 head=10000 hours=6 delivered=50000 lost=0 balanced=true repeat_equal=true",
+    "WA03_ROW leak=100 elevation=0 head=2000 hours=1 delivered=10000 lost=3725 balanced=true repeat_equal=true",
+    "WA03_ROW leak=100 elevation=0 head=2000 hours=6 delivered=50000 lost=18595 balanced=true repeat_equal=true",
+    "WA03_ROW leak=100 elevation=0 head=10000 hours=1 delivered=10000 lost=3725 balanced=true repeat_equal=true",
+    "WA03_ROW leak=100 elevation=0 head=10000 hours=6 delivered=50000 lost=18595 balanced=true repeat_equal=true",
+    "WA03_ROW leak=100 elevation=5000 head=2000 hours=1 delivered=0 lost=0 balanced=true repeat_equal=true",
+    "WA03_ROW leak=100 elevation=5000 head=2000 hours=6 delivered=0 lost=0 balanced=true repeat_equal=true",
+    "WA03_ROW leak=100 elevation=5000 head=10000 hours=1 delivered=10000 lost=3725 balanced=true repeat_equal=true",
+    "WA03_ROW leak=100 elevation=5000 head=10000 hours=6 delivered=50000 lost=18595 balanced=true repeat_equal=true",
+    "WA03_ROW leak=500 elevation=0 head=2000 hours=1 delivered=2500 lost=17500 balanced=true repeat_equal=true",
+    "WA03_ROW leak=500 elevation=0 head=2000 hours=6 delivered=12500 lost=87500 balanced=true repeat_equal=true",
+    "WA03_ROW leak=500 elevation=0 head=10000 hours=1 delivered=2500 lost=17500 balanced=true repeat_equal=true",
+    "WA03_ROW leak=500 elevation=0 head=10000 hours=6 delivered=12500 lost=87500 balanced=true repeat_equal=true",
+    "WA03_ROW leak=500 elevation=5000 head=2000 hours=1 delivered=0 lost=0 balanced=true repeat_equal=true",
+    "WA03_ROW leak=500 elevation=5000 head=2000 hours=6 delivered=0 lost=0 balanced=true repeat_equal=true",
+    "WA03_ROW leak=500 elevation=5000 head=10000 hours=1 delivered=2500 lost=17500 balanced=true repeat_equal=true",
+    "WA03_ROW leak=500 elevation=5000 head=10000 hours=6 delivered=12500 lost=87500 balanced=true repeat_equal=true"
+  ],
+  "limitations": [
+    "Conservative fixed head loss and one route per source and fixture",
+    "Leakage follows allocated flow",
+    "Pump energy coupling pending WA04"
+  ]
+}
