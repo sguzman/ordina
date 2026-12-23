@@ -10,12 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Format EL05
-        run: |
-          cargo fmt --all
-          echo EL05_FORMAT_BEGIN
-          base64 -w 76 crates/ordina-core/src/electrical/service.rs
-          echo EL05_FORMAT_END
       - run: bash scripts/check.sh
   nix:
     runs-on: ubuntu-latest
@@ -24,6 +18,5 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - name: Verify locked development shell
         run: |
-          nix develop --no-write-lock-file --command cargo fmt --all
           nix develop --no-write-lock-file --command bash scripts/check.sh
           git diff --exit-code -- flake.lock Cargo.lock

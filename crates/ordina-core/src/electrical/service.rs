@@ -62,24 +62,41 @@ impl BuildingService {
         devices: Vec<Device>,
     ) -> Result<Self, ServiceError> {
         let ports = &topology.inventory().connections;
-        if ratings.keys().any(|id| !ports.iter().any(|c| c.port == *id)) {
+        if ratings
+            .keys()
+            .any(|id| !ports.iter().any(|c| c.port == *id))
+        {
             return Err(ServiceError::UnknownPort);
         }
         if ratings.len() != ports.len() || ratings.values().any(|&w| w == 0 || w > 1_000_000_000) {
             return Err(ServiceError::PortCapacity);
         }
-        if devices.len() > 1024 { return Err(ServiceError::InvalidDevice); }
+        if devices.len() > 1024 {
+            return Err(ServiceError::InvalidDevice);
+        }
         let mut register = BTreeMap::new();
         let mut installed = BTreeMap::<PortId, u64>::new();
         for device in devices {
-            if device.id.0 == 0 || device.watts == 0 { return Err(ServiceError::InvalidDevice); }
+            if device.id.0 == 0 || device.watts == 0 {
+                return Err(ServiceError::InvalidDevice);
+            }
             let rating = ratings.get(&device.port).ok_or(ServiceError::UnknownPort)?;
             let total = installed.entry(device.port).or_default();
-            *total = total.checked_add(device.watts).ok_or(ServiceError::PortCapacity)?;
-            if *total > *rating { return Err(ServiceError::PortCapacity); }
-            if register.insert(device.id, device).is_some() { return Err(ServiceError::DuplicateDevice); }
+            *total = total
+                .checked_add(device.watts)
+                .ok_or(ServiceError::PortCapacity)?;
+            if *total > *rating {
+                return Err(ServiceError::PortCapacity);
+            }
+            if register.insert(device.id, device).is_some() {
+                return Err(ServiceError::DuplicateDevice);
+            }
         }
-        Ok(Self { topology: topology.clone(), ratings, devices: register })
+        Ok(Self {
+            topology: topology.clone(),
+            ratings,
+            devices: register,
+        })
     }
 
     pub fn fixture(topology: &ElectricalTopology) -> Result<Self, ServiceError> {
@@ -87,18 +104,34 @@ impl BuildingService {
         let mut devices = Vec::new();
         for (i, connection) in topology.inventory().connections.iter().enumerate() {
             ratings.insert(connection.port, 8000);
-            for (offset, kind, watts) in [(1, LoadKind::Appliance, 1500), (2, LoadKind::Motor, 2500)] {
-                devices.push(Device { id: DeviceId(i as u64 * 3 + offset), port: connection.port, kind, watts });
+            for (offset, kind, watts) in
+                [(1, LoadKind::Appliance, 1500), (2, LoadKind::Motor, 2500)]
+            {
+                devices.push(Device {
+                    id: DeviceId(i as u64 * 3 + offset),
+                    port: connection.port,
+                    kind,
+                    watts,
+                });
             }
             if i == 0 {
-                devices.push(Device { id: DeviceId(3), port: connection.port, kind: LoadKind::Pump, watts: 3000 });
+                devices.push(Device {
+                    id: DeviceId(3),
+                    port: connection.port,
+                    kind: LoadKind::Pump,
+                    watts: 3000,
+                });
             }
         }
         Self::new(topology, ratings, devices)
     }
 
-    pub fn devices(&self) -> &BTreeMap<DeviceId, Device> { &self.devices }
-    pub fn ratings(&self) -> &BTreeMap<PortId, u64> { &self.ratings }
+    pub fn devices(&self) -> &BTreeMap<DeviceId, Device> {
+        &self.devices
+    }
+    pub fn ratings(&self) -> &BTreeMap<PortId, u64> {
+        &self.ratings
+    }
 
     /// Duty is an interval fraction in permille. Missing devices are off.
     /// Port allocation follows EL03; within each port lower device IDs go first.
@@ -109,9 +142,16 @@ impl BuildingService {
         supply: &BTreeMap<BusId, u64>,
         duty: &BTreeMap<DeviceId, u16>,
     ) -> Result<ServiceReport, ServiceError> {
-        if !protection.matches_topology(&self.topology) { return Err(ServiceError::TopologyMismatch); }
-        if !(1..=24).contains(&hours) { return Err(ServiceError::Flow(FlowError::InvalidHours)); }
-        if duty.iter().any(|(id, &d)| !self.devices.contains_key(id) || d > 1000) {
+        if !protection.matches_topology(&self.topology) {
+            return Err(ServiceError::TopologyMismatch);
+        }
+        if !(1..=24).contains(&hours) {
+            return Err(ServiceError::Flow(FlowError::InvalidHours));
+        }
+        if duty
+            .iter()
+            .any(|(id, &d)| !self.devices.contains_key(id) || d > 1000)
+        {
             return Err(ServiceError::InvalidDuty);
         }
         let mut requests = BTreeMap::new();
@@ -123,18 +163,33 @@ impl BuildingService {
             *demand.entry(device.port).or_default() += wh;
         }
         let network = protection.network().map_err(ServiceError::Flow)?;
-        let flow = network.allocate(hours, supply, &demand).map_err(ServiceError::Flow)?;
-        let mut remaining: BTreeMap<_, _> = flow.loads.iter().map(|(&p, l)| (p, l.delivered_wh)).collect();
+        let flow = network
+            .allocate(hours, supply, &demand)
+            .map_err(ServiceError::Flow)?;
+        let mut remaining: BTreeMap<_, _> = flow
+            .loads
+            .iter()
+            .map(|(&p, l)| (p, l.delivered_wh))
+            .collect();
         let mut devices = BTreeMap::new();
         for (&id, device) in &self.devices {
             let requested_wh = requests[&id];
             let available = remaining.get_mut(&device.port).unwrap();
             let delivered_wh = requested_wh.min(*available);
             *available -= delivered_wh;
-            devices.insert(id, DeviceService { requested_wh, delivered_wh, unmet_wh: requested_wh - delivered_wh });
+            devices.insert(
+                id,
+                DeviceService {
+                    requested_wh,
+                    delivered_wh,
+                    unmet_wh: requested_wh - delivered_wh,
+                },
+            );
         }
         // Trips apply to the next interval. Rejected observations leave protection unchanged.
-        protection.observe_flow(hours, &flow).map_err(ServiceError::Protection)?;
+        protection
+            .observe_flow(hours, &flow)
+            .map_err(ServiceError::Protection)?;
         Ok(ServiceReport { devices, flow })
     }
 }
@@ -166,12 +221,24 @@ mod tests {
         assert!(report.devices.values().any(|d| d.unmet_wh > 0));
         assert!(service.devices().values().any(|d| d.kind == LoadKind::Pump));
         for (&port, load) in &report.flow.loads {
-            let delivered: u64 = service.devices().values().filter(|d| d.port == port)
-                .map(|d| report.devices[&d.id].delivered_wh).sum();
+            let delivered: u64 = service
+                .devices()
+                .values()
+                .filter(|d| d.port == port)
+                .map(|d| report.devices[&d.id].delivered_wh)
+                .sum();
             assert_eq!(delivered, load.delivered_wh);
         }
         let before = protection.clone();
-        assert_eq!(service.serve(&mut protection, 1, &supply, &BTreeMap::from([(DeviceId(1), 1001)])), Err(ServiceError::InvalidDuty));
+        assert_eq!(
+            service.serve(
+                &mut protection,
+                1,
+                &supply,
+                &BTreeMap::from([(DeviceId(1), 1001)])
+            ),
+            Err(ServiceError::InvalidDuty)
+        );
         assert_eq!(protection, before);
     }
 
@@ -182,12 +249,19 @@ mod tests {
             for watts in [0, 10_000, 30_000, 60_000] {
                 for fault in [false, true] {
                     let mut protection = ProtectionWorld::new(&grid);
-                    if fault { protection.fault(ProtectionId(1)).unwrap(); }
+                    if fault {
+                        protection.fault(ProtectionId(1)).unwrap();
+                    }
                     let duty = service.devices().keys().map(|&id| (id, 750)).collect();
                     let supply = BTreeMap::from([(BusId(1), watts * u64::from(hours))]);
-                    let report = service.serve(&mut protection, hours, &supply, &duty).unwrap();
+                    let report = service
+                        .serve(&mut protection, hours, &supply, &duty)
+                        .unwrap();
                     assert!(report.flow.balanced());
-                    assert_eq!(ProtectionWorld::restore(&grid, &protection.snapshot()).unwrap(), protection);
+                    assert_eq!(
+                        ProtectionWorld::restore(&grid, &protection.snapshot()).unwrap(),
+                        protection
+                    );
                     let delivered: u64 = report.devices.values().map(|d| d.delivered_wh).sum();
                     let unmet: u64 = report.devices.values().map(|d| d.unmet_wh).sum();
                     println!("EL05_ROW hours={hours} supply_watts={watts} fault={fault} delivered_wh={delivered} unmet_wh={unmet} balanced=true replay_equal=true");
