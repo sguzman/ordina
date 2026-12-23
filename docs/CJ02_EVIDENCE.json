@@ -1,0 +1,37 @@
+{
+  "slice": "CJ02",
+  "verified_commit": "a4e8e0aaea79992ff073191f38d7257a62ab2021",
+  "run": "https://github.com/sguzman/ordina/actions/runs/51436377971",
+  "jobs": {
+    "kernel": 158942129743,
+    "nix": 158942130435
+  },
+  "results": {
+    "kernel": "success",
+    "nix": "success",
+    "core_passed": 144,
+    "core_ignored": 1,
+    "integration_passed": 3,
+    "matching_rows": 18
+  },
+  "rows": [
+    "CJ02_ROW uncertainty=Low claim=Occurrence accepted=false replay_equal=true",
+    "CJ02_ROW uncertainty=Low claim=Occurrence accepted=true replay_equal=true",
+    "CJ02_ROW uncertainty=Low claim=Location(ParcelId(1)) accepted=false replay_equal=true",
+    "CJ02_ROW uncertainty=Low claim=Location(ParcelId(1)) accepted=true replay_equal=true",
+    "CJ02_ROW uncertainty=Low claim=Category(Damage) accepted=false replay_equal=true",
+    "CJ02_ROW uncertainty=Low claim=Category(Damage) accepted=true replay_equal=true",
+    "CJ02_ROW uncertainty=Medium claim=Occurrence accepted=false replay_equal=true",
+    "CJ02_ROW uncertainty=Medium claim=Occurrence accepted=true replay_equal=true",
+    "CJ02_ROW uncertainty=Medium claim=Location(ParcelId(1)) accepted=false replay_equal=true",
+    "CJ02_ROW uncertainty=Medium claim=Location(ParcelId(1)) accepted=true replay_equal=true",
+    "CJ02_ROW uncertainty=Medium claim=Category(Damage) accepted=false replay_equal=true",
+    "CJ02_ROW uncertainty=Medium claim=Category(Damage) accepted=true replay_equal=true",
+    "CJ02_ROW uncertainty=High claim=Occurrence accepted=false replay_equal=true",
+    "CJ02_ROW uncertainty=High claim=Occurrence accepted=true replay_equal=true",
+    "CJ02_ROW uncertainty=High claim=Location(ParcelId(1)) accepted=false replay_equal=true",
+    "CJ02_ROW uncertainty=High claim=Location(ParcelId(1)) accepted=true replay_equal=true",
+    "CJ02_ROW uncertainty=High claim=Category(Damage) accepted=false replay_equal=true",
+    "CJ02_ROW uncertainty=High claim=Category(Damage) accepted=true replay_equal=true"
+  ]
+}
