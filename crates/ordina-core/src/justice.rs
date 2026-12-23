@@ -1,4 +1,6 @@
 //! CJ01: synthetic nonfatal incident candidates and property authorization.
+pub mod evidence;
+
 use crate::economy::AccountId;
 use crate::physical::buildings::{BuildingId, BuildingRegister};
 use crate::physical::zoning::{Holder, LandRegister};
@@ -192,6 +194,10 @@ impl Register {
             records: BTreeMap::new(),
             history: Vec::new(),
         })
+    }
+
+    pub fn has_resident(&self, id: ResidentId) -> bool {
+        self.residents.contains_key(&id)
     }
 
     pub fn records(&self) -> &BTreeMap<IncidentId, Record> {
