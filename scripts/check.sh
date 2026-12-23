@@ -364,3 +364,13 @@ done
 cmp "$tmp/el02-1" "$tmp/el02-2"
 cat "$tmp/el02-1"
 echo 'EL02 matched energy dispatch passed'
+
+# EL03: radial distribution and energy conservation.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core electrical::flow::tests::matched_flow_evidence -- --nocapture > "$tmp/el03-raw-$attempt"
+  grep '^EL03_ROW ' "$tmp/el03-raw-$attempt" > "$tmp/el03-$attempt"
+  test "$(wc -l < "$tmp/el03-$attempt")" -eq 24
+done
+cmp "$tmp/el03-1" "$tmp/el03-2"
+cat "$tmp/el03-1"
+echo 'EL03 matched radial flow passed'

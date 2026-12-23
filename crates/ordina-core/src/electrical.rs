@@ -4,6 +4,7 @@ use crate::physical::{AssetId, Topology};
 use std::collections::{BTreeSet, VecDeque};
 
 pub mod dispatch;
+pub mod flow;
 
 const LIMIT: usize = 256;
 
