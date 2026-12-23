@@ -471,3 +471,13 @@ done
 cmp "$tmp/wa05-1" "$tmp/wa05-2"
 cat "$tmp/wa05-1"
 echo 'WA05 building plumbing passed'
+
+# WA06: sewer, drainage and storm runoff.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core water::sewer::tests::matched_sewer_evidence -- --nocapture > "$tmp/wa06-raw-$attempt"
+  sed -n 's/.*\(WA06_ROW .*\)/\1/p' "$tmp/wa06-raw-$attempt" > "$tmp/wa06-$attempt"
+  test "$(wc -l < "$tmp/wa06-$attempt")" -eq 18
+done
+cmp "$tmp/wa06-1" "$tmp/wa06-2"
+cat "$tmp/wa06-1"
+echo 'WA06 sewer and drainage passed'

@@ -87,25 +87,62 @@ pub struct Snapshot {
 }
 
 impl Sewer {
-    pub fn new(topology: &WaterTopology, capacity: BTreeMap<NodeId, u64>,
-        catchments: BTreeMap<NodeId, Catchment>, opening: BTreeMap<NodeId, u64>) -> Result<Self, Error> {
+    pub fn new(
+        topology: &WaterTopology,
+        capacity: BTreeMap<NodeId, u64>,
+        catchments: BTreeMap<NodeId, Catchment>,
+        opening: BTreeMap<NodeId, u64>,
+    ) -> Result<Self, Error> {
         let nodes = &topology.inventory().nodes;
-        let storable = |id: &NodeId| nodes.iter().any(|n| n.id == *id && n.medium == Medium::Wastewater
-            && matches!(n.kind, Kind::Junction | Kind::Building { .. }));
-        if capacity.keys().ne(opening.keys()) || capacity.keys().any(|id| !storable(id))
+        let storable = |id: &NodeId| {
+            nodes.iter().any(|n| {
+                n.id == *id
+                    && n.medium == Medium::Wastewater
+                    && matches!(n.kind, Kind::Junction | Kind::Building { .. })
+            })
+        };
+        if capacity.keys().ne(opening.keys())
+            || capacity.keys().any(|id| !storable(id))
             || opening.iter().any(|(id, &v)| v > capacity[id])
-            || catchments.iter().any(|(id, c)| !nodes.iter().any(|n| n.id == *id
-                && n.medium == Medium::Wastewater && matches!(n.kind, Kind::Junction))
-                || c.area_m2 == 0 || c.runoff_permille > 1000)
-        { return Err(Error::Config); }
-        Ok(Self { topology: topology.clone(), capacity, catchments, opening: opening.clone(),
-            storage: opening, history: Vec::new() })
+            || catchments.iter().any(|(id, c)| {
+                !nodes.iter().any(|n| {
+                    n.id == *id
+                        && n.medium == Medium::Wastewater
+                        && matches!(n.kind, Kind::Junction)
+                }) || c.area_m2 == 0
+                    || c.runoff_permille > 1000
+            })
+        {
+            return Err(Error::Config);
+        }
+        Ok(Self {
+            topology: topology.clone(),
+            capacity,
+            catchments,
+            opening: opening.clone(),
+            storage: opening,
+            history: Vec::new(),
+        })
     }
 
-    pub fn storage(&self) -> &BTreeMap<NodeId, u64> { &self.storage }
+    pub fn storage(&self) -> &BTreeMap<NodeId, u64> {
+        &self.storage
+    }
 
     pub fn from_plumbing(receipt: &plumbing::Receipt) -> BTreeMap<FixtureId, Inflow> {
-        receipt.fixtures.iter().map(|(&id, a)| (id, Inflow { sewer: a.sewer, surface: a.overflow })).collect()
+        receipt
+            .fixtures
+            .iter()
+            .map(|(&id, a)| {
+                (
+                    id,
+                    Inflow {
+                        sewer: a.sewer,
+                        surface: a.overflow,
+                    },
+                )
+            })
+            .collect()
     }
 
     // Shortest directed wastewater route. Pipe IDs break ties.
@@ -115,7 +152,11 @@ impl Sewer {
         let mut prev = BTreeMap::new();
         let mut queue = VecDeque::from([from]);
         while let Some(id) = queue.pop_front() {
-            if inv.nodes.iter().any(|n| n.id == id && matches!(n.kind, Kind::Outfall { .. })) {
+            if inv
+                .nodes
+                .iter()
+                .any(|n| n.id == id && matches!(n.kind, Kind::Outfall { .. }))
+            {
                 let mut path = Vec::new();
                 let mut at = id;
                 while at != from {
@@ -127,9 +168,14 @@ impl Sewer {
                 return Some((id, path));
             }
             for p in &inv.pipes {
-                if p.from == id && !blocked.contains(&p.id)
-                    && inv.nodes.iter().any(|n| n.id == p.to && n.medium == Medium::Wastewater)
-                    && seen.insert(p.to) {
+                if p.from == id
+                    && !blocked.contains(&p.id)
+                    && inv
+                        .nodes
+                        .iter()
+                        .any(|n| n.id == p.to && n.medium == Medium::Wastewater)
+                    && seen.insert(p.to)
+                {
                     prev.insert(p.to, (id, p.id));
                     queue.push_back(p.to);
                 }
@@ -139,22 +185,56 @@ impl Sewer {
     }
 
     pub fn step(&mut self, request: Request) -> Result<Receipt, Error> {
-        if self.history.len() >= LIMIT { return Err(Error::JournalFull); }
-        if !(1..=24).contains(&request.hours) { return Err(Error::Hours); }
+        if self.history.len() >= LIMIT {
+            return Err(Error::JournalFull);
+        }
+        if !(1..=24).contains(&request.hours) {
+            return Err(Error::Hours);
+        }
         let inv = self.topology.inventory();
-        if request.buildings.keys().any(|id| !inv.fixtures.iter().any(|f| f.id == *id)) { return Err(Error::Fixture); }
-        if request.rain_mm.keys().any(|id| !self.catchments.contains_key(id)) { return Err(Error::Weather); }
-        if request.closed.iter().any(|id| !inv.valves.iter().any(|v| v.id == *id))
-            || request.isolated.iter().any(|id| !inv.pipes.iter().any(|p| p.id == *id))
-        { return Err(Error::Isolation); }
+        if request
+            .buildings
+            .keys()
+            .any(|id| !inv.fixtures.iter().any(|f| f.id == *id))
+        {
+            return Err(Error::Fixture);
+        }
+        if request
+            .rain_mm
+            .keys()
+            .any(|id| !self.catchments.contains_key(id))
+        {
+            return Err(Error::Weather);
+        }
+        if request
+            .closed
+            .iter()
+            .any(|id| !inv.valves.iter().any(|v| v.id == *id))
+            || request
+                .isolated
+                .iter()
+                .any(|id| !inv.pipes.iter().any(|p| p.id == *id))
+        {
+            return Err(Error::Isolation);
+        }
         let mut blocked = request.isolated.clone();
         for valve in &inv.valves {
-            if !valve.normally_open || request.closed.contains(&valve.id) { blocked.insert(valve.pipe); }
+            if !valve.normally_open || request.closed.contains(&valve.id) {
+                blocked.insert(valve.pipe);
+            }
         }
-        let mut receipt = Receipt { building_sewer: 0, building_surface: 0, rainfall: 0,
-            infiltration: 0, runoff: 0, discharged: BTreeMap::new(), pipes: BTreeMap::new(),
-            overflow: BTreeMap::new(), stored_before: self.storage.values().map(|&v| u128::from(v)).sum(),
-            stored_after: 0 };
+        let mut receipt = Receipt {
+            building_sewer: 0,
+            building_surface: 0,
+            rainfall: 0,
+            infiltration: 0,
+            runoff: 0,
+            discharged: BTreeMap::new(),
+            pipes: BTreeMap::new(),
+            overflow: BTreeMap::new(),
+            stored_before: self.storage.values().map(|&v| u128::from(v)).sum(),
+            stored_after: 0,
+        };
         let mut incoming = self.storage.clone();
         let add = |map: &mut BTreeMap<NodeId, u64>, id: NodeId, v: u64| -> Result<(), Error> {
             let entry = map.entry(id).or_default();
@@ -162,21 +242,40 @@ impl Sewer {
             Ok(())
         };
         for (&id, inflow) in &request.buildings {
-            let fixture = inv.fixtures.iter().find(|f| f.id == id).ok_or(Error::Fixture)?;
+            let fixture = inv
+                .fixtures
+                .iter()
+                .find(|f| f.id == id)
+                .ok_or(Error::Fixture)?;
             receipt.building_sewer += u128::from(inflow.sewer);
             receipt.building_surface += u128::from(inflow.surface);
             add(&mut incoming, fixture.sewer, inflow.sewer)?;
-            if inflow.surface > 0 { add(&mut receipt.overflow, fixture.sewer, inflow.surface)?; }
+            if inflow.surface > 0 {
+                add(&mut receipt.overflow, fixture.sewer, inflow.surface)?;
+            }
         }
         for (&id, &rain) in &request.rain_mm {
             let c = self.catchments[&id];
             // One millimeter over one square meter is one liter.
-            let total = u128::from(u64::try_from(u128::from(rain) * u128::from(c.area_m2)).map_err(|_| Error::Overflow)?);
-            let runoff = total.checked_mul(u128::from(c.runoff_permille)).ok_or(Error::Overflow)? / 1000;
+            let total = u128::from(
+                u64::try_from(u128::from(rain) * u128::from(c.area_m2))
+                    .map_err(|_| Error::Overflow)?,
+            );
+            let runoff = total
+                .checked_mul(u128::from(c.runoff_permille))
+                .ok_or(Error::Overflow)?
+                / 1000;
             receipt.rainfall = receipt.rainfall.checked_add(total).ok_or(Error::Overflow)?;
             receipt.runoff = receipt.runoff.checked_add(runoff).ok_or(Error::Overflow)?;
-            receipt.infiltration = receipt.infiltration.checked_add(total - runoff).ok_or(Error::Overflow)?;
-            add(&mut incoming, id, u64::try_from(runoff).map_err(|_| Error::Overflow)?)?;
+            receipt.infiltration = receipt
+                .infiltration
+                .checked_add(total - runoff)
+                .ok_or(Error::Overflow)?;
+            add(
+                &mut incoming,
+                id,
+                u64::try_from(runoff).map_err(|_| Error::Overflow)?,
+            )?;
         }
         let hours = u128::from(request.hours);
         let mut storage: BTreeMap<_, _> = self.capacity.keys().map(|&id| (id, 0)).collect();
@@ -184,18 +283,34 @@ impl Sewer {
             let mut sent = 0;
             if volume > 0 {
                 if let Some((outfall, path)) = self.route(source, &blocked) {
-                    let node = inv.nodes.iter().find(|n| n.id == outfall).ok_or(Error::Config)?;
-                    let Kind::Outfall { liters_per_hour } = node.kind else { return Err(Error::Config); };
+                    let node = inv
+                        .nodes
+                        .iter()
+                        .find(|n| n.id == outfall)
+                        .ok_or(Error::Config)?;
+                    let Kind::Outfall { liters_per_hour } = node.kind else {
+                        return Err(Error::Config);
+                    };
                     let already = receipt.discharged.get(&outfall).copied().unwrap_or(0);
-                    let mut available = (u128::from(liters_per_hour) * hours).saturating_sub(u128::from(already));
+                    let mut available =
+                        (u128::from(liters_per_hour) * hours).saturating_sub(u128::from(already));
                     for id in &path {
-                        let pipe = inv.pipes.iter().find(|p| p.id == *id).ok_or(Error::Config)?;
+                        let pipe = inv
+                            .pipes
+                            .iter()
+                            .find(|p| p.id == *id)
+                            .ok_or(Error::Config)?;
                         let used = receipt.pipes.get(id).copied().unwrap_or(0);
-                        available = available.min((u128::from(pipe.liters_per_hour) * hours).saturating_sub(u128::from(used)));
+                        available = available.min(
+                            (u128::from(pipe.liters_per_hour) * hours)
+                                .saturating_sub(u128::from(used)),
+                        );
                     }
                     sent = volume.min(available.min(u128::from(u64::MAX)) as u64);
                     if sent > 0 {
-                        receipt.discharged.insert(outfall, already.checked_add(sent).ok_or(Error::Overflow)?);
+                        receipt
+                            .discharged
+                            .insert(outfall, already.checked_add(sent).ok_or(Error::Overflow)?);
                         for id in path {
                             let entry = receipt.pipes.entry(id).or_default();
                             *entry = entry.checked_add(sent).ok_or(Error::Overflow)?;
@@ -205,29 +320,53 @@ impl Sewer {
             }
             let left = volume - sent;
             let retained = left.min(self.capacity.get(&source).copied().unwrap_or(0));
-            if let Some(v) = storage.get_mut(&source) { *v = retained; }
-            if left > retained { add(&mut receipt.overflow, source, left - retained)?; }
+            if let Some(v) = storage.get_mut(&source) {
+                *v = retained;
+            }
+            if left > retained {
+                add(&mut receipt.overflow, source, left - retained)?;
+            }
         }
         receipt.stored_after = storage.values().map(|&v| u128::from(v)).sum();
-        if !receipt.balanced() { return Err(Error::Overflow); }
+        if !receipt.balanced() {
+            return Err(Error::Overflow);
+        }
         self.storage = storage;
         self.history.push(request);
         Ok(receipt)
     }
 
     pub fn snapshot(&self) -> Snapshot {
-        Snapshot { version: VERSION, topology: self.topology.canonical_bytes(),
-            capacity: self.capacity.clone(), catchments: self.catchments.clone(),
-            opening: self.opening.clone(), history: self.history.clone() }
+        Snapshot {
+            version: VERSION,
+            topology: self.topology.canonical_bytes(),
+            capacity: self.capacity.clone(),
+            catchments: self.catchments.clone(),
+            opening: self.opening.clone(),
+            history: self.history.clone(),
+        }
     }
 
     pub fn restore(topology: &WaterTopology, snapshot: &Snapshot) -> Result<Self, Error> {
-        if snapshot.version != VERSION || snapshot.topology != topology.canonical_bytes()
-            || snapshot.history.len() > LIMIT { return Err(Error::Snapshot); }
-        let mut world = Self::new(topology, snapshot.capacity.clone(), snapshot.catchments.clone(), snapshot.opening.clone())
-            .map_err(|_| Error::Snapshot)?;
-        for request in &snapshot.history { world.step(request.clone()).map_err(|_| Error::Snapshot)?; }
-        if world.snapshot() != *snapshot { return Err(Error::Snapshot); }
+        if snapshot.version != VERSION
+            || snapshot.topology != topology.canonical_bytes()
+            || snapshot.history.len() > LIMIT
+        {
+            return Err(Error::Snapshot);
+        }
+        let mut world = Self::new(
+            topology,
+            snapshot.capacity.clone(),
+            snapshot.catchments.clone(),
+            snapshot.opening.clone(),
+        )
+        .map_err(|_| Error::Snapshot)?;
+        for request in &snapshot.history {
+            world.step(request.clone()).map_err(|_| Error::Snapshot)?;
+        }
+        if world.snapshot() != *snapshot {
+            return Err(Error::Snapshot);
+        }
         Ok(world)
     }
 }
@@ -242,15 +381,41 @@ mod tests {
         let buildings = BuildingRegister::fixture(&sites, &LandRegister::fixture());
         let topology = WaterTopology::fixture(&sites, &buildings).unwrap();
         let capacity = BTreeMap::from([(NodeId(6), 2000), (NodeId(11), 1000)]);
-        let catchments = BTreeMap::from([(NodeId(6), Catchment { area_m2: 1000, runoff_permille: 800 })]);
-        let sewer = Sewer::new(&topology, capacity, catchments, BTreeMap::from([(NodeId(6), 0), (NodeId(11), 0)])).unwrap();
+        let catchments = BTreeMap::from([(
+            NodeId(6),
+            Catchment {
+                area_m2: 1000,
+                runoff_permille: 800,
+            },
+        )]);
+        let sewer = Sewer::new(
+            &topology,
+            capacity,
+            catchments,
+            BTreeMap::from([(NodeId(6), 0), (NodeId(11), 0)]),
+        )
+        .unwrap();
         (topology, sewer)
     }
 
     fn request(rain: u64, volume: u64, isolated: bool) -> Request {
-        Request { hours: 1, buildings: BTreeMap::from([(FixtureId(1), Inflow { sewer: volume, surface: 100 })]),
-            rain_mm: BTreeMap::from([(NodeId(6), rain)]), closed: BTreeSet::new(),
-            isolated: if isolated { BTreeSet::from([PipeId(5)]) } else { BTreeSet::new() } }
+        Request {
+            hours: 1,
+            buildings: BTreeMap::from([(
+                FixtureId(1),
+                Inflow {
+                    sewer: volume,
+                    surface: 100,
+                },
+            )]),
+            rain_mm: BTreeMap::from([(NodeId(6), rain)]),
+            closed: BTreeSet::new(),
+            isolated: if isolated {
+                BTreeSet::from([PipeId(5)])
+            } else {
+                BTreeSet::new()
+            },
+        }
     }
 
     #[test]
