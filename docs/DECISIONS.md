@@ -25,3 +25,6 @@ Owner selected economic simulation depth before human QA and delegated campaign 
 
 ## D14 — Economic resilience before graphics (owner direction, 2026-12-12)
 Owner authorized the next bounded economic tranche. E07–E12 selected under delegated engineering scope; E12 next stop gate. E06 exact semantics and prior evidence remain immutable; new behavior must be versioned. No final worldbuilding, release or graphics authorization.
+
+## D16 — Infrastructure and civic sequence (owner direction, 2026-12-22)
+Owner authorized Electrical Fabric, Water Fabric, Civic Justice, then Municipal Finance and Logistics. Execute the bounded slices in [INFRASTRUCTURE_ROADMAP.md](INFRASTRUCTURE_ROADMAP.md). Final worldbuilding, graphics and release remain reserved.

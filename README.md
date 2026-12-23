@@ -12,6 +12,7 @@ The playable geography is deliberately small; regional and national systems may 
 - [Systems registry](docs/SYSTEMS.md) and [machine-readable registry](docs/registry.json)
 - [Campaign roadmap](docs/ROADMAP.md)
 - [Economic depth tranche](docs/ECONOMIC_TRANCHE.md)
+- [Infrastructure and civic systems roadmap](docs/INFRASTRUCTURE_ROADMAP.md)
 - [Initial milk experiment](docs/FIRST_SLICE.md)
 - [Model research and verification](docs/MODEL_PROTOCOL.md)
 - [Decision ledger](docs/DECISIONS.md)
@@ -24,4 +25,4 @@ Full simulation check: `nix develop --command bash scripts/check.sh`. See [C01 k
 
 Integrated experiment: `nix develop --command cargo run --locked -p ordina-cli -- integrated-review 42 shock` (or normal). See [C06 review](docs/C06_REVIEW.md).
 
-Economic audit: `nix develop --command cargo run --locked -p ordina-cli -- economic-review`. See [final E06 review](docs/E06_REVIEW.md) and [132-case evidence](docs/E06_EVIDENCE.json). No further tranche authorized.
+Economic audit: `nix develop --command cargo run --locked -p ordina-cli -- economic-review`. See [final E06 review](docs/E06_REVIEW.md) and [132-case evidence](docs/E06_EVIDENCE.json). Owner authorized the infrastructure and civic sequence in the linked roadmap.

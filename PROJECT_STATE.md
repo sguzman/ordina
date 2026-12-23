@@ -1,4 +1,10 @@
-# Project state — 2026-12-13
+# Project state — 2026-12-22
+
+Physical Fabric P01–P07 complete. Strict CI 51204729632 passed host/Nix at 9913569f2c9b13bf3473a9b5eff3dfb9f4172896, 105 core + 3 integration tests each, 48 matching P07 rows. Evidence docs/P07_EVIDENCE.json. Archive commit 17553e247afde2726669c5d68d8cd94f9bae94fe.
+
+Owner authorized Electrical Fabric → Water Fabric → Civic Justice → Municipal Finance and Logistics. Durable plan docs/INFRASTRUCTURE_ROADMAP.md. Active EL01 electrical topology and asset inventory. EL02–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Implement and verify sequentially. Preserve prior envelopes, record evidence and update this checkpoint after each slice. No new final setting, release or graphics decisions.
+
+## Prior checkpoint
 
 P01–P04 verified. P05 candidate implemented: ORDPHY05 length-delimited ORDSOC06 and bounded explicit damage journal, derived condition register on 46 assets, monotonic daily wear, atomic typed damage, incident provenance, failed-road masks and building availability, 24 matched cases. Strict host/Nix verification pending. No repair, economic feedback, crime or active utilities. P07 owner stop gate. Verify P05 before P06.
 

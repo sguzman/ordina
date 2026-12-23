@@ -52,3 +52,7 @@ E12 complete — strict CI 49056110223; E07–E12 tranche complete. Stop for own
 ## H01–H07 — The Social Fabric
 
 Owner authorized partial C13 scope on 2026-12-13. See [bounded social roadmap](SOCIAL_TRANCHE.md). H01 candidate implemented; H07 next mandatory stop gate. E12 remains archived and verified. No graphics or economic-policy expansion.
+
+## Infrastructure and civic systems
+
+Owner authorized Electrical Fabric, Water Fabric, Civic Justice, and Municipal Finance and Logistics in that order. See [the complete execution roadmap](INFRASTRUCTURE_ROADMAP.md) for slices, dependencies and acceptance checks.
