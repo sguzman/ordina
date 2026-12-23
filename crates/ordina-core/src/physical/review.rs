@@ -95,7 +95,8 @@ fn integrated_physical_matrix() {
                     let parcel = ParcelId(4);
                     let title = land.record(parcel).unwrap().title;
                     assert_eq!(
-                        land.evaluate(Holder::Municipality, parcel, Use::Commercial).reason,
+                        land.evaluate(Holder::Municipality, parcel, Use::Commercial)
+                            .reason,
                         Reason::NotTitleHolder
                     );
                     assert_eq!(
@@ -136,7 +137,9 @@ fn integrated_physical_matrix() {
                     let credited: u64 = world.orders().iter().map(|o| o.labor_done).sum();
                     assert_eq!(labor, credited);
                     for crew in world.crews() {
-                        assert!(crew.travel_seconds + crew.labor_seconds <= days * crew.daily_seconds);
+                        assert!(
+                            crew.travel_seconds + crew.labor_seconds <= days * crew.daily_seconds
+                        );
                     }
                     println!(
                         "P07_ROW seed={seed} reserve={reserve} days={days} mode={mode} walk_m={walk:?} shop_available={available} completed={completed} pending={pending} building_used={} road_used={} labor_s={labor} zoning_rejected=true prior_equal=true replay_equal=true",
