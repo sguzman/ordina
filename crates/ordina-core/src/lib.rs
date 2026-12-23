@@ -15,6 +15,7 @@ pub mod review;
 pub mod social;
 pub mod supply;
 pub mod world;
+pub mod water;
 
 use std::fmt;
 

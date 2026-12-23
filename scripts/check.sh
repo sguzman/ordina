@@ -421,3 +421,13 @@ sed -n 's/.*\(EL08_ROW .*\)/\1/p' "$tmp/el08-raw" > "$tmp/el08-rows"
 test "$(wc -l < "$tmp/el08-rows")" -eq 60
 cat "$tmp/el08-rows"
 echo 'EL08 integrated electrical review passed'
+
+# WA01: water inventory, physical bindings and canonical replay.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core water::tests::matched_water_topology_evidence -- --nocapture > "$tmp/wa01-raw-$attempt"
+  sed -n 's/.*\(WA01_ROW .*\)/\1/p' "$tmp/wa01-raw-$attempt" > "$tmp/wa01-$attempt"
+  test "$(wc -l < "$tmp/wa01-$attempt")" -eq 20
+done
+cmp "$tmp/wa01-1" "$tmp/wa01-2"
+cat "$tmp/wa01-1"
+echo 'WA01 water topology passed'
