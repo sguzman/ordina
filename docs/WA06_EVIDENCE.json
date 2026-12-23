@@ -1,0 +1,50 @@
+{
+  "slice": "WA06",
+  "commit": "5e35be696b072e039acb1a575e4d683b37f689c8",
+  "run": "https://github.com/sguzman/ordina/actions/runs/51418048842",
+  "result": "success",
+  "jobs": {
+    "nix": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51418048842/job/158879103018",
+      "conclusion": "success",
+      "core_tests": 135,
+      "integration_tests": 3
+    },
+    "kernel": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51418048842/job/158879103311",
+      "conclusion": "success",
+      "core_tests": 135,
+      "integration_tests": 3
+    }
+  },
+  "verification": {
+    "strict_check": true,
+    "repeated_rows_per_job": 18,
+    "host_nix_rows_equal": true
+  },
+  "rows": [
+    "WA06_ROW rain=0 volume=0 isolated=false discharge=0 overflow=100 stored=0 balanced=true replay_equal=true",
+    "WA06_ROW rain=0 volume=0 isolated=true discharge=0 overflow=100 stored=0 balanced=true replay_equal=true",
+    "WA06_ROW rain=0 volume=2000 isolated=false discharge=2000 overflow=100 stored=0 balanced=true replay_equal=true",
+    "WA06_ROW rain=0 volume=2000 isolated=true discharge=0 overflow=1100 stored=1000 balanced=true replay_equal=true",
+    "WA06_ROW rain=0 volume=30000 isolated=false discharge=4000 overflow=25100 stored=1000 balanced=true replay_equal=true",
+    "WA06_ROW rain=0 volume=30000 isolated=true discharge=0 overflow=29100 stored=1000 balanced=true replay_equal=true",
+    "WA06_ROW rain=5 volume=0 isolated=false discharge=4000 overflow=100 stored=0 balanced=true replay_equal=true",
+    "WA06_ROW rain=5 volume=0 isolated=true discharge=0 overflow=2100 stored=2000 balanced=true replay_equal=true",
+    "WA06_ROW rain=5 volume=2000 isolated=false discharge=6000 overflow=100 stored=0 balanced=true replay_equal=true",
+    "WA06_ROW rain=5 volume=2000 isolated=true discharge=0 overflow=3100 stored=3000 balanced=true replay_equal=true",
+    "WA06_ROW rain=5 volume=30000 isolated=false discharge=8000 overflow=25100 stored=1000 balanced=true replay_equal=true",
+    "WA06_ROW rain=5 volume=30000 isolated=true discharge=0 overflow=31100 stored=3000 balanced=true replay_equal=true",
+    "WA06_ROW rain=50 volume=0 isolated=false discharge=20000 overflow=18100 stored=2000 balanced=true replay_equal=true",
+    "WA06_ROW rain=50 volume=0 isolated=true discharge=0 overflow=38100 stored=2000 balanced=true replay_equal=true",
+    "WA06_ROW rain=50 volume=2000 isolated=false discharge=20000 overflow=19100 stored=3000 balanced=true replay_equal=true",
+    "WA06_ROW rain=50 volume=2000 isolated=true discharge=0 overflow=39100 stored=3000 balanced=true replay_equal=true",
+    "WA06_ROW rain=50 volume=30000 isolated=false discharge=20000 overflow=47100 stored=3000 balanced=true replay_equal=true",
+    "WA06_ROW rain=50 volume=30000 isolated=true discharge=0 overflow=67100 stored=3000 balanced=true replay_equal=true"
+  ],
+  "limitations": [
+    "Combined sewer and storm catchments",
+    "One directed route per source",
+    "Surface spill and outfall discharge leave modeled network"
+  ]
+}
