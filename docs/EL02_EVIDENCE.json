@@ -1,0 +1,50 @@
+{
+  "campaign": "EL02",
+  "verified_commit": "9ad9617ef276cdab0012a63ac310d39b0036a9a5",
+  "run_id": 51213469700,
+  "run_number": 125,
+  "host_nix_rows_identical": true,
+  "repeat_comparison": "scripts/check.sh passed on both toolchains",
+  "tests_per_toolchain": {
+    "core": 110,
+    "integration": 3
+  },
+  "jobs": [
+    {
+      "name": "kernel",
+      "id": 158185616256,
+      "conclusion": "success"
+    },
+    {
+      "name": "nix",
+      "id": 158185622138,
+      "conclusion": "success"
+    }
+  ],
+  "rows": [
+    "EL02_ROW fuel=0 stored=0 hours=1 shock=false fuel_left=0 stored_left=0 unmet_wh=0 replay_equal=true",
+    "EL02_ROW fuel=0 stored=0 hours=1 shock=true fuel_left=0 stored_left=0 unmet_wh=100000 replay_equal=true",
+    "EL02_ROW fuel=0 stored=0 hours=24 shock=false fuel_left=0 stored_left=0 unmet_wh=0 replay_equal=true",
+    "EL02_ROW fuel=0 stored=0 hours=24 shock=true fuel_left=0 stored_left=0 unmet_wh=2400000 replay_equal=true",
+    "EL02_ROW fuel=0 stored=20000 hours=1 shock=false fuel_left=0 stored_left=20000 unmet_wh=0 replay_equal=true",
+    "EL02_ROW fuel=0 stored=20000 hours=1 shock=true fuel_left=0 stored_left=0 unmet_wh=80000 replay_equal=true",
+    "EL02_ROW fuel=0 stored=20000 hours=24 shock=false fuel_left=0 stored_left=20000 unmet_wh=0 replay_equal=true",
+    "EL02_ROW fuel=0 stored=20000 hours=24 shock=true fuel_left=0 stored_left=0 unmet_wh=2380000 replay_equal=true",
+    "EL02_ROW fuel=40000 stored=0 hours=1 shock=false fuel_left=0 stored_left=9000 unmet_wh=0 replay_equal=true",
+    "EL02_ROW fuel=40000 stored=0 hours=1 shock=true fuel_left=0 stored_left=0 unmet_wh=91000 replay_equal=true",
+    "EL02_ROW fuel=40000 stored=0 hours=24 shock=false fuel_left=0 stored_left=0 unmet_wh=0 replay_equal=true",
+    "EL02_ROW fuel=40000 stored=0 hours=24 shock=true fuel_left=0 stored_left=0 unmet_wh=2400000 replay_equal=true",
+    "EL02_ROW fuel=40000 stored=20000 hours=1 shock=false fuel_left=0 stored_left=20000 unmet_wh=0 replay_equal=true",
+    "EL02_ROW fuel=40000 stored=20000 hours=1 shock=true fuel_left=0 stored_left=0 unmet_wh=80000 replay_equal=true",
+    "EL02_ROW fuel=40000 stored=20000 hours=24 shock=false fuel_left=0 stored_left=20000 unmet_wh=0 replay_equal=true",
+    "EL02_ROW fuel=40000 stored=20000 hours=24 shock=true fuel_left=0 stored_left=0 unmet_wh=2380000 replay_equal=true",
+    "EL02_ROW fuel=1000000 stored=0 hours=1 shock=false fuel_left=897777 stored_left=20000 unmet_wh=0 replay_equal=true",
+    "EL02_ROW fuel=1000000 stored=0 hours=1 shock=true fuel_left=880000 stored_left=0 unmet_wh=22000 replay_equal=true",
+    "EL02_ROW fuel=1000000 stored=0 hours=24 shock=false fuel_left=0 stored_left=20000 unmet_wh=0 replay_equal=true",
+    "EL02_ROW fuel=1000000 stored=0 hours=24 shock=true fuel_left=0 stored_left=0 unmet_wh=2362223 replay_equal=true",
+    "EL02_ROW fuel=1000000 stored=20000 hours=1 shock=false fuel_left=920000 stored_left=20000 unmet_wh=0 replay_equal=true",
+    "EL02_ROW fuel=1000000 stored=20000 hours=1 shock=true fuel_left=900000 stored_left=0 unmet_wh=20000 replay_equal=true",
+    "EL02_ROW fuel=1000000 stored=20000 hours=24 shock=false fuel_left=0 stored_left=20000 unmet_wh=0 replay_equal=true",
+    "EL02_ROW fuel=1000000 stored=20000 hours=24 shock=true fuel_left=0 stored_left=0 unmet_wh=2340000 replay_equal=true"
+  ]
+}

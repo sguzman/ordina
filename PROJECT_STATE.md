@@ -1,5 +1,11 @@
 # Project state — 2026-12-22
 
+EL02 COMPLETE. Strict CI 51213469700 passed host/Nix at 9ad9617ef276cdab0012a63ac310d39b0036a9a5, 110 core + 3 integration tests per toolchain, 24 matching rows. Evidence docs/EL02_EVIDENCE.json. Aggregate dispatch balances finite fuel, imports, storage, charge losses and unmet demand. No network flow or tariffs yet.
+
+Active EL03: distribution and power flow. EL04–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL03 before EL04.
+
+## Prior checkpoint
+
 EL01 COMPLETE. Strict CI 51209616284 passed host/Nix at 4f80bcc64eaff075b0530555dbfe458de2042277, 108 core + 3 integration tests per toolchain, 24 matching rows. Evidence docs/EL01_EVIDENCE.json. Electrical inventory has 8 buses, 6 lines, 1 transformer and 5 building ports. No energy dispatch yet.
 
 Active EL02: generation, imports, fuel and storage with interval energy balance. EL03–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL02 before EL03.
