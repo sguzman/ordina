@@ -137,6 +137,10 @@ pub struct Snapshot {
 }
 
 impl Evidence {
+    pub(super) fn register(&self) -> &Register {
+        &self.register
+    }
+
     /// Freeze the incident register for this evidence batch. Review authority
     /// is explicitly supplied by the simulation.
     pub fn new(register: &Register, reviewers: BTreeSet<ResidentId>) -> Result<Self, Error> {
