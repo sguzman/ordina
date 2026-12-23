@@ -67,7 +67,7 @@ Dependencies run top to bottom. Water may consume measured pump load and deliver
 
 ## Completion checklist
 
-- [ ] EL01–EL08 verified and archived.
+- [x] EL01–EL08 verified and archived.
 - [ ] WA01–WA08 verified and archived.
 - [ ] CJ01–CJ08 verified and archived.
 - [ ] MF01–MF08 verified and archived.
