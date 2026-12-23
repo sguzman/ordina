@@ -213,10 +213,16 @@ impl Distribution {
     /// Allocate by fixture ID then source ID. Head loss uses rated-flow loss
     /// even at lower flow. Closed valves and isolated pipes block entire routes.
     pub fn allocate(&self, request: &Request) -> Result<Flow, Error> {
+        self.allocate_prioritized(request, &BTreeMap::new())
+    }
+
+    /// Lower priorities receive scarce water first, with fixture ID breaking ties.
+    pub fn allocate_prioritized(&self, request: &Request, priorities: &BTreeMap<FixtureId, u8>) -> Result<Flow, Error> {
         if !(1..=24).contains(&request.hours) {
             return Err(Error::Hours);
         }
         let inv = self.topology.inventory();
+        if priorities.keys().any(|id| !inv.fixtures.iter().any(|f| f.id == *id)) { return Err(Error::Fixture); }
         if request.sources.keys().ne(request.head_mm.keys())
             || request.sources.keys().any(|id| {
                 !inv.nodes.iter().any(|n| {
@@ -262,7 +268,9 @@ impl Distribution {
             pipes: BTreeMap::new(),
             fixtures: BTreeMap::new(),
         };
-        for (&id, &requested) in &request.demand {
+        let mut ordered: Vec<_> = request.demand.iter().collect();
+        ordered.sort_by_key(|(&id, _)| (priorities.get(&id).copied().unwrap_or(u8::MAX), id));
+        for (&id, &requested) in ordered {
             let fixture = inv
                 .fixtures
                 .iter()

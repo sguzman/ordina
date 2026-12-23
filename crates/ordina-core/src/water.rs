@@ -1,7 +1,9 @@
 //! WA01: static water and wastewater inventory. Connectivity conveys no flow.
 
+pub mod billing;
 pub mod coupling;
 pub mod distribution;
+pub mod maintenance;
 pub mod plumbing;
 pub mod sewer;
 pub mod supply;
