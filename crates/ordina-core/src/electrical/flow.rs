@@ -107,6 +107,13 @@ fn path(edges: &[Edge], from: BusId, to: BusId) -> Option<Vec<usize>> {
 }
 
 impl RadialNetwork {
+    /// Open protected edges without altering the installed topology.
+    pub fn without(&self, open: &BTreeSet<Protected>) -> Self {
+        let mut network = self.clone();
+        network.edges.retain(|edge| !open.contains(&edge.id));
+        network
+    }
+
     pub fn new(topology: &ElectricalTopology) -> Result<Self, FlowError> {
         let inv = topology.inventory();
         let volts = |id| inv.buses.iter().find(|b| b.id == id).unwrap().volts;

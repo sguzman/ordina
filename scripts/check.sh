@@ -374,3 +374,13 @@ done
 cmp "$tmp/el03-1" "$tmp/el03-2"
 cat "$tmp/el03-1"
 echo 'EL03 matched radial flow passed'
+
+# EL04: protection, outage and restoration replay.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core electrical::protection::tests::matched_outage_evidence -- --nocapture > "$tmp/el04-raw-$attempt"
+  grep '^EL04_ROW ' "$tmp/el04-raw-$attempt" > "$tmp/el04-$attempt"
+  test "$(wc -l < "$tmp/el04-$attempt")" -eq 24
+done
+cmp "$tmp/el04-1" "$tmp/el04-2"
+cat "$tmp/el04-1"
+echo 'EL04 protection passed'
