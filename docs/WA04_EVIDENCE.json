@@ -1,0 +1,56 @@
+{
+  "slice": "WA04",
+  "commit": "e0feb5a81c89d2bea53c0828b3c1ab20e52d7ba2",
+  "run": "https://github.com/sguzman/ordina/actions/runs/51389076581",
+  "result": "success",
+  "jobs": {
+    "nix": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51389076581/job/158778582915",
+      "conclusion": "success",
+      "core_tests": 131,
+      "integration_tests": 3
+    },
+    "kernel": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51389076581/job/158778583498",
+      "conclusion": "success",
+      "core_tests": 131,
+      "integration_tests": 3
+    }
+  },
+  "verification": {
+    "strict_check": true,
+    "repeated_rows_per_job": 24,
+    "host_nix_rows_equal": true
+  },
+  "rows": [
+    "WA04_ROW watts=0 efficiency=1000 hours=1 requested_wh=3000 delivered_wh=0 released=0 unused_wh=0 balanced=true repeat_equal=true",
+    "WA04_ROW watts=0 efficiency=1000 hours=6 requested_wh=10000 delivered_wh=0 released=0 unused_wh=0 balanced=true repeat_equal=true",
+    "WA04_ROW watts=0 efficiency=5000 hours=1 requested_wh=2000 delivered_wh=0 released=0 unused_wh=0 balanced=true repeat_equal=true",
+    "WA04_ROW watts=0 efficiency=5000 hours=6 requested_wh=2000 delivered_wh=0 released=0 unused_wh=0 balanced=true repeat_equal=true",
+    "WA04_ROW watts=0 efficiency=10000 hours=1 requested_wh=1000 delivered_wh=0 released=0 unused_wh=0 balanced=true repeat_equal=true",
+    "WA04_ROW watts=0 efficiency=10000 hours=6 requested_wh=1000 delivered_wh=0 released=0 unused_wh=0 balanced=true repeat_equal=true",
+    "WA04_ROW watts=1000 efficiency=1000 hours=1 requested_wh=3000 delivered_wh=996 released=996 unused_wh=0 balanced=true repeat_equal=true",
+    "WA04_ROW watts=1000 efficiency=1000 hours=6 requested_wh=10000 delivered_wh=5986 released=5985 unused_wh=1 balanced=true repeat_equal=true",
+    "WA04_ROW watts=1000 efficiency=5000 hours=1 requested_wh=2000 delivered_wh=996 released=4980 unused_wh=0 balanced=true repeat_equal=true",
+    "WA04_ROW watts=1000 efficiency=5000 hours=6 requested_wh=2000 delivered_wh=2016 released=10000 unused_wh=16 balanced=true repeat_equal=true",
+    "WA04_ROW watts=1000 efficiency=10000 hours=1 requested_wh=1000 delivered_wh=996 released=9960 unused_wh=0 balanced=true repeat_equal=true",
+    "WA04_ROW watts=1000 efficiency=10000 hours=6 requested_wh=1000 delivered_wh=1008 released=10000 unused_wh=8 balanced=true repeat_equal=true",
+    "WA04_ROW watts=10000 efficiency=1000 hours=1 requested_wh=3000 delivered_wh=3000 released=3000 unused_wh=0 balanced=true repeat_equal=true",
+    "WA04_ROW watts=10000 efficiency=1000 hours=6 requested_wh=10000 delivered_wh=10008 released=10000 unused_wh=8 balanced=true repeat_equal=true",
+    "WA04_ROW watts=10000 efficiency=5000 hours=1 requested_wh=2000 delivered_wh=2001 released=10000 unused_wh=1 balanced=true repeat_equal=true",
+    "WA04_ROW watts=10000 efficiency=5000 hours=6 requested_wh=2000 delivered_wh=2016 released=10000 unused_wh=16 balanced=true repeat_equal=true",
+    "WA04_ROW watts=10000 efficiency=10000 hours=1 requested_wh=1000 delivered_wh=1002 released=10000 unused_wh=2 balanced=true repeat_equal=true",
+    "WA04_ROW watts=10000 efficiency=10000 hours=6 requested_wh=1000 delivered_wh=1008 released=10000 unused_wh=8 balanced=true repeat_equal=true",
+    "WA04_ROW watts=60000 efficiency=1000 hours=1 requested_wh=3000 delivered_wh=3000 released=3000 unused_wh=0 balanced=true repeat_equal=true",
+    "WA04_ROW watts=60000 efficiency=1000 hours=6 requested_wh=10000 delivered_wh=10008 released=10000 unused_wh=8 balanced=true repeat_equal=true",
+    "WA04_ROW watts=60000 efficiency=5000 hours=1 requested_wh=2000 delivered_wh=2001 released=10000 unused_wh=1 balanced=true repeat_equal=true",
+    "WA04_ROW watts=60000 efficiency=5000 hours=6 requested_wh=2000 delivered_wh=2016 released=10000 unused_wh=16 balanced=true repeat_equal=true",
+    "WA04_ROW watts=60000 efficiency=10000 hours=1 requested_wh=1000 delivered_wh=1002 released=10000 unused_wh=2 balanced=true repeat_equal=true",
+    "WA04_ROW watts=60000 efficiency=10000 hours=6 requested_wh=1000 delivered_wh=1008 released=10000 unused_wh=8 balanced=true repeat_equal=true"
+  ],
+  "limitations": [
+    "Linear pump efficiency and caller-supplied discharge head",
+    "Electricity offers are supplied by the caller",
+    "Upstream pressure and pump transients are not modeled"
+  ]
+}
