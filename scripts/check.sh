@@ -451,3 +451,13 @@ done
 cmp "$tmp/wa03-1" "$tmp/wa03-2"
 cat "$tmp/wa03-1"
 echo 'WA03 distribution passed'
+
+# WA04: electrical pump coupling and blackout recovery.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core water::coupling::tests::matched_pump_evidence -- --nocapture > "$tmp/wa04-raw-$attempt"
+  sed -n 's/.*\(WA04_ROW .*\)/\1/p' "$tmp/wa04-raw-$attempt" > "$tmp/wa04-$attempt"
+  test "$(wc -l < "$tmp/wa04-$attempt")" -eq 24
+done
+cmp "$tmp/wa04-1" "$tmp/wa04-2"
+cat "$tmp/wa04-1"
+echo 'WA04 pump coupling passed'

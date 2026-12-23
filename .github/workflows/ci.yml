@@ -10,17 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Format and check WA04
-        run: |
-          cargo fmt --all
-          echo WA04_FORMAT_BEGIN
-          base64 -w 76 crates/ordina-core/src/water/coupling.rs
-          echo WA04_FORMAT_END
-          git diff -- crates/ordina-core/src/water.rs crates/ordina-core/src/water/supply.rs crates/ordina-core/src/water/distribution.rs
-          cargo clippy --locked --workspace --all-targets -- -D warnings
-          cargo test --locked -p ordina-core water::coupling::tests -- --nocapture
+      - run: bash scripts/check.sh
   nix:
-    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
