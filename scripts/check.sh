@@ -491,3 +491,10 @@ done
 cmp "$tmp/wa07-1" "$tmp/wa07-2"
 cat "$tmp/wa07-1"
 echo 'WA07 maintenance and billing passed'
+
+# WA08: full integrated water review.
+cargo test --locked -p ordina-core water::review::integrated_water_matrix -- --ignored --nocapture --test-threads=1 > "$tmp/wa08-raw"
+sed -n 's/.*\(WA08_ROW .*\)/\1/p' "$tmp/wa08-raw" > "$tmp/wa08-rows"
+test "$(wc -l < "$tmp/wa08-rows")" -eq 60
+cat "$tmp/wa08-rows"
+echo 'WA08 integrated water review passed'
