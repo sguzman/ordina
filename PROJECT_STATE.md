@@ -1,5 +1,7 @@
 # Project state — 2026-12-23
 
+WA08 COMPLETE. Strict [CI 51429020511](https://github.com/sguzman/ordina/actions/runs/51429020511) passed host/Nix at 66b8f0d82ca82057318024b5cb2ba92fd7855495, 140 core + 3 integration tests per toolchain and 60 matching rows. Evidence docs/WA08_EVIDENCE.json. Water Fabric WA01–WA08 archived. See docs/WA08_REVIEW.md for limits.
+
 WA07 COMPLETE. Strict [CI 51423464295](https://github.com/sguzman/ordina/actions/runs/51423464295) passed host/Nix at 8408b10c56840710d711c5636f6da2cf5d11600c, 139 core + 3 integration tests per toolchain and 6 matching rows. Evidence docs/WA07_EVIDENCE.json. Qualified crews, finite parts, repair priority, service allocation and metered cash settlement verified. See docs/WA07_OPERATIONS.md.
 
 WA06 COMPLETE. Strict [CI 51418048842](https://github.com/sguzman/ordina/actions/runs/51418048842) passed host/Nix at 5e35be696b072e039acb1a575e4d683b37f689c8, 135 core + 3 integration tests per toolchain and 18 matching rows. Evidence docs/WA06_EVIDENCE.json. Sewer conveyance, storm runoff, finite storage and overflow balance verified. See docs/WA06_SEWER.md.
