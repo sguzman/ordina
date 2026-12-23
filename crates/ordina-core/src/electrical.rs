@@ -162,7 +162,11 @@ impl ElectricalTopology {
             return Err(ElectricalError::InvalidId);
         }
         let bus = |id: BusId| {
-            inventory.buses.iter().find(|b| b.id == id).ok_or(ElectricalError::UnknownBus)
+            inventory
+                .buses
+                .iter()
+                .find(|b| b.id == id)
+                .ok_or(ElectricalError::UnknownBus)
         };
         for b in &inventory.buses {
             if sites.asset(b.site).is_none() {
@@ -227,12 +231,17 @@ impl ElectricalTopology {
         let mut ports = BTreeSet::new();
         for connection in &inventory.connections {
             let b = bus(connection.bus)?;
-            let port = buildings.ports().iter().find(|p| p.id == connection.port)
+            let port = buildings
+                .ports()
+                .iter()
+                .find(|p| p.id == connection.port)
                 .ok_or(ElectricalError::InvalidPort)?;
             if port.utility != Utility::Electricity {
                 return Err(ElectricalError::InvalidPort);
             }
-            let building = buildings.building(port.building).ok_or(ElectricalError::InvalidPort)?;
+            let building = buildings
+                .building(port.building)
+                .ok_or(ElectricalError::InvalidPort)?;
             if building.site != b.site {
                 return Err(ElectricalError::InvalidPort);
             }
@@ -240,7 +249,11 @@ impl ElectricalTopology {
                 return Err(ElectricalError::DuplicatePort);
             }
         }
-        if buildings.ports().iter().any(|p| p.utility == Utility::Electricity && !ports.contains(&p.id)) {
+        if buildings
+            .ports()
+            .iter()
+            .any(|p| p.utility == Utility::Electricity && !ports.contains(&p.id))
+        {
             return Err(ElectricalError::MissingPort);
         }
         Ok(Self { inventory })
@@ -262,10 +275,19 @@ impl ElectricalTopology {
             if bus == to {
                 return Some(true);
             }
-            let edges = inv.lines.iter().map(|l| (l.a, l.b))
+            let edges = inv
+                .lines
+                .iter()
+                .map(|l| (l.a, l.b))
                 .chain(inv.transformers.iter().map(|t| (t.a, t.b)));
             for (a, b) in edges {
-                let next = if a == bus { b } else if b == bus { a } else { continue };
+                let next = if a == bus {
+                    b
+                } else if b == bus {
+                    a
+                } else {
+                    continue;
+                };
                 if seen.insert(next) {
                     queue.push_back(next);
                 }
@@ -291,7 +313,13 @@ impl ElectricalTopology {
         for s in &i.sources {
             word(&mut out, s.id.0);
             word(&mut out, s.bus.0);
-            word(&mut out, match s.kind { SourceKind::Generator => 0, SourceKind::Import => 1 });
+            word(
+                &mut out,
+                match s.kind {
+                    SourceKind::Generator => 0,
+                    SourceKind::Import => 1,
+                },
+            );
             word(&mut out, s.max_watts);
         }
         word(&mut out, i.lines.len() as u64);
@@ -308,7 +336,14 @@ impl ElectricalTopology {
         }
         word(&mut out, i.storage.len() as u64);
         for s in &i.storage {
-            for value in [s.id.0, s.bus.0, s.capacity_wh, s.max_charge_watts, s.max_discharge_watts, u64::from(s.efficiency_permille)] {
+            for value in [
+                s.id.0,
+                s.bus.0,
+                s.capacity_wh,
+                s.max_charge_watts,
+                s.max_discharge_watts,
+                u64::from(s.efficiency_permille),
+            ] {
                 word(&mut out, value);
             }
         }
@@ -330,30 +365,89 @@ impl ElectricalTopology {
         out
     }
 
-    pub fn fixture(sites: &Topology, buildings: &BuildingRegister) -> Result<Self, ElectricalError> {
+    pub fn fixture(
+        sites: &Topology,
+        buildings: &BuildingRegister,
+    ) -> Result<Self, ElectricalError> {
         let mut inv = Inventory::default();
         for (id, volts) in [(1, 12_000), (2, 12_000), (3, 240)] {
-            inv.buses.push(Bus { id: BusId(id), site: AssetId(7), volts });
+            inv.buses.push(Bus {
+                id: BusId(id),
+                site: AssetId(7),
+                volts,
+            });
         }
         inv.sources = vec![
-            Source { id: SourceId(1), bus: BusId(1), kind: SourceKind::Generator, max_watts: 30_000 },
-            Source { id: SourceId(2), bus: BusId(1), kind: SourceKind::Import, max_watts: 50_000 },
+            Source {
+                id: SourceId(1),
+                bus: BusId(1),
+                kind: SourceKind::Generator,
+                max_watts: 30_000,
+            },
+            Source {
+                id: SourceId(2),
+                bus: BusId(1),
+                kind: SourceKind::Import,
+                max_watts: 50_000,
+            },
         ];
-        inv.lines.push(Line { id: LineId(1), a: BusId(1), b: BusId(2), max_watts: 60_000, resistance_milliohms: 80 });
-        inv.transformers.push(Transformer { id: TransformerId(1), a: BusId(2), b: BusId(3), max_watts: 40_000 });
-        inv.storage.push(Storage { id: StorageId(1), bus: BusId(3), capacity_wh: 20_000, max_charge_watts: 10_000, max_discharge_watts: 10_000, efficiency_permille: 900 });
-        for port in buildings.ports().iter().filter(|p| p.utility == Utility::Electricity) {
-            let building = buildings.building(port.building).ok_or(ElectricalError::InvalidPort)?;
+        inv.lines.push(Line {
+            id: LineId(1),
+            a: BusId(1),
+            b: BusId(2),
+            max_watts: 60_000,
+            resistance_milliohms: 80,
+        });
+        inv.transformers.push(Transformer {
+            id: TransformerId(1),
+            a: BusId(2),
+            b: BusId(3),
+            max_watts: 40_000,
+        });
+        inv.storage.push(Storage {
+            id: StorageId(1),
+            bus: BusId(3),
+            capacity_wh: 20_000,
+            max_charge_watts: 10_000,
+            max_discharge_watts: 10_000,
+            efficiency_permille: 900,
+        });
+        for port in buildings
+            .ports()
+            .iter()
+            .filter(|p| p.utility == Utility::Electricity)
+        {
+            let building = buildings
+                .building(port.building)
+                .ok_or(ElectricalError::InvalidPort)?;
             let bus = BusId(3 + building.id.0);
-            inv.buses.push(Bus { id: bus, site: building.site, volts: 240 });
+            inv.buses.push(Bus {
+                id: bus,
+                site: building.site,
+                volts: 240,
+            });
             let line = LineId(1 + building.id.0);
-            inv.lines.push(Line { id: line, a: BusId(3), b: bus, max_watts: 8_000, resistance_milliohms: 120 });
+            inv.lines.push(Line {
+                id: line,
+                a: BusId(3),
+                b: bus,
+                max_watts: 8_000,
+                resistance_milliohms: 120,
+            });
             inv.connections.push(Connection { port: port.id, bus });
         }
         for line in &inv.lines {
-            inv.protection.push(Protection { id: ProtectionId(line.id.0), target: Protected::Line(line.id), trip_watts: line.max_watts });
+            inv.protection.push(Protection {
+                id: ProtectionId(line.id.0),
+                target: Protected::Line(line.id),
+                trip_watts: line.max_watts,
+            });
         }
-        inv.protection.push(Protection { id: ProtectionId(100), target: Protected::Transformer(TransformerId(1)), trip_watts: 40_000 });
+        inv.protection.push(Protection {
+            id: ProtectionId(100),
+            target: Protected::Transformer(TransformerId(1)),
+            trip_watts: 40_000,
+        });
         Self::new(sites, buildings, inv)
     }
 }
@@ -397,19 +491,32 @@ mod tests {
         let (sites, buildings, grid) = fixture();
         let mut inv = grid.inventory().clone();
         inv.buses.push(inv.buses[0]);
-        assert_eq!(ElectricalTopology::new(&sites, &buildings, inv), Err(ElectricalError::InvalidId));
+        assert_eq!(
+            ElectricalTopology::new(&sites, &buildings, inv),
+            Err(ElectricalError::InvalidId)
+        );
         let mut inv = grid.inventory().clone();
         inv.lines[0].b = BusId(3);
-        assert_eq!(ElectricalTopology::new(&sites, &buildings, inv), Err(ElectricalError::VoltageMismatch));
+        assert_eq!(
+            ElectricalTopology::new(&sites, &buildings, inv),
+            Err(ElectricalError::VoltageMismatch)
+        );
         let mut inv = grid.inventory().clone();
         inv.storage[0].efficiency_permille = 1001;
-        assert_eq!(ElectricalTopology::new(&sites, &buildings, inv), Err(ElectricalError::InvalidEquipment));
+        assert_eq!(
+            ElectricalTopology::new(&sites, &buildings, inv),
+            Err(ElectricalError::InvalidEquipment)
+        );
         let mut inv = grid.inventory().clone();
         inv.connections.pop();
-        assert_eq!(ElectricalTopology::new(&sites, &buildings, inv), Err(ElectricalError::MissingPort));
+        assert_eq!(
+            ElectricalTopology::new(&sites, &buildings, inv),
+            Err(ElectricalError::MissingPort)
+        );
         let mut inv = grid.inventory().clone();
         inv.lines.retain(|l| l.id != LineId(2));
-        inv.protection.retain(|p| p.target != Protected::Line(LineId(2)));
+        inv.protection
+            .retain(|p| p.target != Protected::Line(LineId(2)));
         let island = ElectricalTopology::new(&sites, &buildings, inv).unwrap();
         assert_eq!(island.reachable(BusId(1), BusId(4)), Some(false));
     }
@@ -427,15 +534,26 @@ mod evidence {
             for reserve in [1500, 20_000] {
                 for days in [90, 365] {
                     for shock in [false, true] {
-                        let config = Config { regional_cash: reserve, ..Config::default() };
+                        let config = Config {
+                            regional_cash: reserve,
+                            ..Config::default()
+                        };
                         let mut world = PhysicalWorld::with_condition(config, seed).unwrap();
-                        let initial = ElectricalTopology::fixture(world.topology(), world.buildings().unwrap()).unwrap();
+                        let initial = ElectricalTopology::fixture(
+                            world.topology(),
+                            world.buildings().unwrap(),
+                        )
+                        .unwrap();
                         if shock {
                             world.apply(Input::SupplyCapacity(3)).unwrap();
                         }
                         world.apply(Input::Advance(days)).unwrap();
                         let restored = PhysicalWorld::restore(&world.snapshot()).unwrap();
-                        let final_grid = ElectricalTopology::fixture(restored.topology(), restored.buildings().unwrap()).unwrap();
+                        let final_grid = ElectricalTopology::fixture(
+                            restored.topology(),
+                            restored.buildings().unwrap(),
+                        )
+                        .unwrap();
                         assert_eq!(initial, final_grid);
                         assert_eq!(world, restored);
                         for port in &final_grid.inventory().connections {
