@@ -247,7 +247,6 @@ impl WaterTopology {
         }
         Self::new(sites, buildings, inv)
     }
-}
 
 
     pub fn canonical_bytes(&self) -> Vec<u8> {
