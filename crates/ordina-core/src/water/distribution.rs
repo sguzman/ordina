@@ -217,12 +217,21 @@ impl Distribution {
     }
 
     /// Lower priorities receive scarce water first, with fixture ID breaking ties.
-    pub fn allocate_prioritized(&self, request: &Request, priorities: &BTreeMap<FixtureId, u8>) -> Result<Flow, Error> {
+    pub fn allocate_prioritized(
+        &self,
+        request: &Request,
+        priorities: &BTreeMap<FixtureId, u8>,
+    ) -> Result<Flow, Error> {
         if !(1..=24).contains(&request.hours) {
             return Err(Error::Hours);
         }
         let inv = self.topology.inventory();
-        if priorities.keys().any(|id| !inv.fixtures.iter().any(|f| f.id == *id)) { return Err(Error::Fixture); }
+        if priorities
+            .keys()
+            .any(|id| !inv.fixtures.iter().any(|f| f.id == *id))
+        {
+            return Err(Error::Fixture);
+        }
         if request.sources.keys().ne(request.head_mm.keys())
             || request.sources.keys().any(|id| {
                 !inv.nodes.iter().any(|n| {
