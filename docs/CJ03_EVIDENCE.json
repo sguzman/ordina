@@ -1,0 +1,31 @@
+{
+  "slice": "CJ03",
+  "verified_commit": "2bb4fe57e3e659cfb12ae1a1ab80caa06de49e1f",
+  "run": "https://github.com/sguzman/ordina/actions/runs/51451662884",
+  "jobs": {
+    "kernel": 158994374633,
+    "nix": 158994374130
+  },
+  "results": {
+    "kernel": "success",
+    "nix": "success",
+    "core_passed": 146,
+    "core_ignored": 1,
+    "integration_passed": 3,
+    "matching_rows": 12
+  },
+  "rows": [
+    "CJ03_ROW delay=1 attached=false reopen=false replay_equal=true",
+    "CJ03_ROW delay=1 attached=false reopen=true replay_equal=true",
+    "CJ03_ROW delay=1 attached=true reopen=false replay_equal=true",
+    "CJ03_ROW delay=1 attached=true reopen=true replay_equal=true",
+    "CJ03_ROW delay=10 attached=false reopen=false replay_equal=true",
+    "CJ03_ROW delay=10 attached=false reopen=true replay_equal=true",
+    "CJ03_ROW delay=10 attached=true reopen=false replay_equal=true",
+    "CJ03_ROW delay=10 attached=true reopen=true replay_equal=true",
+    "CJ03_ROW delay=100 attached=false reopen=false replay_equal=true",
+    "CJ03_ROW delay=100 attached=false reopen=true replay_equal=true",
+    "CJ03_ROW delay=100 attached=true reopen=false replay_equal=true",
+    "CJ03_ROW delay=100 attached=true reopen=true replay_equal=true"
+  ]
+}

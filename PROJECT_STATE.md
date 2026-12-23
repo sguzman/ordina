@@ -1,8 +1,11 @@
 # Project state — 2026-12-23
 
+CJ03 COMPLETE. Strict [CI 51451662884](https://github.com/sguzman/ordina/actions/runs/51451662884) passed host/Nix at 2bb4fe57e3e659cfb12ae1a1ab80caa06de49e1f, 146 core + 3 integration tests per toolchain, 1 core ignored and 12 matching rows. Evidence docs/CJ03_EVIDENCE.json. Voluntary reporting, duplicate attachment, authorized evidence access and case lifecycle verified. See docs/CJ03_REPORTING.md.
+
+Active CJ04: finite investigation capacity and evidence-based case decisions. CJ05–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive CJ04 before CJ05.
+
 CJ02 COMPLETE. Strict [CI 51436377971](https://github.com/sguzman/ordina/actions/runs/51436377971) passed host/Nix at a4e8e0aaea79992ff073191f38d7257a62ab2021, 144 core + 3 integration tests per toolchain, 1 core ignored and 18 matching rows. Evidence docs/CJ02_EVIDENCE.json. Explicit witness sources, uncertainty, hearsay and reviewed documents verified. See docs/CJ02_EVIDENCE.md.
 
-Active CJ03: voluntary reporting and case lifecycle, duplicates, evidence access and persistent cases. CJ04–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive CJ03 before CJ04.
 
 CJ01 COMPLETE. Strict [CI 51433218455](https://github.com/sguzman/ordina/actions/runs/51433218455) passed host/Nix at b51704fd93f44809836d801f5e812e2b5c3131ae, 142 core + 3 integration tests per toolchain and 30 matching rows. Evidence docs/CJ01_EVIDENCE.json. Synthetic nonfatal incident records and property authorization verified. See docs/CJ01_INCIDENTS.md.
 
