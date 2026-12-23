@@ -369,9 +369,16 @@ mod tests {
                 case: CaseId(1),
             })
             .unwrap();
-        assert_eq!(cases.report_evidence(ids[0], report.id), Err(Error::Authority));
         assert_eq!(
-            cases.report_evidence(ids[2], report.id).unwrap().unwrap().id,
+            cases.report_evidence(ids[0], report.id),
+            Err(Error::Authority)
+        );
+        assert_eq!(
+            cases
+                .report_evidence(ids[2], report.id)
+                .unwrap()
+                .unwrap()
+                .id,
             StatementId(1)
         );
         assert!(cases.personal(ids[0]).is_empty());
