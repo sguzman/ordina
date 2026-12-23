@@ -1,5 +1,7 @@
 # Project state — 2026-12-23
 
+WA05 COMPLETE. Strict [CI 51404422918](https://github.com/sguzman/ordina/actions/runs/51404422918) passed host/Nix at 45fe9859cbf4852bea10c73858fd0131ef21b438, 133 core + 3 integration tests per toolchain and 36 matching rows. Evidence docs/WA05_EVIDENCE.json. Indoor storage, interruptions, contamination, finite repairs and wastewater accounting verified. See docs/WA05_PLUMBING.md.
+
 WA04 COMPLETE. Strict [CI 51389076581](https://github.com/sguzman/ordina/actions/runs/51389076581) passed host/Nix at e0feb5a81c89d2bea53c0828b3c1ab20e52d7ba2, 131 core + 3 integration tests per toolchain and 24 matching rows. Evidence docs/WA04_EVIDENCE.json. Pump service limits water by actual EL05 delivery, with blackout recovery and atomic state updates. See docs/WA04_COUPLING.md.
 
 WA03 COMPLETE. Strict [CI 51384928188](https://github.com/sguzman/ordina/actions/runs/51384928188) passed host/Nix at 5b459c9d4d8eacc055b7720cc291b57231afaa1e, 129 core + 3 integration tests per toolchain and 24 matching rows. Evidence docs/WA03_EVIDENCE.json. Distribution capacity, conservative pressure, leakage, isolation and mass balance verified. See docs/WA03_DISTRIBUTION.md.

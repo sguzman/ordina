@@ -1,0 +1,68 @@
+{
+  "slice": "WA05",
+  "commit": "45fe9859cbf4852bea10c73858fd0131ef21b438",
+  "run": "https://github.com/sguzman/ordina/actions/runs/51404422918",
+  "result": "success",
+  "jobs": {
+    "kernel": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51404422918/job/158831948234",
+      "conclusion": "success",
+      "core_tests": 133,
+      "integration_tests": 3
+    },
+    "nix": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51404422918/job/158831948869",
+      "conclusion": "success",
+      "core_tests": 133,
+      "integration_tests": 3
+    }
+  },
+  "verification": {
+    "strict_check": true,
+    "repeated_rows_per_job": 36,
+    "host_nix_rows_equal": true
+  },
+  "rows": [
+    "WA05_ROW incoming=0 demand=0 sewer=0 interrupted=false used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=0 demand=0 sewer=0 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=0 demand=0 sewer=2000 interrupted=false used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=0 demand=0 sewer=2000 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=0 demand=400 sewer=0 interrupted=false used=400 returned=320 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=0 demand=400 sewer=0 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=0 demand=400 sewer=2000 interrupted=false used=400 returned=320 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=0 demand=400 sewer=2000 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=0 demand=2000 sewer=0 interrupted=false used=500 returned=400 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=0 demand=2000 sewer=0 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=0 demand=2000 sewer=2000 interrupted=false used=500 returned=400 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=0 demand=2000 sewer=2000 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=500 demand=0 sewer=0 interrupted=false used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=500 demand=0 sewer=0 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=500 demand=0 sewer=2000 interrupted=false used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=500 demand=0 sewer=2000 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=500 demand=400 sewer=0 interrupted=false used=400 returned=320 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=500 demand=400 sewer=0 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=500 demand=400 sewer=2000 interrupted=false used=400 returned=320 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=500 demand=400 sewer=2000 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=500 demand=2000 sewer=0 interrupted=false used=1000 returned=800 overflow=300 balanced=true replay_equal=true",
+    "WA05_ROW incoming=500 demand=2000 sewer=0 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=500 demand=2000 sewer=2000 interrupted=false used=1000 returned=800 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=500 demand=2000 sewer=2000 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=2000 demand=0 sewer=0 interrupted=false used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=2000 demand=0 sewer=0 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=2000 demand=0 sewer=2000 interrupted=false used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=2000 demand=0 sewer=2000 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=2000 demand=400 sewer=0 interrupted=false used=400 returned=320 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=2000 demand=400 sewer=0 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=2000 demand=400 sewer=2000 interrupted=false used=400 returned=320 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=2000 demand=400 sewer=2000 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=2000 demand=2000 sewer=0 interrupted=false used=1000 returned=800 overflow=300 balanced=true replay_equal=true",
+    "WA05_ROW incoming=2000 demand=2000 sewer=0 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=2000 demand=2000 sewer=2000 interrupted=false used=1000 returned=800 overflow=0 balanced=true replay_equal=true",
+    "WA05_ROW incoming=2000 demand=2000 sewer=2000 interrupted=true used=0 returned=0 overflow=0 balanced=true replay_equal=true"
+  ],
+  "limitations": [
+    "Repairs use finite local parts and interval labor, with travel pending WA07",
+    "Sewer acceptance is an explicit boundary pending WA06",
+    "Refused intake requires upstream reconciliation"
+  ]
+}
