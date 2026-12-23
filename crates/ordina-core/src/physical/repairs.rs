@@ -183,6 +183,9 @@ impl RepairWorld {
     pub fn roads(&self) -> &RoadGraph {
         self.inner.roads().unwrap()
     }
+    pub fn land(&self) -> &super::zoning::LandRegister {
+        self.inner.land().unwrap()
+    }
     pub fn social(&self) -> &SocialWorld {
         self.inner.social()
     }

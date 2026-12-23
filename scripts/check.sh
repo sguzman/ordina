@@ -334,3 +334,13 @@ done
 cmp "$tmp/p06-1" "$tmp/p06-2"
 cat "$tmp/p06-1"
 echo 'P06 matched repair passed'
+
+# P07: integrated physical review and owner stop gate.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core physical::review::integrated_physical_matrix -- --nocapture > "$tmp/p07-raw-$attempt"
+  grep '^P07_ROW ' "$tmp/p07-raw-$attempt" > "$tmp/p07-$attempt"
+  test "$(wc -l < "$tmp/p07-$attempt")" -eq 48
+done
+cmp "$tmp/p07-1" "$tmp/p07-2"
+cat "$tmp/p07-1"
+echo 'P07 integrated physical review passed'
