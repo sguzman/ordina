@@ -1,5 +1,11 @@
 # Project state — 2026-12-22
 
+EL03 COMPLETE. Strict CI 51216753965 passed host/Nix at c3f62f54983f4b9e119b3e56c2034f00b9ba5f32, 112 core + 3 integration tests per toolchain, 24 matching rows. Evidence docs/EL03_EVIDENCE.json. Radial distribution enforces capacity, islanding and approximate I²R losses. Source offers remain independent of EL02 dispatch; no voltage-drop solution.
+
+Active EL04: protection and outages. EL05–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL04 before EL05.
+
+## Prior checkpoint
+
 EL02 COMPLETE. Strict CI 51213469700 passed host/Nix at 9ad9617ef276cdab0012a63ac310d39b0036a9a5, 110 core + 3 integration tests per toolchain, 24 matching rows. Evidence docs/EL02_EVIDENCE.json. Aggregate dispatch balances finite fuel, imports, storage, charge losses and unmet demand. No network flow or tariffs yet.
 
 Active EL03: distribution and power flow. EL04–EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL03 before EL04.

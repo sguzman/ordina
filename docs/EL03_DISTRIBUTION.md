@@ -4,4 +4,4 @@ The candidate provides a read-only radial network allocator. It rejects meshed n
 
 For uniform interval power, line loss approximates I²R using nominal voltage and milliohms. Incremental losses use aggregate sending energy as a conservative proxy and round upward in Wh. Transformers are lossless. Opposing flows share absolute capacity. This is a bounded approximation, with no voltage-drop solution or reactive power. EL04 adds protection and outages; EL05 couples service and loads.
 
-Tests cover capacity, losses, islanding, loops, invalid inputs and 24 matched interval cases. Strict verification pending.
+Tests cover capacity, losses, islanding, loops, invalid inputs and 24 matched interval cases. Strict CI 51216753965 passed on host/Nix; see EL03_EVIDENCE.json.

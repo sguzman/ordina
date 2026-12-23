@@ -1,0 +1,50 @@
+{
+  "campaign": "EL03",
+  "verified_commit": "c3f62f54983f4b9e119b3e56c2034f00b9ba5f32",
+  "run_id": 51216753965,
+  "run_number": 128,
+  "host_nix_rows_identical": true,
+  "repeat_comparison": "scripts/check.sh passed on both toolchains",
+  "tests_per_toolchain": {
+    "core": 112,
+    "integration": 3
+  },
+  "jobs": [
+    {
+      "name": "kernel",
+      "id": 158196526325,
+      "conclusion": "success"
+    },
+    {
+      "name": "nix",
+      "id": 158196527188,
+      "conclusion": "success"
+    }
+  ],
+  "rows": [
+    "EL03_ROW hours=1 supply_watts=0 demand_watts=4000 delivered_wh=0 loss_wh=0 unmet_wh=20000 balanced=true replay_equal=true",
+    "EL03_ROW hours=1 supply_watts=0 demand_watts=16000 delivered_wh=0 loss_wh=0 unmet_wh=80000 balanced=true replay_equal=true",
+    "EL03_ROW hours=1 supply_watts=10000 demand_watts=4000 delivered_wh=9923 loss_wh=77 unmet_wh=10077 balanced=true replay_equal=true",
+    "EL03_ROW hours=1 supply_watts=10000 demand_watts=16000 delivered_wh=9860 loss_wh=140 unmet_wh=70140 balanced=true replay_equal=true",
+    "EL03_ROW hours=1 supply_watts=30000 demand_watts=4000 delivered_wh=20000 loss_wh=171 unmet_wh=0 balanced=true replay_equal=true",
+    "EL03_ROW hours=1 supply_watts=30000 demand_watts=16000 delivered_wh=29535 loss_wh=465 unmet_wh=50465 balanced=true replay_equal=true",
+    "EL03_ROW hours=1 supply_watts=60000 demand_watts=4000 delivered_wh=20000 loss_wh=171 unmet_wh=0 balanced=true replay_equal=true",
+    "EL03_ROW hours=1 supply_watts=60000 demand_watts=16000 delivered_wh=39350 loss_wh=651 unmet_wh=40650 balanced=true replay_equal=true",
+    "EL03_ROW hours=6 supply_watts=0 demand_watts=4000 delivered_wh=0 loss_wh=0 unmet_wh=120000 balanced=true replay_equal=true",
+    "EL03_ROW hours=6 supply_watts=0 demand_watts=16000 delivered_wh=0 loss_wh=0 unmet_wh=480000 balanced=true replay_equal=true",
+    "EL03_ROW hours=6 supply_watts=10000 demand_watts=4000 delivered_wh=59552 loss_wh=448 unmet_wh=60448 balanced=true replay_equal=true",
+    "EL03_ROW hours=6 supply_watts=10000 demand_watts=16000 delivered_wh=59174 loss_wh=826 unmet_wh=420826 balanced=true replay_equal=true",
+    "EL03_ROW hours=6 supply_watts=30000 demand_watts=4000 delivered_wh=120000 loss_wh=1002 unmet_wh=0 balanced=true replay_equal=true",
+    "EL03_ROW hours=6 supply_watts=30000 demand_watts=16000 delivered_wh=177232 loss_wh=2767 unmet_wh=302768 balanced=true replay_equal=true",
+    "EL03_ROW hours=6 supply_watts=60000 demand_watts=4000 delivered_wh=120000 loss_wh=1002 unmet_wh=0 balanced=true replay_equal=true",
+    "EL03_ROW hours=6 supply_watts=60000 demand_watts=16000 delivered_wh=236125 loss_wh=3881 unmet_wh=243875 balanced=true replay_equal=true",
+    "EL03_ROW hours=24 supply_watts=0 demand_watts=4000 delivered_wh=0 loss_wh=0 unmet_wh=480000 balanced=true replay_equal=true",
+    "EL03_ROW hours=24 supply_watts=0 demand_watts=16000 delivered_wh=0 loss_wh=0 unmet_wh=1920000 balanced=true replay_equal=true",
+    "EL03_ROW hours=24 supply_watts=10000 demand_watts=4000 delivered_wh=238212 loss_wh=1788 unmet_wh=241788 balanced=true replay_equal=true",
+    "EL03_ROW hours=24 supply_watts=10000 demand_watts=16000 delivered_wh=236701 loss_wh=3299 unmet_wh=1683299 balanced=true replay_equal=true",
+    "EL03_ROW hours=24 supply_watts=30000 demand_watts=4000 delivered_wh=480000 loss_wh=4006 unmet_wh=0 balanced=true replay_equal=true",
+    "EL03_ROW hours=24 supply_watts=30000 demand_watts=16000 delivered_wh=708937 loss_wh=11063 unmet_wh=1211063 balanced=true replay_equal=true",
+    "EL03_ROW hours=24 supply_watts=60000 demand_watts=4000 delivered_wh=480000 loss_wh=4006 unmet_wh=0 balanced=true replay_equal=true",
+    "EL03_ROW hours=24 supply_watts=60000 demand_watts=16000 delivered_wh=944510 loss_wh=15512 unmet_wh=975490 balanced=true replay_equal=true"
+  ]
+}
