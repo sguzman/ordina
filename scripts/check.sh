@@ -498,3 +498,13 @@ sed -n 's/.*\(WA08_ROW .*\)/\1/p' "$tmp/wa08-raw" > "$tmp/wa08-rows"
 test "$(wc -l < "$tmp/wa08-rows")" -eq 60
 cat "$tmp/wa08-rows"
 echo 'WA08 integrated water review passed'
+
+# CJ01: civic incident candidates and property authorization.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core justice::tests::matched_incident_evidence -- --nocapture > "$tmp/cj01-raw-$attempt"
+  sed -n 's/.*\(CJ01_ROW .*\)/\1/p' "$tmp/cj01-raw-$attempt" > "$tmp/cj01-$attempt"
+  test "$(wc -l < "$tmp/cj01-$attempt")" -eq 30
+done
+cmp "$tmp/cj01-1" "$tmp/cj01-2"
+cat "$tmp/cj01-1"
+echo 'CJ01 incident register passed'
