@@ -9,16 +9,38 @@ const LIMIT: usize = 2048;
 const MAGIC: &[u8; 8] = b"ORDELM06";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Skill { Line, Transformer }
+pub enum Skill {
+    Line,
+    Transformer,
+}
 
 impl Skill {
-    fn index(self) -> usize { match self { Self::Line => 0, Self::Transformer => 1 } }
-    fn parts(self) -> u64 { match self { Self::Line => 1, Self::Transformer => 3 } }
-    fn labor(self) -> u64 { match self { Self::Line => 7200, Self::Transformer => 14400 } }
+    fn index(self) -> usize {
+        match self {
+            Self::Line => 0,
+            Self::Transformer => 1,
+        }
+    }
+    fn parts(self) -> u64 {
+        match self {
+            Self::Line => 1,
+            Self::Transformer => 3,
+        }
+    }
+    fn labor(self) -> u64 {
+        match self {
+            Self::Line => 7200,
+            Self::Transformer => 14400,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Status { Reported, Assigned, Complete }
+pub enum Status {
+    Reported,
+    Assigned,
+    Complete,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Order {
@@ -30,19 +52,43 @@ pub struct Order {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Stock { pub initial: u64, pub free: u64, pub reserved: u64, pub used: u64 }
+pub struct Stock {
+    pub initial: u64,
+    pub free: u64,
+    pub reserved: u64,
+    pub used: u64,
+}
 
 impl Stock {
     pub fn balanced(self) -> bool {
-        u128::from(self.initial) == u128::from(self.free) + u128::from(self.reserved) + u128::from(self.used)
+        u128::from(self.initial)
+            == u128::from(self.free) + u128::from(self.reserved) + u128::from(self.used)
     }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Error { Topology, NoAccess, Unknown, InvalidState, Busy, Parts, Hours, Capacity, Overflow, Snapshot, Protection(ProtectionError) }
+pub enum Error {
+    Topology,
+    NoAccess,
+    Unknown,
+    InvalidState,
+    Busy,
+    Parts,
+    Hours,
+    Capacity,
+    Overflow,
+    Snapshot,
+    Protection(ProtectionError),
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Command { Fault(ProtectionId), Report(ProtectionId), Assign(ProtectionId), Advance(u8), Reset(ProtectionId) }
+enum Command {
+    Fault(ProtectionId),
+    Report(ProtectionId),
+    Assign(ProtectionId),
+    Advance(u8),
+    Reset(ProtectionId),
+}
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Maintenance {
@@ -58,74 +104,177 @@ pub struct Maintenance {
 impl Maintenance {
     /// Each qualified crew makes a round trip from the road gateway.
     /// Site connectors use a conservative one metre per second.
-    pub fn new(grid: &ElectricalTopology, sites: &Topology, roads: &RoadGraph) -> Result<Self, Error> {
+    pub fn new(
+        grid: &ElectricalTopology,
+        sites: &Topology,
+        roads: &RoadGraph,
+    ) -> Result<Self, Error> {
         let inv = grid.inventory();
         let mut jobs = BTreeMap::new();
         for device in &inv.protection {
             let (skill, bus) = match device.target {
-                Protected::Line(id) => (Skill::Line, inv.lines.iter().find(|l| l.id == id).ok_or(Error::Topology)?.b),
-                Protected::Transformer(id) => (Skill::Transformer, inv.transformers.iter().find(|t| t.id == id).ok_or(Error::Topology)?.b),
+                Protected::Line(id) => (
+                    Skill::Line,
+                    inv.lines
+                        .iter()
+                        .find(|l| l.id == id)
+                        .ok_or(Error::Topology)?
+                        .b,
+                ),
+                Protected::Transformer(id) => (
+                    Skill::Transformer,
+                    inv.transformers
+                        .iter()
+                        .find(|t| t.id == id)
+                        .ok_or(Error::Topology)?
+                        .b,
+                ),
             };
-            let site = inv.buses.iter().find(|b| b.id == bus).ok_or(Error::Topology)?.site;
+            let site = inv
+                .buses
+                .iter()
+                .find(|b| b.id == bus)
+                .ok_or(Error::Topology)?
+                .site;
             let anchor = sites.asset(site).ok_or(Error::Topology)?.anchor;
-            let node = roads.nodes().iter().min_by_key(|n| (
-                u64::from(n.point.x.abs_diff(anchor.x)) + u64::from(n.point.y.abs_diff(anchor.y)), n.id
-            )).ok_or(Error::NoAccess)?;
-            let connector = u64::from(node.point.x.abs_diff(anchor.x)) + u64::from(node.point.y.abs_diff(anchor.y));
-            let route = roads.route(roads.gateway(), node.id, TravelMode::ServiceVehicle, &BTreeSet::new())
-                .map_err(|_| Error::NoAccess)?.ok_or(Error::NoAccess)?;
-            let trip = route.seconds.checked_add(connector).and_then(|v| v.checked_mul(2)).ok_or(Error::Overflow)?;
+            let node = roads
+                .nodes()
+                .iter()
+                .min_by_key(|n| {
+                    (
+                        u64::from(n.point.x.abs_diff(anchor.x))
+                            + u64::from(n.point.y.abs_diff(anchor.y)),
+                        n.id,
+                    )
+                })
+                .ok_or(Error::NoAccess)?;
+            let connector = u64::from(node.point.x.abs_diff(anchor.x))
+                + u64::from(node.point.y.abs_diff(anchor.y));
+            let route = roads
+                .route(
+                    roads.gateway(),
+                    node.id,
+                    TravelMode::ServiceVehicle,
+                    &BTreeSet::new(),
+                )
+                .map_err(|_| Error::NoAccess)?
+                .ok_or(Error::NoAccess)?;
+            let trip = route
+                .seconds
+                .checked_add(connector)
+                .and_then(|v| v.checked_mul(2))
+                .ok_or(Error::Overflow)?;
             jobs.insert(device.id, (skill, trip));
         }
-        let stock = |initial| Stock { initial, free: initial, reserved: 0, used: 0 };
+        let stock = |initial| Stock {
+            initial,
+            free: initial,
+            reserved: 0,
+            used: 0,
+        };
         let protection = ProtectionWorld::new(grid);
         let binding = protection.snapshot();
-        Ok(Self { protection, binding, jobs, orders: BTreeMap::new(),
-            crews: [None; 2], stocks: [stock(6), stock(4)], journal: Vec::new() })
+        Ok(Self {
+            protection,
+            binding,
+            jobs,
+            orders: BTreeMap::new(),
+            crews: [None; 2],
+            stocks: [stock(6), stock(4)],
+            journal: Vec::new(),
+        })
     }
 
-    pub fn protection(&self) -> &ProtectionWorld { &self.protection }
-    pub fn orders(&self) -> &BTreeMap<ProtectionId, Order> { &self.orders }
-    pub fn stock(&self, skill: Skill) -> Stock { self.stocks[skill.index()] }
+    pub fn protection(&self) -> &ProtectionWorld {
+        &self.protection
+    }
+    pub fn orders(&self) -> &BTreeMap<ProtectionId, Order> {
+        &self.orders
+    }
+    pub fn stock(&self, skill: Skill) -> Stock {
+        self.stocks[skill.index()]
+    }
 
-    pub fn fault(&mut self, id: ProtectionId) -> Result<(), Error> { self.apply(Command::Fault(id)) }
-    pub fn report(&mut self, id: ProtectionId) -> Result<(), Error> { self.apply(Command::Report(id)) }
-    pub fn assign(&mut self, id: ProtectionId) -> Result<(), Error> { self.apply(Command::Assign(id)) }
-    pub fn advance(&mut self, hours: u8) -> Result<(), Error> { self.apply(Command::Advance(hours)) }
-    pub fn reset(&mut self, id: ProtectionId) -> Result<(), Error> { self.apply(Command::Reset(id)) }
+    pub fn fault(&mut self, id: ProtectionId) -> Result<(), Error> {
+        self.apply(Command::Fault(id))
+    }
+    pub fn report(&mut self, id: ProtectionId) -> Result<(), Error> {
+        self.apply(Command::Report(id))
+    }
+    pub fn assign(&mut self, id: ProtectionId) -> Result<(), Error> {
+        self.apply(Command::Assign(id))
+    }
+    pub fn advance(&mut self, hours: u8) -> Result<(), Error> {
+        self.apply(Command::Advance(hours))
+    }
+    pub fn reset(&mut self, id: ProtectionId) -> Result<(), Error> {
+        self.apply(Command::Reset(id))
+    }
 
     fn apply(&mut self, cmd: Command) -> Result<(), Error> {
-        if self.journal.len() >= LIMIT { return Err(Error::Capacity); }
+        if self.journal.len() >= LIMIT {
+            return Err(Error::Capacity);
+        }
         let mut next = self.clone();
         match cmd {
             Command::Fault(id) => {
-                if next.orders.get(&id).is_some_and(|o| o.status != Status::Complete) { return Err(Error::InvalidState); }
+                if next
+                    .orders
+                    .get(&id)
+                    .is_some_and(|o| o.status != Status::Complete)
+                {
+                    return Err(Error::InvalidState);
+                }
                 next.protection.fault(id).map_err(Error::Protection)?;
             }
             Command::Report(id) => {
                 let state = next.protection.state(id).ok_or(Error::Unknown)?;
-                if !state.fault_present || next.orders.get(&id).is_some_and(|o| o.status != Status::Complete) {
+                if !state.fault_present
+                    || next
+                        .orders
+                        .get(&id)
+                        .is_some_and(|o| o.status != Status::Complete)
+                {
                     return Err(Error::InvalidState);
                 }
                 let &(skill, travel) = next.jobs.get(&id).ok_or(Error::Unknown)?;
-                next.orders.insert(id, Order { device: id, skill, travel_left: travel, labor_left: skill.labor(), status: Status::Reported });
+                next.orders.insert(
+                    id,
+                    Order {
+                        device: id,
+                        skill,
+                        travel_left: travel,
+                        labor_left: skill.labor(),
+                        status: Status::Reported,
+                    },
+                );
             }
             Command::Assign(id) => {
                 let order = next.orders.get_mut(&id).ok_or(Error::Unknown)?;
-                if order.status != Status::Reported { return Err(Error::InvalidState); }
+                if order.status != Status::Reported {
+                    return Err(Error::InvalidState);
+                }
                 let i = order.skill.index();
-                if next.crews[i].is_some() { return Err(Error::Busy); }
+                if next.crews[i].is_some() {
+                    return Err(Error::Busy);
+                }
                 let stock = &mut next.stocks[i];
                 let parts = order.skill.parts();
-                if stock.free < parts { return Err(Error::Parts); }
+                if stock.free < parts {
+                    return Err(Error::Parts);
+                }
                 stock.free -= parts;
                 stock.reserved += parts;
                 next.crews[i] = Some(id);
                 order.status = Status::Assigned;
             }
             Command::Advance(hours) => {
-                if !(1..=24).contains(&hours) { return Err(Error::Hours); }
-                next.protection.observe(hours, BTreeMap::new()).map_err(Error::Protection)?;
+                if !(1..=24).contains(&hours) {
+                    return Err(Error::Hours);
+                }
+                next.protection
+                    .observe(hours, BTreeMap::new())
+                    .map_err(Error::Protection)?;
                 for i in 0..next.crews.len() {
                     if let Some(id) = next.crews[i] {
                         let order = next.orders.get_mut(&id).ok_or(Error::Unknown)?;
@@ -167,8 +316,10 @@ impl Maintenance {
         bytes.extend((self.journal.len() as u64).to_le_bytes());
         for cmd in &self.journal {
             let (tag, value) = match *cmd {
-                Command::Fault(id) => (0, id.0), Command::Report(id) => (1, id.0),
-                Command::Assign(id) => (2, id.0), Command::Advance(h) => (3, u64::from(h)),
+                Command::Fault(id) => (0, id.0),
+                Command::Report(id) => (1, id.0),
+                Command::Assign(id) => (2, id.0),
+                Command::Advance(h) => (3, u64::from(h)),
                 Command::Reset(id) => (4, id.0),
             };
             bytes.push(tag);
@@ -177,25 +328,39 @@ impl Maintenance {
         bytes
     }
 
-    pub fn restore(grid: &ElectricalTopology, sites: &Topology, roads: &RoadGraph, bytes: &[u8]) -> Result<Self, Error> {
+    pub fn restore(
+        grid: &ElectricalTopology,
+        sites: &Topology,
+        roads: &RoadGraph,
+        bytes: &[u8],
+    ) -> Result<Self, Error> {
         let mut world = Self::new(grid, sites, roads)?;
         let header = world.snapshot();
         let prefix = header.len() - 8;
-        if bytes.get(..prefix) != Some(&header[..prefix]) { return Err(Error::Snapshot); }
+        if bytes.get(..prefix) != Some(&header[..prefix]) {
+            return Err(Error::Snapshot);
+        }
         let count = bytes.get(prefix..prefix + 8).ok_or(Error::Snapshot)?;
         let count = u64::from_le_bytes(count.try_into().unwrap());
-        if count > LIMIT as u64 || bytes.len() != prefix + 8 + count as usize * 9 { return Err(Error::Snapshot); }
+        if count > LIMIT as u64 || bytes.len() != prefix + 8 + count as usize * 9 {
+            return Err(Error::Snapshot);
+        }
         for row in bytes[prefix + 8..].as_chunks::<9>().0 {
             let value = u64::from_le_bytes(row[1..].try_into().unwrap());
             let id = ProtectionId(value);
             let cmd = match row[0] {
-                0 => Command::Fault(id), 1 => Command::Report(id), 2 => Command::Assign(id),
+                0 => Command::Fault(id),
+                1 => Command::Report(id),
+                2 => Command::Assign(id),
                 3 => Command::Advance(u8::try_from(value).map_err(|_| Error::Snapshot)?),
-                4 => Command::Reset(id), _ => return Err(Error::Snapshot),
+                4 => Command::Reset(id),
+                _ => return Err(Error::Snapshot),
             };
             world.apply(cmd).map_err(|_| Error::Snapshot)?;
         }
-        if world.snapshot() != bytes { return Err(Error::Snapshot); }
+        if world.snapshot() != bytes {
+            return Err(Error::Snapshot);
+        }
         Ok(world)
     }
 }
@@ -208,7 +373,8 @@ mod tests {
 
     fn fixture() -> (ElectricalTopology, PhysicalWorld) {
         let physical = PhysicalWorld::with_roads(Config::default(), 42).unwrap();
-        let grid = ElectricalTopology::fixture(physical.topology(), physical.buildings().unwrap()).unwrap();
+        let grid = ElectricalTopology::fixture(physical.topology(), physical.buildings().unwrap())
+            .unwrap();
         (grid, physical)
     }
 
@@ -241,7 +407,10 @@ mod tests {
         assert_eq!(m, before);
         let mut corrupt = saved;
         corrupt.push(0);
-        assert_eq!(Maintenance::restore(&grid, physical.topology(), roads, &corrupt), Err(Error::Snapshot));
+        assert_eq!(
+            Maintenance::restore(&grid, physical.topology(), roads, &corrupt),
+            Err(Error::Snapshot)
+        );
     }
 
     #[test]
@@ -255,11 +424,17 @@ mod tests {
                     let device = ProtectionId(id);
                     m.fault(device).unwrap();
                     m.report(device).unwrap();
-                    if assigned { m.assign(device).unwrap(); }
+                    if assigned {
+                        m.assign(device).unwrap();
+                    }
                     m.advance(hours).unwrap();
                     assert!(m.stock(Skill::Line).balanced());
                     assert!(m.stock(Skill::Transformer).balanced());
-                    assert_eq!(Maintenance::restore(&grid, physical.topology(), roads, &m.snapshot()).unwrap(), m);
+                    assert_eq!(
+                        Maintenance::restore(&grid, physical.topology(), roads, &m.snapshot())
+                            .unwrap(),
+                        m
+                    );
                     let order = m.orders()[&device];
                     println!("EL06_ROW hours={hours} device={id} assigned={assigned} travel_left={} labor_left={} complete={} fault={} balanced=true replay_equal=true",
                         order.travel_left, order.labor_left, order.status == Status::Complete,
