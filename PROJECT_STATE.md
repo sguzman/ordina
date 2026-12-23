@@ -1,5 +1,7 @@
 # Project state — 2026-12-23
 
+WA07 COMPLETE. Strict [CI 51423464295](https://github.com/sguzman/ordina/actions/runs/51423464295) passed host/Nix at 8408b10c56840710d711c5636f6da2cf5d11600c, 139 core + 3 integration tests per toolchain and 6 matching rows. Evidence docs/WA07_EVIDENCE.json. Qualified crews, finite parts, repair priority, service allocation and metered cash settlement verified. See docs/WA07_OPERATIONS.md.
+
 WA06 COMPLETE. Strict [CI 51418048842](https://github.com/sguzman/ordina/actions/runs/51418048842) passed host/Nix at 5e35be696b072e039acb1a575e4d683b37f689c8, 135 core + 3 integration tests per toolchain and 18 matching rows. Evidence docs/WA06_EVIDENCE.json. Sewer conveyance, storm runoff, finite storage and overflow balance verified. See docs/WA06_SEWER.md.
 
 WA05 COMPLETE. Strict [CI 51404422918](https://github.com/sguzman/ordina/actions/runs/51404422918) passed host/Nix at 45fe9859cbf4852bea10c73858fd0131ef21b438, 133 core + 3 integration tests per toolchain and 36 matching rows. Evidence docs/WA05_EVIDENCE.json. Indoor storage, interruptions, contamination, finite repairs and wastewater accounting verified. See docs/WA05_PLUMBING.md.

@@ -1,0 +1,38 @@
+{
+  "slice": "WA07",
+  "commit": "8408b10c56840710d711c5636f6da2cf5d11600c",
+  "run": "https://github.com/sguzman/ordina/actions/runs/51423464295",
+  "result": "success",
+  "jobs": {
+    "kernel": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51423464295/job/158897719134",
+      "conclusion": "success",
+      "core_tests": 139,
+      "integration_tests": 3
+    },
+    "nix": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51423464295/job/158897719518",
+      "conclusion": "success",
+      "core_tests": 139,
+      "integration_tests": 3
+    }
+  },
+  "verification": {
+    "strict_check": true,
+    "repeated_rows_per_job": 6,
+    "host_nix_rows_equal": true
+  },
+  "rows": [
+    "WA07_ROW parts=0 hours=1 status=Reported free=0 used=0 balanced=true replay_equal=true",
+    "WA07_ROW parts=0 hours=24 status=Reported free=0 used=0 balanced=true replay_equal=true",
+    "WA07_ROW parts=1 hours=1 status=Assigned free=0 used=0 balanced=true replay_equal=true",
+    "WA07_ROW parts=1 hours=24 status=Complete free=0 used=1 balanced=true replay_equal=true",
+    "WA07_ROW parts=3 hours=1 status=Assigned free=2 used=0 balanced=true replay_equal=true",
+    "WA07_ROW parts=3 hours=24 status=Complete free=2 used=1 balanced=true replay_equal=true"
+  ],
+  "limitations": [
+    "Plant isolation must be applied by supply and sewer callers",
+    "Billing uses a separate explicitly funded ledger",
+    "Crew and tariff assumptions are provisional"
+  ]
+}
