@@ -414,3 +414,10 @@ done
 cmp "$tmp/el07-1" "$tmp/el07-2"
 cat "$tmp/el07-1"
 echo 'EL07 tariff and service policy passed'
+
+# EL08 integrated electrical review.
+cargo test --locked -p ordina-core electrical::review::integrated_electrical_matrix -- --nocapture --test-threads=1 > "$tmp/el08-raw"
+grep '^EL08_ROW ' "$tmp/el08-raw" > "$tmp/el08-rows"
+test "$(wc -l < "$tmp/el08-rows")" -eq 60
+cat "$tmp/el08-rows"
+echo 'EL08 integrated electrical review passed'

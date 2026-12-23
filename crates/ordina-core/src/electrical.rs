@@ -10,6 +10,9 @@ pub mod protection;
 pub mod service;
 pub mod tariff;
 
+#[cfg(test)]
+mod review;
+
 const LIMIT: usize = 256;
 
 macro_rules! id_type {
