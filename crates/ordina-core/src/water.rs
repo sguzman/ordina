@@ -5,6 +5,8 @@ pub mod coupling;
 pub mod distribution;
 pub mod maintenance;
 pub mod plumbing;
+#[cfg(test)]
+mod review;
 pub mod sewer;
 pub mod supply;
 use crate::physical::buildings::{BuildingId, BuildingRegister, PortId, Utility};

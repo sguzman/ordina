@@ -56,6 +56,18 @@ pub fn step(
     protection: &mut ProtectionWorld,
     request: &Request,
 ) -> Result<Report, Error> {
+    step_prioritized(supply, distribution, service, protection, request, &BTreeMap::new())
+}
+
+/// Couple pump energy with explicitly prioritized fixture allocation.
+pub fn step_prioritized(
+    supply: &mut Supply,
+    distribution: &Distribution,
+    service: &BuildingService,
+    protection: &mut ProtectionWorld,
+    request: &Request,
+    priorities: &BTreeMap<super::FixtureId, u8>,
+) -> Result<Report, Error> {
     if !(1..=24).contains(&request.hours) || request.liters_per_kwh == 0 {
         return Err(Error::Efficiency);
     }
@@ -122,14 +134,14 @@ pub fn step(
     let target = available.min(pump_limit).min(request.max_liters);
     let allocate = |liters| {
         distribution
-            .allocate(&distribution::Request {
+            .allocate_prioritized(&distribution::Request {
                 hours: request.hours,
                 sources: BTreeMap::from([(request.pump, liters)]),
                 head_mm: BTreeMap::from([(request.pump, request.head_mm)]),
                 demand: request.demand.clone(),
                 closed: request.closed.clone(),
                 isolated: request.isolated.clone(),
-            })
+            }, priorities)
             .map_err(Error::Distribution)
     };
     // Validate distribution inputs before requesting power.
