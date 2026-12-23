@@ -1,8 +1,10 @@
-# Project state — 2026-12-22
+# Project state — 2026-12-23
+
+EL07 COMPLETE. Strict [CI 51357230189](https://github.com/sguzman/ordina/actions/runs/51357230189) passed host/Nix at fb2e46def0327764731e5a88e0d371c6b7843b3e, 121 core + 3 integration tests per toolchain and 24 matching rows. Evidence docs/EL07_EVIDENCE.json. Metered tariffs, priority allocation, arrears, disconnection and balanced cash settlement verified. See docs/EL07_TARIFFS.md for boundaries.
 
 EL06 COMPLETE. Strict CI 51232261250 passed host/Nix at 1ae3663e42dbf653cf0eb3135ac8882dbb6ce49d, 119 core + 3 integration tests per toolchain, 24 matching rows. Evidence docs/EL06_EVIDENCE.json. Qualified crews, round-trip travel, finite spare reservations and explicit fault clearance/reset verified.
 
-Active EL07: tariffs and service policies. EL08, WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL07 before EL08.
+Active EL08: integrated electrical review. WA01–WA08, CJ01–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive EL08 before WA01.
 
 ## Prior checkpoint
 

@@ -1,0 +1,54 @@
+{
+  "slice": "EL07",
+  "commit": "fb2e46def0327764731e5a88e0d371c6b7843b3e",
+  "run": "https://github.com/sguzman/ordina/actions/runs/51357230189",
+  "result": "success",
+  "jobs": {
+    "kernel": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51357230189/job/158667837215",
+      "core_tests": 121,
+      "integration_tests": 3
+    },
+    "nix": {
+      "url": "https://github.com/sguzman/ordina/actions/runs/51357230189/job/158667837487",
+      "core_tests": 121,
+      "integration_tests": 3
+    }
+  },
+  "verification": {
+    "strict_check": true,
+    "repeated_rows_per_job": 24,
+    "host_nix_rows_equal": true
+  },
+  "rows": [
+    "EL07_ROW rate=1 watts=0 grace=1 delivered_wh=0 charge=0 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=1 watts=0 grace=2 delivered_wh=0 charge=0 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=1 watts=10000 grace=1 delivered_wh=19756 charge=38 disconnected=2 balanced=true replay_equal=true",
+    "EL07_ROW rate=1 watts=10000 grace=2 delivered_wh=19756 charge=38 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=1 watts=30000 grace=1 delivered_wh=46000 charge=87 disconnected=5 balanced=true replay_equal=true",
+    "EL07_ROW rate=1 watts=30000 grace=2 delivered_wh=46000 charge=87 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=1 watts=60000 grace=1 delivered_wh=46000 charge=87 disconnected=5 balanced=true replay_equal=true",
+    "EL07_ROW rate=1 watts=60000 grace=2 delivered_wh=46000 charge=87 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=10 watts=0 grace=1 delivered_wh=0 charge=0 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=10 watts=0 grace=2 delivered_wh=0 charge=0 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=10 watts=10000 grace=1 delivered_wh=19756 charge=376 disconnected=2 balanced=true replay_equal=true",
+    "EL07_ROW rate=10 watts=10000 grace=2 delivered_wh=19756 charge=376 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=10 watts=30000 grace=1 delivered_wh=46000 charge=870 disconnected=5 balanced=true replay_equal=true",
+    "EL07_ROW rate=10 watts=30000 grace=2 delivered_wh=46000 charge=870 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=10 watts=60000 grace=1 delivered_wh=46000 charge=870 disconnected=5 balanced=true replay_equal=true",
+    "EL07_ROW rate=10 watts=60000 grace=2 delivered_wh=46000 charge=870 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=100 watts=0 grace=1 delivered_wh=0 charge=0 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=100 watts=0 grace=2 delivered_wh=0 charge=0 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=100 watts=10000 grace=1 delivered_wh=19756 charge=3752 disconnected=2 balanced=true replay_equal=true",
+    "EL07_ROW rate=100 watts=10000 grace=2 delivered_wh=19756 charge=3752 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=100 watts=30000 grace=1 delivered_wh=46000 charge=8700 disconnected=5 balanced=true replay_equal=true",
+    "EL07_ROW rate=100 watts=30000 grace=2 delivered_wh=46000 charge=8700 disconnected=0 balanced=true replay_equal=true",
+    "EL07_ROW rate=100 watts=60000 grace=1 delivered_wh=46000 charge=8700 disconnected=5 balanced=true replay_equal=true",
+    "EL07_ROW rate=100 watts=60000 grace=2 delivered_wh=46000 charge=8700 disconnected=0 balanced=true replay_equal=true"
+  ],
+  "limitations": [
+    "Provisional tariffs and disconnect policy",
+    "Cash ledger explicitly funded per billing instance; wider economy coupling remains pending",
+    "Replay covers metering and settlement, not underlying protection history"
+  ]
+}
