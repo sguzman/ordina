@@ -404,3 +404,13 @@ done
 cmp "$tmp/el06-1" "$tmp/el06-2"
 cat "$tmp/el06-1"
 echo 'EL06 maintenance passed'
+
+# EL07: metered tariffs, priority and cash settlement.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core electrical::tariff::tests::matched_tariff_evidence -- --nocapture > "$tmp/el07-raw-$attempt"
+  grep '^EL07_ROW ' "$tmp/el07-raw-$attempt" > "$tmp/el07-$attempt"
+  test "$(wc -l < "$tmp/el07-$attempt")" -eq 24
+done
+cmp "$tmp/el07-1" "$tmp/el07-2"
+cat "$tmp/el07-1"
+echo 'EL07 tariff and service policy passed'

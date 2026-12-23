@@ -142,6 +142,18 @@ impl BuildingService {
         supply: &BTreeMap<BusId, u64>,
         duty: &BTreeMap<DeviceId, u16>,
     ) -> Result<ServiceReport, ServiceError> {
+        self.serve_prioritized(protection, hours, supply, duty, &BTreeMap::new())
+    }
+
+    /// Allocate eligible loads using explicit port priorities.
+    pub fn serve_prioritized(
+        &self,
+        protection: &mut ProtectionWorld,
+        hours: u8,
+        supply: &BTreeMap<BusId, u64>,
+        duty: &BTreeMap<DeviceId, u16>,
+        priorities: &BTreeMap<PortId, u8>,
+    ) -> Result<ServiceReport, ServiceError> {
         if !protection.matches_topology(&self.topology) {
             return Err(ServiceError::TopologyMismatch);
         }
@@ -164,7 +176,7 @@ impl BuildingService {
         }
         let network = protection.network().map_err(ServiceError::Flow)?;
         let flow = network
-            .allocate(hours, supply, &demand)
+            .allocate_prioritized(hours, supply, &demand, priorities)
             .map_err(ServiceError::Flow)?;
         let mut remaining: BTreeMap<_, _> = flow
             .loads
@@ -270,3 +282,4 @@ mod tests {
         }
     }
 }
+

@@ -221,6 +221,17 @@ impl RadialNetwork {
         supply: &BTreeMap<BusId, u64>,
         demand: &BTreeMap<PortId, u64>,
     ) -> Result<Flow, FlowError> {
+        self.allocate_prioritized(hours, supply, demand, &BTreeMap::new())
+    }
+
+    /// Lower priority values receive supply first, with port ID breaking ties.
+    pub fn allocate_prioritized(
+        &self,
+        hours: u8,
+        supply: &BTreeMap<BusId, u64>,
+        demand: &BTreeMap<PortId, u64>,
+        priorities: &BTreeMap<PortId, u8>,
+    ) -> Result<Flow, FlowError> {
         if !(1..=24).contains(&hours) {
             return Err(FlowError::InvalidHours);
         }
@@ -240,7 +251,9 @@ impl RadialNetwork {
         let mut sources_used: BTreeMap<_, u64> = supply.keys().map(|&b| (b, 0)).collect();
         let mut used = vec![EdgeFlow::default(); self.edges.len()];
         let mut loads = BTreeMap::new();
-        for (&port, &requested) in demand {
+        let mut ordered: Vec<_> = demand.iter().collect();
+        ordered.sort_by_key(|(&port, _)| (priorities.get(&port).copied().unwrap_or(u8::MAX), port));
+        for (&port, &requested) in ordered {
             let mut remaining = requested;
             for (&source, &budget) in supply {
                 if remaining == 0 {
@@ -383,3 +396,4 @@ mod tests {
         }
     }
 }
+

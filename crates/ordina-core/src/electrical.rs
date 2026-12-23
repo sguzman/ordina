@@ -8,6 +8,7 @@ pub mod flow;
 pub mod maintenance;
 pub mod protection;
 pub mod service;
+pub mod tariff;
 
 const LIMIT: usize = 256;
 
@@ -575,3 +576,4 @@ mod evidence {
         }
     }
 }
+

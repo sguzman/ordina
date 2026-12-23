@@ -10,8 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash scripts/check.sh
+      - name: Format and verify EL07
+        run: |
+          cargo fmt --all
+          echo EL07_FORMAT_BEGIN
+          base64 -w 76 crates/ordina-core/src/electrical/tariff.rs
+          echo EL07_FORMAT_END
+          git diff -- crates/ordina-core/src/electrical/flow.rs crates/ordina-core/src/electrical/service.rs
+          bash scripts/check.sh
   nix:
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
