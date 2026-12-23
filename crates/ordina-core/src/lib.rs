@@ -4,6 +4,7 @@ pub mod circulation;
 pub mod credit;
 pub mod diagnostics;
 pub mod economy;
+pub mod electrical;
 pub mod hamlet;
 pub mod household;
 pub mod labor;

@@ -344,3 +344,13 @@ done
 cmp "$tmp/p07-1" "$tmp/p07-2"
 cat "$tmp/p07-1"
 echo 'P07 integrated physical review passed'
+
+# EL01: electrical inventory, physical bindings and canonical replay.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core electrical::evidence::matched_topology_evidence -- --nocapture > "$tmp/el01-raw-$attempt"
+  grep '^EL01_ROW ' "$tmp/el01-raw-$attempt" > "$tmp/el01-$attempt"
+  test "$(wc -l < "$tmp/el01-$attempt")" -eq 24
+done
+cmp "$tmp/el01-1" "$tmp/el01-2"
+cat "$tmp/el01-1"
+echo 'EL01 matched electrical topology passed'
