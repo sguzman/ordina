@@ -49,10 +49,17 @@ pub struct Flow {
 impl Flow {
     pub fn balanced(&self) -> bool {
         let supplied: u128 = self.sources_used.values().map(|&n| u128::from(n)).sum();
-        let delivered: u128 = self.fixtures.values().map(|f| u128::from(f.delivered)).sum();
+        let delivered: u128 = self
+            .fixtures
+            .values()
+            .map(|f| u128::from(f.delivered))
+            .sum();
         let leaked: u128 = self.pipes.values().map(|p| u128::from(p.leaked)).sum();
-        supplied == delivered + leaked && self.fixtures.values().all(|f|
-            u128::from(f.requested) == u128::from(f.delivered) + u128::from(f.unmet))
+        supplied == delivered + leaked
+            && self
+                .fixtures
+                .values()
+                .all(|f| u128::from(f.requested) == u128::from(f.delivered) + u128::from(f.unmet))
     }
 }
 
@@ -75,14 +82,39 @@ pub struct Distribution {
 impl Distribution {
     pub fn new(topology: &WaterTopology, settings: Settings) -> Result<Self, Error> {
         let inv = topology.inventory();
-        let potable: BTreeSet<_> = inv.nodes.iter().filter(|n| n.medium == Medium::Potable).map(|n| n.id).collect();
+        let potable: BTreeSet<_> = inv
+            .nodes
+            .iter()
+            .filter(|n| n.medium == Medium::Potable)
+            .map(|n| n.id)
+            .collect();
         let pipes: BTreeSet<_> = inv.pipes.iter().map(|p| p.id).collect();
-        if settings.elevation_mm.keys().copied().collect::<BTreeSet<_>>() != potable
-            || settings.loss_mm_per_m.keys().copied().collect::<BTreeSet<_>>() != pipes
-            || settings.leak_permille.keys().copied().collect::<BTreeSet<_>>() != pipes
+        if settings
+            .elevation_mm
+            .keys()
+            .copied()
+            .collect::<BTreeSet<_>>()
+            != potable
+            || settings
+                .loss_mm_per_m
+                .keys()
+                .copied()
+                .collect::<BTreeSet<_>>()
+                != pipes
+            || settings
+                .leak_permille
+                .keys()
+                .copied()
+                .collect::<BTreeSet<_>>()
+                != pipes
             || settings.leak_permille.values().any(|&v| v > 1000)
-        { return Err(Error::Settings); }
-        Ok(Self { topology: topology.clone(), settings })
+        {
+            return Err(Error::Settings);
+        }
+        Ok(Self {
+            topology: topology.clone(),
+            settings,
+        })
     }
 
     // Breadth first search, with pipe ID breaking ties. Only one route per source
@@ -120,25 +152,50 @@ impl Distribution {
         let mut result = head;
         for id in path {
             let p = inv.pipes.iter().find(|p| p.id == *id)?;
-            loss = loss.checked_add(u128::from(p.length_m) * u128::from(self.settings.loss_mm_per_m[id]))?;
+            loss = loss.checked_add(
+                u128::from(p.length_m) * u128::from(self.settings.loss_mm_per_m[id]),
+            )?;
             let loss = i128::try_from(loss).ok()?;
             let elevation = i128::from(*self.settings.elevation_mm.get(&p.to)?);
-            let available = i128::from(head).checked_add(origin)?.checked_sub(elevation)?.checked_sub(loss)?;
+            let available = i128::from(head)
+                .checked_add(origin)?
+                .checked_sub(elevation)?
+                .checked_sub(loss)?;
             result = u64::try_from(available).ok()?;
         }
         Some(result)
     }
 
     // Propagate integer liters through each pipe, checking shared residual capacity.
-    fn traverse(&self, path: &[PipeId], input: u64, hours: u64, used: &BTreeMap<PipeId, PipeFlow>) -> Option<(u64, Vec<(PipeId, PipeFlow)>)> {
+    fn traverse(
+        &self,
+        path: &[PipeId],
+        input: u64,
+        hours: u64,
+        used: &BTreeMap<PipeId, PipeFlow>,
+    ) -> Option<(u64, Vec<(PipeId, PipeFlow)>)> {
         let mut volume = input;
         let mut flows = Vec::new();
         for id in path {
-            let pipe = self.topology.inventory().pipes.iter().find(|p| p.id == *id)?;
+            let pipe = self
+                .topology
+                .inventory()
+                .pipes
+                .iter()
+                .find(|p| p.id == *id)?;
             let capacity = u128::from(pipe.liters_per_hour) * u128::from(hours);
-            if u128::from(used.get(id).map_or(0, |p| p.entered)) + u128::from(volume) > capacity { return None; }
-            let leaked = (u128::from(volume) * u128::from(self.settings.leak_permille[id])).div_ceil(1000) as u64;
-            flows.push((*id, PipeFlow { entered: volume, leaked }));
+            if u128::from(used.get(id).map_or(0, |p| p.entered)) + u128::from(volume) > capacity {
+                return None;
+            }
+            let leaked = (u128::from(volume) * u128::from(self.settings.leak_permille[id]))
+                .div_ceil(1000) as u64;
+            flows.push((
+                *id,
+                PipeFlow {
+                    entered: volume,
+                    leaked,
+                },
+            ));
             volume -= leaked;
         }
         Some((volume, flows))
@@ -147,66 +204,140 @@ impl Distribution {
     /// Allocate by fixture ID then source ID. Head loss uses rated-flow loss
     /// even at lower flow. Closed valves and isolated pipes block entire routes.
     pub fn allocate(&self, request: &Request) -> Result<Flow, Error> {
-        if !(1..=24).contains(&request.hours) { return Err(Error::Hours); }
+        if !(1..=24).contains(&request.hours) {
+            return Err(Error::Hours);
+        }
         let inv = self.topology.inventory();
-        if request.sources.keys().ne(request.head_mm.keys()) || request.sources.keys().any(|id|
-            !inv.nodes.iter().any(|n| n.id == *id && n.medium == Medium::Potable
-                && matches!(n.kind, Kind::Tank { .. } | Kind::Pump { .. } | Kind::Junction)))
-        { return Err(Error::Source); }
-        if request.demand.keys().any(|id| !inv.fixtures.iter().any(|f| f.id == *id)) { return Err(Error::Fixture); }
-        if request.closed.iter().any(|id| !inv.valves.iter().any(|v| v.id == *id))
-            || request.isolated.iter().any(|id| !inv.pipes.iter().any(|p| p.id == *id))
-        { return Err(Error::Isolation); }
+        if request.sources.keys().ne(request.head_mm.keys())
+            || request.sources.keys().any(|id| {
+                !inv.nodes.iter().any(|n| {
+                    n.id == *id
+                        && n.medium == Medium::Potable
+                        && matches!(
+                            n.kind,
+                            Kind::Tank { .. } | Kind::Pump { .. } | Kind::Junction
+                        )
+                })
+            })
+        {
+            return Err(Error::Source);
+        }
+        if request
+            .demand
+            .keys()
+            .any(|id| !inv.fixtures.iter().any(|f| f.id == *id))
+        {
+            return Err(Error::Fixture);
+        }
+        if request
+            .closed
+            .iter()
+            .any(|id| !inv.valves.iter().any(|v| v.id == *id))
+            || request
+                .isolated
+                .iter()
+                .any(|id| !inv.pipes.iter().any(|p| p.id == *id))
+        {
+            return Err(Error::Isolation);
+        }
         let mut blocked = request.isolated.clone();
         for valve in &inv.valves {
-            if !valve.normally_open || request.closed.contains(&valve.id) { blocked.insert(valve.pipe); }
+            if !valve.normally_open || request.closed.contains(&valve.id) {
+                blocked.insert(valve.pipe);
+            }
         }
         let hours = u64::from(request.hours);
         let mut remaining = request.sources.clone();
-        let mut flow = Flow { sources_used: request.sources.keys().map(|&id| (id, 0)).collect(),
-            pipes: BTreeMap::new(), fixtures: BTreeMap::new() };
+        let mut flow = Flow {
+            sources_used: request.sources.keys().map(|&id| (id, 0)).collect(),
+            pipes: BTreeMap::new(),
+            fixtures: BTreeMap::new(),
+        };
         for (&id, &requested) in &request.demand {
-            let fixture = inv.fixtures.iter().find(|f| f.id == id).ok_or(Error::Fixture)?;
-            let cap = (u128::from(fixture.liters_per_hour) * u128::from(hours)).min(u128::from(requested)) as u64;
+            let fixture = inv
+                .fixtures
+                .iter()
+                .find(|f| f.id == id)
+                .ok_or(Error::Fixture)?;
+            let cap = (u128::from(fixture.liters_per_hour) * u128::from(hours))
+                .min(u128::from(requested)) as u64;
             let mut delivered = 0;
             let mut minimum_head: Option<u64> = None;
             for (&source, &head) in &request.head_mm {
-                if delivered == cap { break; }
-                let Some(path) = self.route(source, fixture.inlet, &blocked) else { continue; };
-                let Some(pressure) = self.head(source, head, &path) else { continue; };
-                if pressure < self.settings.minimum_head_mm { continue; }
+                if delivered == cap {
+                    break;
+                }
+                let Some(path) = self.route(source, fixture.inlet, &blocked) else {
+                    continue;
+                };
+                let Some(pressure) = self.head(source, head, &path) else {
+                    continue;
+                };
+                if pressure < self.settings.minimum_head_mm {
+                    continue;
+                }
                 let need = cap - delivered;
                 let mut low = 0;
                 let mut high = remaining[&source];
                 while low < high {
                     let mid = low + (high - low).div_ceil(2);
-                    let feasible = self.traverse(&path, mid, hours, &flow.pipes)
+                    let feasible = self
+                        .traverse(&path, mid, hours, &flow.pipes)
                         .is_some_and(|(out, _)| out <= need);
-                    if feasible { low = mid; } else { high = mid - 1; }
+                    if feasible {
+                        low = mid;
+                    } else {
+                        high = mid - 1;
+                    }
                 }
-                let (out, _) = self.traverse(&path, low, hours, &flow.pipes).ok_or(Error::Overflow)?;
-                if out == 0 { continue; }
+                let (out, _) = self
+                    .traverse(&path, low, hours, &flow.pipes)
+                    .ok_or(Error::Overflow)?;
+                if out == 0 {
+                    continue;
+                }
                 // Avoid wasting input on a rounding plateau.
                 let mut first = 0;
                 let mut last = low;
                 while first < last {
                     let mid = first + (last - first) / 2;
-                    if self.traverse(&path, mid, hours, &flow.pipes).is_some_and(|(v, _)| v >= out) {
+                    if self
+                        .traverse(&path, mid, hours, &flow.pipes)
+                        .is_some_and(|(v, _)| v >= out)
+                    {
                         last = mid;
-                    } else { first = mid + 1; }
+                    } else {
+                        first = mid + 1;
+                    }
                 }
-                let (_, pipes) = self.traverse(&path, first, hours, &flow.pipes).ok_or(Error::Overflow)?;
+                let (_, pipes) = self
+                    .traverse(&path, first, hours, &flow.pipes)
+                    .ok_or(Error::Overflow)?;
                 *remaining.get_mut(&source).ok_or(Error::Source)? -= first;
                 *flow.sources_used.get_mut(&source).ok_or(Error::Source)? += first;
                 for (pipe, value) in pipes {
                     let entry = flow.pipes.entry(pipe).or_default();
-                    entry.entered = entry.entered.checked_add(value.entered).ok_or(Error::Overflow)?;
-                    entry.leaked = entry.leaked.checked_add(value.leaked).ok_or(Error::Overflow)?;
+                    entry.entered = entry
+                        .entered
+                        .checked_add(value.entered)
+                        .ok_or(Error::Overflow)?;
+                    entry.leaked = entry
+                        .leaked
+                        .checked_add(value.leaked)
+                        .ok_or(Error::Overflow)?;
                 }
                 delivered += out;
                 minimum_head = Some(minimum_head.map_or(pressure, |old| old.min(pressure)));
             }
-            flow.fixtures.insert(id, Delivery { requested, delivered, unmet: requested - delivered, head_mm: minimum_head });
+            flow.fixtures.insert(
+                id,
+                Delivery {
+                    requested,
+                    delivered,
+                    unmet: requested - delivered,
+                    head_mm: minimum_head,
+                },
+            );
         }
         debug_assert!(flow.balanced());
         Ok(flow)
@@ -226,8 +357,21 @@ mod tests {
         let topology = WaterTopology::fixture(&sites, &buildings).unwrap();
         let inv = topology.inventory();
         let settings = Settings {
-            elevation_mm: inv.nodes.iter().filter(|n| n.medium == Medium::Potable)
-                .map(|n| (n.id, if matches!(n.kind, Kind::Building { .. }) { elevation } else { 0 })).collect(),
+            elevation_mm: inv
+                .nodes
+                .iter()
+                .filter(|n| n.medium == Medium::Potable)
+                .map(|n| {
+                    (
+                        n.id,
+                        if matches!(n.kind, Kind::Building { .. }) {
+                            elevation
+                        } else {
+                            0
+                        },
+                    )
+                })
+                .collect(),
             loss_mm_per_m: inv.pipes.iter().map(|p| (p.id, 1)).collect(),
             leak_permille: inv.pipes.iter().map(|p| (p.id, leak)).collect(),
             minimum_head_mm: 1000,
@@ -236,10 +380,14 @@ mod tests {
     }
 
     fn request(head: u64, hours: u8) -> Request {
-        Request { hours, sources: BTreeMap::from([(NodeId(3), 100_000)]),
+        Request {
+            hours,
+            sources: BTreeMap::from([(NodeId(3), 100_000)]),
             head_mm: BTreeMap::from([(NodeId(3), head)]),
             demand: (1..=5).map(|i| (FixtureId(i), 10_000)).collect(),
-            closed: BTreeSet::new(), isolated: BTreeSet::new() }
+            closed: BTreeSet::new(),
+            isolated: BTreeSet::new(),
+        }
     }
 
     #[test]

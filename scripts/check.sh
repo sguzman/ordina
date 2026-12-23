@@ -441,3 +441,13 @@ done
 cmp "$tmp/wa02-1" "$tmp/wa02-2"
 cat "$tmp/wa02-1"
 echo 'WA02 water supply passed'
+
+# WA03: bounded distribution, pressure, leaks and isolation.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core water::distribution::tests::matched_distribution_evidence -- --nocapture > "$tmp/wa03-raw-$attempt"
+  sed -n 's/.*\(WA03_ROW .*\)/\1/p' "$tmp/wa03-raw-$attempt" > "$tmp/wa03-$attempt"
+  test "$(wc -l < "$tmp/wa03-$attempt")" -eq 24
+done
+cmp "$tmp/wa03-1" "$tmp/wa03-2"
+cat "$tmp/wa03-1"
+echo 'WA03 distribution passed'
