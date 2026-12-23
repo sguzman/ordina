@@ -13,3 +13,18 @@ The fixture uses provisional geometry, wear rates, speeds, staffing and material
 ## Owner stop gate
 
 After strict verification, archive the exact commit, CI jobs and matching rows. Stop the physical tranche at P07. Electrical Fabric, Water Fabric, Civic Justice and municipal finance/logistics remain proposals requiring separate owner authorization. No further implementation is authorized by this review.
+
+## Verified results
+
+Strict CI [51204729632](https://github.com/sguzman/ordina/actions/runs/51204729632) passed for commit 9913569f2c9b13bf3473a9b5eff3dfb9f4172896. Both jobs passed 105 core and 3 integration tests. All 48 repeated rows matched across host and Nix; see [P07_EVIDENCE.json](P07_EVIDENCE.json).
+
+| Case | Walking route | Shop available | Completed / pending |
+|---|---|---|---|
+| Normal | 380 m | Yes | 0 / 0 |
+| Damage | 680 m | No | 0 / 0 |
+| Repair | 380 m | Yes | 2 / 1 |
+| Isolated | No route | No | 0 / 2 |
+
+The repair case used 10 building and 10 road material units and 120000 labor seconds. One building order remained unassigned for lack of materials. The isolated case rejected assignment to the inaccessible building. Title and zoning checks, prior social/economic equality, resource balances and replay passed in every case.
+
+Owner review is required before any further tranche. No subsequent implementation has been authorized.
