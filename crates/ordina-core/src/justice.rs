@@ -2,6 +2,7 @@
 pub mod evidence;
 pub mod reporting;
 pub mod workload;
+pub mod process;
 
 use crate::economy::AccountId;
 use crate::physical::buildings::{BuildingId, BuildingRegister};
