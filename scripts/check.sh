@@ -541,3 +541,13 @@ echo 'CJ04 workload passed'
 
 # CJ05: due process and appeal replay.
 cargo test --locked -p ordina-core justice::process::tests -- --nocapture
+
+# CJ08: integrated civic review.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core justice::review::integrated_civic_matrix -- --nocapture --test-threads=1 > "$tmp/cj08-raw-$attempt"
+  sed -n 's/.*\(CJ08_ROW .*\)/\1/p' "$tmp/cj08-raw-$attempt" > "$tmp/cj08-$attempt"
+  test "$(wc -l < "$tmp/cj08-$attempt")" -eq 5
+done
+cmp "$tmp/cj08-1" "$tmp/cj08-2"
+cat "$tmp/cj08-1"
+echo 'CJ08 integrated civic review passed'
