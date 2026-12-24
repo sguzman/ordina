@@ -2,7 +2,9 @@
 
 CJ06 COMPLETE. Strict [CI 51617380702](https://github.com/sguzman/ordina/actions/runs/51617380702) passed host/Nix at 4e2f7ddb7a95415dd88c2d7707cc1937c424f738, 151 core + 3 integration tests per toolchain and 1 core ignored. Payment and timed custody tests passed. Evidence docs/CJ06_EVIDENCE.json. See docs/CJ06_SANCTIONS.md.
 
-Active CJ07: reintegration and separation of legal discharge from personal trust. CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive CJ07 before CJ08.
+CJ07 COMPLETE. Strict [CI 51621912551](https://github.com/sguzman/ordina/actions/runs/51621912551) passed host/Nix at a8ecdd04a09d13fbb8945d79f94c7a10627a277e, 152 core + 3 integration tests per toolchain and 1 core ignored. Evidence docs/CJ07_EVIDENCE.json. Legal discharge, consent, directed trust and replay verified. See docs/CJ07_REINTEGRATION.md.
+
+Active CJ08: integrated civic justice review. MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive CJ08 before MF01.
 
 CJ04 COMPLETE. Strict [CI 51483691359](https://github.com/sguzman/ordina/actions/runs/51483691359) passed host/Nix at 0987644bbbd36b7e3dfff0d6fdd8a53db9f1c7e5, 148 core + 3 integration tests per toolchain, 1 core ignored and 12 matching rows. Evidence docs/CJ04_EVIDENCE.json. Finite administrative work capacity, supplied travel cost, qualified review and deferred tasks verified. See docs/CJ04_WORKLOAD.md.
 
