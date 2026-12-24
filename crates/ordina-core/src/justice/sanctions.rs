@@ -189,6 +189,11 @@ impl Ledger {
         self.history.push(event);
         Ok(())
     }
+    pub fn settled_for(&self, id: ProceedingId, resident: ResidentId, tick: u64) -> bool {
+        if self.history.last().is_some_and(|e| e.tick() > tick) { return false; }
+        self.orders.get(&id).is_some_and(|o| o.subject == resident && o.fine.checked_add(o.restitution) == Some(self.paid(id)))
+    }
+
     pub fn balance(&self, a: Account) -> u64 {
         self.balances.get(&a).copied().unwrap_or(0)
     }
@@ -352,6 +357,10 @@ impl Custody {
         self.tick = tick;
         self.history.push(event);
         Ok(())
+    }
+
+    pub fn active_for(&self, resident: ResidentId, tick: u64) -> bool {
+        tick < self.tick || self.placements.get(&resident).is_some_and(|p| p.until > tick)
     }
 
     pub fn occupied(&self) -> usize {
