@@ -329,6 +329,19 @@ mod tests {
     }
 
     #[test]
+    fn timed_capacity_and_release() {
+        let (ledger, ids) = fixture();
+        let mut custody = Custody::new(&ledger.process, vec![ids[1]], 1, 5).unwrap();
+        let place = CustodyEvent::Place { proceeding: ProceedingId(1), reviewer: ids[1], tick: 6, duration: 3 };
+        custody.apply(place).unwrap();
+        assert_eq!(custody.occupied(), 1);
+        custody.apply(CustodyEvent::Advance { tick: 9 }).unwrap();
+        assert_eq!(custody.occupied(), 0);
+        assert_eq!(custody.apply(CustodyEvent::Place { proceeding: ProceedingId(1), reviewer: ids[1], tick: 10, duration: 1 }), Err(Error::Duplicate));
+        assert_eq!(custody.replay().unwrap(), custody);
+    }
+
+    #[test]
     fn balanced_partial_payments() {
         let (mut ledger, ids) = fixture();
         let order = Order {
@@ -382,5 +395,73 @@ mod tests {
         );
         assert_eq!(ledger, before);
         assert_eq!(Ledger::restore(&ledger.snapshot()).unwrap(), ledger);
+    }
+}
+
+/// Simulated, time limited custody allocation. The clock advances explicitly.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Placement {
+    pub proceeding: ProceedingId,
+    pub subject: ResidentId,
+    pub until: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Custody {
+    process: Process,
+    reviewers: Vec<ResidentId>,
+    capacity: usize,
+    max_duration: u64,
+    tick: u64,
+    placements: BTreeMap<ResidentId, Placement>,
+    history: Vec<CustodyEvent>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CustodyEvent {
+    Place { proceeding: ProceedingId, reviewer: ResidentId, tick: u64, duration: u64 },
+    Advance { tick: u64 },
+}
+
+impl Custody {
+    pub fn new(process: &Process, reviewers: Vec<ResidentId>, capacity: usize, max_duration: u64) -> Result<Self, Error> {
+        if reviewers.is_empty() || reviewers.len() > 256 || capacity == 0 || capacity > 256 || max_duration == 0 {
+            return Err(Error::Config);
+        }
+        Ok(Self { process: process.clone(), reviewers, capacity, max_duration, tick: 0,
+            placements: BTreeMap::new(), history: Vec::new() })
+    }
+
+    pub fn apply(&mut self, event: CustodyEvent) -> Result<(), Error> {
+        if self.history.len() >= LIMIT { return Err(Error::Capacity); }
+        let tick = match event { CustodyEvent::Place { tick, .. } | CustodyEvent::Advance { tick } => tick };
+        if tick < self.tick { return Err(Error::Time); }
+        if let CustodyEvent::Place { proceeding, reviewer, duration, .. } = event {
+            if !self.reviewers.contains(&reviewer) { return Err(Error::Authority); }
+            let p = self.process.get(reviewer, proceeding).map_err(|_| Error::Authority)?.ok_or(Error::Order)?;
+            if p.finding != Finding::Supported { return Err(Error::Finding); }
+            if self.history.iter().any(|e| matches!(e, CustodyEvent::Place { proceeding: prior, .. } if *prior == proceeding)) { return Err(Error::Duplicate); }
+            if duration == 0 || duration > self.max_duration { return Err(Error::Limit); }
+            let until = tick.checked_add(duration).ok_or(Error::Limit)?;
+            let active = self.placements.values().filter(|p| p.until > tick).count();
+            if self.placements.get(&p.subject).is_some_and(|p| p.until > tick) { return Err(Error::Duplicate); }
+            if active >= self.capacity { return Err(Error::Capacity); }
+            let subject = p.subject;
+            self.placements.retain(|_, p| p.until > tick);
+            self.placements.insert(subject, Placement { proceeding, subject, until });
+        } else {
+            self.placements.retain(|_, p| p.until > tick);
+        }
+        self.tick = tick;
+        self.history.push(event);
+        Ok(())
+    }
+
+    pub fn occupied(&self) -> usize { self.placements.len() }
+
+    pub fn replay(&self) -> Result<Self, Error> {
+        let mut result = Self::new(&self.process, self.reviewers.clone(), self.capacity, self.max_duration)?;
+        for &event in &self.history { result.apply(event).map_err(|_| Error::Snapshot)?; }
+        Ok(result)
     }
 }
