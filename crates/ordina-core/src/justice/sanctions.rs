@@ -1,64 +1,223 @@
 //! CJ06: bounded monetary orders and balanced restitution transfers.
-use super::process::{Finding, Process, ProceedingId};
+use super::process::{Finding, ProceedingId, Process};
 use crate::social::ResidentId;
 use std::collections::BTreeMap;
-const LIMIT:usize=2048;
-#[derive(Debug,Clone,Copy,PartialEq,Eq,PartialOrd,Ord)]
-pub enum Account{Resident(ResidentId),Treasury}
-#[derive(Debug,Clone,Copy,PartialEq,Eq)]
-pub struct Order{pub proceeding:ProceedingId,pub subject:ResidentId,pub fine:u64,pub victim:Option<ResidentId>,pub restitution:u64,pub stated_loss:u64}
-#[derive(Debug,Clone,Copy,PartialEq,Eq)]
-pub struct Payment{pub proceeding:ProceedingId,pub from:ResidentId,pub amount:u64,pub tick:u64}
-#[derive(Debug,Clone,Copy,PartialEq,Eq)]
-pub enum Event{Order{order:Order,reviewer:ResidentId,tick:u64},Pay(Payment)}
-#[derive(Debug,Clone,Copy,PartialEq,Eq)]
-pub enum Error{Config,Authority,Finding,Limit,Funds,Order,Duplicate,Time,Capacity,Snapshot}
-#[derive(Debug,Clone,PartialEq,Eq)]
-pub struct Ledger{process:Process,reviewers:Vec<ResidentId>,max_fine:u64,opening:BTreeMap<Account,u64>,balances:BTreeMap<Account,u64>,orders:BTreeMap<ProceedingId,Order>,paid:BTreeMap<ProceedingId,u64>,history:Vec<Event>}
-#[derive(Debug,Clone,PartialEq,Eq)]
-pub struct Snapshot{version:u8,process:Process,reviewers:Vec<ResidentId>,max_fine:u64,opening:BTreeMap<Account,u64>,history:Vec<Event>}
-impl Ledger{
- pub fn new(process:&Process,reviewers:Vec<ResidentId>,max_fine:u64,balances:BTreeMap<Account,u64>)->Result<Self,Error>{
-  if reviewers.is_empty()||reviewers.len()>256||max_fine==0||balances.len()>512||!balances.contains_key(&Account::Treasury){return Err(Error::Config)}
-  Ok(Self{process:process.clone(),reviewers,max_fine,opening:balances.clone(),balances,orders:BTreeMap::new(),paid:BTreeMap::new(),history:Vec::new()})
- }
- pub fn apply(&mut self,event:Event)->Result<(),Error>{
-  if self.history.len()>=LIMIT{return Err(Error::Capacity)}
-  if self.history.last().is_some_and(|e|e.tick()>event.tick()){return Err(Error::Time)}
-  match event{
-   Event::Order{order,reviewer,..}=>{
-    if !self.reviewers.contains(&reviewer){return Err(Error::Authority)}
-    if self.orders.contains_key(&order.proceeding){return Err(Error::Duplicate)}
-    let p=self.process.get(reviewer,order.proceeding).map_err(|_|Error::Authority)?.ok_or(Error::Order)?;
-    if p.finding!=Finding::Supported||p.subject!=order.subject{return Err(Error::Finding)}
-    if order.fine>self.max_fine||order.restitution>order.stated_loss||order.restitution>0&&order.victim.is_none(){return Err(Error::Limit)}
-    if !self.balances.contains_key(&Account::Resident(order.subject))||order.victim.is_some_and(|v|!self.balances.contains_key(&Account::Resident(v))){return Err(Error::Config)}
-    self.orders.insert(order.proceeding,order);
-   }
-   Event::Pay(p)=>{
-    let o=self.orders.get(&p.proceeding).ok_or(Error::Order)?;
-    if p.from!=o.subject||p.amount==0{return Err(Error::Order)}
-    let done=self.paid.get(&p.proceeding).copied().unwrap_or(0);
-    let due=o.fine.checked_add(o.restitution).ok_or(Error::Limit)?;
-    let next=done.checked_add(p.amount).ok_or(Error::Limit)?;
-    if next>due{return Err(Error::Limit)}
-    let balance=self.balances.get(&Account::Resident(p.from)).copied().ok_or(Error::Funds)?;
-    if balance<p.amount{return Err(Error::Funds)}
-    let fine_left=o.fine.saturating_sub(done);
-    let fine_paid=p.amount.min(fine_left);
-    let rest_paid=p.amount-fine_paid;
-    self.balances.insert(Account::Resident(p.from),balance-p.amount);
-    let treasury=self.balances.get(&Account::Treasury).copied().unwrap_or(0);
-    self.balances.insert(Account::Treasury,treasury.checked_add(fine_paid).ok_or(Error::Limit)?);
-    if rest_paid>0{let v=o.victim.ok_or(Error::Order)?;let b=self.balances[&Account::Resident(v)];self.balances.insert(Account::Resident(v),b.checked_add(rest_paid).ok_or(Error::Limit)?);}
-    self.paid.insert(p.proceeding,next);
-   }
-  }
-  self.history.push(event);Ok(())
- }
- pub fn balance(&self,a:Account)->u64{self.balances.get(&a).copied().unwrap_or(0)}
- pub fn paid(&self,id:ProceedingId)->u64{self.paid.get(&id).copied().unwrap_or(0)}
- pub fn snapshot(&self)->Snapshot{Snapshot{version:1,process:self.process.clone(),reviewers:self.reviewers.clone(),max_fine:self.max_fine,opening:self.opening.clone(),history:self.history.clone()}}
- pub fn restore(s:&Snapshot)->Result<Self,Error>{if s.version!=1||s.history.len()>LIMIT{return Err(Error::Snapshot)}let mut x=Self::new(&s.process,s.reviewers.clone(),s.max_fine,s.opening.clone()).map_err(|_|Error::Snapshot)?;for &e in &s.history{x.apply(e).map_err(|_|Error::Snapshot)?}if x.snapshot()!=*s{return Err(Error::Snapshot)}Ok(x)}
+const LIMIT: usize = 2048;
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Account {
+    Resident(ResidentId),
+    Treasury,
 }
-impl Event{fn tick(self)->u64{match self{Self::Order{tick,..}=>tick,Self::Pay(p)=>p.tick}}}
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Order {
+    pub proceeding: ProceedingId,
+    pub subject: ResidentId,
+    pub fine: u64,
+    pub victim: Option<ResidentId>,
+    pub restitution: u64,
+    pub stated_loss: u64,
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Payment {
+    pub proceeding: ProceedingId,
+    pub from: ResidentId,
+    pub amount: u64,
+    pub tick: u64,
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Event {
+    Order {
+        order: Order,
+        reviewer: ResidentId,
+        tick: u64,
+    },
+    Pay(Payment),
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Error {
+    Config,
+    Authority,
+    Finding,
+    Limit,
+    Funds,
+    Order,
+    Duplicate,
+    Time,
+    Capacity,
+    Snapshot,
+}
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Ledger {
+    process: Process,
+    reviewers: Vec<ResidentId>,
+    max_fine: u64,
+    opening: BTreeMap<Account, u64>,
+    balances: BTreeMap<Account, u64>,
+    orders: BTreeMap<ProceedingId, Order>,
+    paid: BTreeMap<ProceedingId, u64>,
+    history: Vec<Event>,
+}
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Snapshot {
+    version: u8,
+    process: Process,
+    reviewers: Vec<ResidentId>,
+    max_fine: u64,
+    opening: BTreeMap<Account, u64>,
+    history: Vec<Event>,
+}
+impl Ledger {
+    pub fn new(
+        process: &Process,
+        reviewers: Vec<ResidentId>,
+        max_fine: u64,
+        balances: BTreeMap<Account, u64>,
+    ) -> Result<Self, Error> {
+        if reviewers.is_empty()
+            || reviewers.len() > 256
+            || max_fine == 0
+            || balances.len() > 512
+            || !balances.contains_key(&Account::Treasury)
+        {
+            return Err(Error::Config);
+        }
+        Ok(Self {
+            process: process.clone(),
+            reviewers,
+            max_fine,
+            opening: balances.clone(),
+            balances,
+            orders: BTreeMap::new(),
+            paid: BTreeMap::new(),
+            history: Vec::new(),
+        })
+    }
+    pub fn apply(&mut self, event: Event) -> Result<(), Error> {
+        if self.history.len() >= LIMIT {
+            return Err(Error::Capacity);
+        }
+        if self.history.last().is_some_and(|e| e.tick() > event.tick()) {
+            return Err(Error::Time);
+        }
+        match event {
+            Event::Order {
+                order, reviewer, ..
+            } => {
+                if !self.reviewers.contains(&reviewer) {
+                    return Err(Error::Authority);
+                }
+                if self.orders.contains_key(&order.proceeding) {
+                    return Err(Error::Duplicate);
+                }
+                let p = self
+                    .process
+                    .get(reviewer, order.proceeding)
+                    .map_err(|_| Error::Authority)?
+                    .ok_or(Error::Order)?;
+                if p.finding != Finding::Supported || p.subject != order.subject {
+                    return Err(Error::Finding);
+                }
+                if order.fine > self.max_fine
+                    || order.restitution > order.stated_loss
+                    || order.restitution > 0 && order.victim.is_none()
+                {
+                    return Err(Error::Limit);
+                }
+                if !self
+                    .balances
+                    .contains_key(&Account::Resident(order.subject))
+                    || order
+                        .victim
+                        .is_some_and(|v| !self.balances.contains_key(&Account::Resident(v)))
+                {
+                    return Err(Error::Config);
+                }
+                self.orders.insert(order.proceeding, order);
+            }
+            Event::Pay(p) => {
+                let o = self.orders.get(&p.proceeding).ok_or(Error::Order)?;
+                if p.from != o.subject || p.amount == 0 {
+                    return Err(Error::Order);
+                }
+                let done = self.paid.get(&p.proceeding).copied().unwrap_or(0);
+                let due = o.fine.checked_add(o.restitution).ok_or(Error::Limit)?;
+                let next = done.checked_add(p.amount).ok_or(Error::Limit)?;
+                if next > due {
+                    return Err(Error::Limit);
+                }
+                let balance = self
+                    .balances
+                    .get(&Account::Resident(p.from))
+                    .copied()
+                    .ok_or(Error::Funds)?;
+                if balance < p.amount {
+                    return Err(Error::Funds);
+                }
+                let fine_left = o.fine.saturating_sub(done);
+                let fine_paid = p.amount.min(fine_left);
+                let rest_paid = p.amount - fine_paid;
+                self.balances
+                    .insert(Account::Resident(p.from), balance - p.amount);
+                let treasury = self.balances.get(&Account::Treasury).copied().unwrap_or(0);
+                self.balances.insert(
+                    Account::Treasury,
+                    treasury.checked_add(fine_paid).ok_or(Error::Limit)?,
+                );
+                if rest_paid > 0 {
+                    let v = o.victim.ok_or(Error::Order)?;
+                    let b = self.balances[&Account::Resident(v)];
+                    self.balances.insert(
+                        Account::Resident(v),
+                        b.checked_add(rest_paid).ok_or(Error::Limit)?,
+                    );
+                }
+                self.paid.insert(p.proceeding, next);
+            }
+        }
+        self.history.push(event);
+        Ok(())
+    }
+    pub fn balance(&self, a: Account) -> u64 {
+        self.balances.get(&a).copied().unwrap_or(0)
+    }
+    pub fn paid(&self, id: ProceedingId) -> u64 {
+        self.paid.get(&id).copied().unwrap_or(0)
+    }
+    pub fn snapshot(&self) -> Snapshot {
+        Snapshot {
+            version: 1,
+            process: self.process.clone(),
+            reviewers: self.reviewers.clone(),
+            max_fine: self.max_fine,
+            opening: self.opening.clone(),
+            history: self.history.clone(),
+        }
+    }
+    pub fn restore(s: &Snapshot) -> Result<Self, Error> {
+        if s.version != 1 || s.history.len() > LIMIT {
+            return Err(Error::Snapshot);
+        }
+        let mut x = Self::new(
+            &s.process,
+            s.reviewers.clone(),
+            s.max_fine,
+            s.opening.clone(),
+        )
+        .map_err(|_| Error::Snapshot)?;
+        for &e in &s.history {
+            x.apply(e).map_err(|_| Error::Snapshot)?
+        }
+        if x.snapshot() != *s {
+            return Err(Error::Snapshot);
+        }
+        Ok(x)
+    }
+}
+impl Event {
+    fn tick(self) -> u64 {
+        match self {
+            Self::Order { tick, .. } => tick,
+            Self::Pay(p) => p.tick,
+        }
+    }
+}
