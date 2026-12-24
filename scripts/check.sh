@@ -538,3 +538,6 @@ done
 cmp "$tmp/cj04-1" "$tmp/cj04-2"
 cat "$tmp/cj04-1"
 echo 'CJ04 workload passed'
+
+# CJ05: due process and appeal replay.
+cargo test --locked -p ordina-core justice::process::tests -- --nocapture
