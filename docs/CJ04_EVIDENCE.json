@@ -1,0 +1,31 @@
+{
+  "slice": "CJ04",
+  "verified_commit": "0987644bbbd36b7e3dfff0d6fdd8a53db9f1c7e5",
+  "run": "https://github.com/sguzman/ordina/actions/runs/51483691359",
+  "jobs": {
+    "kernel": 159102219875,
+    "nix": 159102219398
+  },
+  "results": {
+    "kernel": "success",
+    "nix": "success",
+    "core_passed": 148,
+    "core_ignored": 1,
+    "integration_passed": 3,
+    "matching_rows": 12
+  },
+  "rows": [
+    "CJ04_ROW work=10 travel=0 report=1 outcome=ReadyForIndependentReview replay_equal=true",
+    "CJ04_ROW work=10 travel=0 report=2 outcome=MissingStatement replay_equal=true",
+    "CJ04_ROW work=10 travel=10 report=1 outcome=ReadyForIndependentReview replay_equal=true",
+    "CJ04_ROW work=10 travel=10 report=2 outcome=MissingStatement replay_equal=true",
+    "CJ04_ROW work=30 travel=0 report=1 outcome=ReadyForIndependentReview replay_equal=true",
+    "CJ04_ROW work=30 travel=0 report=2 outcome=MissingStatement replay_equal=true",
+    "CJ04_ROW work=30 travel=10 report=1 outcome=ReadyForIndependentReview replay_equal=true",
+    "CJ04_ROW work=30 travel=10 report=2 outcome=MissingStatement replay_equal=true",
+    "CJ04_ROW work=50 travel=0 report=1 outcome=ReadyForIndependentReview replay_equal=true",
+    "CJ04_ROW work=50 travel=0 report=2 outcome=MissingStatement replay_equal=true",
+    "CJ04_ROW work=50 travel=10 report=1 outcome=ReadyForIndependentReview replay_equal=true",
+    "CJ04_ROW work=50 travel=10 report=2 outcome=MissingStatement replay_equal=true"
+  ]
+}

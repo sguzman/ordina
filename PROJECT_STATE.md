@@ -1,8 +1,8 @@
 # Project state — 2026-12-23
 
-CJ04 candidate committed at 57fb42882accdba37cbe8657d9793ad9432f7104. Administrative review workload, supplied work/travel costs, qualification and capacity checks are implemented. Formatting and focused CI are pending in [run 51465959148](https://github.com/sguzman/ordina/actions/runs/51465959148); the kernel job remained queued at the last check. Full host/Nix verification and evidence archival remain pending. The standard CI workflow is restored. Do not advance to CJ05 until CJ04 is verified.
+CJ04 COMPLETE. Strict [CI 51483691359](https://github.com/sguzman/ordina/actions/runs/51483691359) passed host/Nix at 0987644bbbd36b7e3dfff0d6fdd8a53db9f1c7e5, 148 core + 3 integration tests per toolchain, 1 core ignored and 12 matching rows. Evidence docs/CJ04_EVIDENCE.json. Finite administrative work capacity, supplied travel cost, qualified review and deferred tasks verified. See docs/CJ04_WORKLOAD.md.
 
-
+Active CJ05: due process, notice, review, adjudication and appeal. CJ06–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive CJ05 before CJ06.
 CJ03 COMPLETE. Strict [CI 51451662884](https://github.com/sguzman/ordina/actions/runs/51451662884) passed host/Nix at 2bb4fe57e3e659cfb12ae1a1ab80caa06de49e1f, 146 core + 3 integration tests per toolchain, 1 core ignored and 12 matching rows. Evidence docs/CJ03_EVIDENCE.json. Voluntary reporting, duplicate attachment, authorized evidence access and case lifecycle verified. See docs/CJ03_REPORTING.md.
 
 
