@@ -8,23 +8,51 @@ const LIMIT: usize = 2048;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Event {
-    Discharge { proceeding: ProceedingId, resident: ResidentId, tick: u64 },
-    Invite { from: ResidentId, to: ResidentId, tick: u64 },
-    Respond { from: ResidentId, to: ResidentId, accept: bool, tick: u64 },
-    Contact { from: ResidentId, to: ResidentId, response: i8, tick: u64 },
+    Discharge {
+        proceeding: ProceedingId,
+        resident: ResidentId,
+        tick: u64,
+    },
+    Invite {
+        from: ResidentId,
+        to: ResidentId,
+        tick: u64,
+    },
+    Respond {
+        from: ResidentId,
+        to: ResidentId,
+        accept: bool,
+        tick: u64,
+    },
+    Contact {
+        from: ResidentId,
+        to: ResidentId,
+        response: i8,
+        tick: u64,
+    },
 }
 
 impl Event {
     fn tick(self) -> u64 {
         match self {
-            Self::Discharge { tick, .. } | Self::Invite { tick, .. }
-            | Self::Respond { tick, .. } | Self::Contact { tick, .. } => tick,
+            Self::Discharge { tick, .. }
+            | Self::Invite { tick, .. }
+            | Self::Respond { tick, .. }
+            | Self::Contact { tick, .. } => tick,
         }
     }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Error { Config, Resident, Authority, Sequence, Time, Capacity, Snapshot }
+pub enum Error {
+    Config,
+    Resident,
+    Authority,
+    Sequence,
+    Time,
+    Capacity,
+    Snapshot,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Tie {
@@ -34,7 +62,13 @@ pub struct Tie {
 }
 
 impl Default for Tie {
-    fn default() -> Self { Self { trust: 50, contacts: 0, refusals: 0 } }
+    fn default() -> Self {
+        Self {
+            trust: 50,
+            contacts: 0,
+            refusals: 0,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -59,11 +93,24 @@ pub struct Snapshot {
 }
 
 impl Reintegration {
-    pub fn new(ledger: &Ledger, custody: &Custody, residents: BTreeSet<ResidentId>) -> Result<Self, Error> {
-        if residents.len() > 256 { return Err(Error::Config); }
-        Ok(Self { ledger: ledger.clone(), custody: custody.clone(), residents,
-            discharged: BTreeMap::new(), invitations: BTreeSet::new(), accepted: BTreeSet::new(),
-            ties: BTreeMap::new(), history: Vec::new() })
+    pub fn new(
+        ledger: &Ledger,
+        custody: &Custody,
+        residents: BTreeSet<ResidentId>,
+    ) -> Result<Self, Error> {
+        if residents.len() > 256 {
+            return Err(Error::Config);
+        }
+        Ok(Self {
+            ledger: ledger.clone(),
+            custody: custody.clone(),
+            residents,
+            discharged: BTreeMap::new(),
+            invitations: BTreeSet::new(),
+            accepted: BTreeSet::new(),
+            ties: BTreeMap::new(),
+            history: Vec::new(),
+        })
     }
 
     fn pair(&self, from: ResidentId, to: ResidentId) -> Result<(), Error> {
@@ -74,13 +121,27 @@ impl Reintegration {
     }
 
     pub fn apply(&mut self, event: Event) -> Result<(), Error> {
-        if self.history.len() >= LIMIT { return Err(Error::Capacity); }
-        if self.history.last().is_some_and(|e| e.tick() > event.tick()) { return Err(Error::Time); }
+        if self.history.len() >= LIMIT {
+            return Err(Error::Capacity);
+        }
+        if self.history.last().is_some_and(|e| e.tick() > event.tick()) {
+            return Err(Error::Time);
+        }
         match event {
-            Event::Discharge { proceeding, resident, tick } => {
-                if !self.residents.contains(&resident) { return Err(Error::Resident); }
-                if self.discharged.contains_key(&proceeding) { return Err(Error::Sequence); }
-                if !self.ledger.settled_for(proceeding, resident, tick) || self.custody.active_for(resident, tick) {
+            Event::Discharge {
+                proceeding,
+                resident,
+                tick,
+            } => {
+                if !self.residents.contains(&resident) {
+                    return Err(Error::Resident);
+                }
+                if self.discharged.contains_key(&proceeding) {
+                    return Err(Error::Sequence);
+                }
+                if !self.ledger.settled_for(proceeding, resident, tick)
+                    || self.custody.active_for(resident, tick)
+                {
                     return Err(Error::Authority);
                 }
                 self.discharged.insert(proceeding, resident);
@@ -92,16 +153,29 @@ impl Reintegration {
                     return Err(Error::Sequence);
                 }
             }
-            Event::Respond { from, to, accept, .. } => {
+            Event::Respond {
+                from, to, accept, ..
+            } => {
                 self.pair(from, to)?;
-                if !self.invitations.remove(&(to, from)) { return Err(Error::Sequence); }
-                if accept { self.accepted.insert((to, from)); }
-                else { self.ties.entry((from, to)).or_default().refusals += 1; }
+                if !self.invitations.remove(&(to, from)) {
+                    return Err(Error::Sequence);
+                }
+                if accept {
+                    self.accepted.insert((from, to));
+                } else {
+                    self.ties.entry((from, to)).or_default().refusals += 1;
+                }
             }
-            Event::Contact { from, to, response, .. } => {
+            Event::Contact {
+                from, to, response, ..
+            } => {
                 self.pair(from, to)?;
-                if !(-2..=2).contains(&response) { return Err(Error::Sequence); }
-                if !self.accepted.contains(&(from, to)) { return Err(Error::Sequence); }
+                if !(-2..=2).contains(&response) {
+                    return Err(Error::Sequence);
+                }
+                if !self.accepted.contains(&(from, to)) {
+                    return Err(Error::Sequence);
+                }
                 // Both directed responses are supplied independently through contact.
                 let tie = self.ties.entry((from, to)).or_default();
                 tie.trust = (i16::from(tie.trust) + i16::from(response)).clamp(0, 100) as u8;
@@ -116,19 +190,35 @@ impl Reintegration {
     /// The caller supplies the resident whose outgoing knowledge is requested.
     pub fn personal_tie(&self, resident: ResidentId, other: ResidentId) -> Result<Tie, Error> {
         self.pair(resident, other)?;
-        Ok(self.ties.get(&(resident, other)).copied().unwrap_or_default())
+        Ok(self
+            .ties
+            .get(&(resident, other))
+            .copied()
+            .unwrap_or_default())
     }
 
     pub fn snapshot(&self) -> Snapshot {
-        Snapshot { version: 1, ledger: self.ledger.clone(), custody: self.custody.clone(),
-            residents: self.residents.clone(), history: self.history.clone() }
+        Snapshot {
+            version: 1,
+            ledger: self.ledger.clone(),
+            custody: self.custody.clone(),
+            residents: self.residents.clone(),
+            history: self.history.clone(),
+        }
     }
 
     pub fn restore(s: &Snapshot) -> Result<Self, Error> {
-        if s.version != 1 || s.history.len() > LIMIT { return Err(Error::Snapshot); }
-        let mut world = Self::new(&s.ledger, &s.custody, s.residents.clone()).map_err(|_| Error::Snapshot)?;
-        for &event in &s.history { world.apply(event).map_err(|_| Error::Snapshot)?; }
-        if world.snapshot() != *s { return Err(Error::Snapshot); }
+        if s.version != 1 || s.history.len() > LIMIT {
+            return Err(Error::Snapshot);
+        }
+        let mut world =
+            Self::new(&s.ledger, &s.custody, s.residents.clone()).map_err(|_| Error::Snapshot)?;
+        for &event in &s.history {
+            world.apply(event).map_err(|_| Error::Snapshot)?;
+        }
+        if world.snapshot() != *s {
+            return Err(Error::Snapshot);
+        }
         Ok(world)
     }
 }
@@ -136,10 +226,12 @@ impl Reintegration {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::justice::sanctions::{Account, Custody, Ledger, Order, Event as SanctionEvent, Payment};
     use crate::justice::evidence::Evidence;
-    use crate::justice::process::{Event as PE, Process, Finding};
+    use crate::justice::process::{Event as PE, Finding, Process};
     use crate::justice::reporting::{CaseId, Cases, Event as CE, Report, ReportId};
+    use crate::justice::sanctions::{
+        Account, Custody, Event as SanctionEvent, Ledger, Order, Payment,
+    };
     use crate::justice::{Action, Candidate, IncidentId, Kind, Property, Register};
     use crate::physical::{buildings::BuildingRegister, zoning::LandRegister, ParcelId, Topology};
     use crate::regional::Config;
@@ -227,27 +319,100 @@ mod tests {
         )
     }
 
-
     #[test]
     fn discharge_and_consent() {
         let (mut ledger, custody, ids) = fixture();
-        let order = Order { proceeding: ProceedingId(1), subject: ids[0], fine: 10,
-            victim: Some(ids[2]), restitution: 20, stated_loss: 20 };
-        ledger.apply(SanctionEvent::Order { order, reviewer: ids[1], tick: 6 }).unwrap();
+        let order = Order {
+            proceeding: ProceedingId(1),
+            subject: ids[0],
+            fine: 10,
+            victim: Some(ids[2]),
+            restitution: 20,
+            stated_loss: 20,
+        };
+        ledger
+            .apply(SanctionEvent::Order {
+                order,
+                reviewer: ids[1],
+                tick: 6,
+            })
+            .unwrap();
         let residents = ids.iter().copied().collect();
         let mut pending = Reintegration::new(&ledger, &custody, residents).unwrap();
-        assert_eq!(pending.apply(Event::Discharge { proceeding: ProceedingId(1), resident: ids[0], tick: 6 }), Err(Error::Authority));
-        ledger.apply(SanctionEvent::Pay(Payment { proceeding: ProceedingId(1), from: ids[0], amount: 30, tick: 7 })).unwrap();
-        let mut world = Reintegration::new(&ledger, &custody, ids.iter().copied().collect()).unwrap();
-        world.apply(Event::Discharge { proceeding: ProceedingId(1), resident: ids[0], tick: 8 }).unwrap();
+        assert_eq!(
+            pending.apply(Event::Discharge {
+                proceeding: ProceedingId(1),
+                resident: ids[0],
+                tick: 6
+            }),
+            Err(Error::Authority)
+        );
+        ledger
+            .apply(SanctionEvent::Pay(Payment {
+                proceeding: ProceedingId(1),
+                from: ids[0],
+                amount: 30,
+                tick: 7,
+            }))
+            .unwrap();
+        let mut world =
+            Reintegration::new(&ledger, &custody, ids.iter().copied().collect()).unwrap();
+        world
+            .apply(Event::Discharge {
+                proceeding: ProceedingId(1),
+                resident: ids[0],
+                tick: 8,
+            })
+            .unwrap();
         assert_eq!(world.personal_tie(ids[1], ids[0]).unwrap(), Tie::default());
-        assert_eq!(world.apply(Event::Contact { from: ids[1], to: ids[0], response: 2, tick: 9 }), Err(Error::Sequence));
-        world.apply(Event::Invite { from: ids[0], to: ids[1], tick: 9 }).unwrap();
-        world.apply(Event::Respond { from: ids[1], to: ids[0], accept: false, tick: 10 }).unwrap();
+        assert_eq!(
+            world.apply(Event::Contact {
+                from: ids[1],
+                to: ids[0],
+                response: 2,
+                tick: 9
+            }),
+            Err(Error::Sequence)
+        );
+        world
+            .apply(Event::Invite {
+                from: ids[0],
+                to: ids[1],
+                tick: 9,
+            })
+            .unwrap();
+        world
+            .apply(Event::Respond {
+                from: ids[1],
+                to: ids[0],
+                accept: false,
+                tick: 10,
+            })
+            .unwrap();
         assert_eq!(world.personal_tie(ids[1], ids[0]).unwrap().refusals, 1);
-        world.apply(Event::Invite { from: ids[0], to: ids[1], tick: 11 }).unwrap();
-        world.apply(Event::Respond { from: ids[1], to: ids[0], accept: true, tick: 12 }).unwrap();
-        world.apply(Event::Contact { from: ids[1], to: ids[0], response: 2, tick: 13 }).unwrap();
+        world
+            .apply(Event::Invite {
+                from: ids[0],
+                to: ids[1],
+                tick: 11,
+            })
+            .unwrap();
+        world
+            .apply(Event::Respond {
+                from: ids[1],
+                to: ids[0],
+                accept: true,
+                tick: 12,
+            })
+            .unwrap();
+        world
+            .apply(Event::Contact {
+                from: ids[1],
+                to: ids[0],
+                response: 2,
+                tick: 13,
+            })
+            .unwrap();
         assert_eq!(world.personal_tie(ids[1], ids[0]).unwrap().trust, 52);
         assert_eq!(world.personal_tie(ids[0], ids[1]).unwrap().trust, 50);
         assert_eq!(Reintegration::restore(&world.snapshot()).unwrap(), world);
