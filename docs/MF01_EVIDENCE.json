@@ -1,0 +1,17 @@
+{
+  "slice": "MF01",
+  "verified_commit": "4f4e0c7d277edf3697b467ce8fdc090a265d43ca",
+  "ci": "https://github.com/sguzman/ordina/actions/runs/51625746323",
+  "jobs": {
+    "kernel": 159572441688,
+    "nix": 159572442242
+  },
+  "results": {
+    "kernel": "success",
+    "nix": "success",
+    "core_passed": 154,
+    "core_ignored": 1,
+    "integration_passed": 3,
+    "municipal_tests": 1
+  }
+}

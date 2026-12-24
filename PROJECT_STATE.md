@@ -6,7 +6,9 @@ CJ07 COMPLETE. Strict [CI 51621912551](https://github.com/sguzman/ordina/actions
 
 CJ08 COMPLETE. Strict [CI 51624144936](https://github.com/sguzman/ordina/actions/runs/51624144936) passed host/Nix at b818479c355824ca9ddd12cabe300c0db6dd9815, 153 core + 3 integration tests per toolchain and 1 core ignored. Five civic scenarios matched across toolchains. Evidence docs/CJ08_EVIDENCE.json. See docs/CJ08_REVIEW.md.
 
-Active MF01: municipal accounts. MF02–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive MF01 before MF02.
+MF01 COMPLETE. Strict [CI 51625746323](https://github.com/sguzman/ordina/actions/runs/51625746323) passed host/Nix at 4f4e0c7d277edf3697b467ce8fdc090a265d43ca, 154 core + 3 integration tests per toolchain and 1 core ignored. Evidence docs/MF01_EVIDENCE.json. See docs/MF01_ACCOUNTS.md.
+
+Active MF02: revenues and obligations. MF03–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive MF02 before MF03.
 
 CJ04 COMPLETE. Strict [CI 51483691359](https://github.com/sguzman/ordina/actions/runs/51483691359) passed host/Nix at 0987644bbbd36b7e3dfff0d6fdd8a53db9f1c7e5, 148 core + 3 integration tests per toolchain, 1 core ignored and 12 matching rows. Evidence docs/CJ04_EVIDENCE.json. Finite administrative work capacity, supplied travel cost, qualified review and deferred tasks verified. See docs/CJ04_WORKLOAD.md.
 
