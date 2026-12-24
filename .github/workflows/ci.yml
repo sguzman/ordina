@@ -18,7 +18,7 @@ jobs:
           echo CJ08_FORMAT_END
           git diff -- crates/ordina-core/src/justice.rs
           cargo clippy --locked --workspace --all-targets -- -D warnings
-          cargo test --locked -p ordina-core justice::review::tests::integrated_civic_matrix -- --nocapture
+          cargo test --locked -p ordina-core justice::review::integrated_civic_matrix -- --nocapture
   nix:
     if: false
     runs-on: ubuntu-latest
