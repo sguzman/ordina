@@ -10,6 +10,7 @@ pub mod household;
 pub mod justice;
 pub mod labor;
 pub mod media;
+pub mod municipal;
 pub mod physical;
 pub mod regional;
 pub mod review;

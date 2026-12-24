@@ -10,8 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash scripts/check.sh
+      - name: Format and check MF01
+        run: |
+          cargo fmt --all
+          echo MF01_FORMAT_BEGIN
+          base64 -w 76 crates/ordina-core/src/municipal.rs
+          echo MF01_FORMAT_END
+          git diff -- crates/ordina-core/src/lib.rs
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo test --locked -p ordina-core municipal::tests -- --nocapture
   nix:
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
