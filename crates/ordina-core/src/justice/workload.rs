@@ -308,7 +308,7 @@ mod tests {
                     qualified: true,
                 },
                 Reviewer {
-                    id: ids[3],
+                    id: ids[0],
                     minutes_per_period: 60,
                     qualified: false,
                 },
