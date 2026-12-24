@@ -1,0 +1,24 @@
+{
+  "slice": "CJ08",
+  "verified_commit": "b818479c355824ca9ddd12cabe300c0db6dd9815",
+  "ci": "https://github.com/sguzman/ordina/actions/runs/51624144936",
+  "jobs": {
+    "kernel": 159567090622,
+    "nix": 159567090172
+  },
+  "results": {
+    "kernel": "success",
+    "nix": "success",
+    "core_passed": 153,
+    "core_ignored": 1,
+    "integration_passed": 3,
+    "matching_rows": 5
+  },
+  "rows": [
+    "CJ08_ROW scenario=none replay=true",
+    "CJ08_ROW scenario=unreported replay=true",
+    "CJ08_ROW scenario=unwitnessed replay=true",
+    "CJ08_ROW scenario=disputed replay=true",
+    "CJ08_ROW scenario=resolved replay=true"
+  ]
+}
