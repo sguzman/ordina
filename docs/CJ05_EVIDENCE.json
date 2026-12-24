@@ -1,0 +1,18 @@
+{
+  "slice": "CJ05",
+  "verified_commit": "367f1ffad4fe60e8f13c30ee592d0efaa26486ed",
+  "run": "https://github.com/sguzman/ordina/actions/runs/51486947966",
+  "jobs": {
+    "kernel": 159113028100,
+    "nix": 159113028673
+  },
+  "results": {
+    "kernel": "success",
+    "nix": "success",
+    "core_passed": 149,
+    "core_ignored": 1,
+    "integration_passed": 3,
+    "cj04_matching_rows": 12,
+    "cj05_tests": 1
+  }
+}

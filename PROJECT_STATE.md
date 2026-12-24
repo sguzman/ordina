@@ -2,7 +2,9 @@
 
 CJ04 COMPLETE. Strict [CI 51483691359](https://github.com/sguzman/ordina/actions/runs/51483691359) passed host/Nix at 0987644bbbd36b7e3dfff0d6fdd8a53db9f1c7e5, 148 core + 3 integration tests per toolchain, 1 core ignored and 12 matching rows. Evidence docs/CJ04_EVIDENCE.json. Finite administrative work capacity, supplied travel cost, qualified review and deferred tasks verified. See docs/CJ04_WORKLOAD.md.
 
-Active CJ05: due process, notice, review, adjudication and appeal. CJ06–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive CJ05 before CJ06.
+CJ05 COMPLETE. Strict [CI 51486947966](https://github.com/sguzman/ordina/actions/runs/51486947966) passed host/Nix at 367f1ffad4fe60e8f13c30ee592d0efaa26486ed, 149 core + 3 integration tests per toolchain, 1 core ignored. CJ04's 12 matching rows remained equal and CJ05 replay and appeal test passed. Evidence docs/CJ05_EVIDENCE.json. Notices, reasoned findings, evidence requirement for supported findings, appeal deadline and independent appeal reviewer verified. See docs/CJ05_PROCESS.md.
+
+Active CJ06: proportional sanctions and restitution. CJ07–CJ08 and MF01–MF08 pending. Follow docs/INFRASTRUCTURE_ROADMAP.md. Verify and archive CJ06 before CJ07.
 CJ03 COMPLETE. Strict [CI 51451662884](https://github.com/sguzman/ordina/actions/runs/51451662884) passed host/Nix at 2bb4fe57e3e659cfb12ae1a1ab80caa06de49e1f, 146 core + 3 integration tests per toolchain, 1 core ignored and 12 matching rows. Evidence docs/CJ03_EVIDENCE.json. Voluntary reporting, duplicate attachment, authorized evidence access and case lifecycle verified. See docs/CJ03_REPORTING.md.
 
 
