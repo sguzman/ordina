@@ -1,419 +1,420 @@
-//! CJ01: synthetic nonfatal incident candidates and property authorization.
-pub mod evidence;
-pub mod process;
-pub mod reintegration;
-pub mod reporting;
-pub mod sanctions;
-pub mod workload;
-
-use crate::economy::AccountId;
-use crate::physical::buildings::{BuildingId, BuildingRegister};
-use crate::physical::zoning::{Holder, LandRegister};
-use crate::physical::ParcelId;
-use crate::social::{Resident, ResidentId};
+//! CJ07: voluntary encounters and private directed trust after legal discharge.
+use super::process::ProceedingId;
+use super::sanctions::{Custody, Ledger};
+use crate::social::ResidentId;
 use std::collections::{BTreeMap, BTreeSet};
 
 const LIMIT: usize = 2048;
 
-macro_rules! id_type {
-    ($name:ident) => {
-        #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-        pub struct $name(pub u64);
-    };
-}
-id_type!(IncidentId);
-id_type!(ItemId);
-id_type!(GrantId);
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub enum Property {
-    Parcel(ParcelId),
-    Building(BuildingId),
-    Item(ItemId),
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Item {
-    pub id: ItemId,
-    pub parcel: ParcelId,
-    pub owner: Holder,
+pub enum Event {
+    Discharge {
+        proceeding: ProceedingId,
+        resident: ResidentId,
+        tick: u64,
+    },
+    Invite {
+        from: ResidentId,
+        to: ResidentId,
+        tick: u64,
+    },
+    Respond {
+        from: ResidentId,
+        to: ResidentId,
+        accept: bool,
+        tick: u64,
+    },
+    Contact {
+        from: ResidentId,
+        to: ResidentId,
+        response: i8,
+        tick: u64,
+    },
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Action {
-    Enter,
-    Handle,
-    Alter,
-    Dispute,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Kind {
-    Mischief,
-    Damage,
-    Theft,
-    Trespass,
-    Fighting,
-}
-
-impl Kind {
-    fn accepts(self, action: Action, property: Property) -> bool {
+impl Event {
+    fn tick(self) -> u64 {
         match self {
-            Self::Mischief | Self::Damage => action == Action::Alter,
-            Self::Theft => action == Action::Handle && matches!(property, Property::Item(_)),
-            Self::Trespass => action == Action::Enter && !matches!(property, Property::Item(_)),
-            Self::Fighting => {
-                action == Action::Dispute
-                    && matches!(property, Property::Parcel(_) | Property::Building(_))
-            }
+            Self::Discharge { tick, .. }
+            | Self::Invite { tick, .. }
+            | Self::Respond { tick, .. }
+            | Self::Contact { tick, .. } => tick,
         }
     }
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Grant {
-    pub id: GrantId,
-    pub issuer: Holder,
-    pub resident: ResidentId,
-    pub property: Property,
-    pub action: Action,
-    pub from: u64,
-    /// Exclusive end tick.
-    pub until: u64,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Candidate {
-    pub id: IncidentId,
-    pub tick: u64,
-    pub resident: ResidentId,
-    pub property: Property,
-    pub kind: Kind,
-    pub action: Action,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Authorization {
-    Owner,
-    Grant(GrantId),
-    NoGrant,
-    NotApplicable,
-}
-
-/// A classification of synthetic input, without a finding of guilt.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Record {
-    pub candidate: Candidate,
-    pub parcel: ParcelId,
-    pub authorization: Authorization,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error {
     Config,
     Resident,
-    Property,
-    Grant,
-    Action,
-    Duplicate,
+    Authority,
+    Sequence,
     Time,
     Capacity,
     Snapshot,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Tie {
+    pub trust: u8,
+    pub contacts: u64,
+    pub refusals: u64,
+}
+
+impl Default for Tie {
+    fn default() -> Self {
+        Self {
+            trust: 50,
+            contacts: 0,
+            refusals: 0,
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Register {
-    owners: BTreeMap<Property, (ParcelId, Holder)>,
-    residents: BTreeMap<ResidentId, AccountId>,
-    grants: BTreeMap<GrantId, Grant>,
-    records: BTreeMap<IncidentId, Record>,
-    history: Vec<Candidate>,
+pub struct Reintegration {
+    ledger: Ledger,
+    custody: Custody,
+    residents: BTreeSet<ResidentId>,
+    discharged: BTreeMap<ProceedingId, ResidentId>,
+    invitations: BTreeSet<(ResidentId, ResidentId)>,
+    accepted: BTreeSet<(ResidentId, ResidentId)>,
+    ties: BTreeMap<(ResidentId, ResidentId), Tie>,
+    history: Vec<Event>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Snapshot {
     version: u8,
-    owners: BTreeMap<Property, (ParcelId, Holder)>,
-    residents: BTreeMap<ResidentId, AccountId>,
-    grants: BTreeMap<GrantId, Grant>,
-    history: Vec<Candidate>,
+    ledger: Ledger,
+    custody: Custody,
+    residents: BTreeSet<ResidentId>,
+    history: Vec<Event>,
 }
 
-impl Register {
+impl Reintegration {
     pub fn new(
-        land: &LandRegister,
-        buildings: &BuildingRegister,
-        residents: &[Resident],
-        items: &[Item],
-        grants: &[Grant],
+        ledger: &Ledger,
+        custody: &Custody,
+        residents: BTreeSet<ResidentId>,
     ) -> Result<Self, Error> {
-        if items.len() > 256 || grants.len() > 256 || residents.len() > 256 {
+        if residents.len() > 256 {
             return Err(Error::Config);
         }
-        let mut owners = BTreeMap::new();
-        for r in land.records() {
-            owners.insert(Property::Parcel(r.parcel), (r.parcel, r.title));
-        }
-        for b in buildings.buildings() {
-            let r = land.record(b.parcel).ok_or(Error::Property)?;
-            owners.insert(Property::Building(b.id), (b.parcel, r.title));
-        }
-        for item in items {
-            if item.id.0 == 0
-                || !item.owner.known()
-                || land.record(item.parcel).is_none()
-                || owners
-                    .insert(Property::Item(item.id), (item.parcel, item.owner))
-                    .is_some()
-            {
-                return Err(Error::Config);
-            }
-        }
-        let mut people = BTreeMap::new();
-        for r in residents {
-            if r.id.0 == 0
-                || !Holder::Account(r.household).known()
-                || people.insert(r.id, r.household).is_some()
-            {
-                return Err(Error::Config);
-            }
-        }
-        let mut permissions = BTreeMap::new();
-        for &g in grants {
-            if g.id.0 == 0
-                || g.from >= g.until
-                || !people.contains_key(&g.resident)
-                || !owners
-                    .get(&g.property)
-                    .is_some_and(|(_, owner)| *owner == g.issuer)
-                || g.action == Action::Dispute
-                || permissions.insert(g.id, g).is_some()
-            {
-                return Err(Error::Grant);
-            }
-        }
         Ok(Self {
-            owners,
-            residents: people,
-            grants: permissions,
-            records: BTreeMap::new(),
+            ledger: ledger.clone(),
+            custody: custody.clone(),
+            residents,
+            discharged: BTreeMap::new(),
+            invitations: BTreeSet::new(),
+            accepted: BTreeSet::new(),
+            ties: BTreeMap::new(),
             history: Vec::new(),
         })
     }
 
-    pub fn has_resident(&self, id: ResidentId) -> bool {
-        self.residents.contains_key(&id)
+    fn pair(&self, from: ResidentId, to: ResidentId) -> Result<(), Error> {
+        if from == to || !self.residents.contains(&from) || !self.residents.contains(&to) {
+            return Err(Error::Resident);
+        }
+        Ok(())
     }
 
-    pub fn records(&self) -> &BTreeMap<IncidentId, Record> {
-        &self.records
-    }
-
-    /// Authorization concerns the specified property action. A candidate is
-    /// supplied by the simulation, and its label does not establish an offense.
-    pub fn record(&mut self, candidate: Candidate) -> Result<Record, Error> {
+    pub fn apply(&mut self, event: Event) -> Result<(), Error> {
         if self.history.len() >= LIMIT {
             return Err(Error::Capacity);
         }
-        if candidate.id.0 == 0 || self.records.contains_key(&candidate.id) {
-            return Err(Error::Duplicate);
-        }
-        if self.history.last().is_some_and(|c| c.tick > candidate.tick) {
+        if self.history.last().is_some_and(|e| e.tick() > event.tick()) {
             return Err(Error::Time);
         }
-        let household = *self
-            .residents
-            .get(&candidate.resident)
-            .ok_or(Error::Resident)?;
-        let &(parcel, owner) = self
-            .owners
-            .get(&candidate.property)
-            .ok_or(Error::Property)?;
-        if !candidate.kind.accepts(candidate.action, candidate.property) {
-            return Err(Error::Action);
+        match event {
+            Event::Discharge {
+                proceeding,
+                resident,
+                tick,
+            } => {
+                if !self.residents.contains(&resident) {
+                    return Err(Error::Resident);
+                }
+                if self.discharged.contains_key(&proceeding) {
+                    return Err(Error::Sequence);
+                }
+                if !self.ledger.settled_for(proceeding, resident, tick)
+                    || self.custody.active_for(resident, tick)
+                {
+                    return Err(Error::Authority);
+                }
+                self.discharged.insert(proceeding, resident);
+                // Legal status has no effect on any personal tie.
+            }
+            Event::Invite { from, to, .. } => {
+                self.pair(from, to)?;
+                if self.accepted.contains(&(from, to)) || !self.invitations.insert((from, to)) {
+                    return Err(Error::Sequence);
+                }
+            }
+            Event::Respond {
+                from, to, accept, ..
+            } => {
+                self.pair(from, to)?;
+                if !self.invitations.remove(&(to, from)) {
+                    return Err(Error::Sequence);
+                }
+                if accept {
+                    self.accepted.insert((from, to));
+                } else {
+                    self.ties.entry((from, to)).or_default().refusals += 1;
+                }
+            }
+            Event::Contact {
+                from, to, response, ..
+            } => {
+                self.pair(from, to)?;
+                if !(-2..=2).contains(&response) {
+                    return Err(Error::Sequence);
+                }
+                if !self.accepted.contains(&(from, to)) {
+                    return Err(Error::Sequence);
+                }
+                // Both directed responses are supplied independently through contact.
+                let tie = self.ties.entry((from, to)).or_default();
+                tie.trust = (i16::from(tie.trust) + i16::from(response)).clamp(0, 100) as u8;
+                tie.contacts += 1;
+                self.accepted.remove(&(from, to));
+            }
         }
-        let authorization = if candidate.action == Action::Dispute {
-            Authorization::NotApplicable
-        } else if owner == Holder::Account(household) {
-            Authorization::Owner
-        } else if let Some(grant) = self.grants.values().find(|g| {
-            g.resident == candidate.resident
-                && g.property == candidate.property
-                && g.action == candidate.action
-                && g.from <= candidate.tick
-                && candidate.tick < g.until
-        }) {
-            Authorization::Grant(grant.id)
-        } else {
-            Authorization::NoGrant
-        };
-        let record = Record {
-            candidate,
-            parcel,
-            authorization,
-        };
-        self.records.insert(candidate.id, record);
-        self.history.push(candidate);
-        Ok(record)
+        self.history.push(event);
+        Ok(())
+    }
+
+    /// The caller supplies the resident whose outgoing knowledge is requested.
+    pub fn personal_tie(&self, resident: ResidentId, other: ResidentId) -> Result<Tie, Error> {
+        self.pair(resident, other)?;
+        Ok(self
+            .ties
+            .get(&(resident, other))
+            .copied()
+            .unwrap_or_default())
     }
 
     pub fn snapshot(&self) -> Snapshot {
         Snapshot {
             version: 1,
-            owners: self.owners.clone(),
+            ledger: self.ledger.clone(),
+            custody: self.custody.clone(),
             residents: self.residents.clone(),
-            grants: self.grants.clone(),
             history: self.history.clone(),
         }
     }
 
-    /// Restore against the same validated property and resident register.
-    pub fn restore(genesis: &Self, snapshot: &Snapshot) -> Result<Self, Error> {
-        if snapshot.version != 1
-            || !genesis.history.is_empty()
-            || snapshot.history.len() > LIMIT
-            || genesis.owners != snapshot.owners
-            || genesis.residents != snapshot.residents
-            || genesis.grants != snapshot.grants
-        {
+    pub fn restore(s: &Snapshot) -> Result<Self, Error> {
+        if s.version != 1 || s.history.len() > LIMIT {
             return Err(Error::Snapshot);
         }
-        let mut world = genesis.clone();
-        for &candidate in &snapshot.history {
-            world.record(candidate).map_err(|_| Error::Snapshot)?;
+        let mut world =
+            Self::new(&s.ledger, &s.custody, s.residents.clone()).map_err(|_| Error::Snapshot)?;
+        for &event in &s.history {
+            world.apply(event).map_err(|_| Error::Snapshot)?;
         }
-        if world.snapshot() != *snapshot {
+        if world.snapshot() != *s {
             return Err(Error::Snapshot);
         }
         Ok(world)
-    }
-
-    pub fn parcels(&self) -> BTreeSet<ParcelId> {
-        self.owners.values().map(|&(parcel, _)| parcel).collect()
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::physical::{buildings::BuildingRegister, Topology};
+    use crate::justice::evidence::Evidence;
+    use crate::justice::process::{Event as PE, Finding, Process};
+    use crate::justice::reporting::{CaseId, Cases, Event as CE, Report, ReportId};
+    use crate::justice::sanctions::{
+        Account, Custody, Event as SanctionEvent, Ledger, Order, Payment,
+    };
+    use crate::justice::{Action, Candidate, IncidentId, Kind, Property, Register};
+    use crate::physical::{buildings::BuildingRegister, zoning::LandRegister, ParcelId, Topology};
     use crate::regional::Config;
     use crate::social::SocialWorld;
-
-    fn fixture() -> (Register, Vec<Resident>) {
-        let sites = Topology::fixture();
+    fn fixture() -> (Ledger, Custody, Vec<ResidentId>) {
         let land = LandRegister::fixture();
-        let buildings = BuildingRegister::fixture(&sites, &land);
-        let social = SocialWorld::new(Config::default(), 0).unwrap();
-        let residents = social.residents().to_vec();
-        let owner = Holder::Account(residents[0].household);
-        let item = Item {
-            id: ItemId(1),
-            parcel: ParcelId(1),
-            owner,
-        };
-        let grants: Vec<_> = [
-            (Property::Parcel(ParcelId(1)), Action::Alter),
-            (Property::Parcel(ParcelId(1)), Action::Enter),
-            (Property::Item(ItemId(1)), Action::Handle),
-        ]
-        .into_iter()
-        .enumerate()
-        .map(|(i, (property, action))| Grant {
-            id: GrantId(i as u64 + 1),
-            issuer: owner,
-            resident: residents[1].id,
-            property,
-            action,
-            from: 10,
-            until: 20,
-        })
-        .collect();
-        let register = Register::new(&land, &buildings, &residents, &[item], &grants).unwrap();
-        (register, residents)
+        let buildings = BuildingRegister::fixture(&Topology::fixture(), &land);
+        let residents = SocialWorld::new(Config::default(), 0)
+            .unwrap()
+            .residents()
+            .to_vec();
+        let ids: Vec<_> = residents.iter().map(|r| r.id).collect();
+        let mut register = Register::new(&land, &buildings, &residents, &[], &[]).unwrap();
+        register
+            .record(Candidate {
+                id: IncidentId(1),
+                tick: 1,
+                resident: ids[0],
+                property: Property::Parcel(ParcelId(1)),
+                kind: Kind::Damage,
+                action: Action::Alter,
+            })
+            .unwrap();
+        let evidence = Evidence::new(&register, BTreeSet::new()).unwrap();
+        let mut cases = Cases::new(
+            &evidence,
+            &register,
+            ids.iter().copied().collect(),
+            BTreeSet::from([ids[1], ids[2]]),
+        )
+        .unwrap();
+        cases
+            .apply(CE::Report {
+                report: Report {
+                    id: ReportId(1),
+                    incident: IncidentId(1),
+                    reporter: ids[0],
+                    tick: 2,
+                    statement: None,
+                },
+                case: CaseId(1),
+            })
+            .unwrap();
+        let mut process = Process::new(
+            &cases,
+            BTreeSet::from([ids[0]]),
+            BTreeSet::from([ids[1], ids[2]]),
+        )
+        .unwrap();
+        process
+            .apply(PE::Open {
+                id: ProceedingId(1),
+                case: CaseId(1),
+                subject: ids[0],
+                reviewer: ids[1],
+                tick: 3,
+                deadline: 10,
+            })
+            .unwrap();
+        process
+            .apply(PE::Notice {
+                id: ProceedingId(1),
+                tick: 4,
+            })
+            .unwrap();
+        process
+            .apply(PE::Decide {
+                id: ProceedingId(1),
+                reviewer: ids[1],
+                tick: 5,
+                finding: Finding::Supported,
+                reason: 1,
+                evidence_count: 1,
+            })
+            .unwrap();
+        let balances = BTreeMap::from([
+            (Account::Treasury, 0),
+            (Account::Resident(ids[0]), 100),
+            (Account::Resident(ids[2]), 0),
+        ]);
+        (
+            Ledger::new(&process, vec![ids[1]], 20, balances).unwrap(),
+            Custody::new(&process, vec![ids[1]], 1, 5).unwrap(),
+            ids,
+        )
     }
 
     #[test]
-    fn authorization_and_replay() {
-        let (genesis, residents) = fixture();
-        let mut register = genesis.clone();
-        let candidate = Candidate {
-            id: IncidentId(1),
-            tick: 10,
-            resident: residents[1].id,
-            property: Property::Item(ItemId(1)),
-            kind: Kind::Theft,
-            action: Action::Handle,
+    fn discharge_and_consent() {
+        let (mut ledger, custody, ids) = fixture();
+        let order = Order {
+            proceeding: ProceedingId(1),
+            subject: ids[0],
+            fine: 10,
+            victim: Some(ids[2]),
+            restitution: 20,
+            stated_loss: 20,
         };
+        ledger
+            .apply(SanctionEvent::Order {
+                order,
+                reviewer: ids[1],
+                tick: 6,
+            })
+            .unwrap();
+        let residents = ids.iter().copied().collect();
+        let mut pending = Reintegration::new(&ledger, &custody, residents).unwrap();
         assert_eq!(
-            register.record(candidate).unwrap().authorization,
-            Authorization::Grant(GrantId(3))
-        );
-        let before = register.clone();
-        assert_eq!(register.record(candidate), Err(Error::Duplicate));
-        assert_eq!(register, before);
-        let expired = Candidate {
-            id: IncidentId(2),
-            tick: 20,
-            ..candidate
-        };
-        assert_eq!(
-            register.record(expired).unwrap().authorization,
-            Authorization::NoGrant
-        );
-        assert_eq!(
-            Register::restore(&genesis, &register.snapshot()).unwrap(),
-            register
-        );
-        assert_eq!(
-            register.record(Candidate {
-                id: IncidentId(3),
-                tick: 9,
-                ..candidate
+            pending.apply(Event::Discharge {
+                proceeding: ProceedingId(1),
+                resident: ids[0],
+                tick: 6
             }),
-            Err(Error::Time)
+            Err(Error::Authority)
         );
-    }
-
-    #[test]
-    fn matched_incident_evidence() {
-        let (genesis, residents) = fixture();
-        let cases = [
-            (Kind::Mischief, Action::Alter, Property::Parcel(ParcelId(1))),
-            (Kind::Damage, Action::Alter, Property::Parcel(ParcelId(1))),
-            (Kind::Theft, Action::Handle, Property::Item(ItemId(1))),
-            (Kind::Trespass, Action::Enter, Property::Parcel(ParcelId(1))),
-            (
-                Kind::Fighting,
-                Action::Dispute,
-                Property::Parcel(ParcelId(1)),
-            ),
-        ];
-        for (kind, action, property) in cases {
-            for resident in &residents {
-                for tick in [10, 20] {
-                    let mut register = genesis.clone();
-                    let record = register
-                        .record(Candidate {
-                            id: IncidentId(1),
-                            tick,
-                            resident: resident.id,
-                            property,
-                            kind,
-                            action,
-                        })
-                        .unwrap();
-                    if kind == Kind::Fighting {
-                        assert_eq!(record.authorization, Authorization::NotApplicable);
-                    }
-                    assert_eq!(
-                        Register::restore(&genesis, &register.snapshot()).unwrap(),
-                        register
-                    );
-                    println!("CJ01_ROW kind={kind:?} resident={} tick={tick} authorization={:?} replay_equal=true",
-                        resident.id.0, record.authorization);
-                }
-            }
-        }
+        ledger
+            .apply(SanctionEvent::Pay(Payment {
+                proceeding: ProceedingId(1),
+                from: ids[0],
+                amount: 30,
+                tick: 7,
+            }))
+            .unwrap();
+        let mut world =
+            Reintegration::new(&ledger, &custody, ids.iter().copied().collect()).unwrap();
+        world
+            .apply(Event::Discharge {
+                proceeding: ProceedingId(1),
+                resident: ids[0],
+                tick: 8,
+            })
+            .unwrap();
+        assert_eq!(world.personal_tie(ids[1], ids[0]).unwrap(), Tie::default());
+        assert_eq!(
+            world.apply(Event::Contact {
+                from: ids[1],
+                to: ids[0],
+                response: 2,
+                tick: 9
+            }),
+            Err(Error::Sequence)
+        );
+        world
+            .apply(Event::Invite {
+                from: ids[0],
+                to: ids[1],
+                tick: 9,
+            })
+            .unwrap();
+        world
+            .apply(Event::Respond {
+                from: ids[1],
+                to: ids[0],
+                accept: false,
+                tick: 10,
+            })
+            .unwrap();
+        assert_eq!(world.personal_tie(ids[1], ids[0]).unwrap().refusals, 1);
+        world
+            .apply(Event::Invite {
+                from: ids[0],
+                to: ids[1],
+                tick: 11,
+            })
+            .unwrap();
+        world
+            .apply(Event::Respond {
+                from: ids[1],
+                to: ids[0],
+                accept: true,
+                tick: 12,
+            })
+            .unwrap();
+        world
+            .apply(Event::Contact {
+                from: ids[1],
+                to: ids[0],
+                response: 2,
+                tick: 13,
+            })
+            .unwrap();
+        assert_eq!(world.personal_tie(ids[1], ids[0]).unwrap().trust, 52);
+        assert_eq!(world.personal_tie(ids[0], ids[1]).unwrap().trust, 50);
+        assert_eq!(Reintegration::restore(&world.snapshot()).unwrap(), world);
     }
 }
