@@ -118,8 +118,10 @@ impl Ledger {
                     return Err(Error::Finding);
                 }
                 if order.fine > self.max_fine
+                    || order.fine.checked_add(order.restitution).is_none()
                     || order.restitution > order.stated_loss
                     || order.restitution > 0 && order.victim.is_none()
+                    || order.victim == Some(order.subject)
                 {
                     return Err(Error::Limit);
                 }
@@ -156,21 +158,17 @@ impl Ledger {
                 let fine_left = o.fine.saturating_sub(done);
                 let fine_paid = p.amount.min(fine_left);
                 let rest_paid = p.amount - fine_paid;
-                self.balances
-                    .insert(Account::Resident(p.from), balance - p.amount);
-                let treasury = self.balances.get(&Account::Treasury).copied().unwrap_or(0);
-                self.balances.insert(
-                    Account::Treasury,
-                    treasury.checked_add(fine_paid).ok_or(Error::Limit)?,
-                );
+                let mut updated = self.balances.clone();
+                updated.insert(Account::Resident(p.from), balance - p.amount);
+                let treasury = updated.get(&Account::Treasury).copied().ok_or(Error::Config)?;
+                updated.insert(Account::Treasury, treasury.checked_add(fine_paid).ok_or(Error::Limit)?);
                 if rest_paid > 0 {
                     let v = o.victim.ok_or(Error::Order)?;
-                    let b = self.balances[&Account::Resident(v)];
-                    self.balances.insert(
-                        Account::Resident(v),
-                        b.checked_add(rest_paid).ok_or(Error::Limit)?,
-                    );
+                    if v == p.from { return Err(Error::Order); }
+                    let b = updated.get(&Account::Resident(v)).copied().ok_or(Error::Config)?;
+                    updated.insert(Account::Resident(v), b.checked_add(rest_paid).ok_or(Error::Limit)?);
                 }
+                self.balances = updated;
                 self.paid.insert(p.proceeding, next);
             }
         }
@@ -219,5 +217,55 @@ impl Event {
             Self::Order { tick, .. } => tick,
             Self::Pay(p) => p.tick,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::justice::evidence::Evidence;
+    use crate::justice::process::{Event as PE, Process};
+    use crate::justice::reporting::{CaseId, Cases, Event as CE, Report, ReportId};
+    use crate::justice::{Action, Candidate, IncidentId, Kind, Property, Register};
+    use crate::physical::{buildings::BuildingRegister, zoning::LandRegister, ParcelId, Topology};
+    use crate::regional::Config;
+    use crate::social::SocialWorld;
+    use std::collections::BTreeSet;
+
+    fn fixture() -> (Ledger, Vec<ResidentId>) {
+        let land = LandRegister::fixture();
+        let buildings = BuildingRegister::fixture(&Topology::fixture(), &land);
+        let residents = SocialWorld::new(Config::default(), 0).unwrap().residents().to_vec();
+        let ids: Vec<_> = residents.iter().map(|r| r.id).collect();
+        let mut register = Register::new(&land, &buildings, &residents, &[], &[]).unwrap();
+        register.record(Candidate { id: IncidentId(1), tick: 1, resident: ids[0],
+            property: Property::Parcel(ParcelId(1)), kind: Kind::Damage, action: Action::Alter }).unwrap();
+        let evidence = Evidence::new(&register, BTreeSet::new()).unwrap();
+        let mut cases = Cases::new(&evidence, &register, ids.iter().copied().collect(), BTreeSet::from([ids[1], ids[2]])).unwrap();
+        cases.apply(CE::Report { report: Report { id: ReportId(1), incident: IncidentId(1), reporter: ids[0], tick: 2, statement: None }, case: CaseId(1) }).unwrap();
+        let mut process = Process::new(&cases, BTreeSet::from([ids[0]]), BTreeSet::from([ids[1], ids[2]])).unwrap();
+        process.apply(PE::Open { id: ProceedingId(1), case: CaseId(1), subject: ids[0], reviewer: ids[1], tick: 3, deadline: 10 }).unwrap();
+        process.apply(PE::Notice { id: ProceedingId(1), tick: 4 }).unwrap();
+        process.apply(PE::Decide { id: ProceedingId(1), reviewer: ids[1], tick: 5, finding: Finding::Supported, reason: 1, evidence_count: 1 }).unwrap();
+        let balances = BTreeMap::from([(Account::Treasury, 0), (Account::Resident(ids[0]), 100), (Account::Resident(ids[2]), 0)]);
+        (Ledger::new(&process, vec![ids[1]], 20, balances).unwrap(), ids)
+    }
+
+    #[test]
+    fn balanced_partial_payments() {
+        let (mut ledger, ids) = fixture();
+        let order = Order { proceeding: ProceedingId(1), subject: ids[0], fine: 10, victim: Some(ids[2]), restitution: 30, stated_loss: 40 };
+        assert_eq!(ledger.apply(Event::Order { order: Order { victim: Some(ids[0]), ..order }, reviewer: ids[1], tick: 6 }), Err(Error::Limit));
+        ledger.apply(Event::Order { order, reviewer: ids[1], tick: 6 }).unwrap();
+        for amount in [7, 13, 20] {
+            ledger.apply(Event::Pay(Payment { proceeding: order.proceeding, from: ids[0], amount, tick: 7 })).unwrap();
+        }
+        assert_eq!(ledger.balance(Account::Resident(ids[0])), 60);
+        assert_eq!(ledger.balance(Account::Resident(ids[2])), 30);
+        assert_eq!(ledger.balance(Account::Treasury), 10);
+        let before = ledger.clone();
+        assert_eq!(ledger.apply(Event::Pay(Payment { proceeding: order.proceeding, from: ids[0], amount: 1, tick: 8 })), Err(Error::Limit));
+        assert_eq!(ledger, before);
+        assert_eq!(Ledger::restore(&ledger.snapshot()).unwrap(), ledger);
     }
 }
