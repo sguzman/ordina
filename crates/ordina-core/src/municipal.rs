@@ -32,7 +32,13 @@ pub struct Liability {
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Event {
-    Receive { payer: AccountId, fund: Option<FundId>, amount: u64, command: CommandId, tick: u64 },
+    Receive {
+        payer: AccountId,
+        fund: Option<FundId>,
+        amount: u64,
+        command: CommandId,
+        tick: u64,
+    },
     Allocate {
         fund: FundId,
         amount: u64,
@@ -57,7 +63,8 @@ pub enum Event {
 impl Event {
     fn tick(self) -> u64 {
         match self {
-            Self::Receive { tick, .. } | Self::Allocate { tick, .. }
+            Self::Receive { tick, .. }
+            | Self::Allocate { tick, .. }
             | Self::Release { tick, .. }
             | Self::Accrue { tick, .. }
             | Self::Pay { tick, .. } => tick,
@@ -176,17 +183,41 @@ impl Municipal {
             return Err(Error::Time);
         }
         match event {
-            Event::Receive { payer, fund, amount, command, tick } => {
-                if amount == 0 || payer == self.treasury { return Err(Error::Amount); }
-                let credit = self.cash.get(&fund).copied().ok_or(Error::Unknown)?
-                    .checked_add(amount).ok_or(Error::Amount)?;
-                let cmd = Command { id: command, action: Action::Transfer { from: payer, to: self.treasury, amount } };
+            Event::Receive {
+                payer,
+                fund,
+                amount,
+                command,
+                tick,
+            } => {
+                if amount == 0 || payer == self.treasury {
+                    return Err(Error::Amount);
+                }
+                let credit = self
+                    .cash
+                    .get(&fund)
+                    .copied()
+                    .ok_or(Error::Unknown)?
+                    .checked_add(amount)
+                    .ok_or(Error::Amount)?;
+                let cmd = Command {
+                    id: command,
+                    action: Action::Transfer {
+                        from: payer,
+                        to: self.treasury,
+                        amount,
+                    },
+                };
                 match self.economy.apply(tick, cmd).map_err(|_| Error::Economy)? {
-                    Outcome::Committed(_) => {},
+                    Outcome::Committed(_) => {}
                     Outcome::Replayed(_) => return Err(Error::Duplicate),
                 }
                 self.cash.insert(fund, credit);
-                self.entries.push(Entry { debit: Account::Cash(fund), credit: Account::Revenue, amount });
+                self.entries.push(Entry {
+                    debit: Account::Cash(fund),
+                    credit: Account::Revenue,
+                    amount,
+                });
             }
             Event::Allocate { fund, amount, .. } | Event::Release { fund, amount, .. } => {
                 if amount == 0 || fund.0 == 0 {
