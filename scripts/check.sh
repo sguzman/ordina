@@ -528,3 +528,13 @@ done
 cmp "$tmp/cj03-1" "$tmp/cj03-2"
 cat "$tmp/cj03-1"
 echo 'CJ03 reporting passed'
+
+# CJ04: bounded administrative review workload.
+for attempt in 1 2; do
+  cargo test --locked -p ordina-core justice::workload::tests::matched_workload -- --nocapture > "$tmp/cj04-raw-$attempt"
+  sed -n 's/.*\(CJ04_ROW .*\)/\1/p' "$tmp/cj04-raw-$attempt" > "$tmp/cj04-$attempt"
+  test "$(wc -l < "$tmp/cj04-$attempt")" -eq 12
+done
+cmp "$tmp/cj04-1" "$tmp/cj04-2"
+cat "$tmp/cj04-1"
+echo 'CJ04 workload passed'
